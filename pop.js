@@ -15,7 +15,7 @@ if(fd)fd.innerHTML=P.map(function(p,i){return '<span class="fd" style="left:'+p[
 var IC=['<path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/>','<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10a4 4 0 0 1 8 0M12 10l2-2"/>','<path d="M12 7c-2-2-6-1-6 4 0 4 3 9 6 8 3 1 6-4 6-8 0-5-4-6-6-4z"/><path d="M12 7c0-2 1-3 3-3"/>','<circle cx="12" cy="13" r="8"/><path d="M12 13l3-3M9 3h6"/>'];
 document.querySelectorAll('#how .step').forEach(function(e,i){var s=document.createElement('span');s.className='sic';s.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[i%4]+'</svg>';e.appendChild(s)});
 /* polaroid photo placeholders */
-document.querySelectorAll('#results .rc').forEach(function(e,i){var p=document.createElement('div');p.className='ph';p.innerHTML='<span data-ar="صورة بموافقة المتدرب [يتأكد]" data-en="Photo with client consent [TBC]">صورة بموافقة المتدرب [يتأكد]</span>';e.insertBefore(p,e.firstChild);var t=document.createElement('i');t.className='tape';e.appendChild(t)});
+
 /* whatsapp banner + footer tagline */
 var f=document.querySelector('footer');
 if(f){var b=document.createElement('section');b.className='wab';b.innerHTML='<div class="wrap"><div><h2 data-ar="خلينا نبدأ <em>النهاردة</em>" data-en="Let us start <em>today</em>">خلينا نبدأ <em>النهاردة</em></h2><p data-ar="ابعتلي على واتساب وهنظبط خطتك." data-en="Message me on WhatsApp and we will set up your plan.">ابعتلي على واتساب وهنظبط خطتك.</p></div><a class="btn wa" href="https://wa.me/201094042817" target="_blank" rel="noopener" data-ar="تواصل معي الآن" data-en="Message me now"><svg class="wa-ic" viewBox="0 0 24 24"><use href="#wa"/></svg><span>تواصل معي الآن</span></a></div>';f.parentNode.insertBefore(b,f);
@@ -127,7 +127,7 @@ $$('#plans .plan').forEach(function(p,i){
 });
 
 /* ---- results: polaroid captions and wide neon bar behind ---- */
-$$('#results .rc').forEach(function(rc){var c=document.createElement('p');c.className='cap';c.setAttribute('data-ar','[تعليق بخط اليد: يتأكد]');c.setAttribute('data-en','[handwritten caption: TBC]');c.textContent='[تعليق بخط اليد: يتأكد]';var ph=$('.ph',rc);if(ph)ph.after(c)});
+
 var trios=$$('#results .trio');var rt=trios[trios.length-1];
 if(rt){rt.style.position='relative';var bar=document.createElement('a');bar.className='cbar behind';bar.href='https://wa.me/201094042817';bar.target='_blank';bar.rel='noopener';bar.textContent='تواصل معي الآن';rt.insertBefore(bar,rt.firstChild)}
 var faq=$('#faq');
@@ -218,7 +218,8 @@ if(document.readyState!='loading')go();else document.addEventListener('DOMConten
 /* ===== pop12: theme toggle (home) ===== */
 ;(function(){
 function cur(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
-function paint(b){b.textContent=cur()==='dark'?'\u2600\uFE0F':'\uD83C\uDF19'}
+var MOON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';var SUN='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>';
+function paint(b){b.innerHTML=cur()==='dark'?SUN:MOON}
 function add(){
  var t=document.querySelector('header .tools');if(!t||t.querySelector('.thbtn'))return;
  var b=document.createElement('button');b.className='thbtn lang';b.type='button';b.setAttribute('aria-label','Theme');paint(b);
