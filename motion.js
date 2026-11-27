@@ -1,3 +1,6 @@
+(function(){var T=[].slice.call(document.querySelectorAll('.ft')),B=document.querySelectorAll('.fbig'),P=document.querySelectorAll('.fpan');
+function pick(i){T.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});B.forEach(function(e,k){e.classList.toggle('on',k===i)});P.forEach(function(e,k){e.classList.toggle('on',k===i)})}
+T.forEach(function(t,k){t.addEventListener('click',function(){pick(k)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowDown'||e.key==='ArrowLeft'?1:e.key==='ArrowUp'||e.key==='ArrowRight'?-1:0;if(n){e.preventDefault();var j=(k+n+T.length)%T.length;pick(j);T[j].focus()}})})})();
 (function(){
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(rm){document.body.classList.add('rm');return}
