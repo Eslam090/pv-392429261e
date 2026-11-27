@@ -590,3 +590,4 @@ header .nav ul a.on{background:#FF5A1F;color:#111!important}
 /* ===== pop16: hide unconfirmed placeholder lines publicly ===== */
 .tbd,[data-ar*="يتأكد"],[data-en*="[TBC]"],[data-ar*="placeholder"],[data-en*="placeholder"]{display:none!important}
 .thbtn{display:inline-grid;place-items:center}
+[dir="rtl"] #results .rc .ph.wide img{transform:scaleX(-1)}
