@@ -587,3 +587,6 @@ header .nav ul a.on{background:#FF5A1F;color:#111!important}
 #results .rc .ph.wide .tag{top:10px}
 #results .rc .ph.wide .tag.on{inset-inline-start:auto;inset-inline-end:8px}
 #results .rc .ph.wide{overflow:hidden}
+/* ===== pop16: hide unconfirmed placeholder lines publicly ===== */
+.tbd,[data-ar*="يتأكد"],[data-en*="[TBC]"],[data-ar*="placeholder"],[data-en*="placeholder"]{display:none!important}
+.thbtn{display:inline-grid;place-items:center}
