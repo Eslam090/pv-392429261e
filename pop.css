@@ -299,3 +299,4 @@ main>section>.wrap{position:relative;z-index:1}
 
 #results .rc{position:relative;z-index:2}#results .rc .ph{background-color:#C8FF2E!important}
 @media(max-width:800px){.marker-arrows{display:none}.hero2 .edge.e-r{top:6%}}
+header{z-index:60!important}.tdiv{z-index:4}.bstrip{z-index:5}
