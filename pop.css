@@ -373,3 +373,36 @@ header .nav .tools .btn.wa .wa-ic{display:none}
 .hero2 .fd:nth-child(1){top:2%!important;left:0!important;width:6.5vw!important}
 @media(max-width:800px){.hero2 h1{font-size:clamp(2.8rem,14vw,4.6rem)!important}.hero2 h1>em{white-space:normal}}
 .marker-arrows .mk{display:none}.marker-arrows .ma1{left:-70px;top:30px;transform:rotate(60deg)}
+
+/* ===== pop4: dark page, cream torn hero card (user's 2nd mockup) ===== */
+html{background:#0a0a0a}
+body{background-color:#0a0a0a!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23C8FF2E' stroke-width='3' stroke-opacity='.16' stroke-linecap='round' stroke-linejoin='round'><path d='M20 40l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z'/><path d='M120 30c6-8 14 8 20 0s14 8 20 0 14 8 20 0'/><circle cx='60' cy='140' r='9'/><path d='M150 120l14 14m0-14l-14 14'/><path d='M30 200c20-14 40 14 60 0'/><path d='M170 190l20-10-6 20z'/><path d='M100 90h30m-8-8l8 8-8 8'/></svg>")!important;background-size:220px 220px!important}
+.hero2{width:auto!important;margin:22px 2.2vw 0!important;background:#FFF4E0!important;clip-path:polygon(0 2%,5% 0,12% 1.6%,22% 0,34% 1.4%,48% 0,62% 1.6%,76% 0,88% 1.4%,100% 0,100% 98%,94% 100%,84% 98.4%,70% 100%,56% 98.6%,42% 100%,28% 98.4%,14% 100%,6% 98.6%,0 100%)}
+.hero2 .b1{background:#C8FF2E}
+#how,#app,#nutrition,#calc{background-color:#0a0a0a!important}
+#how,#app,#nutrition{background-image:none!important}
+#calc{background-image:radial-gradient(#C8FF2E22 1.4px,transparent 1.8px)!important;background-size:16px 16px!important;border-block:0!important}
+#plans,#results,#faq,#book{background-color:#FFF4E0!important;border-block:0!important}
+#plans{background-image:var(--doodle)!important;background-size:220px 220px!important}
+main #how .sh h2,main #app .sh h2,main #nutrition .sh h2,main #calc .sh h2{color:#FFF4E0!important;-webkit-text-fill-color:#FFF4E0}
+main #how .sh h2 em,main #app .sh h2 em,main #nutrition .sh h2 em,main #calc .sh h2 em{color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important;-webkit-text-stroke:0;text-shadow:none}
+main #how .sh p,main #app .sh p,main #nutrition .sh p,main #calc .sh p{color:#FFF4E0!important}
+main #how .num,main #app .num,main #nutrition .num,main #calc .num{color:#C8FF2E;text-shadow:3px 3px 0 #FF5A1F}
+.steps .step.sticky,.steps .step.sticky:nth-child(even){background:#FFF4E0!important;box-shadow:5px 8px 0 rgba(255,255,255,.12),0 0 0 3px #111 inset!important}
+.steps .step.sticky .tp{background:rgba(200,255,46,.9)}
+.steps .step.sticky h3,.steps .step.sticky p{color:#111!important}
+.clipx{filter:drop-shadow(2px 3px 0 rgba(0,0,0,.6))}
+.dood svg path,.dood svg rect{stroke:#FFF4E0}
+#nutrition .feat .box{background:#FFF4E0!important}
+#nutrition .tbd{background:#C8FF2E!important}
+.bg-food-collage-layer{opacity:.9}
+.wab{background:#0a0a0a!important;border-block:0!important;padding:70px 0 90px!important}
+.wab h2{display:none}
+.wab .wrap{display:block;text-align:center}
+.wab .btn.wa{display:flex!important;justify-content:center;width:min(92%,760px);margin:auto;font:900 clamp(1.8rem,5vw,3.4rem) Cairo!important;padding:22px 30px!important;background:#C8FF2E!important;color:#111!important;border:4px solid #111!important;border-radius:28px!important;box-shadow:0 0 0 4px #C8FF2E,0 0 46px 8px rgba(200,255,46,.55)!important}
+.wab .btn.wa *{color:#111!important;fill:#111!important}
+footer{background:#0a0a0a!important;color:#FFF4E0!important;border-top:3px solid #C8FF2E!important}
+footer *{color:#FFF4E0!important}footer .tbd{color:#111!important}
+.bigtag{display:none}
+.cbar.front{margin-top:50px}
+@media(max-width:800px){.hero2{margin:14px 2vw 0!important}}
