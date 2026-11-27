@@ -89,3 +89,16 @@ main>section .num{-webkit-text-stroke:1px #fff!important;opacity:.14!important;c
 
 @media(prefers-reduced-motion:no-preference){.ring text{animation:rt 40s linear infinite}@keyframes rt{to{stroke-dashoffset:0}}}
 .ring,.ring text{direction:ltr}
+
+/* interactive layer: mouse parallax, cursor light, scroll-rotating ring */
+.hero2{--mx:0;--my:0;--bx:30%;--by:20%;--rr:0deg}
+.hero2 .beam::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 360px at var(--bx) var(--by),rgba(255,255,255,.13),transparent 70%);transition:background .2s}
+html.js body:not(.rm) .hero2 img.cut{translate:calc(var(--mx)*-14px) calc(var(--hy,0px) + var(--my)*-8px)}
+.ring{translate:calc(-46% + var(--mx)*10px) calc(var(--my)*6px);rotate:calc(-7deg + var(--rr))}
+.pal{translate:calc(var(--mx)*-22px) calc(var(--my)*-16px);transition:translate .25s ease-out}
+.selbox{translate:calc(var(--mx)*12px) calc(var(--my)*8px);transition:translate .3s ease-out}
+.botic{translate:calc(var(--mx)*8px) 0}
+.pi{cursor:pointer}.pi:hover{transform:scale(1.12)}.pi:active{background:#888}
+/* slots for his layers (optional images; hidden until set) */
+.hero2 .slot{position:absolute;pointer-events:none;background-size:contain;background-repeat:no-repeat;background-position:center}
+@media(prefers-reduced-motion:reduce){.pal,.selbox,.ring{transition:none}}
