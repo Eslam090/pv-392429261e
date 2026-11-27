@@ -18,7 +18,7 @@ document.querySelectorAll('#how .step').forEach(function(e,i){var s=document.cre
 document.querySelectorAll('#results .rc').forEach(function(e,i){var p=document.createElement('div');p.className='ph';p.innerHTML='<span data-ar="صورة بموافقة المتدرب [يتأكد]" data-en="Photo with client consent [TBC]">صورة بموافقة المتدرب [يتأكد]</span>';e.insertBefore(p,e.firstChild);var t=document.createElement('i');t.className='tape';e.appendChild(t)});
 /* whatsapp banner + footer tagline */
 var f=document.querySelector('footer');
-if(f){var b=document.createElement('section');b.className='wab';b.innerHTML='<div class="wrap"><div><h2 data-ar="خلينا نبدأ <em>النهاردة</em>" data-en="Let us start <em>today</em>">خلينا نبدأ <em>النهاردة</em></h2><p data-ar="ابعتلي على واتساب وهنظبط خطتك." data-en="Message me on WhatsApp and we will set up your plan.">ابعتلي على واتساب وهنظبط خطتك.</p></div><a class="btn wa" href="https://wa.me/201094042817" target="_blank" rel="noopener" data-ar="كلمني واتساب" data-en="WhatsApp me">كلمني واتساب</a></div>';f.parentNode.insertBefore(b,f);
+if(f){var b=document.createElement('section');b.className='wab';b.innerHTML='<div class="wrap"><div><h2 data-ar="خلينا نبدأ <em>النهاردة</em>" data-en="Let us start <em>today</em>">خلينا نبدأ <em>النهاردة</em></h2><p data-ar="ابعتلي على واتساب وهنظبط خطتك." data-en="Message me on WhatsApp and we will set up your plan.">ابعتلي على واتساب وهنظبط خطتك.</p></div><a class="btn wa" href="https://wa.me/201094042817" target="_blank" rel="noopener" data-ar="تواصل معي الآن" data-en="Message me now"><svg class="wa-ic" viewBox="0 0 24 24"><use href="#wa"/></svg><span>تواصل معي الآن</span></a></div>';f.parentNode.insertBefore(b,f);
 var g=document.createElement('div');g.className='bigtag';g.innerHTML='<span data-ar="تمرين بخطة = " data-en="A plan in training = ">تمرين بخطة = </span><em data-ar="نتيجة بدليل" data-en="proof in results">نتيجة بدليل</em>';f.insertBefore(g,f.firstChild)}
 /* mouse parallax on foods */
 var h=document.querySelector('.hero2');
@@ -69,7 +69,7 @@ if(h){
 }
 
 /* ---- tilted badge strip bridging hero into next section ---- */
-var trust=$('.strip.trust');
+var trust=$('.strip.trust')||$('#how');
 if(trust){
  var bs=document.createElement('div');bs.className='bstrip';bs.setAttribute('aria-hidden','true');
  var t1=['10+ سنوات خبرة','★','معيد بجامعة الأزهر','★','لجنة علمية بوزارة الشباب والرياضة','★','محاضر ومنشئ كورس CPT','★'];
