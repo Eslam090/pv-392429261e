@@ -11,7 +11,7 @@ var sec=document.createElement('section');sec.id='anatomy';sec.className='anat';
 var dots='';Object.keys(G).forEach(function(k){G[k].x.forEach(function(x,i){dots+='<button type="button" class="hs" data-k="'+k+'" style="left:'+x+'%;top:'+G[k].y[i]+'%" aria-label="'+N[k][1]+'"></button>'})});
 var list=Object.keys(N).map(function(k){return '<button type="button" data-k="'+k+'" data-ar="'+N[k][0]+'" data-en="'+N[k][1]+'">'+N[k][0]+'</button>'}).join('');
 sec.innerHTML='<div class="agrid"><div><h2 data-ar="اتعرف على <em>جسمك</em>" data-en="Get to know <em>your body</em>">اتعرف على <em>جسمك</em></h2><p class="lead" data-ar="دوس على أي نقطة في الجسم وشوف الخدمة المرتبطة بيها." data-en="Tap any point on the figure to see the matching service.">دوس على أي نقطة في الجسم وشوف الخدمة المرتبطة بيها.</p><div class="alist">'+list+'</div></div><div class="fig" role="img" aria-label="anatomy figure">'+dots+'</div><div class="acard" id="acard" aria-live="polite"></div></div>';
-var f=document.getElementById('focus');if(f&&f.parentNode)f.parentNode.insertBefore(sec,f.nextSibling);else return;
+var f=document.getElementById('how');if(f&&f.parentNode)f.parentNode.insertBefore(sec,f.nextSibling);else return;
 var card=sec.querySelector('#acard');
 function lang(){return document.documentElement.lang==='en'?1:0}
 function show(k){var g=G[k],L=lang(),t=L?g.en:g.ar;
