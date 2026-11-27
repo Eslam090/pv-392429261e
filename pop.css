@@ -174,3 +174,7 @@ footer .fl{position:static!important;width:auto!important;aspect-ratio:auto!impo
 .btn.wa *,.wab .btn *,.fab *,#bk-go *{color:#FFF4E0!important;fill:#FFF4E0}
 .wab .wrap{gap:24px}
 @media(max-width:800px){.fd,.foods{display:none!important}.stk{opacity:.95;width:64px;height:64px;font-size:.9rem}.s1{top:40%}.hcol{gap:14px}.plan .badge{width:88px;height:88px;top:-44px;font-size:.8rem;padding:12px}.fab{transform:scale(.85)}}
+section,[id]{scroll-margin-top:96px}
+.plans{overflow:visible}
+.plan .badge,.plan.hot .badge{inset-inline-end:10px!important;inset-inline-start:auto!important;top:-48px!important;width:116px!important;height:116px!important;font-size:1.05rem!important;line-height:1.1;padding:8px}
+@media(max-width:800px){.plan .badge,.plan.hot .badge{width:92px!important;height:92px!important;font-size:.85rem!important;top:-40px!important}}
