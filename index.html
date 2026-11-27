@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-ar="د. إسلام راشد | عالم رياضة وخبير تثقيف لياقة" data-title-en="Dr. Eslam Rashed | Sports scientist and fitness educator">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>د. إسلام راشد | عالم رياضة وخبير تثقيف لياقة</title>
-<meta name="description" content="د. إسلام راشد: معيد بكلية علوم الرياضة جامعة الأزهر، محاضر، وعضو لجنة علمية بوزارة الشباب والرياضة. تمرين بخطة = نتيجة بدليل.">
+<meta name="description" content="د. إسلام راشد: معيد بكلية علوم الرياضة جامعة الأزهر، محاضر، وعضو لجنة علمية بوزارة الشباب والرياضة. تمرين بخطة = نتيجة بدليل." data-ar="د. إسلام راشد: معيد بكلية علوم الرياضة جامعة الأزهر، محاضر، وعضو لجنة علمية بوزارة الشباب والرياضة. تمرين بخطة = نتيجة بدليل." data-en="Dr. Eslam Rashed: teaching assistant at the Faculty of Sports Science, Al-Azhar University, lecturer, and scientific committee member at the Ministry of Youth and Sports. Training with a plan = proven results.">
 <meta name="keywords" content="دكتور إسلام راشد, أونلاين كوتش, علوم الرياضة, مدرب شخصي, تغذية رياضية, كورس CPT, حاسبة سعرات, online fitness coach Egypt, sports science, personal trainer course">
 <meta name="author" content="Eslam Rashed">
 <link rel="canonical" href="https://example.com/">
@@ -495,7 +495,7 @@ function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}const d=
  document.querySelectorAll('[data-ar]').forEach(e=>{const t=e.dataset[l];if(t!==undefined)e.innerHTML=t;else if(l==='ar'&&e.dataset.ar)e.innerHTML=e.dataset.ar});
  document.querySelectorAll('[data-ph-ar]').forEach(e=>e.placeholder=e.dataset['ph'+(l==='ar'?'Ar':'En')]);
  g9.innerHTML=NINE.map((n,i)=>i===8?`<div class="card h450"><span class="big450">450h CPT</span><h3>${l==='ar'?'دورة المدرب الشخصي':'Personal trainer course'}</h3><p>${l==='ar'?'300 ساعة نظري + 150 ساعة عملي':'300 theory + 150 practical hours'}</p></div>`:`<div class="card"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true">${ICONS[i]}</svg><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${n[l==='ar'?0:1]}</h3><p>${l==='ar'?DESC[i]:DESCE[i]}</p></div>`).join('');
- document.getElementById('lang').textContent=l==='ar'?'EN':'عربي';calc();}
+ const tt=d.getAttribute('data-title-'+l);if(tt)document.title=tt;const md=document.querySelector('meta[name="description"]');if(md&&md.dataset[l])md.content=md.dataset[l];document.getElementById('lang').textContent=l==='ar'?'EN':'عربي';calc();}
 document.getElementById('lang').onclick=()=>setLang(lang==='ar'?'en':'ar');
 /* calculator */
 let sex='m';const $=id=>document.getElementById(id);
