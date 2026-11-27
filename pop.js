@@ -27,3 +27,135 @@ if(h&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:
 (function(){var s=document.querySelectorAll('#how,#nutrition,#calc,#results,#plans,#app,#faq,#book');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
 s.forEach(function(el){Array.prototype.forEach.call(el.children,function(c){c.classList.add('rv');io.observe(c)})});})();
+
+/* ===== pop2: reference look, dividers, food layers, plan interactions, intro signature ===== */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ld(src){var s=document.createElement('script');s.src=src;s.defer=true;document.body.appendChild(s)}
+if(!$('script[src*="trans.js"]'))ld('trans.js');
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Cairo:wght@900&family=Reem+Kufi:wght@700&family=Katibeh&display=swap';document.head.appendChild(lk);
+var IMG=window.__IMG||{};
+var SV={apple:'<svg viewBox="0 0 100 110"><path d="M50 30C30 14 8 30 14 62c5 26 24 44 36 38 12 6 31-12 36-38 6-32-16-48-36-32Z" fill="#7ed321" stroke="#000" stroke-width="4"/><path d="M50 30c0-12 6-20 14-24" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 48c0-8 6-12 10-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>',
+pepper:'<svg viewBox="0 0 100 120"><path d="M40 20c26-4 50 20 40 52-8 26-30 40-46 44 10-30-6-52-14-62 4-12 10-30 20-34Z" fill="#e8281c" stroke="#000" stroke-width="4"/><path d="M40 20c0-8 8-14 14-12" stroke="#000" stroke-width="5" fill="#2f9e3a" stroke-linecap="round"/></svg>',
+steak:'<svg viewBox="0 0 140 100"><path d="M10 50C8 22 44 8 80 12c36 4 58 22 52 48-6 28-44 34-76 30C26 86 12 76 10 50Z" fill="#c8453a" stroke="#000" stroke-width="4"/><ellipse cx="86" cy="48" rx="18" ry="13" fill="#fbe2d0" stroke="#000" stroke-width="3"/></svg>',
+bottle:'<svg viewBox="0 0 70 130"><rect x="22" y="4" width="26" height="16" rx="4" fill="#111"/><path d="M18 22h34c8 10 10 20 10 34v60c0 8-6 12-12 12H20c-6 0-12-4-12-12V56c0-14 2-24 10-34Z" fill="#35e0ff" stroke="#000" stroke-width="4"/><rect x="14" y="60" width="42" height="30" fill="#fff" opacity=".55"/></svg>'};
+function food(k){if(IMG[k])return '<img alt="" width="256" height="256" src="'+IMG[k]+'">';
+var sv=SV[k];if(sv)return sv;return ''}
+window.__popFood=food;
+/* nuts svg from original set */
+SV.nuts='<svg viewBox="0 0 120 90"><path d="M20 50c0-24 24-34 34-28 8 6 4 30-10 40-10 6-24 2-24-12Z" fill="#c68642" stroke="#000" stroke-width="4"/><path d="M60 30c0-20 22-26 30-20 8 8 2 28-10 36-10 6-20 2-20-16Z" fill="#a8672a" stroke="#000" stroke-width="4"/></svg>';
+function stk(k,tilt){var d=document.createElement('span');d.className='popart-food-sticker';d.style.setProperty('--t',(tilt||12)+'deg');d.innerHTML=food(k);return d}
+window.__popStk=stk;
+
+/* ---- Cairo Black headings ---- */
+document.body.classList.add('pop2');
+
+/* ---- nav: extra pages ---- */
+var ul=$('header .nav ul');
+if(ul){[['store.html','المتجر'],['blog.html','المدونة'],['dashboard.html','لوحتي']].forEach(function(p){var li=document.createElement('li');li.innerHTML='<a href="'+p[0]+'">'+p[1]+'</a>';ul.appendChild(li)})}
+
+/* ---- hero: edge foods, halftone, marker arrows, CTA text ---- */
+var h=$('.hero2');
+if(h){
+ var eL=document.createElement('span');eL.className='edge e-l';eL.innerHTML=food('broccoli');
+ var eR=document.createElement('span');eR.className='edge e-r';eR.innerHTML=food('banana');
+ h.appendChild(eL);h.appendChild(eR);
+ var hc=$('.hcol',h);
+ var cta=$('.ctas .btn.wa span',h);if(cta){cta.setAttribute('data-ar','احجز مكانك الآن');cta.setAttribute('data-en','Reserve your spot now');cta.textContent=(document.documentElement.getAttribute('lang')==='en')?'Reserve your spot now':'احجز مكانك الآن'}
+ var ar=document.createElement('div');ar.className='marker-arrows';ar.setAttribute('aria-hidden','true');
+ ar.innerHTML='<svg class="ma1" viewBox="0 0 200 120"><path d="M8 20C50 6 120 14 150 62c6 10 8 22 6 34M156 96l-18-14M156 96l16-18" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ma2" viewBox="0 0 200 120"><path d="M190 100C150 112 80 100 56 54 50 44 48 32 50 22M50 22L34 38M50 22L68 34" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mk">هنا!</span>';
+ var ctas=$('.ctas',h);if(ctas){ctas.style.position='relative';ctas.appendChild(ar)}
+}
+
+/* ---- tilted badge strip bridging hero into next section ---- */
+var trust=$('.strip.trust');
+if(trust){
+ var bs=document.createElement('div');bs.className='bstrip';bs.setAttribute('aria-hidden','true');
+ var t1=['10+ سنوات خبرة','★','معيد بجامعة الأزهر','★','لجنة علمية بوزارة الشباب والرياضة','★','محاضر ومنشئ كورس CPT','★'];
+ var t2=['تمرين بخطة = نتيجة بدليل','✦','تدريب + تغذية','✦','علوم الرياضة','✦','CPT','✦'];
+ function row(c,a){var s=a.map(function(x){return '<span>'+x+'</span>'}).join('');return '<div class="band '+c+'"><div class="mq">'+s+s+s+s+'</div></div>'}
+ bs.innerHTML=row('bd1',t1)+row('bd2',t2);
+ trust.parentNode.insertBefore(bs,trust);
+}
+
+/* ---- torn-paper dividers between sections (no border line) ---- */
+function rnd(a,b){return a+Math.random()*(b-a)}
+function tornPath(off,seed){var pts=[],n=44,w=1000,i,y;for(i=0;i<=n;i++){y=off+14+Math.sin(i*1.7+seed)*5+rnd(-9,9);pts.push((i*w/n).toFixed(1)+','+y.toFixed(1))}
+return 'M0,'+pts[0].split(',')[1]+' L'+pts.join(' L')+' L1000,60 L0,60Z'}
+var targets=$$('main>section, .strip.trust, .wab, footer');
+targets.forEach(function(t,i){
+ if(!t.previousElementSibling)return;
+ var cs=getComputedStyle(t),c=cs.backgroundColor;if(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')c='#FFF4E0';
+ var d=document.createElement('div');d.className='tdiv';d.setAttribute('aria-hidden','true');
+ var seed=i*3.1;
+ d.innerHTML='<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path class="tk" d="'+tornPath(-8,seed)+'" fill="#111"/><path class="tc" d="'+tornPath(3,seed+1)+'" fill="'+c+'"/></svg>';
+ t.parentNode.insertBefore(d,t);
+});
+
+/* ---- sticky notes: tape on step cards + clips and doodles in the gaps ---- */
+$$('#how .step').forEach(function(s,i){var t=document.createElement('i');t.className='tape tp';s.appendChild(t);s.classList.add('sticky','sk'+(i%4))});
+var steps=$('#how .steps');
+if(steps){
+ var clip='<svg viewBox="0 0 40 90"><path d="M12 80V24C12 6 32 6 32 24v50c0 10-14 10-14 0V30" fill="none" stroke="#8c939b" stroke-width="5" stroke-linecap="round"/><path d="M12 80V24C12 6 32 6 32 24v50c0 10-14 10-14 0V30" fill="none" stroke="#e8edf2" stroke-width="2" stroke-linecap="round"/></svg>';
+ var dumb='<svg viewBox="0 0 120 50"><path d="M30 25h60" stroke="#111" stroke-width="6" stroke-linecap="round"/><rect x="12" y="8" width="14" height="34" rx="4" fill="#C8FF2E" stroke="#111" stroke-width="4"/><rect x="94" y="8" width="14" height="34" rx="4" fill="#C8FF2E" stroke="#111" stroke-width="4"/><rect x="2" y="16" width="8" height="18" rx="3" fill="#fff" stroke="#111" stroke-width="4"/><rect x="110" y="16" width="8" height="18" rx="3" fill="#fff" stroke="#111" stroke-width="4"/></svg>';
+ var bite='<svg viewBox="0 0 100 110"><path d="M50 30C30 14 8 30 14 62c5 26 24 44 36 38 12 6 31-12 36-38 2-10 0-18-4-24-6 2-12-2-12-8-6-2-12-4-20 0Z" fill="#fff" stroke="#111" stroke-width="4"/><path d="M50 30c0-12 6-20 14-24" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+ var D=[['clipx c1',clip],['clipx c2',clip],['clipx c3',clip],['dood d1',dumb],['dood d2',bite]];
+ D.forEach(function(x){var e=document.createElement('span');e.className=x[0];e.setAttribute('aria-hidden','true');e.innerHTML=x[1];steps.appendChild(e)});
+}
+
+/* ---- per-section floating food collage layer (behind content, parallax on scroll) ---- */
+var LAY={how:[['avocado',10,4,-14,.5,'110px'],['eggs',80,58,8,.9,'120px']],nutrition:[['broccoli',3,45,-25,.6,'90px'],['salmon',84,12,-10,.9,'130px'],['nuts',50,82,14,.4,'110px']],calc:[['banana',90,70,40,.7,'120px'],['apple',4,18,-12,.5,'90px']],results:[['avocado',92,12,15,.6,'110px'],['broccoli',2,60,-25,.8,'90px']],plans:[['nuts',3,8,10,.6,'100px'],['salmon',90,76,-8,.8,'130px'],['broccoli',44,2,6,.4,'80px']],faq:[['banana',92,60,40,.7,'120px'],['pepper',3,20,-14,.5,'80px']],book:[['avocado',3,10,15,.5,'100px'],['eggs',90,60,-10,.8,'110px']]};
+var floaters=[];
+Object.keys(LAY).forEach(function(id){var sec=document.getElementById(id);if(!sec)return;
+ var L=document.createElement('div');L.className='bg-food-collage-layer';L.setAttribute('aria-hidden','true');
+ LAY[id].forEach(function(f,i){var s=stk(f[0],f[3]);s.classList.add('fl-'+f[0]);s.style.cssText+=';position:absolute;left:'+f[1]+'%;top:'+f[2]+'%;width:'+f[5]+';--sp:'+f[4];L.appendChild(s);floaters.push(s)});
+ sec.insertBefore(L,sec.firstChild)});
+$$('.hero2 .fd').forEach(function(f){f.dataset.sp=f.style.getPropertyValue('--d')||.6;floaters.push(f)});
+if(!reduce){var tk=0;function upd(){tk=0;var vh=innerHeight;
+ floaters.forEach(function(f){var r=f.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;var sp=parseFloat(f.style.getPropertyValue('--sp')||f.dataset.sp||.5);var off=(r.top+r.height/2-vh/2)*sp*-.35;f.style.setProperty('--par',off.toFixed(1)+'px')});
+ $$('.tdiv .tk').forEach(function(p){var r=p.getBoundingClientRect();p.style.transform='translateX('+(((r.top/vh)-.5)*26).toFixed(1)+'px)'})}
+ addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});upd()}
+
+/* ---- plans: neon tape pins, food falls into card on hover ---- */
+$$('#plans .plan').forEach(function(p,i){
+ var a=document.createElement('i');a.className='ntape nt-t';var b=document.createElement('i');b.className='ntape nt-b';p.appendChild(a);p.appendChild(b);
+ var keys=i===1?['broccoli','nuts','eggs']:i===0?['nuts','broccoli']:['salmon','nuts','broccoli'];
+ var box=document.createElement('div');box.className='fall';box.setAttribute('aria-hidden','true');
+ keys.forEach(function(k,j){var s=stk(k,[-14,10,-6][j]);s.style.setProperty('--j',j);box.appendChild(s)});
+ p.appendChild(box);
+});
+
+/* ---- results: polaroid captions and wide neon bar behind ---- */
+$$('#results .rc').forEach(function(rc){var c=document.createElement('p');c.className='cap';c.setAttribute('data-ar','[تعليق بخط اليد: يتأكد]');c.setAttribute('data-en','[handwritten caption: TBC]');c.textContent='[تعليق بخط اليد: يتأكد]';var ph=$('.ph',rc);if(ph)ph.after(c)});
+var trios=$$('#results .trio');var rt=trios[trios.length-1];
+if(rt){rt.style.position='relative';var bar=document.createElement('a');bar.className='cbar behind';bar.href='https://wa.me/201094042817';bar.target='_blank';bar.rel='noopener';bar.textContent='تواصل معي الآن';rt.insertBefore(bar,rt.firstChild)}
+var faq=$('#faq');
+if(faq){var bar2=document.createElement('a');bar2.className='cbar front';bar2.href='https://wa.me/201094042817';bar2.target='_blank';bar2.rel='noopener';bar2.innerHTML='<span>تواصل معي الآن</span><span>تواصل معي الآن</span><span>تواصل معي الآن</span>';faq.appendChild(bar2)}
+
+/* ---- anatomy: orange neon lines from muscles to round sticker badges ---- */
+function anatLines(){var fig0=$('.anat .fig');if(!fig0)return;var fig=fig0.parentElement;fig.style.position='relative';if($('.nl',fig))return;
+ var hs=$$('.hs',fig0);if(!hs.length)return;
+ var fr=fig.getBoundingClientRect();if(!fr.width)return;
+ var B=[['chest','تطوير العضلة = باقة 3 شهور','#plans'],['abs','احسب سعراتك','#calc'],['quads','شوف الباقات','#plans'],['biceps','احجز جلسة','#book']];
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('class','nl');svg.setAttribute('viewBox','0 0 '+fr.width+' '+fr.height);
+ var out='';
+ B.forEach(function(b,i){var h0=hs.filter(function(x){return x.dataset.k===b[0]})[0];if(!h0)return;var r=h0.getBoundingClientRect();var x=r.left-fr.left+r.width/2,y=r.top-fr.top+r.height/2;
+  var left=(i%2===0);var f0=fig0.getBoundingClientRect();var ft=f0.top-fr.top,fl=f0.left-fr.left,fR=fl+f0.width;var bx=left?fl-10:fR+10;var by=left?y+(i<2?-10:30):ft+30+(i>>1)*100;
+  var ln=document.createElementNS(ns,'path');ln.setAttribute('d','M'+x+','+y+' L'+(left?x-40:x+40)+','+by+' L'+bx+','+by);ln.setAttribute('class','nline');svg.appendChild(ln);
+  var a=document.createElement('a');a.href=b[2];a.className='nbadge';a.style.left=bx+'px';a.style.top=by+'px';a.textContent=b[1];fig.appendChild(a)});
+ fig.appendChild(svg)}
+setTimeout(anatLines,600);addEventListener('load',function(){setTimeout(anatLines,400)});
+
+/* ---- calculator: foods grow with inputs ---- */
+var calc=$('#calc .calc');
+if(calc){var gl=$('#goal'),cg=document.createElement('div');cg.className='calcfoods';cg.setAttribute('aria-hidden','true');
+ var cs1=stk('steak',-8),cs2=stk('eggs',10),cs3=stk('salmon',-4);cs1.classList.add('cf-steak');cs2.classList.add('cf-eggs');cs3.classList.add('cf-salmon');cg.appendChild(cs1);cg.appendChild(cs2);cg.appendChild(cs3);calc.appendChild(cg);
+ function sz(){var g=gl?gl.value:'keep',w=+($('#w')||{value:80}).value;var k=g==='bulk'?1.5:g==='cut'?.8:1;cg.style.setProperty('--gk',k);cg.style.setProperty('--wk',(.8+w/160).toFixed(2))}
+ ['goal','w','h','age'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',sz)});sz()}
+
+/* ---- intro opener: portrait replaced by handwritten signature (placeholder text until the real signature file arrives) ---- */
+function sig(){$$('#intro .ip').forEach(function(e){e.style.backgroundImage='none';e.style.filter='none';e.innerHTML='<span class="sigtxt">د. إسلام راشد</span>'})}
+if($('#intro'))sig();else setTimeout(sig,0);
+document.addEventListener('DOMContentLoaded',sig);
+})();
