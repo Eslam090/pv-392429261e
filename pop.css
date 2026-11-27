@@ -677,4 +677,6 @@ header .nav .tools .btn.wa{white-space:nowrap;padding:.35em .9em!important;font-
 header .sig img{height:42px}
 }
 [data-theme="dark"] header a{color:#FFF4E0!important}
+[data-theme="dark"] header .nav ul a{color:#FFF4E0!important}
+[data-theme="dark"] header .nav ul a:hover{color:#111!important}
 [data-theme="dark"] header .nav .tools .btn.wa,[data-theme="dark"] header .nav .tools .btn.wa *{color:#111!important}
