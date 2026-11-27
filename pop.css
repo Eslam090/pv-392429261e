@@ -494,3 +494,46 @@ body.la .strip.trust{clip-path:none!important}
 .hero2 .hcol .ctas{flex-wrap:nowrap}.hero2 .ctas .btn{padding:12px 16px!important;font-size:.95rem!important}
 .hero2 .seal{display:none!important}
 }
+
+/* ===== pop9: match the 9:21 mockup — whatsapp pill, dark faq rows, dark calc card ===== */
+/* WhatsApp bar: one big glowing lime pill on black (mockup) */
+.wab .btn.wa{box-shadow:0 0 34px #C8FF2E66,0 0 90px #C8FF2E33,8px 8px 0 #111!important;gap:14px}
+/* FAQ: dark rows with cream text and lime + on the cream section */
+#faq .qa{background:#17140f!important;border:3px solid #111!important;border-radius:18px!important;max-width:640px;box-shadow:5px 5px 0 #111!important}
+#faq .qa summary{color:#FFF4E0!important}
+#faq .qa summary::after{background:#C8FF2E!important;color:#111!important}
+#faq .qa[open]{background:#17140f!important;border-color:#C8FF2E!important}
+#faq .qa[open] summary::after{background:#FF5A1F!important}
+#faq .qa p{color:#e8e0cf!important}
+/* Calculator: dark torn card with white field chips (mockup) */
+#calc .calc>.box{background:#17140f!important;color:#FFF4E0;border-color:#000!important}
+#calc .calc>form.box{background:#17140f!important;background-image:none!important}
+#calc .calc>form.box::before{display:none!important}
+#calc .f label,#calc .f label span,#calc .opt{color:#FFF4E0!important}
+#calc .f output{color:#C8FF2E!important}
+#calc .disc{color:#b7ae9a!important}
+#calc .res span{color:#111!important}
+#calc .seg button{background:#FFF4E0!important;color:#111!important}
+#calc .seg button[aria-pressed="true"]{background:#C8FF2E!important}
+#calc .gauge text{fill:#FFF4E0}
+#calc .box .tbd{background:#C8FF2E!important;color:#111!important}
+/* Polaroids: deeper frame chin so the handwritten caption sits inside the frame */
+#results .rc{padding:12px 12px 10px!important}
+#results .rc .cap{margin-top:10px!important}
+#calc #gt{fill:#FFF4E0!important}
+#calc #gl{fill:#b7ae9a!important}
+
+/* ===== pop10: mobile — all 4 how-it-works cards side by side (2x2 grid) ===== */
+@media(max-width:800px){
+#how .steps{display:grid!important;grid-template-columns:1fr 1fr!important;overflow:visible;gap:12px;padding:26px 0 10px;margin-inline:0}
+#how .steps .step{flex:none;scroll-snap-align:none;min-height:0;padding:16px 12px 14px}
+#how .steps .step.sticky{transform:rotate(0deg)!important}
+#how .steps .step.sticky:nth-child(odd){transform:rotate(-1.4deg)!important}
+#how .steps .step.sticky:nth-child(even){transform:rotate(1.4deg)!important}
+#how .steps .step .n,#how .steps .step b{font-size:1.5rem!important}
+#how .steps .step h3{font-size:1.02rem!important;margin:6px 0 4px}
+#how .steps .step p{font-size:.82rem!important;line-height:1.5}
+#how .steps .step .sic{width:34px;height:34px}
+#how .steps .step .sic svg{width:20px;height:20px}
+#how .step.sticky .tp{width:64px!important;height:20px;top:-12px!important}
+}
