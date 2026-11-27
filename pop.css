@@ -445,3 +445,6 @@ footer{padding-top:70px!important}
 /* hero photo untouched: no filter, no halftone overlay */
 #hero,.hero2 .cut{filter:none!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important}
 .hero2 .ht,.hero2 .paper::before,.hero2 .paper::after{display:none!important}
+
+/* anatomy section removed */
+#anatomy,section.anat,.anat,.nbadge,svg.nl{display:none!important}
