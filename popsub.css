@@ -35,3 +35,9 @@ footer{margin-top:90px!important;background:#FF5A1F!important;color:#111!importa
 footer *{color:#111!important}
 main{padding-bottom:20px}
 @media(max-width:700px){header .wrap{padding-block:8px}header .logo{font-size:.95rem}}
+
+/* sub2: torn interlock, no dead band above footer (mobile) */
+@media(max-width:800px){
+main{padding-bottom:64px}
+footer{margin-top:-26px!important}
+}
