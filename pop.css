@@ -644,3 +644,11 @@ header .nav ul a.on{background:#FF5A1F;color:#111!important}
 [data-theme="dark"] .hmq{border-color:#C8FF2E}
 [data-theme="dark"] .hmq.top{border-bottom-color:#C8FF2E}
 [dir="ltr"] .hero2 .stk{left:auto!important;right:14px}
+
+/* ===== nav signature option 1 (user-confirmed) ===== */
+header .sig{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;transform:none!important;line-height:0;border-radius:0!important}
+header .sig img{height:46px;width:auto;display:block}
+header .sig .sigd{display:none}
+[data-theme="dark"] header .sig .sigl{display:none}
+[data-theme="dark"] header .sig .sigd{display:block}
+@media(max-width:800px){header .sig img{height:38px}}
