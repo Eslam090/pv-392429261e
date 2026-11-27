@@ -37,3 +37,5 @@ body.la main>section .num{font-size:clamp(5rem,13vw,11rem);opacity:.2;top:-.4em;
 }
 .hero2::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(transparent,rgba(10,9,8,.92));z-index:2;pointer-events:none}
 @media(max-width:900px){.hero2::after{height:52%}.hero2 img.cut{height:62%}}
+
+@media(min-width:701px){.hero2 img.cut{left:31%}.hero2 h1{inset-inline:auto;right:3.5%;left:auto;width:46%;top:22%;font-size:clamp(3rem,6.6vw,7rem)}}
