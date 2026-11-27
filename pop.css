@@ -464,3 +464,6 @@ body.la .strip.trust{clip-path:none!important}
 .paper{height:50%!important}
 .hero2 img.cut{height:100%!important}
 }
+
+/* hero photo sticker outline is baked into the image; keep it unfiltered */
+.hero2 img.cut{image-rendering:auto;filter:none!important}
