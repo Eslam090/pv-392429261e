@@ -324,7 +324,7 @@ html,body{overflow-x:clip}
 <div class="topstrip lat-s"><span>CPT · SPORTS SCIENCE</span><span data-ar="تواصل مباشر مع د. إسلام على واتساب" data-en="Chat with Dr. Eslam directly on WhatsApp">تواصل مباشر مع د. إسلام على واتساب</span><a href="#book" data-ar="احجز جلسة" data-en="Book a session">احجز جلسة</a></div>
 <header>
 <div class="wrap nav">
-  <a href="#top" class="sig" aria-label="د. إسلام راشد"><img class="sigl" src="navlogo-light.png" alt="د. إسلام راشد"><img class="sigd" src="navlogo-dark.png" alt="" aria-hidden="true"></a>
+  <a href="#top" class="sig" aria-label="د. إسلام راشد"><img class="sigl" data-sigl alt="د. إسلام راشد"><img class="sigd" data-sigd alt="" aria-hidden="true"></a>
   <ul>
     <li><a href="#calc" data-ar="الحاسبة" data-en="Calculator">الحاسبة</a></li>
     <li><a href="#plans" data-ar="الاشتراكات" data-en="Plans">الاشتراكات</a></li>
@@ -544,5 +544,5 @@ setLang(lang);
 </script>
 <script src="motion.js" defer></script>
 <script src="foods.js" defer></script><script src="pop.js" defer></script><script src="results-data.js"></script><script>if(window.__R)document.querySelectorAll('#results img[data-ri]').forEach(function(im){im.src=__R[+im.dataset.ri]})</script>
-</body>
+<script src="navlogo.js"></script><script>var sl=document.querySelector("img[data-sigl]"),sd=document.querySelector("img[data-sigd]");if(sl)sl.src=window.__SIGL;if(sd)sd.src=window.__SIGD</script></body>
                                                          </html>
