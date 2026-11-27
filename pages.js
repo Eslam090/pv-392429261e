@@ -70,5 +70,5 @@ var ch=$('#cheat'),rest=new Date().getDay()===5;if(rest)ch.classList.add('open')
 $('#peek').onclick=function(){ch.classList.toggle('open')};
 $('#cheatimg').innerHTML=fx('steak',-8)}
 /* static strings */
-if(__L==='en'){document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset.en})}
+if(__L==='en'){document.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset.en});var __te=document.documentElement.getAttribute('data-title-en');if(__te)document.title=__te}
 })();
