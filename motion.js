@@ -39,3 +39,4 @@ function f(){t=false;cx+=(px-cx)*.18;cy+=(py-cy)*.18;h.style.setProperty('--mx',
 })();
 (function(){var h=document.querySelector('.hero2');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 addEventListener('scroll',function(){h.style.setProperty('--rr',(scrollY*.06).toFixed(1)+'deg')},{passive:true})})();
+(function(){var l=document.createElement('link');l.rel='stylesheet';l.href='anat.css';document.head.appendChild(l);var s=document.createElement('script');s.src='anat.js';document.body.appendChild(s)})();
