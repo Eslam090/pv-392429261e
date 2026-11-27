@@ -652,3 +652,4 @@ header .sig .sigd{display:none}
 [data-theme="dark"] header .sig .sigl{display:none}
 [data-theme="dark"] header .sig .sigd{display:block}
 @media(max-width:800px){header .sig img{height:38px}}
+.hero2 h1>em,.hero2 h1>span,.hero2 .hcol .sub,.hero2 .hcol .eyebrow,.hero2 .hcol .ctas{opacity:1!important}
