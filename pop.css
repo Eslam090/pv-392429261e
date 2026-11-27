@@ -629,7 +629,7 @@ header .nav ul a.on{background:#FF5A1F;color:#111!important}
  .hero2 .paper{width:44%!important}
  .hero2 .paper img.cut{height:80svh!important}
  .hero2 .hcol{width:56%!important;margin-left:-110px;padding-top:0!important;justify-content:center}
- html[dir="ltr"] .hero2 .hcol{margin-left:0}
+ html[dir="ltr"] .hero2 .hcol{margin-left:0;padding-left:60px;box-sizing:border-box}
  .hero2 h1{font-size:clamp(28px,4vw,64px)!important}
  .hero2 .hcol .sub{font-size:16px;max-width:480px}
  .hero2 .hcol .ctas .btn{font-size:18px;padding:14px 30px}
