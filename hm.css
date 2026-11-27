@@ -33,7 +33,7 @@
 .hm2-burst svg{width:100%;height:100%;display:block}
 .hm2-burst b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#C8FF2E}
 }
-[dir="ltr"] .hm2-txt{width:68%;align-items:flex-start}
+[dir="ltr"] .hm2-txt{width:68%;align-items:flex-end}
 [dir="ltr"] .hm2-p1,[dir="ltr"] .hm2-p2{font-size:clamp(17px,5.2vw,22px)}
 [dir="ltr"] .hm2-sub{font-size:10.5px}
 @media(min-width:768px){.hm2{display:none!important}}
