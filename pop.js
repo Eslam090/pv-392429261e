@@ -34,7 +34,7 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function ld(src){var s=document.createElement('script');s.src=src;s.defer=true;document.body.appendChild(s)}
 if(!$('script[src*="trans.js"]'))ld('trans.js');
-var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Cairo:wght@900&family=Reem+Kufi:wght@700&family=Katibeh&display=swap';document.head.appendChild(lk);
+var lk=document.createElement('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Cairo:wght@900&family=Reem+Kufi:wght@700&family=Katibeh&family=Rubik:wght@900&display=swap';document.head.appendChild(lk);
 var IMG=window.__IMG||{};
 var SV={apple:'<svg viewBox="0 0 100 110"><path d="M50 30C30 14 8 30 14 62c5 26 24 44 36 38 12 6 31-12 36-38 6-32-16-48-36-32Z" fill="#7ed321" stroke="#000" stroke-width="4"/><path d="M50 30c0-12 6-20 14-24" stroke="#000" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 48c0-8 6-12 10-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>',
 pepper:'<svg viewBox="0 0 100 120"><path d="M40 20c26-4 50 20 40 52-8 26-30 40-46 44 10-30-6-52-14-62 4-12 10-30 20-34Z" fill="#e8281c" stroke="#000" stroke-width="4"/><path d="M40 20c0-8 8-14 14-12" stroke="#000" stroke-width="5" fill="#2f9e3a" stroke-linecap="round"/></svg>',
@@ -72,7 +72,7 @@ if(h){
 var trust=$('.strip.trust')||$('#how');
 if(trust){
  var bs=document.createElement('div');bs.className='bstrip';bs.setAttribute('aria-hidden','true');
- var t1=['10+ سنوات خبرة','★','معيد بجامعة الأزهر','★','لجنة علمية بوزارة الشباب والرياضة','★','محاضر ومنشئ كورس CPT','★'];
+ var t1=['برامج مبنية على أسس علمية','★','معيد بجامعة الأزهر','★','لجنة علمية بوزارة الشباب والرياضة','★','مؤسس كورس CPT','★'];
  var t2=['تمرين بخطة = نتيجة بدليل','✦','تدريب + تغذية','✦','علوم الرياضة','✦','CPT','✦'];
  function row(c,a){var s=a.map(function(x){return '<span>'+x+'</span>'}).join('');return '<div class="band '+c+'"><div class="mq">'+s+s+s+s+'</div></div>'}
  bs.innerHTML=row('bd1',t1)+row('bd2',t2);
@@ -169,7 +169,7 @@ var ul=$('header .nav ul');
 if(ul){ul.innerHTML=[['#top','الرئيسية','Home'],['#nutrition','التغذية','Nutrition'],['#calc','حاسبة السعرات','Calorie calculator'],['#results','النتائج','Results'],['#plans','الباقات','Packages'],['#faq','الأسئلة الشائعة','FAQ'],['store.html','المتجر','Store'],['blog.html','المدونة','Blog'],['dashboard.html','لوحتي','My board']].map(function(x){return '<li><a href="'+x[0]+'" data-ar="'+x[1]+'" data-en="'+x[2]+'">'+x[1]+'</a></li>'}).join('');if(document.documentElement.getAttribute('lang')==='en'){ul.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset.en})}}
 setT($('header .nav .tools .btn.wa span'),'احجز جلسة','Book a session');
 /* headline */
-var h=$('.hero2 h1');if(h){setT($('span',h),'خطتك العلمية','Your science-based plan');var em=$('em',h);if(em){em.setAttribute('data-ar','لتحويل جسمك');em.setAttribute('data-en','to transform your body');em.textContent=document.documentElement.getAttribute('lang')==='en'?'to transform your body':'لتحويل جسمك'}}
+var h=$('.hero2 h1');if(h){setT($('span',h),'جسمك يستاهل','Your body deserves it');var em=$('em',h);if(em){em.setAttribute('data-ar','خطة تفهمه');em.setAttribute('data-en','a plan that gets it');em.textContent=document.documentElement.getAttribute('lang')==='en'?'a plan that gets it':'خطة تفهمه'}}
 /* halftone over coach */
 var img=$('#hero'),pp=$('.hero2 .paper');
 if(img&&pp){var d=document.createElement('div');d.className='ht';var u='url("'+img.getAttribute('src')+'")';d.style.webkitMaskImage=u;d.style.maskImage=u;pp.appendChild(d)}
