@@ -83,3 +83,12 @@ main>section,body>section,footer,.wab{clip-path:polygon(0 30px,2.2% 2px,5.3% 38p
 .strip.trust{clip-path:none;margin-top:0!important;padding-top:0!important}
 footer{padding-top:70px!important}
 #hero{filter:none!important}
+
+/* ===== pages2: mobile nav pills wrap (no truncation) + tighter pre-footer band ===== */
+@media(max-width:800px){
+header .nav{justify-content:center}
+header .nav ul{order:3;width:100%;flex-wrap:wrap;justify-content:center;overflow-x:visible;gap:8px;padding-bottom:2px}
+.nav ul a{padding:3px 12px;font-size:.88rem}
+.wabig{margin-top:22px;padding:18px 12px}
+footer{margin-top:48px}
+}
