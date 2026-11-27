@@ -24,3 +24,14 @@ h1.t~*{position:relative}
 .t~.box:nth-of-type(odd){transform:rotate(-.4deg)}.t~.box:nth-of-type(even){transform:rotate(.4deg);background:#FFF4E0!important}
 .tabs button{background:#FFF4E0!important;color:#111!important;border:2px solid #111!important;box-shadow:3px 3px 0 #111}
 .tabs button[aria-selected=true]{background:#C8FF2E!important;color:#111!important}
+
+/* v3: same system as store/blog/dashboard (pages.css) */
+header{position:sticky;top:0;z-index:60;background:#C8FF2E!important;border-bottom:4px solid #111!important}
+header .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px}
+header .logo{margin-inline-end:auto;background:#111;color:#C8FF2E!important;border-radius:12px;padding:6px 16px;box-shadow:4px 4px 0 #FF5A1F;transform:rotate(-1.5deg)}
+.back{background:#111!important;color:#C8FF2E!important;border:3px solid #111!important;box-shadow:3px 3px 0 #FF5A1F!important;font-weight:900}
+.back:hover{background:#FF5A1F!important;color:#111!important}
+footer{margin-top:90px!important;background:#FF5A1F!important;color:#111!important;border-top:0!important;padding:76px 0 30px!important;font-weight:800;text-align:center;clip-path:polygon(0 30px,2.2% 2px,5.3% 38px,7.4% 2px,9.2% 32px,12.5% 34px,14.4% 32px,16.7% 6px,20.0% 32px,22.2% 2px,25.4% 32px,28.7% 6px,30.8% 32px,33.7% 28px,37.2% 32px,39.2% 22px,41.6% 38px,44.3% 6px,46.6% 32px,48.5% 34px,51.9% 32px,53.7% 10px,56.5% 32px,59.9% 22px,62.0% 38px,64.9% 16px,67.5% 26px,69.8% 34px,73.1% 20px,75.0% 28px,78.6% 38px,81.6% 6px,85.2% 26px,87.1% 6px,90.1% 38px,92.4% 10px,95.0% 32px,97.9% 6px,100% 30px,100% 100%,0 100%);position:relative;z-index:1}
+footer *{color:#111!important}
+main{padding-bottom:20px}
+@media(max-width:700px){header .wrap{padding-block:8px}header .logo{font-size:.95rem}}
