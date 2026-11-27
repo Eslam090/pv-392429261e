@@ -656,3 +656,25 @@ header .sig .sigd{display:none}
 .hero2 h1>span,.hero2 h1>em{opacity:1!important;transform:none!important;filter:none!important}
 .hero2 h1>span{transform:rotate(-1.5deg)!important}
 .hero2 h1>em{transform:rotate(2deg)!important}
+
+/* ===== fix1: mobile hero photo, one-row nav, dark nav links ===== */
+@media(max-width:800px){
+.hero2 .stage{flex-direction:column!important}
+.hero2 .hcol{width:100%!important;margin:0!important;padding:26px 18px 0!important;gap:10px}
+.hero2 .paper{width:100%!important;flex:1;min-height:0}
+.hero2 .paper>span{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:0!important;top:6%;width:min(92vw,420px)}
+.hero2 .paper img.cut{height:100%!important;bottom:0!important;animation:none!important;opacity:1!important;scale:1!important;translate:none!important}
+.hero2 h1{font-size:clamp(24px,8.6vw,40px)!important}
+.hero2 .hcol .sub{font-size:13px;max-width:100%}
+.hero2 .hcol .ctas .btn{font-size:14px;padding:10px 18px}
+.hero2 .burstw{left:auto!important;right:14px;bottom:auto!important;top:46%;width:80px;height:80px}
+}
+@media(min-width:801px){
+header .nav{flex-wrap:nowrap!important;gap:10px}
+header .nav ul{flex-wrap:nowrap!important;gap:6px!important}
+header ul a{padding:4px 8px!important;font-size:.82rem!important;white-space:nowrap}
+header .nav .tools .btn.wa{white-space:nowrap;padding:.35em .9em!important;font-size:.95rem!important}
+header .sig img{height:42px}
+}
+[data-theme="dark"] header a{color:#FFF4E0!important}
+[data-theme="dark"] header .nav .tools .btn.wa,[data-theme="dark"] header .nav .tools .btn.wa *{color:#111!important}
