@@ -209,9 +209,9 @@ function go(){var m=document.getElementById('top');if(!m)return;
  var ref=first.previousElementSibling;var frag=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
  var anchor=document.createComment('x');m.insertBefore(anchor,first);frag.forEach(function(e){m.insertBefore(e,anchor)});anchor.remove();
  var wab=document.querySelector('.wab');if(wab&&wab.parentNode===m){var fq=document.getElementById('plans');if(fq)fq.after(wab)}
- var nav=document.querySelector('header nav')||document.querySelector('header');
- if(nav){var as=[].slice.call(nav.querySelectorAll('a[href]'));var ord=['#top','#calc','#nutrition','#results','store','blog','dashboard','#plans','#faq','terms'];
+ var nav=document.querySelector('header ul');
+ if(nav){var as=[].slice.call(nav.querySelectorAll('a[href]'));var ord=['#top','#how','#calc','#nutrition','#results','store','blog','dashboard','#plans','#book','#faq','terms'];
   function rk(a){var h=a.getAttribute('href')||'';for(var i=0;i<ord.length;i++)if(h.indexOf(ord[i])>-1)return i;return 99}
-  var par=as.length?as[0].parentNode:null;if(par&&as.every(function(a){return a.parentNode===par})){as.map(function(a,i){return[a,i]}).sort(function(x,y){return rk(x[0])-rk(y[0])||x[1]-y[1]}).forEach(function(p){par.appendChild(p[0])})}}
+  var lis=[].slice.call(nav.children);lis.map(function(l,i){var a=l.querySelector('a');return[l,i,a?rk(a):99]}).sort(function(x,y){return x[2]-y[2]||x[1]-y[1]}).forEach(function(p){nav.appendChild(p[0])})}
 }
 if(document.readyState!='loading')go();else document.addEventListener('DOMContentLoaded',go)})();
