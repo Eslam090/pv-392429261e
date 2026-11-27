@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Katibeh&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Katibeh&family=Reem+Kufi:wght@400..700&display=swap');
 :root{--lime:#FF5A1F!important;--card:#fff!important;--line:#111!important;--mut:#333!important}
 body{background:#FFF4E0!important;background-image:radial-gradient(#11111122 1.2px,transparent 1.4px)!important;background-size:18px 18px!important;color:#111!important;font-family:Cairo,sans-serif}
 header{background:#C8FF2E!important;border-bottom:4px solid #111!important}
@@ -41,3 +41,11 @@ main{padding-bottom:20px}
 main{padding-bottom:64px}
 footer{margin-top:-26px!important}
 }
+/* sub3: Kufic logo, theme toggle, dark theme */
+.logo{font-family:'Reem Kufi',Cairo,sans-serif!important}
+.thbtn{cursor:pointer;border:3px solid #111!important;border-radius:99px;padding:4px 12px;font-weight:900;background:#111!important;color:#C8FF2E!important;box-shadow:3px 3px 0 #FF5A1F!important}
+[data-theme="dark"] body{background:#0a0a0a!important;color:#FFF4E0!important}
+[data-theme="dark"] .box,[data-theme="dark"] .card,[data-theme="dark"] .vid,[data-theme="dark"] .f{background:#17140f!important;color:#FFF4E0!important}
+[data-theme="dark"] .sub,[data-theme="dark"] p,[data-theme="dark"] li,[data-theme="dark"] label,[data-theme="dark"] small{color:#e8dfcc!important}
+[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3{color:#FFF4E0!important}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{color:#111!important}
