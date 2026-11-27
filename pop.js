@@ -19,7 +19,7 @@ document.querySelectorAll('#results .rc').forEach(function(e,i){var p=document.c
 /* whatsapp banner + footer tagline */
 var f=document.querySelector('footer');
 if(f){var b=document.createElement('section');b.className='wab';b.innerHTML='<div class="wrap"><div><h2 data-ar="خلينا نبدأ <em>النهاردة</em>" data-en="Let us start <em>today</em>">خلينا نبدأ <em>النهاردة</em></h2><p data-ar="ابعتلي على واتساب وهنظبط خطتك." data-en="Message me on WhatsApp and we will set up your plan.">ابعتلي على واتساب وهنظبط خطتك.</p></div><a class="btn wa" href="https://wa.me/201094042817" target="_blank" rel="noopener" data-ar="تواصل معي الآن" data-en="Message me now"><svg class="wa-ic" viewBox="0 0 24 24"><use href="#wa"/></svg><span>تواصل معي الآن</span></a></div>';f.parentNode.insertBefore(b,f);
-var g=document.createElement('div');g.className='bigtag';g.innerHTML='<span data-ar="تمرين بخطة = " data-en="A plan in training = ">تمرين بخطة = </span><em data-ar="نتيجة بدليل" data-en="proof in results">نتيجة بدليل</em>';f.insertBefore(g,f.firstChild)}
+var g=document.createElement('div');g.className='bigtag';g.innerHTML='<span data-ar="خطتك العلمية " data-en="Your science-based plan ">خطتك العلمية </span><em data-ar="لتحويل جسمك" data-en="to transform your body">لتحويل جسمك</em>';f.insertBefore(g,f.firstChild)}
 /* mouse parallax on foods */
 var h=document.querySelector('.hero2');
 if(h&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--py2',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
@@ -62,7 +62,7 @@ if(h){
  var eR=document.createElement('span');eR.className='edge e-r';eR.innerHTML=food('banana');
  h.appendChild(eL);h.appendChild(eR);
  var hc=$('.hcol',h);
- var cta=$('.ctas .btn.wa span',h);if(cta){cta.setAttribute('data-ar','احجز مكانك الآن');cta.setAttribute('data-en','Reserve your spot now');cta.textContent=(document.documentElement.getAttribute('lang')==='en')?'Reserve your spot now':'احجز مكانك الآن'}
+ var cta=$('.ctas .btn.wa span',h);if(cta){cta.setAttribute('data-ar','احجز جلستك الآن');cta.setAttribute('data-en','Book your session now');cta.textContent=(document.documentElement.getAttribute('lang')==='en')?'Book your session now':'احجز جلستك الآن'}
  var ar=document.createElement('div');ar.className='marker-arrows';ar.setAttribute('aria-hidden','true');
  ar.innerHTML='<svg class="ma1" viewBox="0 0 200 120"><path d="M8 20C50 6 120 14 150 62c6 10 8 22 6 34M156 96l-18-14M156 96l16-18" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="ma2" viewBox="0 0 200 120"><path d="M190 100C150 112 80 100 56 54 50 44 48 32 50 22M50 22L34 38M50 22L68 34" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mk">هنا!</span>';
  var ctas=$('.ctas',h);if(ctas){ctas.style.position='relative';ctas.appendChild(ar)}
@@ -166,10 +166,10 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 function setT(el,ar,en){if(!el)return;el.setAttribute('data-ar',ar);el.setAttribute('data-en',en);el.textContent=document.documentElement.getAttribute('lang')==='en'?en:ar}
 /* nav */
 var ul=$('header .nav ul');
-if(ul){ul.innerHTML=[['#top','البداية','Home'],['#how','طريقتنا','Method'],['#calc','الحاسبة','Calculator'],['#plans','الأسعار','Prices'],['#results','التحول','Results'],['#faq','الأسئلة','FAQ'],['store.html','المتجر','Store'],['blog.html','المدونة','Blog'],['dashboard.html','لوحتي','Dashboard']].map(function(x){return '<li><a href="'+x[0]+'" data-ar="'+x[1]+'" data-en="'+x[2]+'">'+x[1]+'</a></li>'}).join('')}
-setT($('header .nav .tools .btn.wa span'),'ابدأ الآن!','Start now!');
+if(ul){ul.innerHTML=[['#top','الرئيسية','Home'],['#nutrition','التغذية','Nutrition'],['#calc','حاسبة السعرات','Calorie calculator'],['#results','النتائج','Results'],['#plans','الباقات','Packages'],['#faq','الأسئلة الشائعة','FAQ'],['store.html','المتجر','Store'],['blog.html','المدونة','Blog'],['dashboard.html','لوحتي','My board']].map(function(x){return '<li><a href="'+x[0]+'" data-ar="'+x[1]+'" data-en="'+x[2]+'">'+x[1]+'</a></li>'}).join('');if(document.documentElement.getAttribute('lang')==='en'){ul.querySelectorAll('[data-en]').forEach(function(e){e.innerHTML=e.dataset.en})}}
+setT($('header .nav .tools .btn.wa span'),'احجز جلسة','Book a session');
 /* headline */
-var h=$('.hero2 h1');if(h){setT($('span',h),'تمرين بخطة','A plan in training');var em=$('em',h);if(em){em.setAttribute('data-ar','= نتيجة بدليل');em.setAttribute('data-en','= proof in results');em.textContent=document.documentElement.getAttribute('lang')==='en'?'= proof in results':'= نتيجة بدليل'}}
+var h=$('.hero2 h1');if(h){setT($('span',h),'خطتك العلمية','Your science-based plan');var em=$('em',h);if(em){em.setAttribute('data-ar','لتحويل جسمك');em.setAttribute('data-en','to transform your body');em.textContent=document.documentElement.getAttribute('lang')==='en'?'to transform your body':'لتحويل جسمك'}}
 /* halftone over coach */
 var img=$('#hero'),pp=$('.hero2 .paper');
 if(img&&pp){var d=document.createElement('div');d.className='ht';var u='url("'+img.getAttribute('src')+'")';d.style.webkitMaskImage=u;d.style.maskImage=u;pp.appendChild(d)}
@@ -204,7 +204,7 @@ addEventListener('load',function(){setTimeout(redo,1200)});
 })();;
 (function(){
 function go(){var m=document.getElementById('top');if(!m)return;
- var ids=['nutrition','calc','results','app','book','faq','plans','how'];var first=document.getElementById('how');if(!first)return;
+ var ids=['nutrition','calc','results','faq','plans','how','app','book'];var first=document.getElementById('how');if(!first)return;
  var ref=first.previousElementSibling;var frag=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
  var anchor=document.createComment('x');m.insertBefore(anchor,first);frag.forEach(function(e){m.insertBefore(e,anchor)});anchor.remove();
  var wab=document.querySelector('.wab');var hw=document.getElementById('how');if(wab&&hw&&hw.parentNode===m)hw.before(wab);
@@ -214,3 +214,15 @@ function go(){var m=document.getElementById('top');if(!m)return;
   var lis=[].slice.call(nav.children);lis.map(function(l,i){var a=l.querySelector('a');return[l,i,a?rk(a):99]}).sort(function(x,y){return x[2]-y[2]||x[1]-y[1]}).forEach(function(p){nav.appendChild(p[0])})}
 }
 if(document.readyState!='loading')go();else document.addEventListener('DOMContentLoaded',go)})();
+
+/* ===== pop12: theme toggle (home) ===== */
+;(function(){
+function cur(){return document.documentElement.dataset.theme==='dark'?'dark':'light'}
+function paint(b){b.textContent=cur()==='dark'?'\u2600\uFE0F':'\uD83C\uDF19'}
+function add(){
+ var t=document.querySelector('header .tools');if(!t||t.querySelector('.thbtn'))return;
+ var b=document.createElement('button');b.className='thbtn lang';b.type='button';b.setAttribute('aria-label','Theme');paint(b);
+ b.onclick=function(){var v=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=v;try{localStorage.setItem('theme',v)}catch(e){}paint(b)};
+ t.insertBefore(b,t.firstChild)}
+if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
+})();
