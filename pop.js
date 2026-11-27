@@ -204,10 +204,10 @@ addEventListener('load',function(){setTimeout(redo,1200)});
 })();;
 (function(){
 function go(){var m=document.getElementById('top');if(!m)return;
- var ids=['calc','nutrition','results','app','book','faq','plans','how'];var first=document.getElementById('how');if(!first)return;
+ var ids=['nutrition','calc','results','app','book','faq','plans','how'];var first=document.getElementById('how');if(!first)return;
  var ref=first.previousElementSibling;var frag=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
  var anchor=document.createComment('x');m.insertBefore(anchor,first);frag.forEach(function(e){m.insertBefore(e,anchor)});anchor.remove();
- var wab=document.querySelector('.wab');if(wab&&wab.parentNode===m){var fq=document.getElementById('plans');if(fq)fq.after(wab)}
+ var wab=document.querySelector('.wab');var hw=document.getElementById('how');if(wab&&hw&&hw.parentNode===m)hw.before(wab);
  var nav=document.querySelector('header ul');
  if(nav){var as=[].slice.call(nav.querySelectorAll('a[href]'));var ord=['#top','#how','#calc','#nutrition','#results','store','blog','dashboard','#book','#faq','terms','#plans'];
   function rk(a){var h=a.getAttribute('href')||'';for(var i=0;i<ord.length;i++)if(h.indexOf(ord[i])>-1)return i;return 99}
