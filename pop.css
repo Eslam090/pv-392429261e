@@ -432,3 +432,12 @@ main>section,body>section,.strip.trust,footer,.wab{clip-path:polygon(0 30px,2.2%
 .strip.trust{clip-path:none;margin-top:0!important;padding-top:0!important}
 footer{padding-top:70px!important}
 #hero{filter:none!important}
+
+/* ===== pop8: mobile hero fixes ===== */
+@media(max-width:800px){
+.hero2 .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+.hero2 .ctas .btn{border-radius:999px!important;white-space:nowrap!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;padding:14px 22px!important;font-size:1.05rem!important;line-height:1.2!important;display:inline-flex!important;align-items:center;gap:8px}
+.hero2 .ctas .btn span{white-space:nowrap}
+.hero2 h1{font-size:clamp(2.4rem,11vw,3.6rem)!important;line-height:1.1!important}
+.hero2 h1>em{white-space:normal!important}
+}
