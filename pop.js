@@ -24,3 +24,6 @@ var g=document.createElement('div');g.className='bigtag';g.innerHTML='<span data
 var h=document.querySelector('.hero2');
 if(h&&matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.addEventListener('mousemove',function(e){var r=h.getBoundingClientRect();h.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));h.style.setProperty('--py2',((e.clientY-r.top)/r.height-.5).toFixed(3))})}
 })();
+(function(){var s=document.querySelectorAll('#how,#nutrition,#calc,#results,#plans,#app,#faq,#book');if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});
+s.forEach(function(el){Array.prototype.forEach.call(el.children,function(c){c.classList.add('rv');io.observe(c)})});})();
