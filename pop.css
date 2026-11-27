@@ -546,3 +546,21 @@ main>section,body>section{padding-bottom:58px!important}
 footer{padding-bottom:34px!important}
 footer .fgrid{gap:16px!important;padding:22px 16px!important}
 }
+
+
+/* ===== pop12: Kufic signature + dark/light theme ===== */
+.sig,#intro .sigtxt,.sigbig,footer .fb{font-family:'Reem Kufi',Cairo,sans-serif!important;letter-spacing:.02em}
+.thbtn{cursor:pointer}
+[data-theme="dark"] body{background-color:#0a0a0a!important}
+[data-theme="dark"] #results,[data-theme="dark"] #book,[data-theme="dark"] #faq,[data-theme="dark"] #plans{background-color:#141210!important}
+[data-theme="dark"] #results .sh h2,[data-theme="dark"] #book .sh h2,[data-theme="dark"] #faq .sh h2,[data-theme="dark"] #plans .sh h2{color:#FFF4E0!important;-webkit-text-fill-color:#FFF4E0}
+[data-theme="dark"] #results .sh p,[data-theme="dark"] #book .sh p,[data-theme="dark"] #faq .sh p,[data-theme="dark"] #plans .sh p,[data-theme="dark"] .ph-note{color:#e8dfcc!important}
+/* ===== pop13: pro pop-art nav pills (desktop) + strong hero type + dark header ===== */
+@media(min-width:801px){
+header .nav ul{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header .nav ul a{display:inline-block;border:3px solid #111;border-radius:999px;padding:4px 14px;font-weight:900;font-size:.95rem;background:#FFF4E0;color:#111!important;box-shadow:3px 3px 0 #FF5A1F;transition:transform .15s,box-shadow .15s}
+header .nav ul a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #FF5A1F;background:#C8FF2E}
+header .nav ul a.on{background:#FF5A1F;color:#111!important}
+}
+.hero2 h1{font-family:Cairo,'Reem Kufi',sans-serif!important;font-weight:900!important}
+[data-theme="dark"] header{background:#0a0a0a!important}
