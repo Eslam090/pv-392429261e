@@ -467,3 +467,14 @@ body.la .strip.trust{clip-path:none!important}
 
 /* hero photo sticker outline is baked into the image; keep it unfiltered */
 .hero2 img.cut{image-rendering:auto;filter:none!important}
+
+/* v4 mobile hero: photo first, text stacked below */
+@media(max-width:800px){
+.hero2{min-height:0!important;display:flex!important;flex-direction:column;align-items:center;padding:96px 0 70px!important}
+.hero2 .paper{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:92vw!important;height:auto!important;aspect-ratio:1406/1600;order:1;flex:none}
+.hero2 .paper img.cut{position:relative!important;width:100%!important;height:100%!important;object-fit:contain}
+.hero2 .hcol{position:relative!important;order:2;width:100%!important;max-width:none!important;padding:0 20px!important;margin-top:26px!important;inset:auto!important;transform:none!important;text-align:center}
+.hero2 .hcol .ctas{justify-content:center}
+.hero2 .hcol .sub{margin-inline:auto}
+.hero2 .foods{display:none}
+}
