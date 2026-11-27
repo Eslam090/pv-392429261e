@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&family=Katibeh&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&family=Katibeh&family=Reem+Kufi:wght@400..700&display=swap");
 :root{--l:#C8FF2E;--o:#FF5A1F;--c:#FFF4E0;--k:#000;--doodle:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%23111' stroke-width='3' stroke-opacity='.25' stroke-linecap='round'><path d='M120 30c6-8 14 8 20 0s14 8 20 0 14 8 20 0'/><circle cx='60' cy='140' r='9'/><path d='M150 120l14 14m0-14l-14 14'/><path d='M30 200c20-14 40 14 60 0'/><path d='M170 190l20-10-6 20z'/></svg>")}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -92,3 +92,18 @@ header .nav ul{order:3;width:100%;flex-wrap:wrap;justify-content:center;overflow
 .nav ul a{padding:3px 12px;font-size:.88rem}
 .wabig{clip-path:polygon(0 30px,2.2% 2px,5.3% 38px,7.4% 2px,9.2% 32px,12.5% 34px,14.4% 32px,16.7% 6px,20.0% 32px,22.2% 2px,25.4% 32px,28.7% 6px,30.8% 32px,33.7% 28px,37.2% 32px,39.2% 22px,41.6% 38px,44.3% 6px,46.6% 32px,48.5% 34px,51.9% 32px,53.7% 10px,56.5% 32px,59.9% 22px,62.0% 38px,64.9% 16px,67.5% 26px,69.8% 34px,73.1% 20px,75.0% 28px,78.6% 38px,81.6% 6px,85.2% 26px,87.1% 6px,90.1% 38px,92.4% 10px,95.0% 32px,97.9% 6px,100% 30px,100% 100%,0 100%);margin-top:-30px!important;padding:64px 12px 60px!important;position:relative}
 }
+/* ===== pages4: pro nav pills + theme/i18n chrome + dark theme ===== */
+.nav ul a{background:#FFF4E0;color:#111;box-shadow:3px 3px 0 #FF5A1F;transition:transform .15s,box-shadow .15s}
+.nav ul a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #FF5A1F;background:#C8FF2E}
+.nav ul a.on,.nav ul a.on:hover{background:#FF5A1F;color:#111;box-shadow:3px 3px 0 #111}
+.logo{font-family:'Reem Kufi',Cairo,sans-serif!important}
+header .tools{display:flex;gap:8px;align-items:center;order:2;flex-shrink:0}
+.thbtn{cursor:pointer;display:inline-block;border:3px solid #111;border-radius:999px;padding:4px 12px;font-weight:900;font-size:.9rem;background:#111;color:#FFF4E0;box-shadow:3px 3px 0 #FF5A1F;text-decoration:none;font-family:Cairo,sans-serif}
+.thbtn.cta{background:#C8FF2E;color:#111}
+[data-theme="dark"] body{background:#0a0a0a;color:#FFF4E0}
+[data-theme="dark"] header{background:#0a0a0a}
+[data-theme="dark"] .nav ul a{background:#17140f;color:#FFF4E0}
+[data-theme="dark"] .nav ul a:hover{background:#C8FF2E;color:#111}
+[data-theme="dark"] .nav ul a.on{background:#FF5A1F;color:#111}
+[data-theme="dark"] .prod,[data-theme="dark"] .mini,[data-theme="dark"] .water,[data-theme="dark"] .week,[data-theme="dark"] .cheat,[data-theme="dark"] .post{background:#17140f;color:#FFF4E0}
+[data-theme="dark"] .post p{color:#e8dfcc}
