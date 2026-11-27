@@ -14,7 +14,7 @@ requestAnimationFrame(s)}
 var hero=d.querySelector('.hero2'),plates=[].slice.call(d.querySelectorAll('.plate')),tick=false,small=matchMedia('(max-width:700px)');
 function upd(){tick=false;var y=scrollY,h=innerHeight;
 root.style.setProperty('--sp',Math.min(y/Math.max(1,d.body.scrollHeight-h),1).toFixed(4));
-if(hero&&y<h*1.2){hero.style.setProperty('--hy',(y*.12).toFixed(1)+'px');hero.style.setProperty('--hty',(y*-.18).toFixed(1)+'px')}
+if(hero&&y<h*1.2){hero.style.setProperty('--hy',(y*.12).toFixed(1)+'px')}
 if(!small.matches)plates.forEach(function(p){var r=p.getBoundingClientRect();if(r.bottom>-100&&r.top<h+100)p.style.setProperty('--py',(((r.top+r.height/2)-h/2)*-.08).toFixed(1)+'px')})}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
 })();
