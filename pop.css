@@ -160,3 +160,17 @@ header .nav ul{display:none}
 .days button,.slots button{background:#FFF4E0!important;color:#111!important;border:2px solid #111!important;border-radius:10px!important;box-shadow:3px 3px 0 #111;font-weight:800}
 .days button[aria-pressed=true],.slots button[aria-pressed=true]{background:#FF5A1F!important;color:#111!important}
 #bk-form button[type=submit],.book button[type=submit]{background:#C8FF2E!important;color:#111!important;border:2px solid #111!important}
+.plan .badge,.plan.hot .badge{background:#C8FF2E!important;color:#111!important;-webkit-text-fill-color:#111!important;top:-62px;inset-inline-start:auto;inset-inline-end:-18px;width:112px;height:112px;padding:18px;font-size:.95rem;animation:none;transform:rotate(-8deg)}
+.plan.hot .badge{background:#fff!important}
+.plan .badge *{color:#111!important;-webkit-text-fill-color:#111!important}
+.plan h3{padding-inline-end:0}
+main>section .num{font-size:clamp(2.4rem,4.5vw,3.6rem)!important;-webkit-text-stroke:2px #111!important;text-shadow:3px 3px 0 #111}
+.plate{display:none!important}
+footer .fl{position:static!important;width:auto!important;aspect-ratio:auto!important;box-shadow:none!important;border:0!important;outline:0!important;display:flex!important;gap:18px;flex-wrap:wrap;opacity:1!important;animation:none!important;rotate:none!important;translate:none!important;background:none!important}
+.bk-sum{background:#fff!important;color:#111!important;border:3px dashed #111!important;border-radius:10px;padding:12px;min-height:48px}
+.bk-sum *{color:#111!important}
+.fd{filter:drop-shadow(4px 6px 0 rgba(17,17,17,.9))!important;max-width:170px}.fd img{width:100%;height:auto;display:block}
+.btn.wa,.hcol .btn.wa,.wab .btn,.fab,#bk-go{background:#111!important;color:#FFF4E0!important;border:3px solid #111!important;box-shadow:0 0 0 5px #C8FF2E,6px 6px 0 5px #111!important;font-weight:900}
+.btn.wa *,.wab .btn *,.fab *,#bk-go *{color:#FFF4E0!important;fill:#FFF4E0}
+.wab .wrap{gap:24px}
+@media(max-width:800px){.fd,.foods{display:none!important}.stk{opacity:.95;width:64px;height:64px;font-size:.9rem}.s1{top:40%}.hcol{gap:14px}.plan .badge{width:88px;height:88px;top:-44px;font-size:.8rem;padding:12px}.fab{transform:scale(.85)}}
