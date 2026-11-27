@@ -159,3 +159,31 @@ function sig(){$$('#intro .ip').forEach(function(e){e.style.backgroundImage='non
 if($('#intro'))sig();else setTimeout(sig,0);
 document.addEventListener('DOMContentLoaded',sig);
 })();
+
+/* ===== pop3: home mockup match ===== */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function setT(el,ar,en){if(!el)return;el.setAttribute('data-ar',ar);el.setAttribute('data-en',en);el.textContent=document.documentElement.getAttribute('lang')==='en'?en:ar}
+/* nav */
+var ul=$('header .nav ul');
+if(ul){ul.innerHTML=[['#top','البداية','Home'],['#how','طريقتنا','Method'],['#calc','الحاسبة','Calculator'],['#plans','الأسعار','Prices'],['#results','التحول','Results'],['#faq','الأسئلة','FAQ'],['store.html','المتجر','Store'],['blog.html','المدونة','Blog'],['dashboard.html','لوحتي','Dashboard']].map(function(x){return '<li><a href="'+x[0]+'" data-ar="'+x[1]+'" data-en="'+x[2]+'">'+x[1]+'</a></li>'}).join('')}
+setT($('header .nav .tools .btn.wa span'),'ابدأ الآن!','Start now!');
+/* headline */
+var h=$('.hero2 h1');if(h){setT($('span',h),'تمرين بخطة','A plan in training');var em=$('em',h);if(em){em.setAttribute('data-ar','= نتيجة بدليل');em.setAttribute('data-en','= proof in results');em.textContent=document.documentElement.getAttribute('lang')==='en'?'= proof in results':'= نتيجة بدليل'}}
+/* halftone over coach */
+var img=$('#hero'),pp=$('.hero2 .paper');
+if(img&&pp){var d=document.createElement('div');d.className='ht';var u='url("'+img.getAttribute('src')+'")';d.style.webkitMaskImage=u;d.style.maskImage=u;pp.appendChild(d)}
+/* second banana */
+var fds=$$('.hero2 .fd');if(fds[1]){var c=fds[1].cloneNode(true);c.classList.add('x2');fds[1].parentNode.appendChild(c)}
+/* seal */
+var hero=$('.hero2');
+if(hero){var s=document.createElement('div');s.className='seal';s.innerHTML='<svg viewBox="0 0 48 48"><path d="M24 2l4 4 6-1 2 6 6 2-1 6 4 4-4 4 1 6-6 2-2 6-6-1-4 4-4-4-6 1-2-6-6-2 1-6-4-4 4-4-1-6 6-2 2-6 6 1z" fill="#C8FF2E" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><circle cx="24" cy="22" r="8" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M18 30l-3 14 9-5 9 5-3-14" fill="#FF5A1F" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg><span>10+ سنوات خبرة</span>';hero.appendChild(s)}
+/* calculator illustration */
+var calc=$('#calc .calc');
+if(calc){var ci=document.createElement('div');ci.className='calc-ill';ci.setAttribute('aria-hidden','true');ci.innerHTML='<svg viewBox="0 0 100 130"><rect x="6" y="6" width="88" height="118" rx="10" fill="#FFF4E0" stroke="#111" stroke-width="5"/><rect x="16" y="16" width="68" height="26" rx="4" fill="#C8FF2E" stroke="#111" stroke-width="4"/><g fill="#111"><rect x="16" y="54" width="16" height="14" rx="3"/><rect x="42" y="54" width="16" height="14" rx="3"/><rect x="68" y="54" width="16" height="14" rx="3"/><rect x="16" y="76" width="16" height="14" rx="3"/><rect x="42" y="76" width="16" height="14" rx="3"/><rect x="68" y="76" width="16" height="14" rx="3" fill="#FF5A1F"/><rect x="16" y="98" width="16" height="14" rx="3"/><rect x="42" y="98" width="16" height="14" rx="3"/></g></svg>';calc.appendChild(ci)}
+/* before / after captions on the first two polaroids (placeholders stay) */
+var caps=$$('#results .rc .cap');
+if(caps[0])setT(caps[0],'قبل','Before');if(caps[1])setT(caps[1],'بعد','After');
+/* WA bar text */
+var wh=$('.wab h2');if(wh){wh.setAttribute('data-ar','تواصل معنا الآن عبر واتساب');wh.setAttribute('data-en','Contact us now on WhatsApp');wh.textContent='تواصل معنا الآن عبر واتساب'}
+})();
