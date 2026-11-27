@@ -441,3 +441,7 @@ footer{padding-top:70px!important}
 .hero2 h1{font-size:clamp(2.4rem,11vw,3.6rem)!important;line-height:1.1!important}
 .hero2 h1>em{white-space:normal!important}
 }
+
+/* hero photo untouched: no filter, no halftone overlay */
+#hero,.hero2 .cut{filter:none!important;mix-blend-mode:normal!important;-webkit-mask-image:none!important;mask-image:none!important}
+.hero2 .ht,.hero2 .paper::before,.hero2 .paper::after{display:none!important}
