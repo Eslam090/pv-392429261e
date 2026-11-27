@@ -178,3 +178,10 @@ section,[id]{scroll-margin-top:96px}
 .plans{overflow:visible}
 .plan .badge,.plan.hot .badge{inset-inline-end:10px!important;inset-inline-start:auto!important;top:-48px!important;width:116px!important;height:116px!important;font-size:1.05rem!important;line-height:1.1;padding:8px}
 @media(max-width:800px){.plan .badge,.plan.hot .badge{width:92px!important;height:92px!important;font-size:.85rem!important;top:-40px!important}}
+/* torn dividers + reveal */
+main section,body>section{position:relative}
+#how,#nutrition,#calc,#results,#plans,#app,#faq,#book{--torn:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='28' viewBox='0 0 160 28' preserveAspectRatio='none'><path d='M0 28V14L9 9 18 15 30 6 41 13 52 4 63 12 75 7 88 15 99 5 112 13 124 8 137 16 148 7 160 12V28Z' fill='black'/></svg>")}
+#how::before,#nutrition::before,#calc::before,#results::before,#plans::before,#app::before,#faq::before,#book::before{content:"";position:absolute;inset-inline:0;top:-26px;height:28px;background:inherit;background-color:inherit;-webkit-mask:var(--torn) repeat-x bottom/160px 28px;mask:var(--torn) repeat-x bottom/160px 28px;filter:drop-shadow(0 -3px 0 #111);z-index:5;pointer-events:none}
+.rv{opacity:0;transform:translateY(34px) rotate(-.6deg);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
