@@ -430,7 +430,7 @@ html,body{overflow-x:clip}
   <div class="bk">
     <div class="box">
       <div class="f"><label data-ar="نوع الجلسة" data-en="Session type"><span>نوع الجلسة</span></label>
-        <div class="seg col" id="bk-type"><button type="button" aria-pressed="true" data-v="استشارة تعريفية" data-ar="استشارة تعريفية" data-en="Intro consultation">استشارة تعريفية</button><button type="button" aria-pressed="false" data-v="متابعة" data-ar="متابعة" data-en="Follow-up">متابعة</button><button type="button" aria-pressed="false" data-v="جلسة أونلاين مباشرة" data-ar="جلسة أونلاين مباشرة" data-en="Live online session">جلسة أونلاين مباشرة</button></div></div>
+        <div class="seg col" id="bk-type"><button type="button" aria-pressed="true" data-v="جلسة أونلاين مباشرة" data-ar="جلسة أونلاين مباشرة" data-en="Live online session">جلسة أونلاين مباشرة</button></div></div>
       <div class="f"><label data-ar="اليوم" data-en="Day"><span>اليوم</span></label><div class="days" id="bk-days"></div></div>
       <div class="f"><label data-ar="الميعاد" data-en="Time"><span>الميعاد</span></label><div class="slots" id="bk-slots"></div></div>
       <p class="tbd" data-ar="[يتأكد] مواعيد د. إسلام الفعلية ومدة الجلسة والسعر. المواعيد دي شكل تجريبي." data-en="[To be confirmed] Dr. Eslam's real availability, session length and price. These slots are a demo.">[يتأكد] مواعيد د. إسلام الفعلية ومدة الجلسة والسعر. المواعيد دي شكل تجريبي.</p>
@@ -509,7 +509,7 @@ setLang(lang);
  const L=()=>document.documentElement.lang==='en'?'en':'ar';
  const $=id=>document.getElementById(id);
  // booking
- const days=$('bk-days'),slots=$('bk-slots');let day=null,slot=null,type='استشارة تعريفية';
+ const days=$('bk-days'),slots=$('bk-slots');let day=null,slot=null,type='جلسة أونلاين مباشرة';
  const dn=new Intl.DateTimeFormat('ar-EG',{weekday:'short'}),dn2=new Intl.DateTimeFormat('en',{weekday:'short'});
  const times=['10:00','12:00','16:00','18:00','20:00'];
  for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.iso=d.toISOString().slice(0,10);b.dataset.a=dn.format(d);b.dataset.e=dn2.format(d);b.innerHTML='<span>'+d.getDate()+'</span><small></small>';days.appendChild(b)}
