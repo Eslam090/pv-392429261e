@@ -215,3 +215,5 @@ function go(){var m=document.getElementById('top');if(!m)return;
   var lis=[].slice.call(nav.children);lis.map(function(l,i){var a=l.querySelector('a');return[l,i,a?rk(a):99]}).sort(function(x,y){return x[2]-y[2]||x[1]-y[1]}).forEach(function(p){nav.appendChild(p[0])})}
 }
 if(document.readyState!='loading')go();else document.addEventListener('DOMContentLoaded',go)})();
+(function(){function rm(){var s=document.getElementById('anatomy')||(document.querySelector('.anat')||{}).closest&&document.querySelector('.anat').closest('section');if(s)s.remove();document.querySelectorAll('a[href="#anatomy"]').forEach(function(a){var l=a.closest('li');(l||a).remove()});document.querySelectorAll('.nl,.nbadge').forEach(function(e){e.remove()})}
+rm();document.addEventListener('DOMContentLoaded',rm);addEventListener('load',function(){rm();setTimeout(rm,500);setTimeout(rm,1500)});setTimeout(rm,300)})();
