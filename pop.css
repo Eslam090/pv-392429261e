@@ -564,3 +564,26 @@ header .nav ul a.on{background:#FF5A1F;color:#111!important}
 }
 .hero2 h1{font-family:Cairo,'Reem Kufi',sans-serif!important;font-weight:900!important}
 [data-theme="dark"] header{background:#0a0a0a!important}
+/* ===== pop14: professional before/after results cards ===== */
+#results .rc{transform:none!important;padding:16px 16px 18px!important;border-radius:10px!important}
+#results .rc .tape,#results .rc .cap{display:none!important}
+#results .rc .rcnum{position:absolute;top:10px;inset-inline-end:12px;font:900 .8rem Cairo,sans-serif!important;color:#111;opacity:.55}
+#results .rc .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#results .rc .ph{position:relative;aspect-ratio:3/4;background:#FFF4E0;border:3px dashed #111;display:grid;place-items:center;margin:0!important;text-align:center;padding:8px}
+#results .rc .ph span{background:none!important;border:0!important;font:700 .85rem Cairo,sans-serif;color:#111;opacity:.7;padding:0}
+#results .rc .ph .tag{position:absolute;top:8px;inset-inline-start:8px;background:#111;color:#FFF4E0;font:900 .72rem Cairo,sans-serif!important;padding:3px 10px;border-radius:999px}
+#results .rc .ph .tag.on{background:#FF5A1F;color:#111}
+#results .rc .rch{display:grid;gap:8px;margin-top:12px}
+#results .rc .rch .chip{display:block;background:#C8FF2E;border:2px solid #111;border-radius:999px;padding:5px 12px;font:700 .88rem Cairo,sans-serif!important;color:#111!important;text-align:center}
+#results .rc p{font-family:Cairo,sans-serif!important;font-size:.95rem}
+#results .stat b{font-family:Cairo,sans-serif!important;font-weight:900}
+@media(max-width:800px){
+#results .trio.rcc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:12px;-webkit-overflow-scrolling:touch}
+#results .trio.rcc .rc{width:80vw;max-width:330px;flex:0 0 auto;scroll-snap-align:center;box-sizing:border-box}
+}
+/* ===== pop15: before/after gallery cards with real photos ===== */
+#results .rc .ph.wide{aspect-ratio:auto;border:3px solid #111;padding:0;background:#111;place-items:initial;display:block}
+#results .rc .ph.wide img{width:100%;display:block}
+#results .rc .ph.wide .tag{top:10px}
+#results .rc .ph.wide .tag.on{inset-inline-start:auto;inset-inline-end:8px}
+#results .rc .ph.wide{overflow:hidden}
