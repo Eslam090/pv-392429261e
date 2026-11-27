@@ -146,11 +146,6 @@ footer .tbd{background:#C8FF2E!important}
 .anat .alist button{background:#fff!important;color:#111!important;border:3px solid #111!important;border-radius:999px;box-shadow:3px 3px 0 #111;font-weight:800}.anat .alist button.on,.anat .alist button:hover{background:#FF5A1F!important}
 @media(max-width:800px){
 header .nav ul{display:none}
-.hero2{min-height:1060px!important}
-.hcol{right:5vw;left:5vw;width:auto;top:3%}.hero2 h1{font-size:clamp(3rem,15vw,5rem)!important}
-.paper{left:50%;transform:translateX(-50%);width:84vw;height:46%}
-.hcol .sub{font-size:1rem}.a1,.a2{display:none}.stk{width:80px;height:80px;font-size:1.1rem}.s1{left:3vw;top:44%}.s2{left:auto;right:4vw;top:44%}
-.fd{min-width:46px}
 }
 @media(prefers-reduced-motion:reduce){.fd,.stk,.plan .badge,.fab{animation:none}}
 .sig{background:#C8FF2E!important;-webkit-text-fill-color:#111!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#111!important}
@@ -173,7 +168,7 @@ footer .fl{position:static!important;width:auto!important;aspect-ratio:auto!impo
 .btn.wa,.hcol .btn.wa,.wab .btn,.fab,#bk-go{background:#111!important;color:#FFF4E0!important;border:3px solid #111!important;box-shadow:0 0 0 5px #C8FF2E,6px 6px 0 5px #111!important;font-weight:900}
 .btn.wa *,.wab .btn *,.fab *,#bk-go *{color:#FFF4E0!important;fill:#FFF4E0}
 .wab .wrap{gap:24px}
-@media(max-width:800px){.fd,.foods{display:none!important}.stk{opacity:.95;width:64px;height:64px;font-size:.9rem}.s1{top:40%}.hcol{gap:14px}.plan .badge{width:88px;height:88px;top:-44px;font-size:.8rem;padding:12px}.fab{transform:scale(.85)}}
+@media(max-width:800px){.fd,.foods{display:none!important}.stk{opacity:.95;width:64px;height:64px;font-size:.9rem}.s1{top:40%}.plan .badge{width:88px;height:88px;top:-44px;font-size:.8rem;padding:12px}.fab{transform:scale(.85)}}
 section,[id]{scroll-margin-top:96px}
 .plans{overflow:visible}
 .plan .badge,.plan.hot .badge{inset-inline-end:10px!important;inset-inline-start:auto!important;top:-48px!important;width:116px!important;height:116px!important;font-size:1.05rem!important;line-height:1.1;padding:8px}
@@ -290,7 +285,6 @@ main>section>.wrap{position:relative;z-index:1}
 #plans .plans .plan.hot{transform:none!important}
 #plans .plan .badge,#plans .plan.hot .badge{inset-inline-start:auto!important;inset-inline-end:8px!important;top:-40px!important;width:96px!important;height:96px!important;font-size:.85rem!important}
 .clipx,.dood{display:none}
-.hero2 .edge{width:130px}
 .bstrip .band.bd1{font-size:1rem}
 .cbar.behind{height:70px}
 .nbadge{width:84px;height:84px;font-size:.7rem}
@@ -298,7 +292,7 @@ main>section>.wrap{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.bstrip .mq,.nline{animation:none}}
 
 #results .rc{position:relative;z-index:2}#results .rc .ph{background-color:#C8FF2E!important}
-@media(max-width:800px){.marker-arrows{display:none}.hero2 .edge.e-r{top:6%}}
+@media(max-width:800px){.marker-arrows{display:none}}
 header{z-index:60!important}.tdiv{z-index:4}.bstrip{z-index:5}
 
 /* ===== pop3: match the user's home mockup ===== */
@@ -359,19 +353,10 @@ header .nav .tools .btn.wa .wa-ic{display:none}
 .wab .wrap{justify-content:center}
 .wab .btn.wa{background:#111!important;color:#C8FF2E!important}
 .wab .btn.wa *{color:#C8FF2E!important}
-@media(max-width:800px){
-.hero2{min-height:1100px!important}
-.hcol{left:5vw!important;right:5vw!important;width:auto!important;top:3%!important}
-.paper{left:50%!important;right:auto!important;transform:translateX(-50%);width:90vw;height:48%}
-.ht{display:none}
-.hero2 .fd:nth-child(1),.hero2 .fd:nth-child(2),.hero2 .fd:nth-child(4),.hero2 .fd.x2{display:none!important}
-.seal{left:4vw;bottom:2%;font-size:.9rem}
-}
 .hero2 h1{font-size:clamp(3rem,6.2vw,6.6rem)!important}
 .hcol{width:min(50vw,680px)!important}
 .hero2 h1>em{white-space:nowrap}
 .hero2 .fd:nth-child(1){top:2%!important;left:0!important;width:6.5vw!important}
-@media(max-width:800px){.hero2 h1{font-size:clamp(2.8rem,14vw,4.6rem)!important}.hero2 h1>em{white-space:normal}}
 .marker-arrows .mk{display:none}.marker-arrows .ma1{left:-70px;top:30px;transform:rotate(60deg)}
 
 /* ===== pop4: dark page, cream torn hero card (user's 2nd mockup) ===== */
@@ -405,7 +390,6 @@ footer{background:#0a0a0a!important;color:#FFF4E0!important;border-top:3px solid
 footer *{color:#FFF4E0!important}footer .tbd{color:#111!important}
 .bigtag{display:none}
 .cbar.front{margin-top:50px}
-@media(max-width:800px){.hero2{margin:14px 2vw 0!important}}
 
 /* ===== pop5 fixes ===== */
 .steps .step.sticky{box-shadow:6px 9px 0 rgba(0,0,0,.55)!important;border:0!important;position:relative;transition:transform .25s}
@@ -434,13 +418,7 @@ footer{padding-top:70px!important}
 #hero{filter:none!important}
 
 /* ===== pop8: mobile hero fixes ===== */
-@media(max-width:800px){
-.hero2 .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
-.hero2 .ctas .btn{border-radius:999px!important;white-space:nowrap!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;padding:14px 22px!important;font-size:1.05rem!important;line-height:1.2!important;display:inline-flex!important;align-items:center;gap:8px}
-.hero2 .ctas .btn span{white-space:nowrap}
-.hero2 h1{font-size:clamp(2.4rem,11vw,3.6rem)!important;line-height:1.1!important}
-.hero2 h1>em{white-space:normal!important}
-}
+
 
 /* ===== v3 ===== */
 /* hero photo: original, no effects */
@@ -459,41 +437,16 @@ body.la main>section:nth-of-type(even){clip-path:polygon(0 14px,2.1% 34px,5.0% 8
 body.la .strip.trust{clip-path:none!important}
 
 /* mobile hero: torn-rectangle cut behind the coach, text above */
-@media(max-width:800px){
-.paper .pp1,.paper::before{clip-path:polygon(0.0% 1.0%,7.1% 3.0%,14.3% 4.0%,21.4% 2.0%,28.6% 0.0%,35.7% 0.0%,42.9% 0.0%,50.0% 0.0%,57.1% 1.0%,64.3% 0.0%,71.4% 0.0%,78.6% 0.0%,85.7% 3.0%,92.9% 0.0%,100.0% 0.0%,97.0% 10.0%,97.0% 20.0%,100.0% 30.0%,98.0% 40.0%,100.0% 50.0%,97.0% 60.0%,100.0% 70.0%,100.0% 80.0%,98.0% 90.0%,100.0% 98.0%,92.9% 98.0%,85.7% 100.0%,78.6% 100.0%,71.4% 100.0%,64.3% 100.0%,57.1% 96.0%,50.0% 100.0%,42.9% 97.0%,35.7% 100.0%,28.6% 100.0%,21.4% 97.0%,14.3% 99.0%,7.1% 96.0%,0.0% 97.0%,0.0% 90.0%,1.0% 80.0%,2.0% 70.0%,0.0% 60.0%,2.0% 50.0%,1.0% 40.0%,0.0% 30.0%,0.0% 20.0%,0.0% 10.0%)!important;inset:12% 2% 0 2%!important;background:#FF5A1F!important}
-.paper{height:50%!important}
-.hero2 img.cut{height:100%!important}
-}
+
 
 /* hero photo sticker outline is baked into the image; keep it unfiltered */
 .hero2 img.cut{image-rendering:auto;filter:none!important}
 
 /* v4 mobile hero: photo first, text stacked below */
-@media(max-width:800px){
-.hero2{min-height:0!important;display:flex!important;flex-direction:column;align-items:center;padding:96px 0 70px!important}
-.hero2 .paper{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:92vw!important;height:auto!important;aspect-ratio:1406/1600;order:1;flex:none}
-.hero2 .paper img.cut{position:relative!important;width:100%!important;height:100%!important;object-fit:contain}
-.hero2 .hcol{position:relative!important;order:2;width:100%!important;max-width:none!important;padding:0 20px!important;margin-top:26px!important;inset:auto!important;transform:none!important;text-align:center}
-.hero2 .hcol .ctas{justify-content:center}
-.hero2 .hcol .sub{margin-inline:auto}
-.hero2 .foods{display:none}
-}
+
 
 /* v5 mobile hero concept C: photo fades to black, headline + CTAs over it */
-@media(max-width:800px){
-.hero2{padding:0!important;min-height:0!important;display:block!important;height:640px;overflow:hidden}
-.hero2 .paper{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;transform:none!important}
-.hero2 .paper img.cut{width:100%!important;height:auto!important;position:absolute!important;left:0;top:50px}
-.hero2 .paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,#111 45%);z-index:3}
-.hero2 .hcol{position:absolute!important;left:0!important;right:0!important;top:400px!important;bottom:auto!important;z-index:5;margin:0!important;order:0}
-.hero2 h1{color:#FFF4E0!important;-webkit-text-fill-color:#FFF4E0!important;font-size:2.4rem!important;margin-bottom:12px!important}
-.hero2 h1>em{color:#C8FF2E!important;-webkit-text-fill-color:#C8FF2E!important}
-.hero2 h1>em::after{display:none}
-.hero2 .hcol .sub{display:none}
-.hero2 .hcol::before,.hero2 .hcol::after{display:none}
-.hero2 .hcol .ctas{flex-wrap:nowrap}.hero2 .ctas .btn{padding:12px 16px!important;font-size:.95rem!important}
-.hero2 .seal{display:none!important}
-}
+
 
 /* ===== pop9: match the 9:21 mockup — whatsapp pill, dark faq rows, dark calc card ===== */
 /* WhatsApp bar: one big glowing lime pill on black (mockup) */
@@ -659,17 +612,7 @@ header .sig .sigd{display:none}
 .hero2 h1>em{transform:rotate(2deg)!important}
 
 /* ===== fix1: mobile hero (stacked, good state) + one-row nav + dark nav links ===== */
-@media(max-width:800px){
-.hero2 .stage{flex-direction:column!important}
-.hero2 .hcol{width:100%!important;margin:0!important;padding:26px 18px 0!important;gap:10px}
-.hero2 .paper{width:100%!important;flex:1;min-height:0}
-.hero2 .paper>span{left:50%!important;right:auto!important;transform:translateX(-50%);bottom:0!important;top:6%;width:min(92vw,420px)}
-.hero2 .paper img.cut{height:100%!important;bottom:0!important;animation:none!important;opacity:1!important;scale:1!important;translate:none!important}
-.hero2 h1{font-size:clamp(24px,8.6vw,40px)!important}
-.hero2 .hcol .sub{font-size:13px;max-width:100%}
-.hero2 .hcol .ctas .btn{font-size:14px;padding:10px 18px}
-.hero2 .burstw{left:auto!important;right:14px;bottom:auto!important;top:46%;width:80px;height:80px}
-}
+
 @media(min-width:801px){
 header .nav{flex-wrap:nowrap!important;gap:10px}
 header .nav ul{flex-wrap:nowrap!important;gap:6px!important}
