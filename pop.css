@@ -658,3 +658,5 @@ html[dir=ltr] #results .rwbar{right:auto;left:0;border-left:0;border-right:3px s
 /* pop18: shorter scroll per wipe frame, remove red sticker */
 #results .wsec{height:150dvh}
 .hm2-s1{display:none!important}
+/* pop19: counter bottom-right on mobile so pills never slide under it */
+@media(max-width:900px){#results .rwcnt{top:auto;bottom:18px;right:14px;font-size:17px;padding:4px 14px 6px}}
