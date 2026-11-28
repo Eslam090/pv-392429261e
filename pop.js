@@ -227,3 +227,8 @@ function add(){
  t.insertBefore(b,t.firstChild)}
 if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
 })();
+
+;(function(){var go=document.getElementById('calc-go'),res=document.getElementById('calc-res'),bk=document.getElementById('calc-back'),f=document.getElementById('cf');
+go.addEventListener('click',function(){calc();res.hidden=false;res.style.animation='none';void res.offsetWidth;res.style.animation='';setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},60)});
+bk.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'start'})});
+})();
