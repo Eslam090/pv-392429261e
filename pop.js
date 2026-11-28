@@ -234,3 +234,46 @@ bk.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block
 })();
 
 (function(){function f(){document.querySelectorAll('.hero2 .ctas a.btn.wa span,.hm2 .ctas a.btn.wa span,.hm2 a.hm2-b1 span').forEach(function(s){s.setAttribute('data-ar','ابدأ رحلتك الآن 🚀');s.setAttribute('data-en','Start your journey 🚀');s.textContent=document.documentElement.lang==='en'?'Start your journey 🚀':'ابدأ رحلتك الآن 🚀'})}f();setTimeout(f,900);setTimeout(f,2500)})();
+
+/* ---- hero: collage continues behind the text side ---- */
+(function(){var h=document.querySelector('.hero2');if(!h||h.querySelector('.hcl'))return;
+var IM=window.__IMG||{};
+var T1='polygon(2% 8%,12% 0,26% 6%,42% 1%,58% 7%,74% 0,90% 5%,100% 12%,97% 34%,100% 56%,96% 80%,100% 100%,80% 96%,60% 100%,40% 95%,22% 100%,6% 96%,0 74%,3% 50%,0 28%)';
+var T2='polygon(0 6%,18% 0,40% 8%,66% 0,100% 7%,96% 30%,100% 60%,95% 100%,70% 94%,44% 100%,18% 93%,0 100%,4% 62%,0 34%)';
+function d(c,s,cl){return '<div class="'+c+'" style="'+s+(cl?';clip-path:'+cl:'')+'"></div>'}
+function im(k,s){return IM[k]?'<img alt="" src="'+IM[k]+'" style="'+s+'">':''}
+function arrow(s,rot){return '<svg viewBox="0 0 90 60" style="'+s+';transform:rotate('+rot+'deg)"><path d="M6 46C26 8 58 6 78 30" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M60 30l20 2-8-18" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function star(s,c,rot){return '<svg viewBox="0 0 40 40" style="'+s+';transform:rotate('+rot+'deg)"><path d="M20 2l5 13 14 1-11 9 4 14-12-8-12 8 4-14L1 16l14-1z" fill="'+c+'" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
+function burst(s,c,rot){var p=[],i,a,r;for(i=0;i<20;i++){a=i*Math.PI/10;r=i%2?30:46;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}return '<svg viewBox="0 0 100 100" style="'+s+';transform:rotate('+rot+'deg)"><polygon points="'+p.join(' ')+'" fill="'+c+'" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>'}
+function dots(s){return '<div style="'+s+';background:radial-gradient(#111 2.2px,transparent 2.8px) 0 0/13px 13px"></div>'}
+var o='';
+/* paper blocks that continue the left collage past the image edge */
+o+=d('lm','left:50%;top:5%;width:20%;height:34%;transform:rotate(-2deg)',T1);
+o+=d('or','left:56%;top:44%;width:14%;height:40%;transform:rotate(3deg)',T2);
+o+=d('or','left:77%;top:3%;width:21%;height:24%;transform:rotate(2deg)',T2);
+o+=d('lm','left:56%;top:76%;width:22%;height:22%;transform:rotate(-2deg)',T1);
+o+=d('lm','left:85.5%;top:81.5%;width:11%;height:14.5%;transform:rotate(4deg)',T1);
+/* calm cream torn patch behind the text */
+o+=d('bk','left:59.2%;top:34.8%;width:38%;height:49.5%;transform:rotate(-.6deg)',T1);
+o+=d('cr','left:58.4%;top:33.6%;width:38%;height:49.5%;transform:rotate(-.6deg)',T1);
+o+=dots('left:60%;top:7%;width:12%;height:14%;opacity:.55');
+o+=dots('left:88%;top:36%;width:9%;height:10%;opacity:.5');
+/* food icons */
+o+=im('avocado','left:61%;top:9%;width:7.5%;transform:rotate(-14deg)');
+o+=im('banana','left:79%;top:6%;width:8.5%;transform:rotate(16deg)');
+o+=im('broccoli','left:90.5%;top:8%;width:7%;transform:rotate(10deg)');
+o+=im('eggs','left:60%;top:84%;width:8%;transform:rotate(-8deg)');
+o+=im('salmon','left:69%;top:84%;width:9%;transform:rotate(8deg)');
+o+=im('broccoli','left:94%;top:50%;width:5.5%;transform:rotate(-16deg)');
+/* arrows, stars, bursts */
+o+=arrow('left:69.5%;top:11%;width:6%','10');
+o+=arrow('left:57%;top:62%;width:5%','-120');
+o+=arrow('left:91%;top:70%;width:6%','200');
+o+=star('left:73%;top:24%;width:3.4%','#FF5A1F','12');
+o+=star('left:89%;top:23%;width:3%','#C8FF2E','-10');
+o+=star('left:57.5%;top:30%;width:2.6%','#FFF4E0','20');
+o+=star('left:95.5%;top:90%;width:2.6%','#FFF4E0','8');
+o+=burst('left:94%;top:24%;width:5%','#FFF4E0','8');
+o+=burst('left:77.5%;top:70%;width:4%','#FF5A1F','-12');
+var el=document.createElement('div');el.className='hcl';el.setAttribute('aria-hidden','true');el.innerHTML=o;h.insertBefore(el,h.firstChild);
+})();
