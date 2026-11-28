@@ -636,16 +636,14 @@ header .sig img{height:42px}
 #results .wphb img,#results .wphq img{width:100%;aspect-ratio:386/358;object-fit:cover;display:block}
 #results .wphb{box-shadow:10px 10px 0 #FF5A1F;transform:rotate(-1deg)}
 #results .wphq{position:absolute;inset:0;transform:rotate(-1deg);background:#111}
-html[dir=rtl] #results .wphq{clip-path:inset(-4px calc(var(--p,0)*104%) -4px -4px)}
-html[dir=ltr] #results .wphq{clip-path:inset(-4px -4px -4px calc(var(--p,0)*104%))}
+#results .wphq{clip-path:inset(-4px calc(var(--p,0)*104%) -4px -4px)}
 #results .wedge{position:absolute;top:-14px;bottom:-14px;width:12px;background:#FF5A1F;border:3px solid #111;transform:rotate(2deg);z-index:4;opacity:0}
-html[dir=rtl] #results .wedge{right:calc(var(--p,0)*100% - 6px)}
-html[dir=ltr] #results .wedge{left:calc(var(--p,0)*100% - 6px)}
+#results .wedge{right:calc(var(--p,0)*100% - 6px)}
 #results .wgnum{position:absolute;bottom:-8dvh;inset-inline-start:0;font-family:Anton,Cairo,sans-serif;font-size:30vw;line-height:1;color:transparent;-webkit-text-stroke:3px #C8FF2E;opacity:.3;pointer-events:none;z-index:5}
 #results .wc-c .wgnum{-webkit-text-stroke-color:#111;opacity:.15}
 #results .wtag{position:absolute;top:10px;font:900 14px Cairo,sans-serif;padding:5px 16px;border-radius:999px;border:2px solid #111;z-index:6}
-#results .wtq{inset-inline-end:10px;background:#111;color:#FFF4E0;opacity:calc(1 - var(--p,0)*1.4)}
-#results .wtb{inset-inline-start:10px;background:#C8FF2E;color:#111;opacity:calc((var(--p,0) - .45)*2.5)}
+#results .wtq{left:10px;background:#111;color:#FFF4E0;opacity:calc(1 - var(--p,0)*1.4)}
+#results .wtb{right:10px;background:#C8FF2E;color:#111;opacity:calc((var(--p,0) - .45)*2.5)}
 #results .rwbar{position:fixed;top:0;right:0;height:6px;width:0;background:#FF5A1F;z-index:80;border-left:3px solid #111;opacity:0;transition:opacity .25s;pointer-events:none}
 html[dir=ltr] #results .rwbar{right:auto;left:0;border-left:0;border-right:3px solid #111}
 #results .rwcnt{direction:ltr;position:fixed;bottom:16px;right:16px;z-index:80;background:#111;color:#C8FF2E;font-family:Anton,Cairo,sans-serif;font-size:20px;letter-spacing:1px;padding:6px 16px 8px;border:3px solid #C8FF2E;border-radius:999px;box-shadow:4px 4px 0 #FF5A1F;opacity:0;transition:opacity .25s;pointer-events:none}
