@@ -768,7 +768,7 @@ document.querySelector('.rail')&&document.querySelector('.rail').addEventListene
 <script>
 (function(){
 function fill(){var P=window.__P||{};var ALL=(P.i||[]).concat((window.__P2||{}).i||[]);document.querySelectorAll('#results img[data-ba]').forEach(function(im){if(ALL[+im.dataset.ba])im.src=ALL[+im.dataset.ba]})}
-var ld=0;function lz(){if(ld)return;ld=1;var sc=document.createElement('script');sc.src='pairs-data.js';sc.onload=fill;document.head.appendChild(sc)}
+var ld=0;function lz(){if(ld)return;ld=1;['pairs-data.js','results-data.js'].forEach(function(u){var sc=document.createElement('script');sc.src=u;sc.onload=fill;document.head.appendChild(sc)})}
 var rs=document.getElementById('results');if(rs&&'IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lz()}},{rootMargin:'1500px 0px'}).observe(rs)}
 addEventListener('load',function(){setTimeout(lz,6000)});
 var st=document.getElementById('czs'),cards=[].slice.call(st.children),cnt=document.getElementById('czc'),pv=document.getElementById('czp'),nx=document.getElementById('czn'),cur=0,tick=0;
