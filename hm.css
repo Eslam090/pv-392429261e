@@ -65,3 +65,13 @@
 .hm2 .hm2-ctas a.hm2-b1 span{color:#111!important;-webkit-text-fill-color:#111!important}
 .hm2 .hm2-burst,.hm2 .hm2-stk{display:none!important}
 .hm2 .hm2-txt p.hm2-sub,.hero2 .stage .hcol p.sub{text-shadow:none!important;filter:none!important;-webkit-text-stroke:0!important}
+/* v4b: tighter spacing, static person */
+@media(min-width:768px){
+.hero2{min-height:0!important;height:auto!important}
+.hero2 div.stage.stage{min-height:0!important;height:auto!important;align-items:center!important}
+.hero2 .stage .paper{width:min(58%,980px)!important;align-self:flex-end!important}
+.hero2 .stage .hcol{flex:0 0 42%!important;width:42%!important;padding:0 6% 0 1%!important;align-self:center!important}
+}
+.hero2 .paper,.hero2 .paper>.cut,.hm2-pic,.hm2-stage{transform:none!important;animation:none!important;transition:none!important;translate:none!important;scale:none!important;will-change:auto!important}
+html body .hero2 .paper img.cut{left:0!important;top:0!important;right:auto!important}
+html body .hero2 .paper img.cut,html body .hm2 img.hm2-pic{transform:none!important;translate:none!important;animation:none!important;transition:none!important;will-change:auto!important}
