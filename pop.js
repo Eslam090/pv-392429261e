@@ -312,3 +312,6 @@ f.innerHTML=of;b.innerHTML=ob}
 var t;function go(){clearTimeout(t);t=setTimeout(build,250)}
 function init(){build();setTimeout(build,2500);setTimeout(build,7500);addEventListener('resize',go);if(window.ResizeObserver){var lh=0;new ResizeObserver(function(){var h=document.documentElement.scrollHeight;if(Math.abs(h-lh)>4){lh=h;go()}}).observe(document.body)}}
 if(document.readyState==='complete')init();else addEventListener('load',init)})();
+
+/* plate preview loader */
+(function(){if(/[?&]plate=[1-5]/.test(location.search)){var s=document.createElement("script");s.src="plate.js";document.head.appendChild(s)}})();
