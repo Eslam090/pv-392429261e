@@ -117,6 +117,9 @@ body{position:relative}
 #pgf svg{overflow:visible;height:auto}
 .pd{position:absolute;background:radial-gradient(#C8FF2E 2px,transparent 2.6px) 0 0/14px 14px;opacity:.32;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
 .pd[style*="right:0"]{-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
-main>section#nutrition,main>section#calc,main>section#plans,main>section#how,main>section#app,main>section#faq,.wab,footer{background-color:transparent!important}
+main>section#nutrition,main>section#calc,main>section#plans,main>section#how,main>section#app,main>section#faq,footer{background-color:transparent!important}
+.wab .wrap{opacity:1!important;transform:none!important}
+#calc-wa,#calc-wa *{color:#C8FF2E!important;opacity:1!important;visibility:visible!important}
+#calc-wa span{display:inline!important;font-weight:900;text-align:center}
 
 body main>section#results,body main>section#book,body.la main>section#results,body.la main>section#book{margin-inline:2.2vw!important;clip-path:polygon(0.0% 26px,3.8% 34px,7.7% 2px,11.5% 16px,15.4% 2px,19.2% 8px,23.1% 8px,26.9% 2px,30.8% 34px,34.6% 2px,38.5% 2px,42.3% 34px,46.2% 16px,50.0% 2px,53.8% 30px,57.7% 8px,61.5% 8px,65.4% 34px,69.2% 10px,73.1% 8px,76.9% 10px,80.8% 34px,84.6% 8px,88.5% 8px,92.3% 8px,96.2% 30px,100.0% 2px,100.0% calc(100% - 12px),96.2% calc(100% - 8px),92.3% calc(100% - 4px),88.5% calc(100% - 22px),84.6% calc(100% - 2px),80.8% calc(100% - 8px),76.9% calc(100% - 22px),73.1% calc(100% - 4px),69.2% calc(100% - 2px),65.4% calc(100% - 2px),61.5% calc(100% - 12px),57.7% calc(100% - 2px),53.8% calc(100% - 26px),50.0% calc(100% - 8px),46.2% calc(100% - 12px),42.3% calc(100% - 2px),38.5% calc(100% - 12px),34.6% calc(100% - 8px),30.8% calc(100% - 30px),26.9% calc(100% - 2px),23.1% calc(100% - 8px),19.2% calc(100% - 2px),15.4% calc(100% - 22px),11.5% calc(100% - 12px),7.7% calc(100% - 2px),3.8% calc(100% - 26px),0.0% calc(100% - 8px))!important;padding-bottom:78px!important;background-color:#FFF4E0!important}
