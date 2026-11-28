@@ -84,3 +84,4 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 if(document.readyState=='complete')go(0);else addEventListener('load',function(){go(0)})})();
 (function(){if(/[?&]calc=[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv.js";document.head.appendChild(q)}})();
 (function(){if(/[?&]calc=(10|[6-9])\b/.test(location.search)){var q=document.createElement("script");q.src="cv2.js";document.head.appendChild(q)}})();
+(function(){if(/[?&]calc=1[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv3.js";document.head.appendChild(q)}})();
