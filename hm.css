@@ -42,3 +42,5 @@
 [data-theme="dark"] .hm2-stage::before{border-color:#C8FF2E}
 [data-theme="dark"] .hm2-p2{background:#FF5A1F;color:#111;-webkit-text-fill-color:#111}
 [data-theme="dark"] .hm2-sub{background:#111;border:2px solid #C8FF2E}
+
+@media(max-width:767px){.hm2-pic{height:auto;width:min(292px,75vw);left:40%;max-width:none}}
