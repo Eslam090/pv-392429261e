@@ -314,4 +314,4 @@ function init(){build();setTimeout(build,2500);setTimeout(build,7500);addEventLi
 if(document.readyState==='complete')init();else addEventListener('load',init)})();
 
 /* plate preview loader */
-(function(){if(/[?&]plate=[1-5]/.test(location.search)){var s=document.createElement("script");s.src="plate.js";document.head.appendChild(s)}})();
+(function(){if(!/[?&]plate=0/.test(location.search)){var s=document.createElement("script");s.src="plate.js";document.head.appendChild(s)}})();
