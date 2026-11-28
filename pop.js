@@ -204,7 +204,7 @@ addEventListener('load',function(){setTimeout(redo,1200)});
 })();;
 (function(){
 function go(){var m=document.getElementById('top');if(!m)return;
- var ids=['nutrition','calc','results','faq','plans','how','app','book'];var first=document.getElementById('how');if(!first)return;
+ var ids=['nutrition','calc','results','plans','how','app','book','faq'];var first=document.getElementById('how');if(!first)return;
  var ref=first.previousElementSibling;var frag=ids.map(function(i){return document.getElementById(i)}).filter(Boolean);
  var anchor=document.createComment('x');m.insertBefore(anchor,first);frag.forEach(function(e){m.insertBefore(e,anchor)});anchor.remove();
  var wab=document.querySelector('.wab');var hw=document.getElementById('how');if(wab&&hw&&hw.parentNode===m)hw.before(wab);
