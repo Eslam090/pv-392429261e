@@ -533,7 +533,7 @@ document.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{sex=b.dataset.
 let last={};
 function calc(){const age=+$('age').value,h=+$('h').value,w=+$('w').value;$('o-age').textContent=age;$('o-h').textContent=h;$('o-w').textContent=w;
 const bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161);const tdee=bmr*+$('act').value;
-const goal=$('goal').value;const target=goal==='cut'?tdee*.8:goal==='bulk'?tdee*1.1:tdee;
+const goal=$('goal').value;const target=Math.max(1200,goal==='cut'?tdee-500:goal==='bulk'?tdee+500:tdee);
 const p1=Math.round(1.6*w),p2=Math.round(2*w);
 let bf=null;
 if(bf!==null&&(bf<2||bf>60))bf=null;
@@ -619,8 +619,8 @@ addEventListener('resize',ui);ui();
 </script>
 <script src="navlogo.js"></script><script>var sl=document.querySelector("img[data-sigl]"),sd=document.querySelector("img[data-sigd]");if(sl)sl.src=window.__SIGL;if(sd)sd.src=window.__SIGD</script><script>
 (function(){var go=document.getElementById('calc-go'),res=document.getElementById('calc-res'),bk=document.getElementById('calc-back'),f=document.getElementById('cf');
-go.addEventListener('click',function(){f.dispatchEvent(new Event('input',{bubbles:true}));res.hidden=false;res.style.animation='none';void res.offsetWidth;res.style.animation='';setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},60)});
+go.addEventListener('click',function(){calc();res.hidden=false;res.style.animation='none';void res.offsetWidth;res.style.animation='';setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},60)});
 bk.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
 </script></body>
-</html>
+                                                                                                                                                                                                                                    </html>
