@@ -764,11 +764,13 @@ document.querySelector('.rail')&&document.querySelector('.rail').addEventListene
 })();
 </script>
 <script src="motion.js" defer></script>
-<script src="foods.js" defer></script><script src="pop.js" defer></script><script src="pairs-data.js"></script>
+<script src="foods.js" defer></script><script src="pop.js" defer></script>
 <script>
 (function(){
-var P=window.__P;
-var ALL=(P.i||[]).concat((window.__P2||{}).i||[]);document.querySelectorAll('#results img[data-ba]').forEach(function(im){im.src=ALL[+im.dataset.ba]});
+function fill(){var P=window.__P||{};var ALL=(P.i||[]).concat((window.__P2||{}).i||[]);document.querySelectorAll('#results img[data-ba]').forEach(function(im){if(ALL[+im.dataset.ba])im.src=ALL[+im.dataset.ba]})}
+var ld=0;function lz(){if(ld)return;ld=1;var sc=document.createElement('script');sc.src='pairs-data.js';sc.onload=fill;document.head.appendChild(sc)}
+var rs=document.getElementById('results');if(rs&&'IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lz()}},{rootMargin:'1500px 0px'}).observe(rs)}
+addEventListener('load',function(){setTimeout(lz,6000)});
 var st=document.getElementById('czs'),cards=[].slice.call(st.children),cnt=document.getElementById('czc'),pv=document.getElementById('czp'),nx=document.getElementById('czn'),cur=0,tick=0;
 function nearest(){var c=st.getBoundingClientRect(),mid=c.left+c.width/2,b=0,bd=1e9;cards.forEach(function(el,i){var r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;b=i}});return b}
 function ui(){cur=nearest();cnt.textContent=String(cur+1).padStart(2,'0')+' / '+cards.length;pv.disabled=cur<=0;nx.disabled=cur>=cards.length-1}
@@ -809,4 +811,4 @@ var id2=['icon_nutrition','icon_followup','icon_discipline','icon_science'];
 document.querySelectorAll('#nutrition .feat .box').forEach(function(c,k){var i=new Image();i.src=A[id2[k%4]];i.className='ic2';c.appendChild(i)});
 [['calc','strip_black_halftone'],['results','strip_cream_halftone'],['plans','strip_black_halftone'],['faq','strip_cream_halftone']].forEach(function(p){var e=document.getElementById(p[0]);if(!e)return;var i=new Image();i.src=A[p[1]];i.className='sdiv';e.parentNode.insertBefore(i,e)})}
 addEventListener('load',function(){setTimeout(function(){Promise.all([fetch('res7.html').then(function(r){return r.json()}),fetch('res8.html').then(function(r){return r.json()}),fetch('res10.html').then(function(r){return r.json()}),fetch('res5.html').then(function(r){return r.json()})]).then(function(x){window.__R11=x[3];go(x[0],x[1],x[2])})},1600)})})();</script></body>
-                                                                                                                                </html>
+            </html>
