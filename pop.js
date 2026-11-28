@@ -232,3 +232,5 @@ if(document.readyState!=='loading')add();else document.addEventListener('DOMCont
 go.addEventListener('click',function(){calc();res.hidden=false;res.style.animation='none';void res.offsetWidth;res.style.animation='';setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'})},60)});
 bk.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
+
+(function(){function f(){document.querySelectorAll('.hero2 .ctas a.btn.wa span,.hm2 .ctas a.btn.wa span,.hm2 a.hm2-b1 span').forEach(function(s){s.setAttribute('data-ar','ابدأ رحلتك الآن 🚀');s.setAttribute('data-en','Start your journey 🚀');s.textContent=document.documentElement.lang==='en'?'Start your journey 🚀':'ابدأ رحلتك الآن 🚀'})}f();setTimeout(f,900);setTimeout(f,2500)})();
