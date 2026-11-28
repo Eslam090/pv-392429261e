@@ -39,3 +39,4 @@ var st=document.createElement('style');st.textContent=css;document.head.appendCh
 var wa=document.getElementById('calc-wa');if(wa&&res.parentNode&&wa.parentNode===res){res.parentNode.appendChild(wa);}
 }
 if(document.readyState=='complete')go(0);else addEventListener('load',function(){go(0)})})();
+(function(){if(/[?&]cp=0/.test(location.search))return;var q=document.createElement("script");q.src="cp2.js";document.head.appendChild(q)})();
