@@ -262,8 +262,8 @@ o+=dots('left:88%;top:36%;width:9%;height:10%;opacity:.5');
 o+=im('avocado','left:61%;top:9%;width:7.5%;transform:rotate(-14deg)');
 o+=im('banana','left:79%;top:6%;width:8.5%;transform:rotate(16deg)');
 o+=im('broccoli','left:90.5%;top:8%;width:7%;transform:rotate(10deg)');
-o+=im('eggs','left:60%;top:84%;width:8%;transform:rotate(-8deg)');
-o+=im('salmon','left:69%;top:84%;width:9%;transform:rotate(8deg)');
+o+=im('eggs','left:60%;top:80%;width:8%;transform:rotate(-8deg)');
+o+=im('salmon','left:69%;top:79%;width:9%;transform:rotate(8deg)');
 o+=im('broccoli','left:94%;top:50%;width:5.5%;transform:rotate(-16deg)');
 /* arrows, stars, bursts */
 o+=arrow('left:69.5%;top:11%;width:6%','10');
