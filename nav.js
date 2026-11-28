@@ -1,5 +1,5 @@
 /* navbar previews: ?nav=1..5 */
-(function(){var m=location.search.match(/[?&]nav=([1-5])/);if(!m)return;var N=+m[1];
+(function(){var m=location.search.match(/[?&]nav=([0-5])/);if(m&&m[1]=='0')return;var N=m?+m[1]:3;
 var PRI=['#top','#calc','#results','#plans','store.html'];
 function go(t){var h=document.querySelector('header');var ul=h&&h.querySelector('ul');if(!ul||ul.children.length<8){if(t<40)return setTimeout(function(){go(t+1)},150)}build(h)}
 function build(h){
