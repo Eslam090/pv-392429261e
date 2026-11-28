@@ -655,3 +655,6 @@ html[dir=ltr] #results .rwbar{right:auto;left:0;border-left:0;border-right:3px s
 #results .wtq{background:#FFF4E0;color:#111;opacity:max(0,min(1,calc(1 - (var(--p,0) - .4)*5)))}
 #results .wtb{background:#C8FF2E;color:#111;opacity:max(0,min(1,calc((var(--p,0) - .5)*5)))}
 @media(min-width:900px){#results .wtag{font-size:28px}}
+/* pop18: shorter scroll per wipe frame, remove red sticker */
+#results .wsec{height:150dvh}
+.hm2-s1{display:none!important}
