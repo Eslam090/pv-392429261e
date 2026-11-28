@@ -5,8 +5,8 @@ function half(c){return '<div class="ih '+c+'"><div class="ip"></div><div class=
 o.innerHTML=half('l')+half('r');document.body.appendChild(o);
 if(u)o.querySelectorAll('.ip').forEach(function(e){e.style.backgroundImage='url("'+u+'")'});
 b.classList.add('intro');
-setTimeout(function(){o.classList.add('open');b.classList.add('go')},1500);
-setTimeout(function(){o.classList.add('gone');b.classList.remove('intro')},2700);})();
+setTimeout(function(){o.classList.add('open');b.classList.add('go')},600);
+setTimeout(function(){o.classList.add('gone');b.classList.remove('intro')},1500);})();
 (function(){var T=[].slice.call(document.querySelectorAll('.ft')),B=document.querySelectorAll('.fbig'),P=document.querySelectorAll('.fpan');
 function pick(i){T.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i)});B.forEach(function(e,k){e.classList.toggle('on',k===i)});P.forEach(function(e,k){e.classList.toggle('on',k===i)})}
 T.forEach(function(t,k){t.addEventListener('click',function(){pick(k)});t.addEventListener('keydown',function(e){var n=e.key==='ArrowDown'||e.key==='ArrowLeft'?1:e.key==='ArrowUp'||e.key==='ArrowRight'?-1:0;if(n){e.preventDefault();var j=(k+n+T.length)%T.length;pick(j);T[j].focus()}})})})();
