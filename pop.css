@@ -650,3 +650,8 @@ html[dir=ltr] #results .rwbar{right:auto;left:0;border-left:0;border-right:3px s
 @media(min-width:900px){#results .wgnum{font-size:200px}#results .wstage{width:520px}}
 #results .wsecs.rv,#results .wsecs.rv.in{opacity:1!important;transform:none!important;transition:none!important}
 @media(max-width:900px){#results .rwcnt{top:76px;bottom:auto;right:16px}}
+/* pop17: bigger before/after labels */
+#results .wtag{top:-22px;font:900 clamp(17px,5vw,26px) Cairo,sans-serif;padding:7px 20px 9px;border:3px solid #111;box-shadow:4px 4px 0 #111;white-space:nowrap;letter-spacing:.5px}
+#results .wtq{background:#FFF4E0;color:#111;opacity:max(0,min(1,calc(1 - (var(--p,0) - .4)*5)))}
+#results .wtb{background:#C8FF2E;color:#111;opacity:max(0,min(1,calc((var(--p,0) - .5)*5)))}
+@media(min-width:900px){#results .wtag{font-size:28px}}
