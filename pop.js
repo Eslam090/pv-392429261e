@@ -315,3 +315,6 @@ if(document.readyState==='complete')init();else addEventListener('load',init)})(
 
 /* plate preview loader */
 (function(){if(!/[?&]plate=0/.test(location.search)){var s=document.createElement("script");s.src="plate.js";document.head.appendChild(s)}})();
+
+/* nav preview loader */
+(function(){if(/[?&]nav=[1-5]/.test(location.search)){var s=document.createElement("script");s.src="nav.js";document.head.appendChild(s)}})();
