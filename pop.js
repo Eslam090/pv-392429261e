@@ -76,7 +76,7 @@ if(trust){
  var t2=['تمرين بخطة = نتيجة بدليل','✦','تدريب + تغذية','✦','علوم الرياضة','✦','CPT','✦'];
  function row(c,a){var s=a.map(function(x){return '<span>'+x+'</span>'}).join('');return '<div class="band '+c+'"><div class="mq">'+s+s+s+s+'</div></div>'}
  bs.innerHTML=row('bd1',t1)+row('bd2',t2);
- trust.parentNode.insertBefore(bs,trust);
+ var ft=document.querySelector('footer');if(ft&&ft.parentNode){ft.parentNode.insertBefore(bs,ft.nextSibling);bs.style.cssText='margin:26px 0 -20px;overflow:hidden'}else trust.parentNode.insertBefore(bs,trust);
 }
 
 /* ---- torn-paper dividers between sections (no border line) ---- */
