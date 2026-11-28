@@ -763,5 +763,5 @@ document.querySelectorAll('#how .step').forEach(function(c,k){var i=new Image();
 var id2=['icon_nutrition','icon_followup','icon_discipline','icon_science'];
 document.querySelectorAll('#nutrition .feat .box').forEach(function(c,k){var i=new Image();i.src=A[id2[k%4]];i.className='ic2';c.appendChild(i)});
 [['calc','strip_black_halftone'],['results','strip_cream_halftone'],['plans','strip_black_halftone'],['faq','strip_cream_halftone']].forEach(function(p){var e=document.getElementById(p[0]);if(!e)return;var i=new Image();i.src=A[p[1]];i.className='sdiv';e.parentNode.insertBefore(i,e)})}
-addEventListener('load',function(){setTimeout(function(){Promise.all([fetch('res7.html').then(function(r){return r.json()}),fetch('res8.html').then(function(r){return r.json()}),fetch('res10.html').then(function(r){return r.json()}),fetch('res11.html').then(function(r){return r.json()})]).then(function(x){window.__R11=x[3];go(x[0],x[1],x[2])})},1600)})})();</script></body>
+addEventListener('load',function(){setTimeout(function(){Promise.all([fetch('res7.html').then(function(r){return r.json()}),fetch('res8.html').then(function(r){return r.json()}),fetch('res10.html').then(function(r){return r.json()}),fetch('res5.html').then(function(r){return r.json()})]).then(function(x){window.__R11=x[3];go(x[0],x[1],x[2])})},1600)})})();</script></body>
             </html>
