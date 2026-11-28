@@ -95,12 +95,15 @@ html body .hero2 .paper img.cut,html body .hm2 img.hm2-pic{transform:none!import
 .hm2 .hm2-stage>img.hm2-fl2[style*="140px"]{top:86vw!important;bottom:auto!important;right:-8px!important;left:auto!important;width:84px!important;transform:rotate(8deg)!important}
 .hm2 .hm2-stage>img.hm2-fl2[style*="128px"]{bottom:4px!important;left:-6px!important;width:72px!important;right:auto!important;top:auto!important}
 }
-
 @media(min-width:861px){
-html body .hero2::before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;inset-block-start:auto!important;height:13.5%;min-height:84px;background:#FF5A1F!important;border:0!important;box-shadow:none!important;clip-path:polygon(0 22%,3% 8%,6% 20%,9% 6%,13% 18%,17% 4%,21% 16%,26% 2%,30% 14%,35% 5%,40% 18%,45% 3%,50% 15%,55% 6%,60% 19%,65% 4%,70% 16%,75% 7%,80% 20%,85% 5%,90% 17%,95% 6%,100% 14%,100% 100%,0 100%);z-index:1;pointer-events:none}
-html body .hero2::after{content:""!important;display:block!important;position:absolute!important;right:0!important;left:auto!important;top:0!important;bottom:auto!important;width:34%!important;height:30%!important;background:#C8FF2E!important;border:0!important;box-shadow:none!important;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%,6% 78%,2% 58%,9% 38%,4% 18%);z-index:0;pointer-events:none;opacity:.95}
-html body .hero2 .dots{opacity:.22!important;-webkit-mask-image:none!important;mask-image:none!important}
-html body .hero2 .stage .paper{z-index:2}
-html body .hero2 .stage .paper>.cut{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 9%)!important;mask-image:linear-gradient(to left,transparent 0,#000 9%)!important}
+html body .hero2 .stage .paper>.cut{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 8%)!important;mask-image:linear-gradient(to left,transparent 0,#000 8%)!important}
 html body .hero2 .stage .hcol{position:relative;z-index:3}
+html body .hero2 .stage .paper{z-index:2}
+.hcl{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hcl>*{position:absolute;display:block}
+.hcl .bk{background:#111}
+.hcl .lm{background:#C8FF2E}.hcl .or{background:#FF5A1F}.hcl .cr{background:#FFF4E0}
+.hcl img{height:auto;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 3px 0 rgba(17,17,17,.9))}
+.hcl svg{overflow:visible}
 }
+@media(max-width:860px){.hcl{display:none}}
