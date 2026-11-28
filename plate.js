@@ -55,3 +55,5 @@ h.parentNode.insertBefore(el,h);
 setTimeout(function(){window.dispatchEvent(new Event('resize'))},800)}
 ld('pl'+n+'.js',function(){ld('plperson.js',function(){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})});
 })();
+
+(function(){var q=document.createElement("script");q.src="cp.js";document.head.appendChild(q)})();
