@@ -20,9 +20,10 @@ d.querySelectorAll('.sh,.strip,main>section>.wrap').forEach(function(e){io.obser
 /* count-up prices, on first view */
 var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target)}})},{threshold:.6});
 d.querySelectorAll('.price span[dir=ltr],.price s').forEach(function(e){var t=e.textContent.trim();if(/^[\d,]+$/.test(t)){e.dataset.final=t;cio.observe(e)}});
-function count(el){var f=el.dataset.final;if(!f)return;var n=+f.replace(/,/g,''),t0=null;
+function count(el){var f=el.dataset.final;if(!f)return;el.textContent=f;return;var n=+f.replace(/,/g,''),t0=null;
 function s(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=p<1?v.toLocaleString('en-US'):f;if(p<1)requestAnimationFrame(s)}
 requestAnimationFrame(s)}
+[].forEach.call(d.querySelectorAll('[data-final]'),function(e){e.textContent=e.dataset.final});
 /* parallax: hero + plates, one rAF per scroll */
 var hero=d.querySelector('.hero2'),plates=[].slice.call(d.querySelectorAll('.plate')),tick=false,small=matchMedia('(max-width:700px)');
 function upd(){tick=false;var y=scrollY,h=innerHeight;
