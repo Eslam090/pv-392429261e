@@ -443,3 +443,6 @@ go(0)})();
 /* hide footer links to pages that still hold draft text (terms, client) until the real text arrives; ?pf=0 restores */
 (function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body a[href^="terms.html"],html body a[href="client.html"]{display:none!important}';document.head.appendChild(s);
 function f(){[].forEach.call(document.querySelectorAll('a[href^="terms.html"],a[href="client.html"]'),function(a){var p=a.parentElement;if(p&&p.tagName==='LI'&&p.children.length===1)p.style.display='none'})}f();setTimeout(f,1500);setTimeout(f,4000)})();
+
+/* stop the background layers from making the page taller than its content (blank black area under the footer on phones); ?pf=0 restores */
+(function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html{position:relative!important}html body #pgb,html body #pgf{height:100%!important;bottom:auto!important}';document.head.appendChild(s)})();
