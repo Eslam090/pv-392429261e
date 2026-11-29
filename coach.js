@@ -67,7 +67,7 @@ $('ns').onclick=async()=>{const v=$('nt').value.trim();if(!v||!cur)return;$('ns'
  const mr=(await sb.from('profiles').select('role,full_name').eq('id',data.session.user.id).single()).data;
  if(!mr||mr.role!=='coach'){$('need').textContent='هذه الصفحة للكوتش فقط.';$('need').classList.remove('hide');return}
  me=mr;$('app').classList.remove('hide');$('nv').classList.remove('hide');
- $('cn').textContent=mr.full_name||'الكوتش';$('ct').textContent='♛ PRO';$('cd').textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+ $('cn').textContent='د. إسلام راشد';$('ct').textContent='♛ PRO';$('cd').textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
  $('me').textContent=(mr.full_name||'')+' • '+(data.session.user.email||'');
  const [p,c,w,k,n,as]=await Promise.all([sb.from('profiles').select('id,full_name,role').eq('role','trainee'),sb.from('checkins').select('*').order('week_date',{ascending:false}).limit(2000),sb.from('weight_logs').select('*').order('log_date').limit(5000),sb.from('workout_logs').select('*').order('log_date',{ascending:false}).limit(5000),sb.from('coach_notes').select('*').limit(2000),sb.from('assessments').select('*').limit(500)]);
  P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];loaded=true;route()})();
