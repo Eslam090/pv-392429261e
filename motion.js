@@ -1,4 +1,5 @@
 (function(){var b=document.body;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!/[?&]intro=1/.test(location.search)){b.classList.add('go');return}
 var src=document.querySelector('#hero'),u=src?src.getAttribute('src'):'';
 var o=document.createElement('div');o.id='intro';o.setAttribute('aria-hidden','true');
 function half(c){return '<div class="ih '+c+'"><div class="ip"></div><div class="it">د. إسلام راشد</div></div>'}
