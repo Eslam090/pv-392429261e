@@ -1,0 +1,40 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--lime:#C8FF2E;--or:#FF5A1F;--cream:#FFF4E0}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font-family:Rubik,Cairo,system-ui,sans-serif;line-height:1.7;background:var(--ink) radial-gradient(#C8FF2E22 1.1px,transparent 1.6px) 0 0/26px 26px}
+.w{max-width:620px;margin:0 auto;padding:24px 16px 80px}
+h1{font-weight:900;font-size:34px;margin:8px 0 16px;color:var(--lime);transform:rotate(-1.5deg);display:inline-block;text-shadow:3px 3px 0 var(--or)}
+h2{font-weight:900;margin:0 0 8px;color:var(--ink);background:var(--lime);display:inline-block;padding:2px 12px;transform:rotate(1deg)}
+.c{background:var(--cream);color:#111;border:3px solid #000;border-radius:6px;padding:18px;margin:18px 0;box-shadow:6px 6px 0 var(--or);clip-path:polygon(0 1%,3% 0,7% 1.2%,12% 0,18% 1%,25% 0,33% 1.2%,41% 0,50% 1%,58% 0,67% 1.2%,75% 0,84% 1%,92% 0,100% 1%,100% 99%,94% 100%,86% 99%,77% 100%,66% 99%,55% 100%,44% 99%,33% 100%,22% 99%,12% 100%,5% 99%,0 100%)}
+label{display:block;font-size:14px;font-weight:500;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:10px;border-radius:4px;border:2px solid #000;background:#fff;color:#111;font:inherit}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:var(--lime);color:#000;border:3px solid #000;border-radius:4px;padding:11px 20px;font:inherit;font-weight:900;cursor:pointer;margin-top:14px;box-shadow:4px 4px 0 #000}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}button.s{background:#fff}
+.m{font-size:14px;margin-top:10px;min-height:20px;font-weight:700}.ok{color:#0a7a2f}.er{color:#c4200a}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:2px dashed #0003;text-align:right}
+a{color:var(--lime);font-weight:700}.c a{color:#c43e00}.hide{display:none}
+svg{width:100%;height:auto;display:block}.k{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.k span{background:#fff;border:2px solid #000;padding:2px 10px;font-weight:700;font-size:13px}.del{background:none;border:0;box-shadow:none;margin:0;padding:0 6px;color:#c4200a;font-size:16px}
+.W2{max-width:900px}.s4{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.s4 div{background:#fff;border:2px solid #000;padding:6px;text-align:center;font-weight:900}.s4 b{display:block;font-size:22px;color:#c43e00}
+.cl{display:block;width:100%;text-align:right;background:#fff;border:3px solid #000;border-radius:4px;padding:10px;margin:10px 0 0;box-shadow:4px 4px 0 #000;font-weight:500;cursor:pointer}
+.cl.late{border-color:#c4200a;box-shadow:4px 4px 0 #c4200a}.cl .n{font-weight:900;font-size:17px}.cl .r{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cl .r span{background:#FFF4E0;border:2px solid #000;padding:0 8px;font-size:13px;font-weight:700}
+.flag{background:#c4200a!important;color:#fff}.up{color:#c4200a}.dn{color:#0a7a2f}.ph{width:84px;height:84px;object-fit:cover;border:2px solid #000;margin:4px}
+.row2{display:flex;gap:8px;align-items:center}.row2 input{flex:1}.row2 button{margin:0}
+</style></head><body><div class="w W2">
+<a href="/">← الرئيسية</a> &nbsp; <a href="account.html">حسابي</a><h1>لوحة الكوتش</h1>
+<div id="need" class="c hide">دخول الكوتش مطلوب. <a href="account.html" style="color:#c43e00">دخول</a></div>
+<div id="app" class="hide">
+<div id="list">
+<div class="c"><div class="s4"><div><b id="s1">0</b>متدربين</div><div><b id="s2">0</b>ما تابعوش (٧ أيام)</div><div><b id="s3">0</b>متوسط الالتزام</div></div>
+<div class="row2" style="margin-top:12px"><input id="q" placeholder="ابحث باسم المتدرب"><button class="s" id="lt">اللي ما تابعوش بس</button></div></div>
+<div id="cl"></div></div>
+<div id="det" class="hide"><button class="s" id="bk">← كل المتدربين</button>
+<div class="c"><h2 id="dn"></h2><div class="k" id="dk"></div><div id="dc"></div></div>
+<div class="c"><h2>المتابعات</h2><div id="dh"></div></div>
+<div class="c"><h2>التمارين</h2><table id="dw"></table></div>
+<div class="c"><h2>ملاحظاتي (خاصة بالكوتش)</h2><div class="row2"><input id="nt" maxlength="500" placeholder="اكتب ملاحظة"><button id="ns">حفظ</button></div><div id="nl"></div></div>
+</div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="coach.js"></script></body></html>
