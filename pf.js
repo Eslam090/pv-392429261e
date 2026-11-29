@@ -368,3 +368,51 @@ function lz(){if(ld)return;ld=1;['trA.js','trB.js'].forEach(function(u){var sc=d
 if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lz()}},{rootMargin:'1500px 0px'}).observe(rs)}else lz();
 addEventListener('load',function(){setTimeout(lz,6000)})}
 go(0)})();
+
+/* nutrition section: replaces old #nutrition, cards open interactive panels. content data below is filled by the owner. rollback: ?pf=0 */
+(function(){if(/[?&]pf=0/.test(location.search))return;
+var DATA={recipes:[],swaps:[],diets:[]};
+function en(){return document.documentElement.lang==='en'}
+var CSS='html body #nutrition{display:none!important}'+
+'html body #pfn4 .nc{cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3);-webkit-tap-highlight-color:transparent;outline:0}html body #pfn4 .nc:hover{transform:translateY(-6px) rotate(-1deg)}html body #pfn4 .nc:focus-visible .ni{box-shadow:0 0 0 4px #C8FF2E}'+
+'html body #pfn4 .nc.on{transform:translateY(-8px) rotate(1.5deg)}html body #pfn4 .nc.on .ni{box-shadow:0 0 0 5px #FFF4E0}'+
+'html body #pfn4 .nc .pl{position:absolute;z-index:5;left:10px;bottom:8px;width:34px;height:34px;border-radius:50%;background:#111;color:#FFF4E0;font:900 24px/32px Rubik,Cairo,sans-serif;text-align:center;transition:transform .25s}html body #pfn4 .nc.on .pl{transform:rotate(45deg)}'+
+'html body #pfn4 .pn{position:relative;z-index:7;overflow:hidden;max-height:0;opacity:0;transition:max-height .45s ease,opacity .3s ease,margin .3s;margin:0 auto}html body #pfn4 .pn.open{max-height:1400px;opacity:1;margin:54px auto 0}'+
+'html body #pfn4 .pp{background:#FFF4E0;color:#111;border:4px solid #111;box-shadow:10px 10px 0 #000;padding:26px 28px 30px;max-width:900px;margin:0 auto;position:relative;direction:rtl;text-align:right;font-family:Rubik,Cairo,sans-serif}'+
+'html body #pfn4 .pp h3{margin:0 0 16px;font:900 1.9rem/1.3 Rubik,Cairo,sans-serif;display:flex;align-items:center;gap:12px}html body #pfn4 .pp h3 i{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid #111}'+
+'html body #pfn4 .pp.c1 h3 i{background:#F6EAD0}html body #pfn4 .pp.c2 h3 i{background:#FF5A1F}html body #pfn4 .pp.c3 h3 i{background:#C8FF2E}html body #pfn4 .pp.c4 h3 i{background:#FF9F1C}'+
+'html body #pfn4 .pp .em{font:700 1.05rem/1.7 Cairo,Rubik,sans-serif;opacity:.75}'+
+'html body #pfn4 .sa{display:flex;gap:10px;margin-bottom:16px}html body #pfn4 .sa input{flex:1;min-width:0;border:3px solid #111;background:#fff;padding:12px 14px;font:700 1rem Cairo,Rubik,sans-serif;border-radius:6px;direction:rtl;color:#111}'+
+'html body #pfn4 .sa button,html body #pfn4 .sc{border:3px solid #111;background:#C8FF2E;color:#111;font:900 1rem Rubik,Cairo,sans-serif;padding:10px 20px;border-radius:6px;box-shadow:3px 3px 0 #111;cursor:pointer}html body #pfn4 .sa button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}'+
+'html body #pfn4 .sl{list-style:none;margin:0;padding:0;display:grid;gap:8px}html body #pfn4 .sl li{display:flex;align-items:center;gap:12px;border:3px solid #111;background:#fff;padding:10px 14px;border-radius:6px;font:700 1.05rem Cairo,Rubik,sans-serif}'+
+'html body #pfn4 .sl li.d span{text-decoration:line-through;opacity:.5}html body #pfn4 .sl li span{flex:1}html body #pfn4 .sl input[type=checkbox]{width:22px;height:22px;accent-color:#111;flex:none}html body #pfn4 .sl button{border:0;background:none;font:900 1.4rem/1 Rubik;cursor:pointer;color:#111;padding:0 4px}'+
+'html body #pfn4 .sf b{direction:ltr}html body #pfn4 .sf{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font:800 .95rem Cairo,Rubik,sans-serif}'+
+'html body #pfn4 .ac{border:3px solid #111;background:#fff;border-radius:6px;margin-bottom:8px}html body #pfn4 .ac button{all:unset;display:block;width:100%;box-sizing:border-box;padding:12px 16px;font:900 1.1rem Rubik,Cairo,sans-serif;cursor:pointer}html body #pfn4 .ac div{display:none;padding:0 16px 14px;font:600 1rem/1.7 Cairo,Rubik,sans-serif}html body #pfn4 .ac.o div{display:block}'+
+'html body #pfn4 .ch{display:flex;flex-wrap:wrap;gap:10px}html body #pfn4 .ch button{border:3px solid #111;background:#fff;padding:9px 18px;border-radius:99px;font:900 1rem Rubik,Cairo,sans-serif;cursor:pointer;color:#111}html body #pfn4 .ch button.on{background:#FF9F1C}html body #pfn4 .dd{margin-top:14px;font:600 1rem/1.7 Cairo,Rubik,sans-serif}'+
+'@media(max-width:900px){html body #pfn4 .pp{padding:20px 16px 24px;box-shadow:6px 6px 0 #000}html body #pfn4 .pp h3{font-size:1.45rem}html body #pfn4 .pn.open{margin-top:40px}}'+
+'@media(prefers-reduced-motion:reduce){html body #pfn4 .nc,html body #pfn4 .pn,html body #pfn4 .pl{transition:none}}';
+var T=[['وصفات يومية','Daily recipes'],['تبديل الوجبات','Meal swaps'],['قائمة التسوق الأسبوعية','Weekly shopping list'],['أنواع الدايت','Diet types']];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function empty(){return '<p class="em">'+(en()?'Content will be added here.':'المحتوى هيتضاف هنا.')+'</p>'}
+function shop(box){var L=en(),k='pfshop',a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}
+function save(){try{localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
+box.innerHTML='<div class="sa"><input type="text" maxlength="60" aria-label="'+(L?'Item':'عنصر')+'" placeholder="'+(L?'Type an item':'اكتب عنصر وأضفه')+'"><button type="button">'+(L?'Add':'إضافة')+'</button></div><ul class="sl"></ul><div class="sf"><b class="n"></b><button type="button" class="sc">'+(L?'Clear all':'مسح الكل')+'</button></div>';
+var ul=box.querySelector('ul'),inp=box.querySelector('input'),n=box.querySelector('.n');
+function draw(){ul.innerHTML='';a.forEach(function(x,i){var li=document.createElement('li');if(x.d)li.className='d';li.innerHTML='<input type="checkbox"'+(x.d?' checked':'')+' aria-label="'+esc(x.t)+'"><span>'+esc(x.t)+'</span><button type="button" aria-label="'+(L?'Delete':'حذف')+'">×</button>';li.querySelector('input').onchange=function(){x.d=this.checked;save();draw()};li.querySelector('button').onclick=function(){a.splice(i,1);save();draw()};ul.appendChild(li)});var d=a.filter(function(x){return x.d}).length;n.textContent=a.length?(d+' / '+a.length):''}
+function add(){var v=inp.value.trim();if(!v)return;a.push({t:v,d:0});inp.value='';save();draw();inp.focus()}
+box.querySelector('.sa button').onclick=add;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();add()}};box.querySelector('.sc').onclick=function(){a=[];save();draw()};draw()}
+function recipes(box){if(!DATA.recipes.length){box.innerHTML=empty();return}box.innerHTML='';DATA.recipes.forEach(function(r){var d=document.createElement('div');d.className='ac';d.innerHTML='<button type="button">'+esc(r.t)+'</button><div>'+esc(r.d||'')+'</div>';d.firstChild.onclick=function(){d.classList.toggle('o')};box.appendChild(d)})}
+function swaps(box){if(!DATA.swaps.length){box.innerHTML=empty();return}box.innerHTML='';DATA.swaps.forEach(function(r){var d=document.createElement('div');d.className='ac';d.innerHTML='<button type="button">'+esc(r.a)+'</button><div>'+esc(r.b||'')+'</div>';d.firstChild.onclick=function(){d.classList.toggle('o')};box.appendChild(d)})}
+function diets(box){if(!DATA.diets.length){box.innerHTML=empty();return}box.innerHTML='<div class="ch"></div><p class="dd"></p>';var c=box.querySelector('.ch'),p=box.querySelector('.dd');DATA.diets.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=r.t;b.onclick=function(){c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');p.textContent=r.d||''};c.appendChild(b)})}
+var R=[recipes,swaps,shop,diets];
+function go(t){var sec=document.getElementById('pfn4');if(!sec){if((t||0)<140)setTimeout(function(){go((t||0)+1)},300);return}
+if(sec.getAttribute('data-i'))return;sec.setAttribute('data-i','1');
+var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
+var old=document.getElementById('nutrition');if(old&&old.parentNode)old.parentNode.insertBefore(sec,old);
+var inn=sec.querySelector('.in'),g=sec.querySelector('.g'),pn=document.createElement('div');pn.className='pn';pn.setAttribute('aria-live','polite');inn.appendChild(pn);
+var cards=[].slice.call(g.querySelectorAll('.nc')),cur=-1;
+function close(){pn.classList.remove('open');cards.forEach(function(c){c.classList.remove('on');c.setAttribute('aria-expanded','false')});cur=-1}
+function open(i){if(cur===i){close();return}cards.forEach(function(c,j){c.classList.toggle('on',j===i);c.setAttribute('aria-expanded',j===i?'true':'false')});var L=en()?1:0;pn.innerHTML='<div class="pp c'+(i+1)+'"><h3><i></i>'+T[i][L]+'</h3><div class="bd"></div></div>';R[i](pn.querySelector('.bd'));pn.classList.add('open');cur=i;
+setTimeout(function(){var r=pn.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})},120)}
+cards.forEach(function(c,i){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-expanded','false');var pl=document.createElement('i');pl.className='pl';pl.textContent='+';pl.setAttribute('aria-hidden','true');c.appendChild(pl);c.addEventListener('click',function(){open(i)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})})}
+go(0)})();
