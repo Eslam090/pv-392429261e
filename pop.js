@@ -319,7 +319,7 @@ function init(){build();setTimeout(build,2500);setTimeout(build,7500);addEventLi
 if(document.readyState==='complete')init();else addEventListener('load',init)})();
 
 /* plate preview loader */
-(function(){if(!/[?&]plate=0/.test(location.search)){var s=document.createElement("script");s.src="plate.js?v=20261129a";document.head.appendChild(s)}})();
+/* plate.js now loads from index head */
 
 /* nav preview loader */
-(function(){if(!/[?&]nav=0/.test(location.search)){var s=document.createElement("script");s.src="nav.js?v=20261129a";document.head.appendChild(s)}})();
+/* nav.js loads from plate.js */
