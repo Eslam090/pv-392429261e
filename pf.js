@@ -416,3 +416,6 @@ function open(i){if(cur===i){close();return}cards.forEach(function(c,j){c.classL
 setTimeout(function(){var r=pn.getBoundingClientRect();if(r.bottom>innerHeight||r.top<0)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})},120)}
 cards.forEach(function(c,i){c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-expanded','false');var pl=document.createElement('i');pl.className='pl';pl.textContent='+';pl.setAttribute('aria-hidden','true');c.appendChild(pl);c.addEventListener('click',function(){open(i)});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})})}
 go(0)})();
+
+/* side dot rail removed (numbers/targets no longer matched the sections). rollback: ?pf=0 */
+(function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body nav.rail,html body .rail{display:none!important}';document.head.appendChild(s)})();
