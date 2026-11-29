@@ -25,7 +25,7 @@ function open(id){const s=stats(P.find(p=>p.id===id));cur=id;$('list').classList
  $('dn').textContent=s.p.full_name||'بدون اسم';
  $('dk').innerHTML=`<span>آخر وزن ${s.lw??'-'}</span>${s.tr!=null?`<span dir="ltr">التغيير ${s.tr>0?'+':''}${s.tr}</span>`:''}<span>الالتزام ${s.ad!=null?s.ad+'٪':'-'}</span><span>متابعات ${s.cs.length}</span>`;
  $('dc').innerHTML=chart(s.w);
- $('dh').innerHTML=s.cs.length?s.cs.map(r=>`<div style="border-bottom:2px dashed #0003;padding:6px 0"><b>${esc(r.week_date)}</b> · وزن ${esc(r.weight)} · خصر ${esc(r.waist)} · صدر ${esc(r.chest)} · أرداف ${esc(r.hips)} · ذراع ${esc(r.arm)} · فخذ ${esc(r.thigh)} · نوم ${esc(r.sleep_hours)} · التزام ${esc(r.adherence)}٪ · طاقة ${esc(r.energy)}/5<div>${esc(r.notes)}</div><div data-ph="${r.id}"></div></div>`).join(''):'<div class="m">لا توجد متابعات</div>';
+ $('dh').innerHTML=s.cs.length?s.cs.map(r=>`<div style="border-bottom:2px dashed #0003;padding:6px 0"><b>${esc(r.week_date)}</b> · ${[['وزن',r.weight],['خصر',r.waist],['صدر',r.chest],['أرداف',r.hips],['ذراع',r.arm],['فخذ',r.thigh],['نوم',r.sleep_hours]].filter(x=>x[1]!=null).map(x=>x[0]+' '+esc(x[1])).join(' · ')} · التزام ${esc(r.adherence)}٪ · طاقة ${esc(r.energy)}/5<div>${esc(r.notes)}</div><div data-ph="${r.id}"></div></div>`).join(''):'<div class="m">لا توجد متابعات</div>';
  s.cs.forEach(r=>{if(r.photos&&r.photos.length)photos(document.querySelector(`[data-ph="${r.id}"]`),r.photos)});
  const ks=K.filter(r=>r.user_id===id).sort((a,b)=>a.log_date<b.log_date?1:-1).slice(0,40);
  $('dw').innerHTML='<tr><th>التاريخ</th><th>التمرين</th><th>م×ت</th><th>كجم</th></tr>'+ks.map(r=>`<tr><td>${esc(r.log_date)}</td><td>${esc(r.exercise)}</td><td>${esc(r.sets)}×${esc(r.reps)}</td><td>${esc(r.load_kg)}</td></tr>`).join('');
