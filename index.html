@@ -733,6 +733,7 @@ const times=['10:00','12:00','16:00','18:00','20:00'];
 for(let i=1;i<=7;i++){const d=new Date();d.setDate(d.getDate()+i);const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.dataset.iso=d.toISOString().slice(0,10);b.dataset.a=dn.format(d);b.dataset.e=dn2.format(d);b.innerHTML='<span>'+d.getDate()+'</span><small></small>';days.appendChild(b)}
 times.forEach(t=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.textContent=t;b.dir='ltr';slots.appendChild(b)});
 function sum(){
+if(!$('bk-n')||!$('bk-go'))return;
 days.querySelectorAll('small').forEach(s=>s.textContent=L()==='en'?s.parentNode.dataset.e:s.parentNode.dataset.a);
 const n=$('bk-n').value.trim(),p=$('bk-p').value.trim();
 const ar=L()==='ar';
@@ -811,4 +812,4 @@ var id2=['icon_nutrition','icon_followup','icon_discipline','icon_science'];
 document.querySelectorAll('#nutrition .feat .box').forEach(function(c,k){var i=new Image();i.src=A[id2[k%4]];i.className='ic2';c.appendChild(i)});
 [['calc','strip_black_halftone'],['results','strip_cream_halftone'],['plans','strip_black_halftone'],['faq','strip_cream_halftone']].forEach(function(p){var e=document.getElementById(p[0]);if(!e)return;var i=new Image();i.src=A[p[1]];i.className='sdiv';e.parentNode.insertBefore(i,e)})}
 addEventListener('load',function(){var st=0;function run(){if(st)return;st=1;Promise.all([fetch('res7.html').then(function(r){return r.json()}),fetch('res8.html').then(function(r){return r.json()}),fetch('res10.html').then(function(r){return r.json()}),fetch('res5.html').then(function(r){return r.json()})]).then(function(x){window.__R11=x[3];go(x[0],x[1],x[2])})}var rs=document.getElementById('results');if(rs&&window.IntersectionObserver){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();run()}},{rootMargin:'500px 0px'}).observe(rs)}else setTimeout(run,1600);setTimeout(run,20000)})})();</script></body>
-</html>
+            </html>
