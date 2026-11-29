@@ -1,44 +1,72 @@
 (function(){
 const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const DAY=864e5,now=Date.now(),age=d=>Math.floor((now-new Date(d).getTime())/DAY);
-let P=[],C=[],W=[],K=[],N=[],late=false,cur=null;
-function chart(pts){if(pts.length<2)return '<div class="m">لسه مفيش بيانات كفاية للرسم</div>';
- const Wd=600,H=200,p=34,t=x=>new Date(x).getTime(),x0=t(pts[0].d),x1=t(pts[pts.length-1].d),vs=pts.map(a=>a.v),mn=Math.min(...vs)-1,mx=Math.max(...vs)+1;
- const X=d=>p+(Wd-2*p)*((t(d)-x0)/((x1-x0)||1)),Y=v=>H-p-(H-2*p)*((v-mn)/((mx-mn)||1));
- return `<svg viewBox="0 0 ${Wd} ${H}" direction="ltr"><rect width="${Wd}" height="${H}" fill="#fff" stroke="#000" stroke-width="2"/><text x="6" y="${Y(mx)}" font-size="12">${mx.toFixed(1)}</text><text x="6" y="${Y(mn)}" font-size="12">${mn.toFixed(1)}</text>
- <path d="${pts.map((a,i)=>(i?'L':'M')+X(a.d).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ')}" fill="none" stroke="#FF5A1F" stroke-width="4"/>${pts.map(a=>`<circle cx="${X(a.d).toFixed(1)}" cy="${Y(a.v).toFixed(1)}" r="5" fill="#C8FF2E" stroke="#000" stroke-width="2"/>`).join('')}
- <text x="${p}" y="${H-8}" font-size="12">${esc(pts[0].d)}</text><text x="${Wd-p}" y="${H-8}" font-size="12" text-anchor="end">${esc(pts[pts.length-1].d)}</text></svg>`}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,now=Date.now(),age=d=>Math.floor((now-new Date(d+'T00:00:00').getTime())/DAY);
+const fd=(d,o)=>new Date(d+(String(d).length<=10?'T00:00:00':'')).toLocaleDateString('ar-EG-u-nu-latn',o||{day:'numeric',month:'short'});
+let P=[],C=[],W=[],K=[],N=[],cur=null,me=null,loaded=false;
+const ini=n=>{const a=String(n||'?').trim().split(/\s+/);return (a[0][0]||'?')+(a[1]?a[1][0]:'')};
+const nm=p=>p.full_name||'بدون اسم';
 function weights(id){const m={};C.filter(r=>r.user_id===id&&r.weight!=null).forEach(r=>m[r.week_date]=+r.weight);W.filter(r=>r.user_id===id).forEach(r=>m[r.log_date]=+r.weight);return Object.keys(m).sort().map(d=>({d,v:m[d]}))}
 function stats(p){const cs=C.filter(r=>r.user_id===p.id).sort((a,b)=>a.week_date<b.week_date?1:-1),w=weights(p.id),last=cs[0],ks=K.filter(r=>r.user_id===p.id);
- const lastAct=[last&&last.week_date,...W.filter(r=>r.user_id===p.id).map(r=>r.log_date)].filter(Boolean).sort().pop();
- return {p,cs,w,last,lw:w.length?w[w.length-1].v:null,tr:w.length>1?+(w[w.length-1].v-w[0].v).toFixed(1):null,ad:last?last.adherence:null,lc:last?last.week_date:null,wk7:ks.filter(r=>age(r.log_date)<7).length,lateF:!last||age(last.week_date)>=7}}
-function render(){const q=$('q').value.trim().toLowerCase();let S=P.map(stats);
- $('s1').textContent=S.length;$('s2').textContent=S.filter(s=>s.lateF).length;
- const ads=S.filter(s=>s.ad!=null).map(s=>s.ad);$('s3').textContent=ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length)+'٪':'-';
- S=S.filter(s=>(!q||(s.p.full_name||'').toLowerCase().includes(q))&&(!late||s.lateF)).sort((a,b)=>(b.lateF-a.lateF)||((a.p.full_name||'')>(b.p.full_name||'')?1:-1));
- $('cl').innerHTML=S.map(s=>`<button class="cl ${s.lateF?'late':''}" data-id="${esc(s.p.id)}"><span class="n">${esc(s.p.full_name||'بدون اسم')}</span>
- <div class="r">${s.lateF?'<span class="flag">ما تابعش هذا الأسبوع</span>':''}<span>الوزن ${s.lw??'-'}</span>${s.tr!=null?`<span dir="ltr" class="${s.tr>0?'up':'dn'}">${s.tr>0?'+':''}${s.tr}</span>`:''}
- <span>الالتزام ${s.ad!=null?s.ad+'٪':'-'}</span><span>آخر متابعة ${s.lc?esc(s.lc):'لا يوجد'}</span><span>تمارين ٧ أيام: ${s.wk7}</span></div></button>`).join('')||'<div class="c">مفيش نتائج</div>'}
-async function photos(el,paths){const out=[];for(const p of paths){const r=await sb.storage.from('checkin-photos').createSignedUrl(p,600);if(r.data)out.push(`<a href="${esc(r.data.signedUrl)}" target="_blank"><img class="ph" src="${esc(r.data.signedUrl)}" alt=""></a>`)}el.innerHTML=out.join('')}
-function open(id){const s=stats(P.find(p=>p.id===id));cur=id;$('list').classList.add('hide');$('det').classList.remove('hide');window.scrollTo(0,0);
- $('dn').textContent=s.p.full_name||'بدون اسم';
- $('dk').innerHTML=`<span>آخر وزن ${s.lw??'-'}</span>${s.tr!=null?`<span dir="ltr">التغيير ${s.tr>0?'+':''}${s.tr}</span>`:''}<span>الالتزام ${s.ad!=null?s.ad+'٪':'-'}</span><span>متابعات ${s.cs.length}</span>`;
- $('dc').innerHTML=chart(s.w);
- $('dh').innerHTML=s.cs.length?s.cs.map(r=>`<div style="border-bottom:2px dashed #0003;padding:6px 0"><b>${esc(r.week_date)}</b> · ${[['وزن',r.weight],['خصر',r.waist],['صدر',r.chest],['أرداف',r.hips],['ذراع',r.arm],['فخذ',r.thigh],['نوم',r.sleep_hours]].filter(x=>x[1]!=null).map(x=>x[0]+' '+esc(x[1])).join(' · ')} · التزام ${esc(r.adherence)}٪ · طاقة ${esc(r.energy)}/5<div>${esc(r.notes)}</div><div data-ph="${r.id}"></div></div>`).join(''):'<div class="m">لا توجد متابعات</div>';
- s.cs.forEach(r=>{if(r.photos&&r.photos.length)photos(document.querySelector(`[data-ph="${r.id}"]`),r.photos)});
- const ks=K.filter(r=>r.user_id===id).sort((a,b)=>a.log_date<b.log_date?1:-1).slice(0,40);
- $('dw').innerHTML='<tr><th>التاريخ</th><th>التمرين</th><th>م×ت</th><th>كجم</th></tr>'+ks.map(r=>`<tr><td>${esc(r.log_date)}</td><td>${esc(r.exercise)}</td><td>${esc(r.sets)}×${esc(r.reps)}</td><td>${esc(r.load_kg)}</td></tr>`).join('');
- notes()}
-function notes(){$('nl').innerHTML=N.filter(n=>n.client_id===cur).sort((a,b)=>a.created_at<b.created_at?1:-1).map(n=>`<div style="border-bottom:2px dashed #0003;padding:6px 0"><small>${esc(n.created_at.slice(0,10))}</small> ${esc(n.note)}</div>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('.cl');if(b)open(b.dataset.id)});
-$('bk').onclick=()=>{$('det').classList.add('hide');$('list').classList.remove('hide')};
-$('q').oninput=render;$('lt').onclick=()=>{late=!late;$('lt').style.background=late?'#C8FF2E':'#fff';render()};
-$('ns').onclick=async()=>{const v=$('nt').value.trim();if(!v)return;const {data,error}=await sb.from('coach_notes').insert({client_id:cur,note:v}).select().single();if(!error){N.push(data);$('nt').value='';notes()}};
+ const dl=w.length>1?+(w[w.length-1].v-w[w.length-2].v).toFixed(1):null;
+ return {p,cs,w,last,lw:w.length?w[w.length-1].v:null,dl,ad:last?last.adherence:null,lc:last?last.week_date:null,days:last?age(last.week_date):null,wk7:ks.filter(r=>age(r.log_date)<7).length,lateF:!last||age(last.week_date)>=7}}
+function delta(d){if(d==null||d===0)return d===0?'<span>0</span>':'';return `<span dir="ltr" class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${Math.abs(d)}</span>`}
+function lateCard(s){const why=s.lc?`ما تابعش من ${s.days} يوم • آخر متابعة ${fd(s.lc)}`:'لسه ما سجلش أي متابعة';
+ return `<div class="card late"><div class="top"><div class="av">${esc(ini(nm(s.p)))}</div><div><div class="nm">${esc(nm(s.p))}</div><div class="why">${why}</div></div><span class="badge">متأخر</span></div>
+ <div class="st"><div><b>${s.lw??'-'}</b><span>كجم ${delta(s.dl)}</span></div><div><b>${s.ad!=null?s.ad+'%':'-'}</b><span>الالتزام</span></div><div><b>${s.wk7}</b><span>تمارين الأسبوع</span></div></div>
+ <div class="bt"><a class="b" href="#c=${esc(s.p.id)}">افتح الملف</a><a class="b w2" href="#c=${esc(s.p.id)}&n=1">أضف ملاحظة</a></div></div>`}
+function okRow(s){return `<a class="row" href="#c=${esc(s.p.id)}" style="text-decoration:none"><div class="av ok">${esc(ini(nm(s.p)))}</div><div class="n">${esc(nm(s.p))}<br><small>آخر متابعة ${fd(s.lc)}</small></div><div class="bar"><i style="width:${Math.min(100,s.ad||0)}%"></i></div><span class="pc">${s.ad!=null?s.ad+'%':'-'}</span><b dir="ltr">${s.lw??'-'}</b></a>`}
+function renderClients(){const q=$('q').value.trim().toLowerCase();const all=P.map(stats);
+ const late=all.filter(s=>s.lateF),act=all.filter(s=>!s.lateF),ads=all.filter(s=>s.ad!=null).map(s=>s.ad);
+ $('s1').textContent=all.length;$('s2').textContent=late.length;$('s3').textContent=ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length)+'%':'-';
+ $('s4').textContent=C.filter(r=>age(r.week_date)<7).length;
+ $('al').innerHTML=!all.length?'<div class="empty">لسه مفيش متدربين مسجلين.</div>':late.length?`<div class="alert"><i>!</i><div><b>${late.length} متدربين ما تابعوش من 7 أيام أو أكتر</b><span>افتح ملف كل واحد وسجّل ملاحظة المتابعة.</span></div></div>`:'<div class="alert ok"><i>✓</i><div><b>كل المتدربين على المسار</b><span>الكل سجّل متابعة خلال آخر 7 أيام.</span></div></div>';
+ const withC=all.filter(s=>s.last).length;
+ $('fl').innerHTML=[[all.length,'سجّلوا'],[withC,'سجّلوا متابعة'],[act.length,'نشطين (7 أيام)'],[late.length,'محتاجين متابعة']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ const f=s=>!q||nm(s.p).toLowerCase().includes(q);
+ const L=late.filter(f).sort((a,b)=>(b.days??9999)-(a.days??9999)),O=act.filter(f).sort((a,b)=>(a.days)-(b.days));
+ $('lt').innerHTML=L.length?`<div class="sec"><h2>محتاجين متابعة</h2><small>الأولوية</small></div>`+L.map(lateCard).join(''):'';
+ $('ot').innerHTML=O.length?`<div class="sec"><h2>على المسار</h2><small>${O.length} متدربين</small></div><div class="list">${O.map(okRow).join('')}</div>`:(!L.length&&all.length?'<div class="empty">مفيش نتائج</div>':'')}
+function renderFeed(){const rows=C.slice().sort((a,b)=>a.week_date<b.week_date?1:-1).slice(0,60);const pm={};P.forEach(p=>pm[p.id]=p);
+ $('fd').innerHTML=rows.length?`<div class="list">${rows.map(r=>`<a class="row" href="#c=${esc(r.user_id)}" style="text-decoration:none"><div class="av ok">${esc(ini(pm[r.user_id]?nm(pm[r.user_id]):'?'))}</div><div class="n">${esc(pm[r.user_id]?nm(pm[r.user_id]):'متدرب')}<br><small>${fd(r.week_date)}${r.notes?' • '+esc(String(r.notes).slice(0,60)):''}</small></div><span class="pc">${esc(r.adherence)}%</span><b dir="ltr">${r.weight!=null?esc(r.weight):'-'}</b></a>`).join('')}</div>`:'<div class="empty">لسه مفيش متابعات مسجلة.</div>'}
+function chart(pts){if(pts.length<2)return '<div class="empty">محتاج وزنين على الأقل عشان الرسم.</div>';pts=pts.slice(-8);
+ const Wd=600,H=230,p=40,t=x=>new Date(x).getTime(),x0=t(pts[0].d),x1=t(pts[pts.length-1].d),vs=pts.map(a=>a.v),mn=Math.min(...vs)-1,mx=Math.max(...vs)+1;
+ const X=d=>p+(Wd-2*p)*((t(d)-x0)/((x1-x0)||1)),Y=v=>H-p-(H-2*p)*((v-mn)/((mx-mn)||1));const lp=pts[pts.length-1];
+ return `<svg class="ch" viewBox="0 0 ${Wd} ${H}" direction="ltr"><text x="8" y="${Y(mx)+4}" font-size="13" font-weight="700">${mx.toFixed(1)}</text><text x="8" y="${Y(mn)+4}" font-size="13" font-weight="700">${mn.toFixed(1)}</text><line x1="${p}" x2="${Wd-p}" y1="${Y(mn)}" y2="${Y(mn)}" stroke="#0003" stroke-dasharray="5 5"/>
+ <path d="${pts.map((a,i)=>(i?'L':'M')+X(a.d).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ')}" fill="none" stroke="#C8FF2E" stroke-width="6" stroke-linejoin="round" style="paint-order:stroke"/>
+ <path d="${pts.map((a,i)=>(i?'L':'M')+X(a.d).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ')}" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+ ${pts.map(a=>`<circle cx="${X(a.d).toFixed(1)}" cy="${Y(a.v).toFixed(1)}" r="5" fill="#fff" stroke="#111" stroke-width="2.5"/>`).join('')}<circle cx="${X(lp.d).toFixed(1)}" cy="${Y(lp.v).toFixed(1)}" r="8" fill="#FF5A1F" stroke="#111" stroke-width="3"/>
+ <text x="${p}" y="${H-8}" font-size="13" font-weight="700">${fd(pts[0].d)}</text><text x="${Wd-p}" y="${H-8}" font-size="13" font-weight="700" text-anchor="end">${fd(lp.d)}</text></svg>`}
+async function photos(el,paths){const out=[];for(const p of paths){const r=await sb.storage.from('checkin-photos').createSignedUrl(p,600);if(r.data)out.push(`<a href="${esc(r.data.signedUrl)}" target="_blank" rel="noopener"><img class="ph" src="${esc(r.data.signedUrl)}" alt=""></a>`)}el.innerHTML=out.join('')}
+function renderFile(id,focusNote){const p=P.find(x=>x.id===id);if(!p){location.hash='#clients';return}const s=stats(p);cur=id;
+ $('fa').textContent=ini(nm(p));$('fn').textContent=nm(p);$('fs').innerHTML=s.lateF?`<span class="why">${s.lc?'ما تابعش من '+s.days+' يوم':'لسه ما سجلش أي متابعة'}</span>`:`<span style="color:#0a7a2f">على المسار • آخر متابعة ${fd(s.lc)}</span>`;
+ $('fk').innerHTML=`<div><b>${s.lw??'-'}</b><span>كجم الآن</span></div><div><b>${s.dl!=null?(s.dl>0?'▲ ':s.dl<0?'▼ ':'')+Math.abs(s.dl):'-'}</b><span>آخر تغيير</span></div><div><b>${s.ad!=null?s.ad+'%':'-'}</b><span>الالتزام</span></div>`;
+ $('fwr').textContent=s.w.length?'آخر '+Math.min(8,s.w.length)+' قراءات':'';$('fc').innerHTML=chart(s.w);
+ const cs=s.cs.slice(0,8);$('fhr').textContent=s.cs.length?'آخر '+cs.length+' متابعات':'';
+ $('fh').innerHTML=cs.length?'<table><tr><th>التاريخ</th><th>الوزن</th><th>الصدر</th><th>الوسط</th><th>الذراع</th><th>الالتزام</th></tr>'+cs.map(r=>`<tr><td>${fd(r.week_date)}</td><td>${r.weight!=null?esc(r.weight):'-'}</td><td>${r.chest!=null?esc(r.chest):'-'}</td><td>${r.waist!=null?esc(r.waist):'-'}</td><td>${r.arm!=null?esc(r.arm):'-'}</td><td>${esc(r.adherence)}%</td></tr>`).join('')+'</table>'+cs.filter(r=>r.notes||(r.photos&&r.photos.length)).map(r=>`<div class="nt"><small>${fd(r.week_date)} • طاقة ${esc(r.energy)}/5</small>${esc(r.notes)}<div data-ph="${esc(r.id)}"></div></div>`).join(''):'<div class="m">لا توجد متابعات بعد.</div>';
+ cs.forEach(r=>{if(r.photos&&r.photos.length){const el=document.querySelector(`[data-ph="${CSS.escape(String(r.id))}"]`);if(el)photos(el,r.photos)}});
+ const ks=K.filter(r=>r.user_id===id),wk=[0,0,0,0];ks.forEach(r=>{const i=Math.floor(age(r.log_date)/7);if(i>=0&&i<4)wk[i]++});const v=wk.slice().reverse(),mx=Math.max(1,...v);
+ $('fv').innerHTML=ks.length?`<div class="vol">${v.map(n=>`<div><span>${n}</span><i style="height:${Math.max(3,Math.round(n/mx*80))}px"></i></div>`).join('')}</div><div class="m" style="color:#fff9;margin-top:6px">عدد التمارين المسجلة في كل أسبوع (الأقدم يمينًا)</div>`:'<div class="empty">ما سجلش تمارين لسه.</div>';
+ notes();$('nm').textContent='';
+ if(focusNote)setTimeout(()=>{$('nb').scrollIntoView({behavior:'smooth'});$('nt').focus()},150)}
+function notes(){const l=N.filter(n=>n.client_id===cur).sort((a,b)=>a.created_at<b.created_at?1:-1);$('nl').innerHTML=l.map(n=>`<div class="nt"><small>${fd(n.created_at.slice(0,10))}</small>${esc(n.note)}</div>`).join('')}
+const V=['clients','checkins','pay','set','file'];
+function route(){if(!loaded)return;const h=location.hash.replace('#','');let t='clients',id=null,fn=false;
+ if(h.startsWith('c=')){const m=h.slice(2).split('&');id=m[0];fn=m.includes('n=1');t='file'}else if(V.includes(h)&&h!=='file')t=h;
+ V.forEach(v=>$('v-'+v).classList.toggle('hide',v!==t));
+ document.querySelectorAll('#nv a').forEach(a=>a.classList.toggle('on',a.dataset.t===(t==='file'?'clients':t)));
+ if(t==='file')renderFile(id,fn);else if(t==='clients')renderClients();else if(t==='checkins')renderFeed();
+ if(t!=='file')window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);$('q').oninput=renderClients;
+$('so').onclick=async()=>{await sb.auth.signOut();location.href='account.html'};
+$('ns').onclick=async()=>{const v=$('nt').value.trim();if(!v||!cur)return;$('ns').disabled=true;const {data,error}=await sb.from('coach_notes').insert({client_id:cur,note:v}).select().single();$('ns').disabled=false;
+ if(error){$('nm').className='m er';$('nm').textContent='ما اتحفظتش، حاول تاني.';return}N.push(data);$('nt').value='';$('nm').className='m';$('nm').textContent='اتحفظت ✓';notes()};
 (async()=>{const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');return}
- const me=(await sb.from('profiles').select('role').eq('id',data.session.user.id).single()).data;
- if(!me||me.role!=='coach'){$('need').textContent='هذه الصفحة للكوتش فقط.';$('need').classList.remove('hide');return}
- $('app').classList.remove('hide');
+ const mr=(await sb.from('profiles').select('role,full_name').eq('id',data.session.user.id).single()).data;
+ if(!mr||mr.role!=='coach'){$('need').textContent='هذه الصفحة للكوتش فقط.';$('need').classList.remove('hide');return}
+ me=mr;$('app').classList.remove('hide');$('nv').classList.remove('hide');
+ $('cn').textContent=mr.full_name||'الكوتش';$('ct').textContent='كوتش';$('cd').textContent=new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+ $('me').textContent=(mr.full_name||'')+' • '+(data.session.user.email||'');
  const [p,c,w,k,n]=await Promise.all([sb.from('profiles').select('id,full_name,role').eq('role','trainee'),sb.from('checkins').select('*').order('week_date',{ascending:false}).limit(2000),sb.from('weight_logs').select('*').order('log_date').limit(5000),sb.from('workout_logs').select('*').order('log_date',{ascending:false}).limit(5000),sb.from('coach_notes').select('*').limit(2000)]);
- P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];render()})();
+ P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];loaded=true;route()})();
 })();
