@@ -52,7 +52,7 @@ function renderFile(id,focusNote){const p=P.find(x=>x.id===id);if(!p){location.h
 const AL={gender:{male:'ذكر',female:'أنثى'},job_activity:{sedentary:'مكتبي/قليل الحركة',light:'حركة خفيفة',moderate:'حركة متوسطة',heavy:'مجهود بدني عالي'},training_place:{gym:'جيم',home:'البيت',both:'الاتنين'},experience_level:{beginner:'مبتدئ',intermediate:'متوسط',advanced:'متقدم'}},AF=[['age','العمر'],['gender','النوع','gender'],['height_cm','الطول (سم)'],['weight_kg','الوزن (كجم)'],['goal','الهدف'],['job_activity','نشاط الشغل','job_activity'],['training_years','سنين التمرين'],['training_days','أيام التمرين/أسبوع'],['training_place','مكان التمرين','training_place'],['experience_level','المستوى','experience_level'],['injuries','إصابات'],['medical_conditions','حالات طبية'],['diet_type','نوع الأكل'],['meals_per_day','عدد الوجبات'],['allergies','حساسية'],['foods_liked','أكل بيحبه'],['foods_disliked','أكل مش بيحبه'],['sleep_hours','ساعات النوم'],['water_liters','المياه (لتر)'],['notes','ملاحظات']];
 function assess(id){const a=A.find(x=>x.user_id===id);if(!a)return '<div class="empty">لسه ما ملاش الاستبيان.</div>';const rows=AF.filter(f=>a[f[0]]!=null&&a[f[0]]!=='').map(f=>`<tr><th style="width:42%">${f[1]}</th><td>${esc(f[2]?(AL[f[2]][a[f[0]]]||a[f[0]]):a[f[0]])}</td></tr>`).join('');return `<table>${rows}</table>`+(a.updated_at?`<div class="m" style="margin-top:6px">آخر تحديث ${fd(String(a.updated_at).slice(0,10))}</div>`:'')}
 function notes(){const l=N.filter(n=>n.client_id===cur).sort((a,b)=>a.created_at<b.created_at?1:-1);$('nl').innerHTML=l.map(n=>`<div class="nt"><small>${fd(n.created_at.slice(0,10))}</small>${esc(n.note)}</div>`).join('')}
-const V=['clients','checkins','pay','set','file'];
+const V=['clients','checkins','set','file'];
 function route(){if(!loaded)return;const h=location.hash.replace('#','');let t='clients',id=null,fn=false;
  if(h.startsWith('c=')){const m=h.slice(2).split('&');id=m[0];fn=m.includes('n=1');t='file'}else if(V.includes(h)&&h!=='file')t=h;
  V.forEach(v=>$('v-'+v).classList.toggle('hide',v!==t));
@@ -71,4 +71,9 @@ $('ns').onclick=async()=>{const v=$('nt').value.trim();if(!v||!cur)return;$('ns'
  $('me').textContent=(mr.full_name||'')+' • '+(data.session.user.email||'');
  const [p,c,w,k,n,as]=await Promise.all([sb.from('profiles').select('id,full_name,role').eq('role','trainee'),sb.from('checkins').select('*').order('week_date',{ascending:false}).limit(2000),sb.from('weight_logs').select('*').order('log_date').limit(5000),sb.from('workout_logs').select('*').order('log_date',{ascending:false}).limit(5000),sb.from('coach_notes').select('*').limit(2000),sb.from('assessments').select('*').limit(500)]);
  P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];loaded=true;route()})();
+
+(function(){const b=document.getElementById('cp');if(!b)return;b.onclick=async()=>{const p=P.find(x=>x.id===cur);if(!p)return;const s=stats(p);
+const t=[nm(p),s.lw!=null?'الوزن الآن: '+s.lw+' كجم':'',s.dl!=null?'آخر تغيير: '+s.dl:'',s.ad!=null?'الالتزام: '+s.ad+'%':'',s.lc?'آخر متابعة: '+s.lc:'لسه ما سجلش متابعة'].filter(Boolean).join('\n');
+try{await navigator.clipboard.writeText(t);document.getElementById('cpm').textContent='اتنسخ ✓'}catch(e){document.getElementById('cpm').textContent='النسخ مش متاح في المتصفح ده'}setTimeout(()=>document.getElementById('cpm').textContent='',2500)}})();
+
 })();
