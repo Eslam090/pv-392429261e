@@ -1,6 +1,6 @@
 /* plate preview: ?plate=1..5 */
 (function(){var m=location.search.match(/[?&]plate=([0-5])/);if(m&&m[1]=='0')return;var n=m?+m[1]:2;
-function ld(src,cb){var s=document.createElement('script');s.src=src;s.onload=cb;document.head.appendChild(s)}
+function ld(src,cb){var s=document.createElement('script');s.src=src+'?v=20261129a';s.onload=cb;document.head.appendChild(s)}
 var CFG={
 1:{px:19,tx:52,tw:40,patch:1,tone:'l',sx:3,mbx:'50%'},
 2:{px:16,tx:50,tw:40,patch:0,tone:'l',sx:3,mbx:'20%'},
@@ -56,4 +56,4 @@ setTimeout(function(){window.dispatchEvent(new Event('resize'))},800)}
 ld('pl'+n+'.js',function(){ld('plperson.js',function(){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})});
 })();
 
-(function(){var q=document.createElement("script");q.src="cp.js";document.head.appendChild(q)})();
+(function(){var q=document.createElement("script");q.src="cp.js?v=20261129a";document.head.appendChild(q)})();
