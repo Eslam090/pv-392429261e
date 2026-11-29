@@ -428,7 +428,7 @@ var R=[recipes,swaps,shop,diets];
 function go(t){var sec=document.getElementById('pfn4');if(!sec){if((t||0)<140)setTimeout(function(){go((t||0)+1)},300);return}
 if(sec.getAttribute('data-i'))return;sec.setAttribute('data-i','1');
 var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
-var old=document.getElementById('nutrition');if(old&&old.parentNode)old.parentNode.insertBefore(sec,old);
+var cal=document.getElementById('calc'),old=document.getElementById('nutrition');if(cal&&cal.parentNode)cal.parentNode.insertBefore(sec,cal.nextSibling);else if(old&&old.parentNode)old.parentNode.insertBefore(sec,old);
 var inn=sec.querySelector('.in'),g=sec.querySelector('.g'),pn=document.createElement('div');pn.className='pn';pn.setAttribute('aria-live','polite');inn.appendChild(pn);
 var cards=[].slice.call(g.querySelectorAll('.nc')),cur=-1;
 function close(){pn.classList.remove('open');cards.forEach(function(c){c.classList.remove('on');c.setAttribute('aria-expanded','false')});cur=-1}
@@ -742,3 +742,5 @@ var q=0;function run(){q=0;var en=document.documentElement.lang==='en';if(en)wal
 function sched(){if(!q){q=1;requestAnimationFrame(run)}}
 function init(){if(!document.body)return;run();new MutationObserver(sched).observe(document.body,{childList:true,subtree:true,characterData:true});new MutationObserver(function(){run()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();
+
+/*N4POS*/(function(){function fix(){var n=document.getElementById('pfn4'),c=document.getElementById('calc');if(n&&c&&c.parentNode&&c.nextElementSibling!==n)c.parentNode.insertBefore(n,c.nextSibling)}[500,1500,3000,6000].forEach(function(t){setTimeout(fix,t)});window.addEventListener('load',function(){fix();setTimeout(fix,800)})})();
