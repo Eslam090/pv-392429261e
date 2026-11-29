@@ -85,4 +85,4 @@ if(document.readyState=='complete')go(0);else addEventListener('load',function()
 (function(){if(/[?&]calc=[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv.js";document.head.appendChild(q)}})();
 (function(){if(/[?&]calc=(10|[6-9])\b/.test(location.search)){var q=document.createElement("script");q.src="cv2.js";document.head.appendChild(q)}})();
 (function(){if(/[?&]calc=1[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv3.js";document.head.appendChild(q)}})();
-(function(){if(/[?&]pf=0/.test(location.search))return;var q=document.createElement("script");q.src="pf.js?v=20261129d";document.head.appendChild(q)})();
+(function(){if(/[?&]pf=0/.test(location.search))return;var q=document.createElement("script");q.src="pf.js?v=20261129e";document.head.appendChild(q)})();
