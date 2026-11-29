@@ -460,3 +460,5 @@ var css='#pfag{position:fixed;inset:0;z-index:2147483000;display:flex;align-item
 '@media(max-width:480px){#pfag .c{padding:42px 18px 20px}#pfag p{font-size:.98rem}}';
 function show(){if(document.getElementById('pfag'))return;var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);var d=document.createElement('div');d.id='pfag';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div class="c"><div class="t">BEFORE YOU START</div><p>I agree to the Terms &amp; Conditions, the Refund Policy and all the policies of this website.</p><button type="button">I agree</button></div>';document.body.appendChild(d);requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});d.querySelector('button').onclick=function(){try{localStorage.setItem(K,'1')}catch(e){}d.classList.remove('on');setTimeout(function(){d.remove()},380)}}
 setTimeout(show,4200)})();
+
+(function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body #results .pk,html body .pk{display:none!important}';document.head.appendChild(s)})();
