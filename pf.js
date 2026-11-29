@@ -609,3 +609,62 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* merge 90-day challenge + survey side by side on desktop; ?pf=0 restores */
 (function(){if(/[?&]pf=0/.test(location.search))return;var st=document.createElement('style');st.textContent='@media(min-width:900px){html body #pfm2{display:grid!important;grid-template-columns:1fr 1fr;gap:28px;max-width:1400px;margin:0 auto;padding:0 20px;align-items:start;direction:rtl}html body #pfm2>section{max-width:none!important;margin:0!important;width:auto!important;min-width:0;padding-inline:0!important}html body #pfm2 .g{grid-template-columns:1fr!important}html body #pfm2 h2{white-space:normal!important;width:100%!important;max-width:100%!important;margin:0 0 10px!important;transform:none!important;position:static!important;display:block!important;font-size:clamp(1.8rem,2.8vw,2.7rem)!important;-webkit-text-stroke-width:5px!important;line-height:1.3!important}html body #pfm2 .sub{max-width:none!important;margin-bottom:22px!important}html[lang=en] body #pfm2{direction:ltr}}';document.head.appendChild(st);var n=0,iv=setInterval(function(){var a=document.getElementById('pfch'),b=document.getElementById('pfin');if(a&&b&&!document.getElementById('pfm2')&&a.nextElementSibling===b){clearInterval(iv);var w=document.createElement('div');w.id='pfm2';a.parentNode.insertBefore(w,a);w.appendChild(a);w.appendChild(b)}else if(document.getElementById('pfm2')||++n>60)clearInterval(iv)},250)})();
+
+/* calculator wizard: one question per screen + ruler. rollback: ?wiz=0 or ?pf=0 */
+(function(){if(/[?&](wiz|pf)=0/.test(location.search))return;
+var S=[{k:'sex'},{k:'age',mn:16,mx:70,st:1,ar:'عمرك كام؟',en:'How old are you?',ua:'سنة',ue:'years',im:'numeric'},{k:'w',mn:40,mx:160,st:.5,ar:'وزنك كام؟',en:'What is your weight?',ua:'كجم',ue:'kg',im:'decimal'},{k:'h',mn:140,mx:210,st:1,ar:'طولك كام؟',en:'How tall are you?',ua:'سم',ue:'cm',im:'numeric'},{k:'act'},{k:'goal'},{k:'meas'}];
+var cur=0,done=0,root,built=0;
+function en(){return document.documentElement.lang==='en'}
+function T(a,e){return en()?e:a}
+function $(i){return document.getElementById(i)}
+function fire(el,n){el.dispatchEvent(new Event(n,{bubbles:true}))}
+function setVal(k,v){var e=$(k);if(!e)return;e.value=v;fire(e,'input');fire(e,'change');var o=$('o-'+k);if(o)o.textContent=v}
+function clamp(s,v){v=parseFloat(String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}));if(isNaN(v))v=s.mn;return Math.min(s.mx,Math.max(s.mn,v))}
+function css(){var st=document.createElement('style');st.id='wzcss';st.textContent=
+'html.wzon body section#calc form#cf,html.wzon body section#calc #calc-go,html.wzon body #calc .calc>#calc-go{display:none!important}'+
+'html body #calc #wz{grid-column:1;grid-row:1/span 2;background:#FFF4E0;color:#111;border:4px solid #111;border-radius:14px;box-shadow:8px 8px 0 #111;padding:20px 18px 22px;font-family:Rubik,Cairo,sans-serif;min-width:0;box-sizing:border-box;position:relative;transform:rotate(-.5deg)}'+
+'html body #calc #wz *{box-sizing:border-box;color:#111}'+
+'@media(max-width:767px){html body #calc #wz{grid-column:1;grid-row:1;box-shadow:6px 6px 0 #111}}'+
+'html body #calc #wz .pr{display:flex;gap:6px;margin:0 0 16px;direction:rtl}#wz .pr i{flex:1;height:12px;border:3px solid #111;border-radius:6px;background:#fff}#wz .pr i.on{background:#FF5A1F}#wz .pr i.cu{background:#C8FF2E}'+
+'html[lang=en] #wz .pr{direction:ltr}'+
+'html[lang=en] body #calc #wz,html[lang=en] body #calc #wz .ms label,html[lang=en] body #calc #wz .q{direction:ltr}html body #calc #wz .q{font:900 clamp(1.5rem,5.6vw,2rem)/1.3 Cairo,Rubik,sans-serif;text-align:center;margin:6px 0 4px}'+
+'html body #calc #wz .big{display:block;width:100%;border:0;background:transparent;text-align:center;font:900 clamp(4.5rem,24vw,7.5rem)/1.05 Rubik,sans-serif;text-shadow:5px 5px 0 #C8FF2E;outline:0;padding:0;margin:0;direction:ltr;-webkit-text-fill-color:#111;caret-color:#FF5A1F}'+
+'html body #calc #wz .un{text-align:center;font:900 1.3rem Cairo,sans-serif;margin:0 0 10px}'+
+'html body #calc #wz .rl{-webkit-appearance:none;appearance:none;display:block;width:100%;height:70px;margin:8px 0 8px;direction:ltr;border:4px solid #111!important;border-radius:10px;background-color:#fff!important;background-image:repeating-linear-gradient(90deg,#111 0 3px,transparent 3px 14px)!important;background-size:100% 28px!important;background-repeat:no-repeat!important;background-position:0 100%!important;cursor:pointer;touch-action:pan-y;padding:0!important;box-shadow:none!important;accent-color:#FF5A1F}'+
+'html body #calc #wz .rl::-webkit-slider-runnable-track{height:62px;background:transparent!important}#wz .rl::-moz-range-track{height:62px;background:transparent}'+
+'html body #calc #wz .rl::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:62px;background:#FF5A1F;border:3px solid #111;border-radius:4px}#wz .rl::-moz-range-thumb{width:8px;height:56px;background:#FF5A1F;border:3px solid #111;border-radius:4px}'+
+'html body #calc #wz .hint{text-align:center;font:700 .85rem Cairo,sans-serif;color:#555;margin:0 0 14px}#wz .hint{color:#555}'+
+'html body #calc #wz .ch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 18px}'+
+'html body #calc #wz .ch button{flex:1 1 40%;border:4px solid #111;border-radius:12px;background:#fff;font:900 1.15rem/1.3 Cairo,sans-serif;padding:14px 10px;cursor:pointer;box-shadow:4px 4px 0 #111}'+
+'html body #calc #wz .ch button[aria-pressed=true]{background:#C8FF2E;transform:translate(2px,2px);box-shadow:2px 2px 0 #111}'+
+'html body #calc #wz .ch.sx button{font-size:1.6rem;padding:22px 10px}'+
+'html body #calc #wz .nv{display:flex;gap:12px;margin-top:6px}#wz .nv button{flex:1 1 0;min-width:0;white-space:nowrap;border:4px solid #111;border-radius:12px;background:#fff;font:900 1.15rem Cairo,sans-serif;padding:13px 6px;cursor:pointer;box-shadow:4px 4px 0 #111}#wz .nv button.go{background:#FF5A1F;flex:2 1 0}#wz .nv button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #111}#wz .nv button[disabled]{opacity:.35}'+
+'html body #calc #wz .ms{display:grid;gap:10px;margin:12px 0 16px}#wz .ms label{display:flex;align-items:center;justify-content:space-between;gap:10px;font:900 1.1rem Cairo,sans-serif}#wz .ms input{width:110px;border:3px solid #111;border-radius:8px;background:#fff;font:900 1.4rem Rubik,sans-serif;text-align:center;padding:8px 6px;direction:ltr;-webkit-text-fill-color:#111}'+
+'html body #calc #wz .dn{text-align:center;padding:10px 0}#wz .dn b{display:block;font:900 1.7rem Cairo,sans-serif;margin-bottom:12px}#wz .sm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}#wz .sm span{border:3px solid #111;border-radius:999px;background:#fff;padding:4px 12px;font:900 1rem Cairo,sans-serif}';
+document.head.appendChild(st)}
+function optTxt(sel,i){var o=sel.options[i];return o.getAttribute(en()?'data-en':'data-ar')||o.textContent}
+function sexNow(){var b=document.querySelector('#cf [data-sex][aria-pressed=true]');return b?b.getAttribute('data-sex'):'m'}
+function bar(){var h='<div class="pr">';for(var i=0;i<S.length;i++)h+='<i class="'+(i<cur?'on':i===cur?'cu':'')+'"></i>';return h+'</div>'}
+function render(){if(!root)return;var s=S[cur],h='';
+if(done){var a=$('act'),g=$('goal');h='<div class="dn"><b>'+T('تم الحساب ✓ النتيجة تحت','Done ✓ see your result below')+'</b><div class="sm"><span>'+(sexNow()==='m'?T('ذكر','Male'):T('أنثى','Female'))+'</span><span>'+$('age').value+' '+T('سنة','y')+'</span><span>'+$('w').value+' '+T('كجم','kg')+'</span><span>'+$('h').value+' '+T('سم','cm')+'</span></div><div class="nv"><button type="button" class="go" data-a="edit">'+T('عدّل بياناتك','Edit your data')+'</button></div></div>';root.innerHTML=h;return}
+h=bar();
+if(s.k==='sex'){h+='<div class="q">'+T('النوع؟','Sex?')+'</div><div class="ch sx"><button type="button" data-sx="m" aria-pressed="'+(sexNow()==='m')+'">'+T('ذكر','Male')+'</button><button type="button" data-sx="f" aria-pressed="'+(sexNow()==='f')+'">'+T('أنثى','Female')+'</button></div>'}
+else if(s.mn!==undefined){var v=clamp(s,$(s.k).value);h+='<div class="q">'+T(s.ar,s.en)+'</div><input class="big" id="wz-n" type="text" inputmode="'+s.im+'" pattern="[0-9.]*" autocomplete="off" enterkeyhint="done" value="'+v+'" aria-label="'+T(s.ar,s.en)+'"><div class="un">'+T(s.ua,s.ue)+'</div><input class="rl" id="wz-r" type="range" min="'+s.mn+'" max="'+s.mx+'" step="'+s.st+'" value="'+v+'" aria-label="'+T(s.ar,s.en)+'"><p class="hint">'+T('اسحب المسطرة أو اضغط على الرقم واكتبه','Drag the ruler or tap the number and type')+'</p>'}
+else if(s.k==='act'||s.k==='goal'){var sel=$(s.k);h+='<div class="q">'+(s.k==='act'?T('نشاطك كام؟','How active are you?'):T('هدفك إيه؟','What is your goal?'))+'</div><div class="ch">';for(var i=0;i<sel.options.length;i++)h+='<button type="button" data-o="'+i+'" aria-pressed="'+(sel.selectedIndex===i)+'">'+optTxt(sel,i)+'</button>';h+='</div>'}
+else{h+='<div class="q">'+T('قياساتك (اختياري)','Your measurements (optional)')+'</div><div class="ms">'+[['waist','الوسط (سم)','Waist (cm)'],['arm','الدراع (سم)','Arm (cm)'],['leg','الرجل (سم)','Leg (cm)']].map(function(m){return '<label>'+T(m[1],m[2])+'<input data-m="'+m[0]+'" type="text" inputmode="decimal" pattern="[0-9.]*" autocomplete="off" value="'+($(m[0]).value||'')+'" placeholder="-"></label>'}).join('')+'</div>'}
+h+='<div class="nv"><button type="button" data-a="back"'+(cur?'':' disabled')+'>'+T('→ رجوع','← Back')+'</button><button type="button" class="go" data-a="next">'+(cur===S.length-1?T('احسب الآن','Calculate'):T('التالي ←','Next →'))+'</button></div>';
+root.innerHTML=h;
+var n=$('wz-n'),r=$('wz-r');if(n&&r){var push=function(v,fromType){var c=clamp(s,v);r.value=c;if(!fromType)n.value=c;setVal(s.k,c)};
+r.addEventListener('input',function(){push(r.value)});
+n.addEventListener('input',function(){var t=n.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\d.]/g,'');if(t!==n.value)n.value=t;var f=parseFloat(t);if(!isNaN(f)&&f>=s.mn&&f<=s.mx){r.value=f;setVal(s.k,f)}});
+n.addEventListener('blur',function(){push(n.value)});n.addEventListener('focus',function(){setTimeout(function(){try{n.select()}catch(x){}},30)})}
+root.querySelectorAll('[data-m]').forEach(function(i){i.addEventListener('input',function(){var t=i.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\d.]/g,'');if(t!==i.value)i.value=t;setVal(i.getAttribute('data-m'),t)})})}
+function commit(){var s=S[cur],n=$('wz-n');if(n&&s.mn!==undefined)setVal(s.k,clamp(s,n.value))}
+function calc(){commit();done=1;render();var g=$('calc-go');if(g)g.click();setTimeout(function(){var r=$('calc-res');if(r)try{r.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){r.scrollIntoView()}},350)}
+function click(e){var t=e.target.closest('button');if(!t||!root.contains(t))return;
+if(t.hasAttribute('data-sx')){var b=document.querySelector('#cf [data-sex="'+t.getAttribute('data-sx')+'"]');if(b)b.click();render();return}
+if(t.hasAttribute('data-o')){var sel=$(S[cur].k);sel.selectedIndex=+t.getAttribute('data-o');fire(sel,'change');fire(sel,'input');render();return}
+var a=t.getAttribute('data-a');if(a==='next'){commit();if(cur===S.length-1)calc();else{cur++;render()}}else if(a==='back'){commit();if(cur>0){cur--;render()}}else if(a==='edit'){done=0;cur=0;render();root.scrollIntoView({block:'center'})}}
+function build(){if(built)return;var c=document.querySelector('#calc .calc'),f=$('cf');if(!c||!f||!$('calc-go')||!$('age')||!document.querySelector('#cf [data-sex]'))return;built=1;css();root=document.createElement('div');root.id='wz';root.setAttribute('aria-label','calculator wizard');c.insertBefore(root,c.firstChild);document.documentElement.classList.add('wzon');root.addEventListener('click',click);render();
+new MutationObserver(function(){render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}
+var n=0,iv=setInterval(function(){build();if(built||++n>160)clearInterval(iv)},250);build()})();
