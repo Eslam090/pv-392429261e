@@ -323,3 +323,12 @@ if(document.readyState==='complete')init();else addEventListener('load',init)})(
 
 /* nav preview loader */
 /* nav.js loads from plate.js */
+
+/* account icon (logged-in only) */
+(function(){try{var k=null;for(var i=0;i<localStorage.length;i++){var n=localStorage.key(i);if(/^sb-.*-auth-token$/.test(n)){k=n;break}}
+if(!k)return;var s=JSON.parse(localStorage.getItem(k)||'null');if(!s||!(s.access_token||(s.currentSession&&s.currentSession.access_token)))return;
+var coach=localStorage.getItem('pvrole')==='coach',t=0;
+(function put(){var tl=document.querySelector('.pvt .tools');if(!tl){if(t++<60)setTimeout(put,250);return}
+if(tl.querySelector('.pvacc'))return;var a=document.createElement('a');a.className='lang pvacc';a.href=coach?'coach.html':'account.html';a.setAttribute('aria-label',coach?'لوحة الكوتش':'حسابي');a.title=coach?'لوحة الكوتش':'حسابي';
+a.style.cssText='display:inline-flex;align-items:center;justify-content:center;text-decoration:none';
+a.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>';tl.insertBefore(a,tl.firstChild)})()}catch(e){}})();
