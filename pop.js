@@ -238,7 +238,7 @@ go.addEventListener('click',function(){calc();res.hidden=false;res.style.animati
 bk.addEventListener('click',function(){f.scrollIntoView({behavior:'smooth',block:'start'})});
 })();
 
-(function(){function f(){document.querySelectorAll('.hero2 .ctas a.btn.wa span,.hm2 .ctas a.btn.wa span,.hm2 a.hm2-b1 span').forEach(function(s){s.setAttribute('data-ar','ابدأ رحلتك الآن 🚀');s.setAttribute('data-en','Start your journey 🚀');s.textContent=document.documentElement.lang==='en'?'Start your journey 🚀':'ابدأ رحلتك الآن 🚀'})}f();setTimeout(f,900);setTimeout(f,2500)})();
+(function(){function f(){document.querySelectorAll('.hero2 .ctas a.btn.wa span,.hm2 .ctas a.btn.wa span,.hm2 a.hm2-b1 span').forEach(function(s){s.setAttribute('data-ar','ابدأ رحلتك الآن');s.setAttribute('data-en','Start your journey');s.textContent=document.documentElement.lang==='en'?'Start your journey':'ابدأ رحلتك الآن'})}f();setTimeout(f,900);setTimeout(f,2500)})();
 
 /* ---- hero: collage continues behind the text side ---- */
 (function(){var h=document.querySelector('.hero2');if(!h||h.querySelector('.hcl'))return;
