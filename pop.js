@@ -112,9 +112,14 @@ Object.keys(LAY).forEach(function(id){var sec=document.getElementById(id);if(!se
  LAY[id].forEach(function(f,i){var s=stk(f[0],f[3]);s.classList.add('fl-'+f[0]);s.style.cssText+=';position:absolute;left:'+f[1]+'%;top:'+f[2]+'%;width:'+f[5]+';--sp:'+f[4];L.appendChild(s);floaters.push(s)});
  sec.insertBefore(L,sec.firstChild)});
 $$('.hero2 .fd').forEach(function(f){f.dataset.sp=f.style.getPropertyValue('--d')||.6;floaters.push(f)});
-if(!reduce){var tk=0;function upd(){tk=0;var vh=innerHeight;
- floaters.forEach(function(f){var r=f.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;var sp=parseFloat(f.style.getPropertyValue('--sp')||f.dataset.sp||.5);var off=(r.top+r.height/2-vh/2)*sp*-.35;f.style.setProperty('--par',off.toFixed(1)+'px')});
- $$('.tdiv .tk').forEach(function(p){var r=p.getBoundingClientRect();p.style.transform='translateX('+(((r.top/vh)-.5)*26).toFixed(1)+'px)'})}
+if(!reduce){var tk=0,tkp=null;function upd(){tk=0;var vh=innerHeight,i,f,r,w=[],tw=[];
+ if(/[?&]perf=0/.test(location.search)){floaters.forEach(function(f){var r=f.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)return;var sp=parseFloat(f.style.getPropertyValue('--sp')||f.dataset.sp||.5);f.style.setProperty('--par',((r.top+r.height/2-vh/2)*sp*-.35).toFixed(1)+'px')});$$('.tdiv .tk').forEach(function(p){var r=p.getBoundingClientRect();p.style.transform='translateX('+(((r.top/vh)-.5)*26).toFixed(1)+'px)'});return}
+ /* perf: read all positions first, then write (no layout thrash); skip offscreen dividers. revert: ?perf=0 */
+ for(i=0;i<floaters.length;i++){f=floaters[i];r=f.getBoundingClientRect();if(r.bottom<-300||r.top>vh+300)continue;var sp=parseFloat(f.style.getPropertyValue('--sp')||f.dataset.sp||.5);w.push([f,((r.top+r.height/2-vh/2)*sp*-.35).toFixed(1)+'px'])}
+ if(!tkp)tkp=$$('.tdiv .tk');
+ for(i=0;i<tkp.length;i++){r=tkp[i].getBoundingClientRect();if(r.bottom<-120||r.top>vh+120)continue;tw.push([tkp[i],'translateX('+(((r.top/vh)-.5)*26).toFixed(1)+'px)'])}
+ for(i=0;i<w.length;i++)w[i][0].style.setProperty('--par',w[i][1]);
+ for(i=0;i<tw.length;i++)tw[i][0].style.transform=tw[i][1]}
  addEventListener('scroll',function(){if(!tk){tk=1;requestAnimationFrame(upd)}},{passive:true});upd()}
 
 /* ---- plans: neon tape pins, food falls into card on hover ---- */
