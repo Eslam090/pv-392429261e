@@ -543,7 +543,7 @@ document.querySelectorAll('#pfinf input[type=number],#pfinf input[name=a],#pfinf
 document.addEventListener('input',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('pfnum'))return;var v=t.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\d.]/g,'');if(v!==t.value)t.value=v},true);
 document.addEventListener('blur',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('pfnum')||!t.closest('#cf')||!/^(age|h|w)$/.test(t.id))return;var mn=+t.dataset.mn,mx=+t.dataset.mx;if(!mx)return;var v=parseFloat(t.value);if(isNaN(v))v=mn;v=Math.min(mx,Math.max(mn,v));t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))},true);
 document.addEventListener('focus',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pfnum')&&t.closest('#cf'))setTimeout(function(){try{t.select()}catch(x){}},30)},true);
-var n=0,iv=setInterval(function(){run();if(++n>40)clearInterval(iv)},500)})();
+var n=0,iv=setInterval(function(){run();if(++n>120)clearInterval(iv)},500);var mq=0;try{new MutationObserver(function(){if(mq)return;mq=1;setTimeout(function(){mq=0;run()},120)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}run()})();
 
 /* ===== light/dark theme (dark = original look). toggle: header moon/sun button. rollback: ?pf=0 or ?theme=dark ===== */
 ;(function(){if(/[?&]pf=0/.test(location.search))return;var D=document.documentElement,K='pft';
