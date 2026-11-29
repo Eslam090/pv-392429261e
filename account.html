@@ -16,7 +16,7 @@ button{background:var(--lime);color:#000;border:3px solid #000;border-radius:4px
 button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}button.s{background:#fff}
 .m{font-size:14px;margin-top:10px;min-height:20px;font-weight:700}.ok{color:#0a7a2f}.er{color:#c4200a}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:2px dashed #0003;text-align:right}
-a{color:var(--lime);font-weight:700}.c a{color:#c43e00}.hide{display:none}
+a{color:var(--lime);font-weight:700}.c a{color:#c43e00}.hide{display:none}#cb:not(.hide){display:block}
 </style></head><body><div class="w">
 <a href="/">← الرئيسية</a><h1>حسابي</h1>
 <div id="auth" class="c"><label>الايميل</label><input id="em" type="email" autocomplete="email" dir="ltr">
@@ -24,7 +24,7 @@ a{color:var(--lime);font-weight:700}.c a{color:#c43e00}.hide{display:none}
 <label id="nl" class="hide">الاسم</label><input id="nm" class="hide" autocomplete="name">
 <label class="hide" id="cl"><input id="cs" type="checkbox" style="width:auto"> أوافق على حفظ بياناتي الصحية (الوزن والقياسات والصور) لاستخدام د. إسلام فقط في متابعتي، ولا تتشارك مع أي طرف آخر.</label>
 <button id="li">دخول</button> <button id="su" class="s">حساب جديد</button><div id="am" class="m"></div></div>
-<div id="app" class="hide"><div class="c"><b id="who"></b> <button class="s" id="lo">خروج</button></div>
+<div id="app" class="hide"><a id="cb" class="hide" href="coach.html" style="text-align:center;background:var(--or);color:#000;border:3px solid #000;box-shadow:5px 5px 0 #000;padding:14px;font-size:20px;font-weight:900;text-decoration:none;margin:14px 0">لوحة الكوتش ←</a><div class="c"><b id="who"></b> <button class="s" id="lo">خروج</button></div>
 <form id="f" class="c"><h2 >متابعة الأسبوع</h2>
 <div class="g"><div><label>الوزن (كجم)</label><input name="weight" type="number" step="0.1" min="20" max="400" required></div>
 <div><label>الخصر (سم)</label><input name="waist" type="number" step="0.1" min="20" max="250"></div>
