@@ -210,3 +210,45 @@ for(var i=0;i<4;i++){h+='<div class="pfn"><i class="pfclip">'+CL+'</i><i class="
 h+='<span class="pfar a1">'+AR+'</span><span class="pfar a2">'+AR+'</span><span class="pfar a3">'+AR+'</span><span class="pfar a4">'+AR+'</span><span class="pfst av">'+AV+'</span><span class="pfst db">'+DB+'</span><span class="pfst s1">'+STAR+'</span><span class="pfst s2">'+STAR+'</span></div>';
 sec.innerHTML=h;fq.insertAdjacentElement('afterend',sec)}
 go(0)})();
+
+/* app-coming-soon section at the very end (design from user's image). rollback: ?pf=0 */
+(function(){if(/[?&]pf=0/.test(location.search))return;
+function ar(){return document.documentElement.lang!=='en'}
+var S='stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+var IC=[
+'<svg viewBox="0 0 120 100"><g transform="rotate(-10 30 60)"><path d="M12 90V62l-4-16c-1-4 4-6 6-2l5 12V30c0-4 6-4 6 0v22V24c0-4 6-4 6 0v28V28c0-4 6-4 6 0v32l3-8c2-4 7-1 5 3l-7 22v17z" fill="#F3C9A0" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g><g transform="translate(120 0) scale(-1 1) rotate(-10 30 60)"><path d="M12 90V62l-4-16c-1-4 4-6 6-2l5 12V30c0-4 6-4 6 0v22V24c0-4 6-4 6 0v28V28c0-4 6-4 6 0v32l3-8c2-4 7-1 5 3l-7 22v17z" fill="#F3C9A0" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g><path d="M44 14l-5-9M60 10V1M76 14l5-9" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/></svg>',
+'<svg viewBox="0 0 120 100"><path d="M60 14c-18 0-28 14-28 32v14l-8 12h72l-8-12V46c0-18-10-32-28-32z" fill="#FF5A1F" '+S+'/><path d="M50 78a10 10 0 0 0 20 0" fill="#C8FF2E" '+S+'/><path d="M60 14V8" '+S+'/><path d="M20 38c-4 8-4 16 0 24M12 32c-6 12-6 24 0 36M100 38c4 8 4 16 0 24M108 32c6 12 6 24 0 36" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>',
+'<svg viewBox="0 0 120 100"><path d="M10 16h62a8 8 0 0 1 8 8v30a8 8 0 0 1-8 8H36l-14 12V62h-12a8 8 0 0 1-8-8V24a8 8 0 0 1 8-8z" transform="translate(4 0)" fill="#C8FF2E" '+S+'/><circle cx="30" cy="40" r="4.5" fill="#111"/><circle cx="46" cy="40" r="4.5" fill="#111"/><circle cx="62" cy="40" r="4.5" fill="#111"/><circle cx="86" cy="70" r="24" fill="#FFF4E0" '+S+'/><circle cx="86" cy="64" r="9" fill="#C98F5E" stroke="#111" stroke-width="3"/><path d="M78 60c2-8 14-8 16 0l-2-4c-4-3-10-3-12 0z" fill="#111"/><path d="M70 90c2-12 28-12 32 0a24 24 0 0 1-32 0z" fill="#2c2c2c" stroke="#111" stroke-width="3"/></svg>',
+'<svg viewBox="0 0 120 100"><g '+S+' fill="#FF5A1F"><rect x="6" y="30" width="20" height="40" rx="6"/><rect x="26" y="22" width="16" height="56" rx="6"/><rect x="94" y="30" width="20" height="40" rx="6"/><rect x="78" y="22" width="16" height="56" rx="6"/></g><rect x="42" y="42" width="36" height="16" fill="#F3C9A0" '+S+'/></svg>'];
+var STARK='<svg viewBox="0 0 40 40"><path d="M20 2c2 10 8 16 18 18-10 2-16 8-18 18-2-10-8-16-18-18C12 18 18 12 20 2z" fill="#111" stroke="#fff" stroke-width="2"/></svg>';
+var PH='<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10.5 18.5h3"/></svg>';
+var D=[[ 'تحديات مع أصحابك','نافس أصدقائك في تحديات لياقة حماسية','Challenges with friends','Compete with your friends in exciting fitness challenges'],['تذكيرات','تنبيهات يومية لتتبع جدول تمارينك اليومي','Reminders','Daily alerts to follow your daily workout schedule'],['شات مع الكوتش','تواصل مباشر ومستمر مع كوتش الخاص بك','Coach chat','Direct, ongoing contact with your own coach'],['تمارين أوفلاين','تمرّن في أي وقت ومكان بدون اتصال بالإنترنت','Offline workouts','Train anytime, anywhere, with no internet connection']];
+var CSS='html body #app{display:none!important}'+
+'html body #pfapp{position:relative;z-index:2;direction:rtl;padding:80px 20px 100px;background-color:#141414;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;overflow:hidden}'+
+'html body #pfapp .pfa-in{max-width:1180px;margin:0 auto;position:relative}'+
+'html body #pfapp h2.pfa-t{margin:0;text-align:center;font:900 clamp(3rem,8vw,6rem)/1.25 Rubik,Cairo,sans-serif;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill;text-shadow:5px 5px 0 #FF5A1F;position:relative;display:block;width:fit-content;margin-inline:auto}'+
+'html body #pfapp h2.pfa-t em{font-style:normal;color:#FF5A1F;text-shadow:5px 5px 0 #fff}'+
+'html body #pfapp h2.pfa-t i{position:absolute;width:44px;height:44px}html body #pfapp h2.pfa-t i.k1{right:-34px;top:-8px;transform:rotate(18deg)}html body #pfapp h2.pfa-t i.k2{left:-40px;top:-10px;transform:rotate(-14deg)}'+
+'html body #pfapp .pfa-s{text-align:center;color:#fff;font:700 clamp(1rem,2.2vw,1.35rem)/1.6 Rubik,Cairo,sans-serif;margin:14px 0 46px}'+
+'html body #pfapp .pfa-g{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;direction:rtl}'+
+'html body #pfapp .pfa-c{position:relative;background:#fff;border:4px solid #111;border-radius:16px;box-shadow:9px 9px 0 #000,9px 9px 0 3px #3a3a3a;padding:70px 18px 28px;text-align:center;color:#111;transition:transform .2s}'+
+'html body #pfapp .pfa-c:hover{transform:translateY(-6px)}'+
+'html body #pfapp .pfa-c .tg{position:absolute;top:-6px;left:-14px;background:#C8FF2E;color:#111;border:3px solid #111;border-radius:8px;padding:6px 14px;font:900 .95rem/1.2 Rubik,Cairo,sans-serif;transform:rotate(-17deg);white-space:nowrap;box-shadow:3px 3px 0 #111}'+
+'html body #pfapp .pfa-c .sp{position:absolute;top:14px;right:16px;width:34px;height:34px}'+
+'html body #pfapp .pfa-c .ic{width:130px;height:110px;margin:0 auto 12px}html body #pfapp .pfa-c .ic svg{width:100%;height:100%}'+
+'html body #pfapp .pfa-c h3{margin:0 0 8px;font:900 clamp(1.3rem,2.2vw,1.75rem)/1.3 Rubik,Cairo,sans-serif;color:#111}'+
+'html body #pfapp .pfa-c p{margin:0;font:600 1.05rem/1.55 Rubik,Cairo,sans-serif;color:#222}'+
+'html body #pfapp .pfa-b{margin:46px auto 0;max-width:1000px;background:#111;border:3px solid #FF5A1F;border-radius:12px;outline:4px solid #000;outline-offset:6px;padding:30px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;direction:rtl}'+
+'html body #pfapp .pfa-b b{font:900 clamp(2rem,5vw,3.4rem)/1.2 Rubik,Cairo,sans-serif;color:#FF5A1F;-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #fff}html body #pfapp .pfa-b b span{color:#fff;text-shadow:3px 3px 0 #FF5A1F}'+
+'html body #pfapp .pfa-b a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;text-decoration:none;border:3px solid #111;border-radius:60px;padding:16px 38px;font:900 clamp(1.1rem,2.4vw,1.6rem) Rubik,Cairo,sans-serif;box-shadow:0 5px 0 #FF5A1F;transition:transform .2s}html body #pfapp .pfa-b a:hover{transform:translateY(-3px)}html body #pfapp .pfa-b a svg{width:30px;height:30px}'+
+'@media(max-width:900px){html body #pfapp{padding:60px 14px 80px}html body #pfapp .pfa-g{grid-template-columns:repeat(2,1fr);gap:40px 16px}html body #pfapp .pfa-c{padding:56px 10px 20px;box-shadow:6px 6px 0 #000}html body #pfapp .pfa-c .ic{width:96px;height:82px}html body #pfapp .pfa-c p{font-size:.88rem}html body #pfapp .pfa-c .tg{font-size:.72rem;padding:5px 9px;left:-8px}html body #pfapp .pfa-c .sp{width:26px;height:26px}html body #pfapp h2.pfa-t{-webkit-text-stroke:6px #111}html body #pfapp .pfa-b{padding:22px 16px;justify-content:center;text-align:center;outline-offset:5px}html body #pfapp h2.pfa-t i{width:30px;height:30px}html body #pfapp h2.pfa-t i.k1{right:-22px}html body #pfapp h2.pfa-t i.k2{left:-24px}}';
+function go(t){var bk=document.getElementById('book');if(!bk||!document.getElementById('pf-css')){if((t||0)<120)setTimeout(function(){go((t||0)+1)},400);return}
+if(document.getElementById('pfapp'))return;var L=ar()?0:1;
+var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
+var sec=document.createElement('section');sec.id='pfapp';
+var wa='https://wa.me/201094042817?text='+encodeURIComponent(L?'I want to join the app waitlist':'عايز أنضم لقائمة انتظار التطبيق');
+var h='<div class="pfa-in"><h2 class="pfa-t"><i class="k1">'+STARK+'</i><i class="k2">'+STARK+'</i>'+(L?'App <em>coming soon</em>':'التطبيق <em>قريبًا</em>')+'</h2><p class="pfa-s">'+(L?'Discover the key features of our new workout and personal training app':'اكتشف أهم مميزات تطبيقنا الجديد للتمارين والتدريب الشخصي')+'</p><div class="pfa-g">';
+for(var i=0;i<4;i++)h+='<div class="pfa-c"><span class="tg">'+(L?'Coming with the app':'قريباً مع التطبيق')+'</span><span class="sp">'+STARK+'</span><div class="ic">'+IC[i]+'</div><h3>'+D[i][L?2:0]+'</h3><p>'+D[i][L?3:1]+'</p></div>';
+h+='</div><div class="pfa-b"><b>'+(L?'Get <span>the app</span>':'<em style="font-style:normal">حمّل</em> <span>التطبيق</span>')+'</b><a href="'+wa+'" target="_blank" rel="noopener">'+PH+(L?'Join the waitlist':'انضم لقائمة الانتظار')+'</a></div></div>';
+sec.innerHTML=h;bk.insertAdjacentElement('afterend',sec)}
+go(0)})();
