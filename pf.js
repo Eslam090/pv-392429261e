@@ -462,3 +462,5 @@ function show(){if(document.getElementById('pfag'))return;var st=document.create
 setTimeout(show,4200)})();
 
 (function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body #results .pk,html body .pk{display:none!important}';document.head.appendChild(s)})();
+
+(function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body.la main>section#results,html body main>section#results,html body.la main>section#book{margin-inline:0!important}';document.head.appendChild(s)})();
