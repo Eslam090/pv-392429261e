@@ -439,3 +439,7 @@ go(0)})();
 
 /* side dot rail removed (numbers/targets no longer matched the sections). rollback: ?pf=0 */
 (function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body nav.rail,html body .rail{display:none!important}';document.head.appendChild(s)})();
+
+/* hide footer links to pages that still hold draft text (terms, client) until the real text arrives; ?pf=0 restores */
+(function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body a[href^="terms.html"],html body a[href="client.html"]{display:none!important}';document.head.appendChild(s);
+function f(){[].forEach.call(document.querySelectorAll('a[href^="terms.html"],a[href="client.html"]'),function(a){var p=a.parentElement;if(p&&p.tagName==='LI'&&p.children.length===1)p.style.display='none'})}f();setTimeout(f,1500);setTimeout(f,4000)})();
