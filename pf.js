@@ -148,7 +148,7 @@ go(0);try{var AR=ar();var M=[['333',null,'≈ '],['1,200','وفّر 900 جنيه
 var pg=document.getElementById('pfpage');if(pg&&!pg.querySelector('.pfscr')){[['n',150,90,'8%','-2%',-8,''],['l',200,60,'30%','4%',5,''],['p',130,54,'14%','88%',-6,''],['k',170,110,'44%','-3%',7,'hm'],['n',140,100,'52%','92%',-5,'hm'],['l',160,50,'72%','90%',4,'hm'],['p',150,56,'80%','2%',-5,'hm'],['n',120,80,'92%','8%',6,'hm']].forEach(function(a){var d=document.createElement('i');d.className='pfscr '+a[0]+' '+a[6];d.style.cssText='width:'+a[1]+'px;height:'+a[2]+'px;top:'+a[3]+';left:'+a[4]+';transform:rotate('+a[5]+'deg)';pg.insertBefore(d,pg.firstChild)})}
 if(pg&&!pg.querySelector('.pfcta')){var c=document.createElement('div');c.className='pfcta';var q=AR?'مش متأكد أنهي باقة تناسبك؟ كلّم د. إسلام على واتساب':'Not sure which plan fits you? Message Dr. Eslam on WhatsApp';var tx=AR?'عايز أعرف أنهي باقة تناسبني':'I want help choosing a plan';c.innerHTML='<b>'+q+'</b><a target="_blank" rel="noopener" href="https://wa.me/201094042817?text='+encodeURIComponent(tx)+'">'+(AR?'ابعت رسالة واتساب':'Send a WhatsApp message')+'</a>';var fl=document.querySelector('#faq .faq');if(fl)fl.insertAdjacentElement('afterend',c);else pg.appendChild(c)}}catch(e){}
 })();
-(function(){var m=location.search.match(/[?&]pfv=(\d)/);if(!m)return;var N=+m[1];
+(function(){var m=location.search.match(/[?&]pfv=(\d)/);var N=m?+m[1]:4;
 function css(t){var s=document.createElement('style');s.textContent=t;document.head.appendChild(s)}
 function go(){var pl=document.getElementById('plans'),fq=document.getElementById('faq'),pg=document.getElementById('pfpage');if(!pl||!fq||!pg||!pl.querySelector('.pfm')){return setTimeout(go,500)}
 var ar=document.documentElement.dir!=='ltr';
