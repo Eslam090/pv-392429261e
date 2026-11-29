@@ -313,7 +313,7 @@ document.addEventListener('DOMContentLoaded',rm)})();
 
 /* trainee before/after replacement: 7 images (trA.js,trB.js lazy), carousel rebuilt. ?rv=1..5 = background previews. rollback: ?pf=0 */
 (function(){if(/[?&]pf=0/.test(location.search))return;
-var rv=(location.search.match(/[?&]rv=([1-5])/)||[])[1]||'0';
+var rv=(location.search.match(/[?&]rv=([0-5])/)||[])[1]||'5';
 var ha=document.head.appendChild;document.head.appendChild=function(n){if(n&&n.tagName==='SCRIPT'&&/(^|\/)(pairs|results)-data\.js/.test(n.getAttribute('src')||''))return n;return ha.call(this,n)};
 var T='#111',P='#FFF4E0';
 var torn='polygon(0 2%,3% 0,7% 2.5%,12% 0,18% 2%,25% 0,33% 2.5%,41% 0,50% 2%,59% 0,68% 2.5%,77% 0,86% 2%,94% 0,100% 2%,99% 12%,100% 25%,98.5% 38%,100% 52%,98.8% 66%,100% 80%,99% 92%,100% 98%,94% 100%,86% 98%,77% 100%,68% 97.5%,59% 100%,50% 98%,41% 100%,33% 97.5%,25% 100%,18% 98%,12% 100%,7% 97.5%,3% 100%,0 98%,1% 88%,0 74%,1.2% 60%,0 46%,1.2% 32%,0 18%,1% 8%)';
