@@ -252,3 +252,54 @@ for(var i=0;i<4;i++)h+='<div class="pfa-c"><span class="tg">'+(L?'Coming with th
 h+='</div><div class="pfa-b"><b>'+(L?'Get <span>the app</span>':'<em style="font-style:normal">حمّل</em> <span>التطبيق</span>')+'</b><a href="'+wa+'" target="_blank" rel="noopener">'+PH+(L?'Join the waitlist':'انضم لقائمة الانتظار')+'</a></div></div>';
 sec.innerHTML=h;bk.insertAdjacentElement('afterend',sec)}
 go(0)})();
+
+/* nutrition plans feature section, placed before the app section (design from user's image). rollback: ?pf=0 */
+(function(){if(/[?&]pf=0/.test(location.search))return;
+function ar(){return document.documentElement.lang!=='en'}
+var K='stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
+var V={
+apple:'<svg viewBox="0 0 60 60"><path d="M30 18c-8-6-22-2-20 14 2 14 12 22 20 18 8 4 18-4 20-18 2-16-12-20-20-14z" fill="#E8452C" '+K+'/><path d="M30 18c0-6 2-10 6-12" fill="none" '+K+'/><path d="M34 10c6-2 10 0 12 4-6 2-10 0-12-4z" fill="#5C8A1F" '+K+'/></svg>',
+orange:'<svg viewBox="0 0 60 60"><circle cx="30" cy="32" r="22" fill="#FF8A1F" '+K+'/><path d="M30 10c2 4 4 6 8 6" fill="none" '+K+'/><circle cx="30" cy="32" r="14" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/></svg>',
+grape:'<svg viewBox="0 0 60 60"><circle cx="30" cy="32" r="22" fill="#F0605A" '+K+'/><path d="M30 32L14 22M30 32l16-10M30 32v22M30 32L14 44M30 32l16 12" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none"/></svg>',
+leaf:'<svg viewBox="0 0 60 60"><path d="M8 50C4 26 22 8 52 8c2 28-10 46-38 44" fill="#4C9A2A" '+K+'/><path d="M10 50L40 20" stroke="#bfe58a" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+carrot:'<svg viewBox="0 0 60 60"><path d="M10 20c10-6 30 6 34 28L8 40z" transform="rotate(-20 28 34)" fill="#FF7A1A" '+K+'/><path d="M44 12l8-6M44 14l10 2M46 18l8 6" stroke="#4C9A2A" stroke-width="4" stroke-linecap="round" fill="none"/></svg>',
+heart:'<svg viewBox="0 0 60 60"><path d="M30 54C8 40 6 22 16 14c6-4 12-2 14 4 2-6 10-8 15-4 9 8 7 26-15 40z" fill="#D8433C" '+K+'/><path d="M26 16c0-6 4-10 8-10M34 18c2-6 8-8 12-6" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M20 24c2 6 6 10 10 12" stroke="#f6a39d" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+clock:'<svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="22" fill="#F4E8D2" '+K+'/><path d="M35 20v16l10 6" fill="none" '+K+'/><path d="M10 28a26 26 0 0 1 44-14M60 42a26 26 0 0 1-44 14" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><path d="M54 4v12H42M16 66V54h12" fill="none" '+K+'/></svg>',
+list:'<svg viewBox="0 0 60 70"><path d="M8 4h38l8 10v52H8z" fill="#F6F1E4" '+K+'/><path d="M16 22h6M28 22h18M16 34h6M28 34h18M16 46h6M28 46h18M16 58h6M28 58h14" stroke="#111" stroke-width="3" stroke-linecap="round"/></svg>',
+shield:'<svg viewBox="0 0 60 66"><path d="M30 4l22 8v18c0 16-10 28-22 32C18 58 8 46 8 30V12z" fill="#D9E8D0" '+K+'/><path d="M19 32l8 8 15-16" fill="none" stroke="#2c8a2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+db:'<svg viewBox="0 0 90 50"><rect x="4" y="10" width="14" height="30" rx="3" fill="#333" '+K+'/><rect x="18" y="16" width="8" height="18" fill="#666" '+K+'/><rect x="26" y="22" width="38" height="6" fill="#bbb" '+K+'/><rect x="64" y="16" width="8" height="18" fill="#666" '+K+'/><rect x="72" y="10" width="14" height="30" rx="3" fill="#333" '+K+'/></svg>',
+marker:'<svg viewBox="0 0 30 60"><rect x="6" y="16" width="18" height="36" rx="4" fill="#E8452C" '+K+'/><path d="M10 16V8l5-4 5 4v8" fill="#111"/></svg>',
+star:'<svg viewBox="0 0 40 40"><path d="M20 2l5 13 14 1-11 9 4 14-12-8-12 8 4-14L1 16l14-1z" fill="#111"/></svg>',
+arrow:'<svg viewBox="0 0 80 40"><path d="M4 32C22 10 46 8 72 14M62 4l12 10-14 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+arrow2:'<svg viewBox="0 0 40 80"><path d="M20 4v66M8 58l12 14 12-14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+scr:'<svg viewBox="0 0 80 40"><path d="M4 30c6-14 10 4 16-8s10 10 16-4 10 8 16-6 10 6 20-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+function st(k,c,sty){return '<i class="pfn4s '+c+'" style="'+sty+'">'+V[k]+'</i>'}
+var CARDS=[
+['وصفات يومية','Daily recipes','c1',st('apple','','left:6%;top:4%;width:30%;transform:rotate(-8deg)')+st('orange','','left:28%;top:3%;width:24%;transform:rotate(10deg)')+st('heart','','right:6%;top:5%;width:24%;transform:rotate(8deg)')+st('orange','','left:6%;bottom:6%;width:26%')+st('apple','','left:26%;bottom:5%;width:28%;transform:rotate(-12deg)')+st('leaf','','left:46%;bottom:4%;width:22%;transform:rotate(30deg)')+st('heart','','right:6%;bottom:8%;width:22%;transform:rotate(-10deg)')],
+['تبديل الوجبات','Meal swaps','c2',st('clock','','left:32%;top:5%;width:38%')+st('clock','','left:32%;bottom:6%;width:38%')+st('arrow','','left:6%;bottom:8%;width:22%;transform:rotate(-30deg)')],
+['قائمة التسوق الأسبوعية','Weekly shopping list','c3',st('list','','left:6%;top:4%;width:28%;transform:rotate(-4deg)')+st('shield','','right:6%;top:4%;width:22%')+st('list','','left:6%;bottom:5%;width:30%')+st('shield','','right:10%;bottom:10%;width:20%')+st('marker','','left:44%;bottom:2%;width:7%;transform:rotate(-10deg)')+st('marker','','left:54%;bottom:2%;width:7%;transform:rotate(8deg)')],
+['أنواع الدايت','Diet types','c4',st('leaf','','left:6%;top:6%;width:22%')+st('grape','','left:26%;top:4%;width:24%')+st('carrot','','left:6%;top:16%;width:22%')+st('star','','right:8%;top:6%;width:14%')+st('leaf','','left:4%;bottom:6%;width:26%;transform:rotate(-20deg)')+st('carrot','','left:24%;bottom:4%;width:22%')+st('grape','','left:36%;bottom:8%;width:22%')+st('db','','right:3%;bottom:6%;width:44%')]];
+var CSS='html body #pfn4{position:relative;z-index:2;direction:rtl;padding:80px 20px 110px;background-color:#171717;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:56px 56px;overflow:hidden}'+
+'html body #pfn4 .in{max-width:1200px;margin:0 auto;position:relative}'+
+'html body #pfn4 h2.t{margin:0 auto 70px;width:fit-content;text-align:center;font:900 clamp(3.2rem,9vw,7rem)/1.25 Rubik,Cairo,sans-serif;color:#FFF4E0;-webkit-text-stroke:14px #111;paint-order:stroke fill;text-shadow:7px 7px 0 #111,9px 9px 0 #111;position:relative}'+
+'html body #pfn4 .tag{position:absolute;top:6px;inset-inline-end:0;background:#FFF4E0;color:#111;border:3px solid #111;border-radius:8px;padding:8px 18px;font:800 1rem/1.2 Rubik,Cairo,sans-serif;box-shadow:3px 3px 0 #000}html body #pfn4 .tag::after{content:"";position:absolute;bottom:-12px;left:18px;border:8px solid transparent;border-top-color:#111;border-bottom:0}'+
+'html body #pfn4 .g{z-index:999;display:grid;grid-template-columns:repeat(4,1fr);gap:34px;direction:rtl;position:relative}'+
+'html body #pfn4 .nc{position:relative;filter:drop-shadow(12px 12px 0 #000)}html body #pfn4 .ni{position:relative;aspect-ratio:.86;border:4px solid #111;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12%}'+
+'html body #pfn4 .c1 .ni{background:#F6EAD0}html body #pfn4 .c2 .ni{background:#FF5A1F;border:0;clip-path:polygon(0 3%,5% 0,12% 4%,20% 0,100% 0,100% 100%,22% 100%,16% 96%,9% 100%,4% 95%,0 98%,3% 60%,0 30%)}html body #pfn4 .c3 .ni{background:#C8FF2E}html body #pfn4 .c4 .ni{background:#FF9F1C}'+
+'html body #pfn4 .ni b{position:relative;z-index:2;font:900 clamp(1.7rem,2.9vw,2.6rem)/1.25 Rubik,Cairo,sans-serif;color:#111}'+
+'html body #pfn4 .pfn4s{position:absolute;z-index:1;display:block;pointer-events:none;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.35))}html body #pfn4 .pfn4s svg{display:block;width:100%;height:auto}'+
+'html body #pfn4 .tp{position:absolute;z-index:3;width:46%;height:30px;background:rgba(214,198,160,.92);clip-path:polygon(0 10%,4% 0,10% 12%,18% 0,26% 10%,34% 0,44% 12%,54% 0,64% 10%,74% 0,86% 12%,100% 0,98% 90%,90% 100%,78% 88%,66% 100%,54% 90%,42% 100%,30% 88%,18% 100%,8% 90%,0 100%)}'+
+'html body #pfn4 .nc.c1 .tp{top:-14px;right:-8%;transform:rotate(-4deg)}html body #pfn4 .nc.c2 .tp{top:-10px;left:-6%;transform:rotate(-14deg)}html body #pfn4 .nc.c3 .tp{display:none}html body #pfn4 .nc.c4 .tp{top:-6px;left:-8%;transform:rotate(-8deg)}'+
+'html body #pfn4 .ar{position:absolute;z-index:4;pointer-events:none}html body #pfn4 .ar svg{width:100%;height:auto;display:block}'+
+'html body #pfn4 .ar.a1{width:70px;top:-60px;right:48%;transform:rotate(-8deg)}html body #pfn4 .ar.a2{width:60px;top:-46px;left:44%}html body #pfn4 .ar.a3{width:90px;bottom:-62px;left:30%}html body #pfn4 .ar.a4{width:26px;top:40px;left:-34px}'+
+'html body #pfn4 .c3 .ni b{font-size:clamp(1.4rem,2.3vw,2.1rem);padding:0 4%}html body #pfn4 .c3 .pfn4s:nth-child(-n+4){width:20%!important}html body #pfn4 .bs{position:absolute;pointer-events:none;width:34px;top:24px;right:-18px}'+
+'@media(max-width:900px){html body #pfn4 .c3 .ni b{font-size:1.15rem}html body #pfn4 .c3 .pfn4s:nth-child(-n+4){width:24%!important}html body #pfn4{padding:56px 14px 90px}html body #pfn4 .g{grid-template-columns:repeat(2,1fr);gap:34px 20px}html body #pfn4 .nc{filter:drop-shadow(7px 7px 0 #000)}html body #pfn4 h2.t{-webkit-text-stroke:9px #111;text-shadow:4px 4px 0 #111;margin-bottom:56px}html body #pfn4 .tag{position:static;display:block;width:fit-content;margin:0 auto 18px}html body #pfn4 .tag::after{display:none}html body #pfn4 .ni b{font-size:1.35rem}html body #pfn4 .ar{display:none}html body #pfn4 .tp{height:20px}}';
+function go(t){var pa=document.getElementById('pfapp');if(!pa){if((t||0)<140)setTimeout(function(){go((t||0)+1)},400);return}
+if(document.getElementById('pfn4'))return;var L=ar()?0:1;
+var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
+var sec=document.createElement('section');sec.id='pfn4';
+var h='<div class="in"><span class="tag">'+(L?'04 / Features':'04 / الميزات')+'</span><h2 class="t">'+(L?'Nutrition plans':'خطط التغذية')+'</h2><div class="g">';
+CARDS.forEach(function(c){h+='<div class="nc '+c[2]+'"><i class="tp"></i><div class="ni">'+c[3]+'<b>'+c[L]+'</b></div></div>'});
+h+='<span class="ar a1">'+V.arrow+'</span><span class="ar a2">'+V.arrow2+'</span><span class="ar a3">'+V.scr+'</span><span class="ar a4">'+V.arrow2+'</span><span class="bs">'+V.star+'</span></div></div>';
+sec.innerHTML=h;pa.insertAdjacentElement('beforebegin',sec)}
+go(0)})();
