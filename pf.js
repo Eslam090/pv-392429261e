@@ -349,7 +349,7 @@ S.replace('#results','#results.rv1')+'.cz-h{border:0;background:transparent}'+
 '@media(max-width:700px){html body #results.rv3 .cz-card{padding:26px 14px}html body #results.rv1 .cz-pair{padding:16px 12px}html body #results.rv4 .cz-card{padding:12px 12px 48px}html body #results.rv5 .cz-pair{padding:12px}}';
 function go(t){var st0=document.getElementById('czs'),rs=document.getElementById('results');if(!st0||!rs){if((t||0)<60)setTimeout(function(){go((t||0)+1)},250);return}
 if(rs.getAttribute('data-trn'))return;rs.setAttribute('data-trn','1');
-if(rv!=='0')rs.classList.add('rv'+rv);
+if(rv!=='0'){var q=document.createElement('script');q.src='pfrv.js?v=20261129c';ha.call(document.head,q)}
 var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
 function fresh(el){var c=el.cloneNode(true);el.parentNode.replaceChild(c,el);return c}
 var st=fresh(st0),pv=fresh(document.getElementById('czp')),nx=fresh(document.getElementById('czn')),cnt=document.getElementById('czc');
@@ -371,7 +371,27 @@ go(0)})();
 
 /* nutrition section: replaces old #nutrition, cards open interactive panels. content data below is filled by the owner. rollback: ?pf=0 */
 (function(){if(/[?&]pf=0/.test(location.search))return;
-var DATA={recipes:[],swaps:[],diets:[]};
+var DATA={recipes:[
+{t:"فطار",d:"فول بزيت زيتون وسلطة، أو بيض مسلوق مع خبز أسمر وخيار وطماطم، أو زبادي مع شوفان وفاكهة."},
+{t:"غدا",d:"صدور فراخ مشوية مع رز أو بطاطس مسلوقة وسلطة خضرا، أو سمك مشوي مع خضار سوتيه."},
+{t:"عشا",d:"تونة أو جبنة قريش مع خضار وخبز أسمر، أو شوربة خضار مع بيض."},
+{t:"سناكس",d:"فاكهة، حفنة مكسرات، زبادي، أو خيار وجزر."},
+{t:"فكرة عامة",d:"كل وجبة فيها مصدر بروتين وخضار ونشويات بكمية معتدلة. الكميات بتختلف من شخص لشخص."}
+],swaps:[
+{a:"العيش الأبيض",b:"العيش الأسمر أو البلدي"},
+{a:"الأكل المقلي",b:"مشوي أو مطبوخ في الفرن"},
+{a:"العصاير والمشروبات الغازية",b:"مياه أو شاي وقهوة من غير سكر"},
+{a:"الحلويات",b:"فاكهة أو زبادي"},
+{a:"الشيبسي",b:"مكسرات أو فشار من غير زيت كتير"},
+{a:"الصلصات الجاهزة",b:"ليمون وخل وتوابل وزيت زيتون بكمية بسيطة"}
+],diets:[
+{t:"البحر المتوسط",d:"أساسه خضار وفاكهة وحبوب كاملة وبقوليات وزيت زيتون وسمك، مع قلة اللحوم الحمرا."},
+{t:"قليل الكربوهيدرات",d:"بيقلل النشويات والسكريات ويزود البروتين والخضار."},
+{t:"نباتي",d:"من غير لحوم. بيعتمد على الخضار والبقوليات والحبوب، وممكن يشمل البيض والألبان."},
+{t:"صيام متقطع",d:"تنظيم مواعيد الأكل في ساعات معينة في اليوم بدل تغيير نوع الأكل."},
+{t:"اقتصادي",d:"فول وعدس وبيض ورز وخضار موسمية، أكل بسيط وأسعاره معقولة."},
+{t:"ملحوظة",d:"دي معلومات عامة مش خطة شخصية. اختيار النظام المناسب بيحتاج استشارة مختص."}
+]};
 function en(){return document.documentElement.lang==='en'}
 var CSS='html body #nutrition{display:none!important}'+
 'html body #pfn4 .nc{cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.3);-webkit-tap-highlight-color:transparent;outline:0}html body #pfn4 .nc:hover{transform:translateY(-6px) rotate(-1deg)}html body #pfn4 .nc:focus-visible .ni{box-shadow:0 0 0 4px #C8FF2E}'+
@@ -401,8 +421,8 @@ var ul=box.querySelector('ul'),inp=box.querySelector('input'),n=box.querySelecto
 function draw(){ul.innerHTML='';a.forEach(function(x,i){var li=document.createElement('li');if(x.d)li.className='d';li.innerHTML='<input type="checkbox"'+(x.d?' checked':'')+' aria-label="'+esc(x.t)+'"><span>'+esc(x.t)+'</span><button type="button" aria-label="'+(L?'Delete':'حذف')+'">×</button>';li.querySelector('input').onchange=function(){x.d=this.checked;save();draw()};li.querySelector('button').onclick=function(){a.splice(i,1);save();draw()};ul.appendChild(li)});var d=a.filter(function(x){return x.d}).length;n.textContent=a.length?(d+' / '+a.length):''}
 function add(){var v=inp.value.trim();if(!v)return;a.push({t:v,d:0});inp.value='';save();draw();inp.focus()}
 box.querySelector('.sa button').onclick=add;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();add()}};box.querySelector('.sc').onclick=function(){a=[];save();draw()};draw()}
-function recipes(box){if(!DATA.recipes.length){box.innerHTML=empty();return}box.innerHTML='';DATA.recipes.forEach(function(r){var d=document.createElement('div');d.className='ac';d.innerHTML='<button type="button">'+esc(r.t)+'</button><div>'+esc(r.d||'')+'</div>';d.firstChild.onclick=function(){d.classList.toggle('o')};box.appendChild(d)})}
-function swaps(box){if(!DATA.swaps.length){box.innerHTML=empty();return}box.innerHTML='';DATA.swaps.forEach(function(r){var d=document.createElement('div');d.className='ac';d.innerHTML='<button type="button">'+esc(r.a)+'</button><div>'+esc(r.b||'')+'</div>';d.firstChild.onclick=function(){d.classList.toggle('o')};box.appendChild(d)})}
+function recipes(box){if(!DATA.recipes.length){box.innerHTML=empty();return}box.innerHTML='';DATA.recipes.forEach(function(r){var d=document.createElement('div');d.className='ac';d.innerHTML='<button type="button">'+esc(r.t)+'</button><div>'+esc(r.d||'')+'</div>';d.firstChild.onclick=function(){d.classList.toggle('o')};box.appendChild(d)});if(box.firstChild)box.firstChild.classList.add('o')}
+function swaps(box){if(!DATA.swaps.length){box.innerHTML=empty();return}box.innerHTML='';DATA.swaps.forEach(function(r){var d=document.createElement('div');d.className='ac';d.innerHTML='<button type="button">'+esc(r.a)+'</button><div>'+esc(r.b||'')+'</div>';d.firstChild.onclick=function(){d.classList.toggle('o')};box.appendChild(d)});if(box.firstChild)box.firstChild.classList.add('o')}
 function diets(box){if(!DATA.diets.length){box.innerHTML=empty();return}box.innerHTML='<div class="ch"></div><p class="dd"></p>';var c=box.querySelector('.ch'),p=box.querySelector('.dd');DATA.diets.forEach(function(r,i){var b=document.createElement('button');b.type='button';b.textContent=r.t;b.onclick=function(){c.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');p.textContent=r.d||''};c.appendChild(b)})}
 var R=[recipes,swaps,shop,diets];
 function go(t){var sec=document.getElementById('pfn4');if(!sec){if((t||0)<140)setTimeout(function(){go((t||0)+1)},300);return}
