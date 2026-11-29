@@ -544,7 +544,7 @@ document.querySelectorAll('#pfinf input[type=number],#pfinf input[name=a],#pfinf
 document.addEventListener('input',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('pfnum'))return;var v=t.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^\d.]/g,'');if(v!==t.value)t.value=v},true);
 document.addEventListener('blur',function(e){var t=e.target;if(!t||!t.classList||!t.classList.contains('pfnum')||!t.closest('#cf')||!/^(age|h|w)$/.test(t.id))return;var mn=+t.dataset.mn,mx=+t.dataset.mx;if(!mx)return;var v=parseFloat(t.value);if(isNaN(v))v=mn;v=Math.min(mx,Math.max(mn,v));t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}))},true);
 document.addEventListener('focus',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pfnum')&&t.closest('#cf'))setTimeout(function(){try{t.select()}catch(x){}},30)},true);
-var n=0,iv=setInterval(function(){run();if(++n>120)clearInterval(iv)},500);var mq=0;try{new MutationObserver(function(){if(mq)return;mq=1;setTimeout(function(){mq=0;run()},120)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}run()})();
+var n=0,iv=setInterval(function(){run();if(++n>120)clearInterval(iv)},500);var mq=0,mc=0,mo;try{mo=new MutationObserver(function(){if(mq)return;if(++mc>25){mo.disconnect();return}mq=1;setTimeout(function(){mq=0;run()},120)});mo.observe(document.documentElement,{childList:true,subtree:true})}catch(e){}run()})();
 
 /* ===== light/dark theme (dark = original look). toggle: header moon/sun button. rollback: ?pf=0 or ?theme=dark ===== */
 ;(function(){if(/[?&]pf=0/.test(location.search))return;var D=document.documentElement,K='pft';
@@ -622,9 +622,16 @@ function setVal(k,v){var e=$(k);if(!e)return;e.value=v;fire(e,'input');fire(e,'c
 function clamp(s,v){v=parseFloat(String(v).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}));if(isNaN(v))v=s.mn;return Math.min(s.mx,Math.max(s.mn,v))}
 function css(){var st=document.createElement('style');st.id='wzcss';st.textContent=
 'html.wzon body section#calc form#cf,html.wzon body section#calc #calc-go,html.wzon body #calc .calc>#calc-go{display:none!important}'+
-'html body #calc #wz{grid-column:1;grid-row:1/span 2;background:#FFF4E0;color:#111;border:4px solid #111;border-radius:14px;box-shadow:8px 8px 0 #111;padding:20px 18px 22px;font-family:Rubik,Cairo,sans-serif;min-width:0;box-sizing:border-box;position:relative;transform:rotate(-.5deg)}'+
+'html body #calc #wz{grid-column:1;grid-row:1/span 2;background:#FFF4E0;color:#111;border:4px solid #111;border-radius:14px;box-shadow:8px 8px 0 #111;padding:20px 18px 22px;font-family:Rubik,Cairo,sans-serif;min-width:0;box-sizing:border-box;position:relative;width:100%;max-width:560px;justify-self:center;align-self:start;margin:0}'+
+'html.wzon body #calc .calc{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;grid-auto-rows:auto!important;gap:26px!important;align-items:start!important;padding-bottom:0!important}'+
+'html.wzon body #calc .calc>#calc-res{grid-column:1!important;grid-row:2!important;margin:0!important;width:100%!important;max-width:560px!important;justify-self:center!important;align-self:start!important}'+
+'html.wzon body #calc .calc>#calc-wa{grid-column:1!important;grid-row:3!important;margin:0!important;width:100%!important;max-width:560px!important;justify-self:center!important;position:relative;z-index:1}'+
+'html.wzon body #calc .calc>#wz{grid-column:1!important;grid-row:1!important}'+
+'@media(min-width:900px){html.wzon body #calc .calc.wzd{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 34px!important}html.wzon body #calc .calc.wzd>#wz{grid-column:1!important;max-width:none!important}html.wzon body #calc .calc.wzd>#calc-res{grid-column:2!important;grid-row:1!important;max-width:none!important}html.wzon body #calc .calc.wzd>#calc-wa{grid-column:1/-1!important;grid-row:2!important;max-width:none!important}}'+
+'html.wzon body #calc{padding-bottom:64px!important}'+
+'@media(max-width:1179px){html.wzon body #calc .calcfoods,html.wzon body #calc .calc-ill,html.wzon body #calc .sv.eg,html.wzon body #calc .sv.dbl{display:none!important}}'+
 'html body #calc #wz *{box-sizing:border-box;color:#111}'+
-'@media(max-width:767px){html body #calc #wz{grid-column:1;grid-row:1;box-shadow:6px 6px 0 #111}}'+
+'@media(max-width:767px){html body #calc #wz{box-shadow:6px 6px 0 #111}}'+
 'html body #calc #wz .pr{display:flex;gap:6px;margin:0 0 16px;direction:rtl}#wz .pr i{flex:1;height:12px;border:3px solid #111;border-radius:6px;background:#fff}#wz .pr i.on{background:#FF5A1F}#wz .pr i.cu{background:#C8FF2E}'+
 'html[lang=en] #wz .pr{direction:ltr}'+
 'html[lang=en] body #calc #wz,html[lang=en] body #calc #wz .ms label,html[lang=en] body #calc #wz .q{direction:ltr}html body #calc #wz .q{font:900 clamp(1.5rem,5.6vw,2rem)/1.3 Cairo,Rubik,sans-serif;text-align:center;margin:6px 0 4px}'+
@@ -645,7 +652,7 @@ document.head.appendChild(st)}
 function optTxt(sel,i){var o=sel.options[i];return o.getAttribute(en()?'data-en':'data-ar')||o.textContent}
 function sexNow(){var b=document.querySelector('#cf [data-sex][aria-pressed=true]');return b?b.getAttribute('data-sex'):'m'}
 function bar(){var h='<div class="pr">';for(var i=0;i<S.length;i++)h+='<i class="'+(i<cur?'on':i===cur?'cu':'')+'"></i>';return h+'</div>'}
-function render(){if(!root)return;var s=S[cur],h='';
+function render(){if(!root)return;var cc=root.parentNode;if(cc)cc.classList.toggle('wzd',!!done);var s=S[cur],h='';
 if(done){var a=$('act'),g=$('goal');h='<div class="dn"><b>'+T('تم الحساب ✓ النتيجة تحت','Done ✓ see your result below')+'</b><div class="sm"><span>'+(sexNow()==='m'?T('ذكر','Male'):T('أنثى','Female'))+'</span><span>'+$('age').value+' '+T('سنة','y')+'</span><span>'+$('w').value+' '+T('كجم','kg')+'</span><span>'+$('h').value+' '+T('سم','cm')+'</span></div><div class="nv"><button type="button" class="go" data-a="edit">'+T('عدّل بياناتك','Edit your data')+'</button></div></div>';root.innerHTML=h;return}
 h=bar();
 if(s.k==='sex'){h+='<div class="q">'+T('النوع؟','Sex?')+'</div><div class="ch sx"><button type="button" data-sx="m" aria-pressed="'+(sexNow()==='m')+'">'+T('ذكر','Male')+'</button><button type="button" data-sx="f" aria-pressed="'+(sexNow()==='f')+'">'+T('أنثى','Female')+'</button></div>'}
