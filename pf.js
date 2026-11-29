@@ -303,3 +303,10 @@ CARDS.forEach(function(c){h+='<div class="nc '+c[2]+'"><i class="tp"></i><div cl
 h+='<span class="ar a1">'+V.arrow+'</span><span class="ar a2">'+V.arrow2+'</span><span class="ar a3">'+V.scr+'</span><span class="ar a4">'+V.arrow2+'</span><span class="bs">'+V.star+'</span></div></div>';
 sec.innerHTML=h;pa.insertAdjacentElement('beforebegin',sec)}
 go(0)})();
+
+/* booking removed (nav button, topstrip link, rail dot, drawer link, #book section). rollback: ?pf=0 */
+(function(){if(/[?&]pf=0/.test(location.search))return;
+var s=document.createElement('style');s.id='pfnobook';s.textContent='html body #book,html body a[href="#book"],html body a[href$="index.html#book"]{display:none!important}';document.head.appendChild(s);
+function rm(){document.querySelectorAll('a[href="#book"],a[href$="index.html#book"]').forEach(function(a){a.remove()});var b=document.getElementById('book');if(b)b.remove()}
+rm();var n=0,t=setInterval(function(){rm();if(++n>40)clearInterval(t)},300);
+document.addEventListener('DOMContentLoaded',rm)})();
