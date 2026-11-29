@@ -242,7 +242,7 @@ var CSS='html body #app{display:none!important}'+
 'html body #pfapp .pfa-b b{font:900 clamp(2rem,5vw,3.4rem)/1.2 Rubik,Cairo,sans-serif;color:#FF5A1F;-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #fff}html body #pfapp .pfa-b b span{color:#fff;text-shadow:3px 3px 0 #FF5A1F}'+
 'html body #pfapp .pfa-b a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111;text-decoration:none;border:3px solid #111;border-radius:60px;padding:16px 38px;font:900 clamp(1.1rem,2.4vw,1.6rem) Rubik,Cairo,sans-serif;box-shadow:0 5px 0 #FF5A1F;transition:transform .2s}html body #pfapp .pfa-b a:hover{transform:translateY(-3px)}html body #pfapp .pfa-b a svg{width:30px;height:30px}'+
 '@media(max-width:900px){html body #pfapp{padding:60px 14px 80px}html body #pfapp .pfa-g{grid-template-columns:repeat(2,1fr);gap:40px 16px}html body #pfapp .pfa-c{padding:56px 10px 20px;box-shadow:6px 6px 0 #000}html body #pfapp .pfa-c .ic{width:96px;height:82px}html body #pfapp .pfa-c p{font-size:.88rem}html body #pfapp .pfa-c .tg{font-size:.72rem;padding:5px 9px;left:-8px}html body #pfapp .pfa-c .sp{width:26px;height:26px}html body #pfapp h2.pfa-t{-webkit-text-stroke:6px #111}html body #pfapp .pfa-b{padding:22px 16px;justify-content:center;text-align:center;outline-offset:5px}html body #pfapp h2.pfa-t i{width:30px;height:30px}html body #pfapp h2.pfa-t i.k1{right:-22px}html body #pfapp h2.pfa-t i.k2{left:-24px}}';
-function go(t){var bk=document.getElementById('book');if(!bk||!document.getElementById('pf-css')){if((t||0)<120)setTimeout(function(){go((t||0)+1)},400);return}
+function go(t){var bk=document.getElementById('book'),fq=document.getElementById('faq');if((!bk&&!fq)||!document.getElementById('pf-css')){if((t||0)<120)setTimeout(function(){go((t||0)+1)},400);return}
 if(document.getElementById('pfapp'))return;var L=ar()?0:1;
 var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
 var sec=document.createElement('section');sec.id='pfapp';
@@ -250,7 +250,7 @@ var wa='https://wa.me/201094042817?text='+encodeURIComponent(L?'I want to join t
 var h='<div class="pfa-in"><h2 class="pfa-t"><i class="k1">'+STARK+'</i><i class="k2">'+STARK+'</i>'+(L?'App <em>coming soon</em>':'التطبيق <em>قريبًا</em>')+'</h2><p class="pfa-s">'+(L?'Discover the key features of our new workout and personal training app':'اكتشف أهم مميزات تطبيقنا الجديد للتمارين والتدريب الشخصي')+'</p><div class="pfa-g">';
 for(var i=0;i<4;i++)h+='<div class="pfa-c"><span class="tg">'+(L?'Coming with the app':'قريباً مع التطبيق')+'</span><span class="sp">'+STARK+'</span><div class="ic">'+IC[i]+'</div><h3>'+D[i][L?2:0]+'</h3><p>'+D[i][L?3:1]+'</p></div>';
 h+='</div><div class="pfa-b"><b>'+(L?'Get <span>the app</span>':'<em style="font-style:normal">حمّل</em> <span>التطبيق</span>')+'</b><a href="'+wa+'" target="_blank" rel="noopener">'+PH+(L?'Join the waitlist':'انضم لقائمة الانتظار')+'</a></div></div>';
-sec.innerHTML=h;bk.insertAdjacentElement('afterend',sec)}
+sec.innerHTML=h;if(bk)bk.insertAdjacentElement('afterend',sec);else fq.insertAdjacentElement('beforebegin',sec)}
 go(0)})();
 
 /* nutrition plans feature section, placed before the app section (design from user's image). rollback: ?pf=0 */
