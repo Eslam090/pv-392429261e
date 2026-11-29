@@ -442,7 +442,7 @@ go(0)})();
 
 /* hide footer links to pages that still hold draft text (terms, client) until the real text arrives; ?pf=0 restores */
 (function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html body a[href="client.html"]{display:none!important}';document.head.appendChild(s);
-function f(){[].forEach.call(document.querySelectorAll('a[href="client.html"]'),function(a){var p=a.parentElement;if(p&&p.tagName==='LI'&&p.children.length===1)p.style.display='none'})}f();setTimeout(f,1500);setTimeout(f,4000)})();
+function f(){[].forEach.call(document.querySelectorAll('a[href="client.html"]'),function(a){var p=a.parentElement;if(p&&p.tagName==='LI'&&p.children.length===1)p.style.display='none'})}f();var q=0,iv=setInterval(function(){f();if(++q>40)clearInterval(iv)},1000)})();
 
 /* stop the background layers from making the page taller than its content (blank black area under the footer on phones); ?pf=0 restores */
 (function(){if(/[?&]pf=0/.test(location.search))return;var s=document.createElement('style');s.textContent='html{position:relative!important}html body #pgb,html body #pgf{height:100%!important;bottom:auto!important}';document.head.appendChild(s)})();
@@ -497,4 +497,9 @@ function f(){var ft=document.querySelector('footer');if(!ft||ft.dataset.pfd)retu
 var so=ft.querySelector('.soc');if(so){so.insertAdjacentHTML('beforeend','<a href="https://www.tiktok.com/@dr_eslam_rashed" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1DyKw8pJaE/" target="_blank" rel="noopener">Facebook</a>');}
 [].forEach.call(ft.querySelectorAll('.tbd'),function(e){if(/placeholder/.test(e.textContent)){e.className='';e.removeAttribute('data-ar');e.removeAttribute('data-en');e.innerHTML='<span data-ar="طرق الدفع: انستا باي ٠١٠٩٤٠٤٢٨١٧ · فودافون كاش ٠١٠١٣١٤٦٠٢٠" data-en="Payment: InstaPay 01094042817 · Vodafone Cash 01013146020">طرق الدفع:<br>انستا باي <bdi dir="ltr">01094042817</bdi><br>فودافون كاش <bdi dir="ltr">01013146020</bdi></span>';var sp=e.firstChild;if(document.documentElement.lang==='en')sp.innerHTML='Payment:<br>InstaPay <bdi dir="ltr">01094042817</bdi><br>Vodafone Cash <bdi dir="ltr">01013146020</bdi>'}});
 var c=ft.querySelector('.fcopy');if(c){var en=document.documentElement.lang==='en';c.removeAttribute('data-ar');c.removeAttribute('data-en');c.textContent=en?'\u00a9 Dr. Eslam Rashed.':'\u00a9 \u062f. \u0625\u0633\u0644\u0627\u0645 \u0631\u0627\u0634\u062f.'}}
-f();setTimeout(f,1500);setTimeout(f,4000)})();
+f();var q=0,iv=setInterval(function(){f();if(++q>40)clearInterval(iv)},1000)})();
+
+/* TEMPORARY initials for trainee cards: placeholder letters by Eslam's instruction, to be replaced with the real ones. ?pf=0 removes */
+(function(){if(/[?&]pf=0/.test(location.search))return;var L=['\u0623','\u0628','\u062c','\u062f','\u0647\u0640','\u0648','\u0632'];
+function f(){[].forEach.call(document.querySelectorAll('#results button[data-i] i'),function(e,i){e.textContent=L[i]||e.textContent})}
+f();var q=0,iv=setInterval(function(){f();if(++q>40)clearInterval(iv)},1000)})();
