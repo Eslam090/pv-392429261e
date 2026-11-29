@@ -1,5 +1,5 @@
 /* trainee results: 5 creative layout previews (?rv=1..5). uses the 7 images unedited; halves are cropped by CSS only. */
-(function(){var rv=+((location.search.match(/[?&]rv=([1-5])/)||[])[1]||0);if(!rv||/[?&]pf=0/.test(location.search))return;
+(function(){var rv=+((location.search.match(/[?&]rv=([0-5])/)||[])[1]||5);if(!rv||/[?&]pf=0/.test(location.search))return;
 var N=7,en=document.documentElement.lang==='en';
 function U(n){return(window.__TR||{})[n]}
 function hf(n,s){return'<div class="hf '+s+'"><img src="'+U(n)+'" alt="" loading="eager" decoding="sync"></div>'}
@@ -33,7 +33,7 @@ P+'.cv::before{content:"";position:absolute;inset:0;background-image:radial-grad
 P+'.cv .mh{position:absolute;top:-14px;right:20px;left:20px;font:900 clamp(4rem,13vw,10rem)/1 Rubik,Cairo;color:#FFF4E0;-webkit-text-stroke:10px #111;paint-order:stroke fill;text-align:center;pointer-events:none;z-index:1;letter-spacing:-2px}'+
 P+'.cv .hero{position:relative;z-index:2;margin:clamp(70px,13vw,150px) auto 0;width:min(560px,100%);display:grid;grid-template-columns:1fr 38%;gap:0;align-items:end}'+P+'.cv .big{border:5px solid #111;box-shadow:8px 8px 0 #111}'+P+'.cv .ins{border:5px solid #111;background:#FFF4E0;padding:6px;transform:rotate(4deg) translate(14px,16px);box-shadow:6px 6px 0 #111;position:relative;z-index:3;margin-inline-start:-22px}'+
 P+'.cv .rl{display:flex;gap:10px;position:relative;z-index:2;padding:6px 4px 10px;margin-top:14px}'+P+'.cv .rl button{flex:1 1 0;min-width:0;border:4px solid #111;background:#FFF4E0;padding:4px;cursor:pointer;box-shadow:4px 4px 0 #111;position:relative;transition:transform .15s}'+P+'.cv .rl button.on{background:#FF5A1F;transform:translateY(-8px)}'+P+'.cv .rl .hf{pointer-events:none}'+P+'.cv .rl i{position:absolute;top:2px;left:4px;font:900 .8rem Rubik;font-style:normal;background:#111;color:#fff;padding:0 6px;z-index:2}'+
-'@media(max-width:700px){'+P+'.wp{width:48%;padding:8px}'+P+'.wp:nth-child(7){width:80%}'+P+'.cv{padding:16px}'+P+'.cv .rl{gap:6px}'+P+'.cv .rl button{border-width:3px;padding:2px}'+P+'.film{margin:20px -14px 0}'+P+'.pc{padding:6px}}';
+'@media(max-width:700px){'+P+'.wp{width:48%;padding:8px}'+P+'.wp:nth-child(7){width:80%}'+P+'.cv{padding:16px}'+P+'.cv .mh{top:8px;font-size:3.6rem;-webkit-text-stroke:7px #111;letter-spacing:0}'+P+'.cv .hero{margin-top:72px}'+P+'.cv .rl{gap:6px}'+P+'.cv .rl button{border-width:3px;padding:2px}'+P+'.film{margin:20px -14px 0}'+P+'.pc{padding:6px}}';
 var arrows='<svg viewBox="0 0 40 24" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4L3 12l8 8M29 4l8 8-8 8"/></svg>';
 function chips(cb,cur){var h='<div class="chips">';for(var i=1;i<=N;i++)h+='<button type="button" data-i="'+i+'" class="'+(i===cur?'on':'')+'" aria-label="'+i+'">0'+i+'</button>';h+='</div>';return h}
 var B={};
