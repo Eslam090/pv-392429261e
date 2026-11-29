@@ -1,5 +1,5 @@
 /* navbar previews: ?nav=1..5 */
-(function(){var m=location.search.match(/[?&]nav=([0-5])/);if(m&&m[1]=='0')return;var N=m?+m[1]:3;
+if(window.__navInit){}else{window.__navInit=1;(function(){var m=location.search.match(/[?&]nav=([0-5])/);if(m&&m[1]=='0')return;var N=m?+m[1]:3;
 var PRI=['#top','#calc','#results','#plans','store.html'];
 function go(t){var h=document.querySelector('header');var ul=h&&h.querySelector('ul');if(!ul||ul.children.length<8){if(t<40)return setTimeout(function(){go(t+1)},150)}build(h)}
 function build(h){
@@ -57,4 +57,4 @@ var css='html body>header:not(.pvn){display:none!important}'+'html body .pvn .pv
 '.pvd5 .pvdi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:100px 7vw 50px;max-height:none}.pvd5 .pvdl{border:3px solid #111;background:#fff;box-shadow:5px 5px 0 #111;padding:20px 18px;display:flex;flex-direction:column;gap:6px;font-size:1.25rem;transform:rotate(-1deg)}.pvd5 .pvdl:nth-child(2n){transform:rotate(1deg);background:#C8FF2E}.pvd5 .pvdl b{font:900 2rem Cairo;color:#FF5A1F}.pvd5 .pvdc{grid-column:1/-1}@media(max-width:860px){.pvd5 .pvdi{grid-template-columns:1fr 1fr;padding:84px 14px 30px}}'+
 '';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
-if(document.readyState=='complete')go(0);else addEventListener('load',function(){go(0)})})();
+go(0)})();}
