@@ -188,3 +188,34 @@ body.cm .pm{transform:none!important;isolation:auto!important}
 body.cm .lg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:14px;margin:4px 0}body.cm .lg i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
 html{overflow-x:clip}body.cm{overflow-x:clip}
 body.cm::before,body.cm::after{z-index:-1!important}
+
+body.cm #dash .po{order:1!important}
+body.cm #dash>.m,body.cm .wk,body.cm .qk{order:2}
+@media(min-width:900px){body.cm #dash .po{grid-row:2!important;grid-column:1/-1!important}body.cm #dash .dc>.c{grid-row:3/5!important}body.cm #stk{grid-row:5!important}body.cm #dash::after{grid-row:5!important}}
+
+@media(min-width:900px){body.cm #dash{grid-template-rows:auto auto auto 1fr auto auto auto auto}body.cm .wk{grid-row:3}body.cm .qk{grid-row:4}}
+@media(min-width:900px){body.cm .qk{align-self:stretch!important}body.cm .wk{align-self:start!important}}
+@media(min-width:900px){body.cm #dash{grid-template-rows:auto auto 72px 1fr minmax(124px,auto) auto auto auto!important}body.cm #dash::after{height:auto!important;min-height:110px}}
+
+/* d50 v19: agreed order (hero, map, workouts|follow-up, chart, measurements, divider, streak, history, survey|password, shortcuts) */
+body.cm #app>*{grid-row:auto!important}
+body.cm #dash>.sbw{order:1!important;grid-column:1/-1!important}
+body.cm #dash .po{order:2!important;grid-column:1/-1!important;grid-row:auto!important}
+body.cm #dash>.m{order:3!important;grid-column:1/-1!important}
+body.cm .wk{order:4!important;grid-column:1!important;grid-row:auto!important;align-self:stretch!important}
+body.cm #fc{order:4!important;grid-column:2!important;align-self:stretch!important}
+body.cm #dash .dc>.c{order:5!important;grid-column:1/-1!important;grid-row:auto!important}
+body.cm #dash .mg{order:6!important;grid-column:1/-1!important}
+body.cm #dash::after{order:7!important;grid-column:1/-1!important;grid-row:auto!important;height:90px!important;min-height:0!important}
+body.cm #stk{order:8!important;grid-column:1/-1!important;grid-row:auto!important}
+body.cm #app>.c:has(#h){order:9!important;grid-column:1/-1!important}
+body.cm #svc{order:10!important;grid-column:1!important;grid-row:auto!important;align-self:stretch!important}
+body.cm #app>details.c{order:10!important;grid-column:2!important;align-self:stretch!important}
+body.cm .qk{order:12!important;grid-column:1/-1!important;grid-row:auto!important;align-self:auto!important}
+@media(max-width:700px){body.cm .wk,body.cm #fc,body.cm #svc,body.cm #app>details.c{grid-column:1/-1!important}}
+body.cm #dash::after{display:none!important;content:none!important}
+body.cm #app>details.c{order:11!important}
+body.cm #stk{padding-top:14px;padding-bottom:14px}
+body.cm #svc,body.cm #app>details.c{grid-column:1/-1!important}
+body.cm #dash>.sbw{margin-bottom:-10px!important}
+body.cm #app{row-gap:14px}
