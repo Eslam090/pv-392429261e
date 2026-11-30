@@ -2,11 +2,18 @@
 const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);let signup=false;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msg(el,t,ok){el.textContent=t;el.className='m '+(ok?'ok':'er')}
-$('su').onclick=async()=>{if(!signup){signup=true;['nl','nm','cl'].forEach(i=>$(i).classList.remove('hide'));$('li').classList.add('hide');return}
+let mode='su';
+function setMode(m){mode=m;const su=m==='su';document.querySelectorAll('.sf').forEach(e=>e.classList.toggle('hide',!su));
+ $('ah1').textContent=su?'ابدأ رحلتك الآن!':'أهلا بعودتك!';$('ah2').textContent=su?'سجّل حسابك الجديد':'سجّل دخولك';$('go').textContent=su?'سجّل الآن':'دخول';
+ $('swt').textContent=su?'عندك حساب؟':'لسه ما عندكش حساب؟';$('swl').textContent=su?'تسجيل الدخول':'إنشاء حساب جديد';$('pw').autocomplete=su?'new-password':'current-password';$('am').textContent=''}
+$('swl').onclick=e=>{e.preventDefault();setMode(mode==='su'?'li':'su')};
+if(/mode=login/.test(location.search))setMode('li');
+$('go').onclick=async()=>{if(mode==='li'){const {error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)return msg($('am'),'بيانات الدخول غلط',0);sessionStorage.setItem('goCoach','1');return init()}
+ if(!$('nm').value.trim())return msg($('am'),'اكتب اسمك',0);if($('pw').value.length<8)return msg($('am'),'كلمة المرور 8 حروف على الأقل',0);
  if(!$('cs').checked)return msg($('am'),'لازم توافق على الشرط',0);
- const {error}=await sb.auth.signUp({email:$('em').value,password:$('pw').value,options:{data:{full_name:$('nm').value}}});
- error?msg($('am'),error.message,0):msg($('am'),'تم. لو طُلب منك تأكيد الايميل افتح الرسالة وبعدها ادخل.',1);init()};
-$('li').onclick=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});error?msg($('am'),'بيانات الدخول غلط',0):(sessionStorage.setItem('goCoach','1'),init())};
+ const md={full_name:$('nm').value.trim()};if($('ph0').value.trim())md.phone=$('ph0').value.trim();if($('ht').value)md.height_cm=Number($('ht').value);if($('gl').value.trim())md.goal=$('gl').value.trim();
+ const {error}=await sb.auth.signUp({email:$('em').value,password:$('pw').value,options:{data:md}});
+ error?msg($('am'),error.message,0):msg($('am'),'تم. لو طُلب منك تأكيد الإيميل افتح الرسالة وبعدها ادخل.',1);init()};
 $('lo').onclick=async()=>{try{localStorage.removeItem('pvrole')}catch(e){};await sb.auth.signOut();location.reload()};
 $('f').onsubmit=async e=>{e.preventDefault();const u=(await sb.auth.getUser()).data.user,fd=new FormData(e.target),row={};
  for(const [k,v] of fd.entries())if(v!=='')row[k]=k==='notes'?v:Number(v);
@@ -33,11 +40,11 @@ async function load(){const u=(await sb.auth.getUser()).data.user;
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
  $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(data&&data.length?(data).map(r=>`<tr><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${esc(r.waist)}</td><td>${esc(r.adherence)}٪</td></tr>`).join(''):'<tr><td colspan="4">لسه ما سجلتش أي متابعة. ابدأ بأول واحدة تحت.</td></tr>');
  stats(data||[]);
- try{const ar=await sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle();fillSv(ar.data||null)}catch(e){}
+ try{const ar=await sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle();fillSv(ar.data||null);if(!ar.data){const md=u.user_metadata||{};if(md.height_cm)$('sv').elements.height_cm.value=md.height_cm;if(md.goal)$('sv').elements.goal.value=md.goal}}catch(e){}
  const p=(await sb.from('profiles').select('role,full_name').eq('id',u.id).single()).data||{};$('who').textContent=p.full_name||u.email;
  try{localStorage.setItem('pvrole',p.role||'')}catch(e){}const go=sessionStorage.getItem('goCoach');sessionStorage.removeItem('goCoach');if(p.role==='coach'){$('cb').classList.remove('hide');document.documentElement.classList.add('pro');$('who').insertAdjacentHTML('beforeend',' <span class="pb">♛ PRO</span>');if(go){location.href='coach.html';return}$('coach').classList.remove('hide');const all=await sb.from('checkins').select('*,profiles(full_name)').order('created_at',{ascending:false}).limit(60);
   $('ct').innerHTML='<tr><th>المتدرب</th><th>التاريخ</th><th>الوزن</th><th>الالتزام</th><th>ملاحظات</th><th>صور</th></tr>'+(all.data||[]).map(r=>`<tr><td>${esc(r.profiles?.full_name)}</td><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${esc(r.adherence)}٪</td><td>${esc(r.notes)}</td><td>${(r.photos||[]).map((x,i)=>`<a href="#" data-p="${esc(x)}">${i+1}</a>`).join(' ')}</td></tr>`).join('')}}
 document.addEventListener('click',async e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;e.preventDefault();
  const r=await sb.storage.from('checkin-photos').createSignedUrl(p,120);if(r.data)open(r.data.signedUrl)});
-async function init(){const {data}=await sb.auth.getSession();if(!data.session)return;$('auth').classList.add('hide');$('app').classList.remove('hide');load()}
+async function init(){const {data}=await sb.auth.getSession();if(!data.session)return;$('auth').classList.add('hide');document.body.classList.remove('au');$('app').classList.remove('hide');load()}
 init();})();
