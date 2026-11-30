@@ -103,13 +103,15 @@ body.cm .ub .s{background:var(--cream)}
 <div class="c" id="fc"><h2>متابعة الأسبوع</h2><div class="sm">وزنك وقياساتك ونومك والتزامك، في دقيقة.</div><button type="button" id="fob">املي الاستبيان</button></div><div id="fbk"></div>
 <form id="f" class="c" role="dialog" aria-modal="true" aria-label="متابعة الأسبوع"><div class="fh"><h2 >متابعة الأسبوع</h2><button type="button" id="fx" aria-label="إغلاق">✕</button></div>
 <div class="g"><div><label>الوزن (كجم)</label><input name="weight" type="number" step="0.1" min="20" max="400" required></div>
+<div><label>الطول (سم)</label><input name="height_cm" type="number" step="1" min="100" max="250" required></div>
+<div><label>السن</label><input name="age" type="number" step="1" min="10" max="100" required></div>
 <div><label>الخصر (سم)</label><input name="waist" type="number" step="0.1" min="20" max="250"></div>
 <div><label>الصدر (سم)</label><input name="chest" type="number" step="0.1" min="20" max="250"></div>
 <div><label>الأرداف (سم)</label><input name="hips" type="number" step="0.1" min="20" max="250"></div>
 <div><label>الذراع (سم)</label><input name="arm" type="number" step="0.1" min="10" max="100"></div>
 <div><label>الفخذ (سم)</label><input name="thigh" type="number" step="0.1" min="20" max="150"></div>
 <div><label>ساعات النوم (متوسط)</label><input name="sleep_hours" type="number" step="0.5" min="0" max="16"></div>
-<div><label>الالتزام بالخطة (٪)</label><input name="adherence" type="number" min="0" max="100" required></div><div><label>الدهون (٪)</label><input name="body_fat" type="number" step="0.1" min="2" max="70"></div></div>
+<div><label>الالتزام بالخطة (٪)</label><input name="adherence" type="number" min="0" max="100"></div><div><label>الدهون (٪)</label><input name="body_fat" type="number" step="0.1" min="2" max="70"></div></div>
 <label>مستوى الطاقة</label><select name="energy"><option value="5">5 ممتاز</option><option value="4">4</option><option value="3" selected>3</option><option value="2">2</option><option value="1">1 ضعيف</option></select>
 <label>ملاحظات (أكل، تمرين، إصابات، أسئلة)</label><textarea name="notes" rows="4"></textarea>
 <label>صور (اختياري، حتى ٣)</label><input id="ph" type="file" accept="image/*" multiple>
@@ -117,4 +119,4 @@ body.cm .ub .s{background:var(--cream)}
 <div class="c"><h2 >سجل المتابعات</h2><table id="h"></table></div>
 <div id="coach" class="c hide"><h2 >وارد المتابعات (للكوتش)</h2><table id="ct"></table></div></div>
 </div>
-<div id="bar" class="hide"><a href="track.html">تتبّعي</a><a href="progress.html">تقدّمي</a><span id="bt"></span><a href="account.html">حسابي</a></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="poster.js"></script><script src="checkin.js?v=20261130g"></script></body></html>
+<div id="bar" class="hide"><a href="track.html">تتبّعي</a><a href="progress.html">تقدّمي</a><span id="bt"></span><a href="account.html">حسابي</a></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="poster.js"></script><script src="checkin.js?v=20261130h"></script></body></html>
