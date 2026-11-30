@@ -23,7 +23,7 @@ function exImgs(e){
  return h?`<div class="exi" style="display:flex;gap:10px;margin:8px 0 10px">${h}</div><div class="tg" style="margin:-4px 0 8px;font-size:11px">رسم توضيحي عام للحركة، مش صورة العميل.</div>`:na}
 function exSum(e){const st=Array.isArray(e.sets)?e.sets:[];const rp=[...new Set(st.map(x=>x&&x.reps).filter(v=>v!=null&&v!==''))];
  const fr=v=>{if(v==null||v==='')return null;if(typeof v==='number'||/^\d+(\.\d+)?$/.test(String(v))){const n=+v;return n<60?n+' ثانية':(n%60?+(n/60).toFixed(1):n/60)+' دقيقة'}return String(v)};
- const rv=[e.rest_seconds,e.rest,st[0]&&st[0].rest_seconds,st[0]&&st[0].rest].find(v=>v!=null&&v!=='');const rest=fr(rv);
+ const rv=[e.rest_text,e.rest_seconds,e.rest,st[0]&&st[0].rest_seconds,st[0]&&st[0].rest].find(v=>v!=null&&v!=='');const rest=fr(rv);
  const ch=(l,v,m)=>`<span style="border:2px solid #17120D;background:${m?'#FBF3DF':'#F6C9BD'};padding:2px 10px;font-size:13px;font-weight:800;border-radius:2px">${l}: ${v}</span>`;
  return `<div class="exs" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px">${ch('المجموعات',st.length||'-',1)}${ch('العدّات',rp.length?esc(rp.join(' / ')):'-',1)}${ch('الراحة',rest?esc(rest):'غير محددة في البرنامج',!!rest)}</div>`}
 function logOf(eid,d,n){return logs.find(l=>l.exercise_id===eid&&l.log_date===d&&l.set_no===n)}
