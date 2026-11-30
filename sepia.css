@@ -236,3 +236,4 @@ body.cm #fc:after{inset-inline-start:auto;inset-inline-end:24px;background-image
 body.cm #stk:before{display:block!important;content:"";position:absolute;top:-10px;inset-inline-end:28px;width:54px;height:26px;background:#F4E8CF;border:2px dashed #17120D;transform:rotate(7deg);z-index:3;pointer-events:none}
 body.cm #dash .mg>.mc:last-child{grid-column:span 2!important}
 body.cm #dash .mg>.mc{grid-column:auto}
+body.cm #stk{order:39!important;margin:14px 0 8px!important}
