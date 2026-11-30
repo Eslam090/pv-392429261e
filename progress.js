@@ -1,0 +1,30 @@
+(function(){
+const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(function(){let p=[],n=18;for(let i=0;i<n*2;i++){const a=Math.PI*2*i/(n*2),r=i%2?[44,16]:[50,20];p.push((50+r[0]*Math.cos(a)).toFixed(1)+','+(20+r[1]*Math.sin(a)).toFixed(1))}$('sp').setAttribute('points',p.join(' '))})();
+const MT=[['weight','الوزن','كجم'],['waist','الخصر','سم'],['chest','الصدر','سم'],['arm','الذراع','سم'],['hips','الأرداف','سم'],['thigh','الفخذ','سم']],COL=['#FF5A1F','#7BC61E'];
+let act=['weight','waist'],D=null,goal=null;
+function goalOf(g){g=g?String(g):'';if(/نزول|تنشيف|خسار|دهون|رشاقة|تخسيس/.test(g))return 'lose';if(/زياد|عضل|تضخيم|بناء|ضخامة/.test(g))return 'gain';return null}
+function good(m,d){if(!goal||d===0)return null;const up=d>0;if(goal==='lose')return (m==='chest'||m==='arm'||m==='thigh')?up:!up;return m==='waist'?!up:up}
+function ser(m){const o={};D.ck.forEach(r=>{if(r[m]!=null&&r[m]!=='')o[r.week_date]=+r[m]});if(m==='weight')D.wl.forEach(r=>{if(r.weight!=null)o[r.log_date]=+r.weight});return Object.keys(o).sort().map(d=>({d,v:o[d]}))}
+const f1=v=>String(+(+v).toFixed(1));
+function draw(){const S={};MT.forEach(([m])=>S[m]=ser(m));
+ if(!MT.some(([m])=>S[m].length)){$('main').innerHTML='<div class="em">لسه مفيش قياسات مسجلة. سجّل متابعتك الأسبوعية وهتظهر هنا.</div><a class="up" href="account.html">تحديث البيانات</a>';return}
+ const W=640,H=300,pl=30,pr=30,pt=24,pb=34;let lines='',lg='';
+ const wk=new Set();act.forEach(m=>S[m].forEach(p=>wk.add(p.d)));const ds=[...wk].sort().slice(-8);
+ const X=d=>ds.length<2?W/2:pl+(W-pl-pr)*ds.indexOf(d)/(ds.length-1);
+ act.forEach((m,k)=>{const P=S[m].filter(p=>ds.includes(p.d));if(!P.length)return;const vs=P.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),Y=v=>mx===mn?H/2:H-pb-(H-pt-pb)*((v-mn)/(mx-mn)),c=COL[k];
+  const d=P.map((p,i)=>(i?'L':'M')+X(p.d).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+  lines+=`<path d="${d}" fill="none" stroke="#000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>`+P.map(p=>`<circle cx="${X(p.d).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="8" fill="#FFF4E0" stroke="#000" stroke-width="3.5"/>`).join('');
+  const all=S[m],a=all[0].v,b=all[all.length-1].v,lab=MT.find(x=>x[0]===m);lg+=`<span><i style="background:${c}"></i>${lab[1]}: <em>${f1(a)} ← ${f1(b)} ${lab[2]}</em></span>`});
+ const xl=ds.map((d,i)=>`<text x="${X(d)}" y="${H-8}" font-size="15" font-weight="700" text-anchor="middle">أسبوع ${i+1}</text>`).join('');
+ const ch=`<svg class="ch" viewBox="0 0 ${W} ${H}"><line x1="${pl}" y1="${H-pb}" x2="${W-pr}" y2="${H-pb}" stroke="#000" stroke-width="3"/><line x1="${pl}" y1="${pt-8}" x2="${pl}" y2="${H-pb}" stroke="#000" stroke-width="3"/>${[.33,.66].map(t=>`<line x1="${pl}" x2="${W-pr}" y1="${(pt+(H-pb-pt)*t).toFixed(0)}" y2="${(pt+(H-pb-pt)*t).toFixed(0)}" stroke="#0003" stroke-dasharray="6 6"/>`).join('')}${lines}${xl}</svg>`;
+ const rb=MT.map(([m,l,u])=>{const s=S[m];if(!s.length)return `<button class="rb" type="button" data-m="${m}" disabled style="opacity:.5"><b>${l}</b><span>-</span></button>`;const a=s[0].v,b=s[s.length-1].v,d=+(b-a).toFixed(1),g=good(m,d);const pm=s.length>1&&d!==0?`<i class="pm ${g===true?'gd':g===false?'bd':''}">${d>0?'+':'−'}</i>`:'';return `<button class="rb${act.includes(m)?' on':''}" type="button" data-m="${m}"><b>${l}</b><span dir="ltr">${f1(b)} <u>${u}</u></span>${pm}</button>`}).join('');
+ $('main').innerHTML=`<div class="dk"><div class="cd"><i class="tp1"></i><i class="tp2"></i>${ch}<div class="lg">${lg}</div><p class="nt">كل خط على مقياسه الخاص. اضغط على قياسين من الدواير عشان تقارنهم.</p></div><div><div class="rg">${rb}</div><a class="up" href="account.html">تحديث البيانات</a></div></div>`;
+ document.querySelectorAll('.rb[data-m]:not([disabled])').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(act.includes(m)){if(act.length>1)act=act.filter(x=>x!==m)}else{act=act.concat(m).slice(-2)}draw()})}
+(async function(){const u=(await sb.auth.getUser()).data.user;if(!u){location.replace('account.html');return}
+ const ck=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:true}).limit(200),wl=await sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).limit(500);
+ let a=null;try{a=(await sb.from('assessments').select('goal').eq('user_id',u.id).maybeSingle()).data}catch(e){}goal=goalOf(a&&a.goal);
+ try{const p=(await sb.from('profiles').select('full_name').eq('id',u.id).single()).data||{};const n=p.full_name||u.email||'';$('nm').textContent=n;$('ini').textContent=(n.trim().charAt(0)||'؟').toUpperCase()}catch(e){}
+ D={ck:ck.data||[],wl:wl.data||[]};draw()})();
+})();
