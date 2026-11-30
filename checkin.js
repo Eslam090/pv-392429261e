@@ -21,7 +21,10 @@ $('f').onsubmit=async e=>{e.preventDefault();const u=(await sb.auth.getUser()).d
  for(const f of files){if(f.size>8e6)return msg($('fm'),'الصورة أكبر من 8MB',0);const p=u.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
   const r=await sb.storage.from('checkin-photos').upload(p,f,{contentType:f.type});if(r.error)return msg($('fm'),r.error.message,0);paths.push(p)}
  row.photos=paths;const {error}=await sb.from('checkins').insert(row);
- if(error)return msg($('fm'),error.message,0);msg($('fm'),'تم إرسال المتابعة ✔',1);e.target.reset();load()};
+ if(error)return msg($('fm'),error.message,0);msg($('fm'),'تم إرسال المتابعة ✔',1);e.target.reset();load();setTimeout(()=>fClose(),900)};
+function fOpen(){$('f').classList.add('open');$('fbk').classList.add('open');document.body.classList.add('fo');$('fm').textContent='';setTimeout(()=>{const i=$('f').querySelector('input');i&&i.focus({preventScroll:true})},50)}
+function fClose(){$('f').classList.remove('open');$('fbk').classList.remove('open');document.body.classList.remove('fo');$('fob').focus({preventScroll:true})}
+$('fob').onclick=fOpen;$('fx').onclick=fClose;$('fcn').onclick=fClose;$('fbk').onclick=fClose;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('f').classList.contains('open'))fClose()});
 function stats(d){const DAY=864e5,t=new Date(),dt=d.map(r=>new Date(r.week_date+'T00:00:00')).sort((a,b)=>b-a);let n=0;
  if(dt.length&&(t-dt[0])/DAY<=10){n=1;for(let i=1;i<dt.length;i++){const g=(dt[i-1]-dt[i])/DAY;if(g<1)continue;if(g<=10)n++;else break}}
  $('sk').textContent=n;$('skd').innerHTML=Array.from({length:8},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('');
@@ -52,7 +55,7 @@ function drawDash(){const el=$('dash');if(!DD)return;const goal=goalOf();
  el.classList.remove('hide');const w=S.weight,lw=w.length?w[w.length-1].v:null;
  const tw=(DD.tg.find(x=>x.metric==='weight')||{}).target;
   const sb2=`<div class="sbw"><div class="hn"><i></i><span></span></div><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="98.0,50.0 89.6,55.7 96.1,63.5 86.4,66.6 90.4,76.0 80.2,76.2 81.4,86.3 71.6,83.7 69.9,93.7 61.3,88.4 56.8,97.5 50.0,90.0 43.2,97.5 38.7,88.4 30.1,93.7 28.4,83.7 18.6,86.3 19.8,76.2 9.6,76.0 13.6,66.6 3.9,63.5 10.4,55.7 2.0,50.0 10.4,44.3 3.9,36.5 13.6,33.4 9.6,24.0 19.8,23.8 18.6,13.7 28.4,16.3 30.1,6.3 38.7,11.6 43.2,2.5 50.0,10.0 56.8,2.5 61.3,11.6 69.9,6.3 71.6,16.3 81.4,13.7 80.2,23.8 90.4,24.0 86.4,33.4 96.1,36.5 89.6,44.3" fill="#FFF4E0" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/></svg><div class="sbt"><small>الوزن الحالي</small><b>${lw!=null?lw:'-'}<u> كجم</u></b>${w.length>1?(()=>{const d=+(lw-w[0].v).toFixed(1),g=good(goal,'weight',d);return `<span class="dl ${g===true?'gd':g===false?'bd':'nd'}" dir="ltr">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)} منذ البداية</span>`})():''}</div></div>`;
- const cards=MT.filter(x=>x[0]!=='weight').map(([m,l,u2])=>{const s=S[m];if(!s.length)return `<div class="mc"><small>${l}</small><b>-</b></div>`;const a=s[0].v,b=s[s.length-1].v,d=+(b-a).toFixed(1),g=good(goal,m,d);return `<div class="mc"><small>${l} (${u2})</small><b>${b}</b>${s.length>1?`<span class="dl ${g===true?'gd':g===false?'bd':'nd'}" dir="ltr">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)}</span>`:''}</div>`}).join('');
+ const cards=MT.filter(x=>x[0]!=='weight').map(([m,l,u2])=>{const s=S[m];if(!s.length)return `<div class="mc em"><small>${l}</small><b>-</b></div>`;const a=s[0].v,b=s[s.length-1].v,d=+(b-a).toFixed(1),g=good(goal,m,d);return `<div class="mc"><small>${l} (${u2})</small><b>${b}</b>${s.length>1?`<span class="dl ${g===true?'gd':g===false?'bd':'nd'}" dir="ltr">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)}</span>`:''}</div>`}).join('');
  const tabs=MT.map(([m,l])=>`<button type="button" class="tb${m===dm?' on':''}" data-m="${m}">${l}</button>`).join('');
  const s=S[dm],t=(DD.tg.find(x=>x.metric===dm)||{}).target,tn=t!=null?+t:null;
  let ch='<div class="m" style="color:#555">محتاج قياسين على الأقل عشان الرسم.</div>',pg='';
@@ -63,7 +66,7 @@ function drawDash(){const el=$('dash');if(!DD)return;const goal=goalOf();
  const V=m=>{const q=S[m];return q.length?q[q.length-1].v:null},zc=m=>{const q=S[m];if(q.length<2)return '#B9B9B9';const g=good(goal,m,+(q[q.length-1].v-q[0].v).toFixed(1));return g===true?'#C8FF2E':g===false?'#FF5A1F':'#B9B9B9'};
  const body=(back)=>`<div class="fw"><img src="fig-${back?'back':'front'}.jpg" alt="" loading="lazy">${back?zsvg(ZB,366,183,zc):zsvg(ZF,359,181,zc)}</div>`;
  const lab=MT.filter(x=>x[0]!=='weight').map(([m,l,u2])=>{const v=V(m),t=(DD.tg.find(x=>x.metric===m)||{}).target,s2=S[m];let pc=0;if(t!=null&&s2.length){const a=s2[0].v,den=a-t,b=s2[s2.length-1].v;pc=den===0?100:Math.max(0,Math.min(100,Math.round((a-b)/den*100)))}return `<div class="tp"><div><span>${l}</span><b>${v!=null?v+' '+u2:'-'}</b></div><small class="en" dir="ltr">${({chest:'Pectoralis Major',arm:'Biceps / Triceps Brachii',waist:'Rectus Abdominis / Obliques',hips:'Gluteus Maximus',thigh:'Quadriceps / Hamstrings'})[m]||''}</small><div class="pbar sm"><i style="width:${pc}%"></i></div></div>`}).join('');
- document.body.classList.add('cm');el.innerHTML=`<div class="dh">لوحتي</div>${sb2}<a class="wk" href="track.html">التمارين والحمل التدريبي</a>${goal?'':'<div class="m" style="color:#cfc;text-align:center">لما تملا الاستبيان بهدفك، الأسهم تتلون أخضر/أحمر.</div>'}
+ document.body.classList.add('cm');el.innerHTML=`<div class="dh">لوحتي</div>${sb2}<a class="wk" href="plan.html">التمارين والحمل التدريبي</a>${goal?'':'<div class="m" style="color:#cfc;text-align:center">لما تملا الاستبيان بهدفك، الأسهم تتلون أخضر/أحمر.</div>'}
  <div class="dg"><div class="dc"><div class="bub">قياساتي</div><div class="mg">${cards}</div>
  <div class="bub">رسم التقدم</div><div class="c" style="margin-top:6px"><div class="tbs">${tabs}</div>${ch}${pg}</div></div>
 </div>${PO.html(S,goal,good)}`;
