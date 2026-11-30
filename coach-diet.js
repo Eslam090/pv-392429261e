@@ -28,6 +28,8 @@ async function loadClient(id){cid=id;$('ed').classList.add('hide');if(!id)return
  $('meals').innerHTML=ms.map(m=>mealHtml({...m,items:Array.isArray(m.items)?m.items:[]})).join('');$('ed').classList.remove('hide');say('',1)}
 $('cl').onchange=()=>loadClient($('cl').value);
 $('save').onclick=async()=>{try{
+ const bad=[...document.querySelectorAll('[data-meal]')].find(el=>!val(el,'mname').value.trim());if(bad){bad.scrollIntoView({block:'center'});return say('اكتب اسم الوجبة أو احذفها بزر حذف الوجبة قبل الحفظ.',0)}
+ const badI=[...document.querySelectorAll('[data-it]')].find(el=>!val(el,'name').value.trim()&&NF.some(([k])=>+val(el,k).value));if(badI){badI.scrollIntoView({block:'center'});return say('فيه صنف له أرقام من غير اسم. اكتب الاسم أو احذف الصنف.',0)}
  const row={client_id:cid,title:$('ti').value.trim()||'خطة التغذية',diet_type:$('dtp').value.trim()||null,notes:$('nt').value.trim()||null,kcal:num($('k').value),protein_g:num($('p').value),carbs_g:num($('c').value),fat_g:num($('f').value),fiber_g:num($('fb').value),water_l:num($('wl').value),salt_g:num($('sg').value),healthy_fat_g:num($('hf').value),updated_at:new Date().toISOString()};
  let pid;if(plan){const r=await sb.from('diet_plans').update(row).eq('id',plan.id);if(r.error)throw r.error;pid=plan.id}else{const r=await sb.from('diet_plans').insert(row).select().single();if(r.error)throw r.error;pid=r.data.id;plan=r.data}
  const els=[...document.querySelectorAll('[data-meal]')],keep=[];
