@@ -2,13 +2,13 @@
 const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);let signup=false;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function msg(el,t,ok){el.textContent=t;el.className='m '+(ok?'ok':'er')}
-let mode='su';
-function setMode(m){mode=m;const su=m==='su';document.querySelectorAll('.sf').forEach(e=>e.classList.toggle('hide',!su));
+const REC=/type=(recovery|invite)/.test(location.hash);let recDone=false;let mode='su';
+function setMode(m){mode=m;const su=m==='su';const rc=m==='rc';$('fpl').classList.toggle('hide',m!=='li');['em'].forEach(i=>{$(i).classList.toggle('hide',rc);const l=document.querySelector('label[for="'+i+'"]');if(l)l.classList.toggle('hide',rc)});$('swt').parentNode.classList.toggle('hide',rc);if(rc){document.querySelectorAll('.sf').forEach(e=>e.classList.add('hide'));$('ah1').textContent='اختار كلمة سر جديدة';$('ah2').textContent='8 حروف على الأقل';$('go').textContent='حفظ كلمة السر';$('pw').autocomplete='new-password';$('am').textContent='';return}document.querySelectorAll('.sf').forEach(e=>e.classList.toggle('hide',!su));
  $('ah1').textContent=su?'ابدأ رحلتك الآن!':'أهلا بعودتك!';$('ah2').textContent=su?'سجّل حسابك الجديد':'سجّل دخولك';$('go').textContent=su?'سجّل الآن':'دخول';
  $('swt').textContent=su?'عندك حساب؟':'لسه ما عندكش حساب؟';$('swl').textContent=su?'تسجيل الدخول':'إنشاء حساب جديد';$('pw').autocomplete=su?'new-password':'current-password';$('am').textContent=''}
 $('swl').onclick=e=>{e.preventDefault();setMode(mode==='su'?'li':'su')};
 if(/mode=login/.test(location.search))setMode('li');
-$('go').onclick=async()=>{if(mode==='li'){const {error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)return msg($('am'),'بيانات الدخول غلط',0);sessionStorage.setItem('goCoach','1');return init()}
+$('go').onclick=async()=>{if(mode==='rc'){if($('pw').value.length<8)return msg($('am'),'كلمة المرور 8 حروف على الأقل',0);const {error}=await sb.auth.updateUser({password:$('pw').value});if(error)return msg($('am'),'ما اتحفظتش: '+error.message,0);recDone=true;history.replaceState(null,'',location.pathname);$('pw').value='';return init()}if(mode==='li'){const {error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)return msg($('am'),'بيانات الدخول غلط',0);sessionStorage.setItem('goCoach','1');return init()}
  if(!$('nm').value.trim())return msg($('am'),'اكتب اسمك',0);if($('pw').value.length<8)return msg($('am'),'كلمة المرور 8 حروف على الأقل',0);
  if(!$('cs').checked)return msg($('am'),'لازم توافق على الشرط',0);
  const md={full_name:$('nm').value.trim()};if($('ph0').value.trim())md.phone=$('ph0').value.trim();if($('ht').value)md.height_cm=Number($('ht').value);if($('gl').value.trim())md.goal=$('gl').value.trim();
@@ -77,5 +77,7 @@ async function load(){const u=(await sb.auth.getUser()).data.user;
   $('ct').innerHTML='<tr><th>المتدرب</th><th>التاريخ</th><th>الوزن</th><th>الالتزام</th><th>ملاحظات</th><th>صور</th></tr>'+(all.data||[]).map(r=>`<tr><td>${esc(r.profiles?.full_name)}</td><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${esc(r.adherence)}٪</td><td>${esc(r.notes)}</td><td>${(r.photos||[]).map((x,i)=>`<a href="#" data-p="${esc(x)}">${i+1}</a>`).join(' ')}</td></tr>`).join('')}}
 document.addEventListener('click',async e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;e.preventDefault();
  const r=await sb.storage.from('checkin-photos').createSignedUrl(p,120);if(r.data)open(r.data.signedUrl)});
-async function init(){const {data}=await sb.auth.getSession();if(!data.session)return;$('auth').classList.add('hide');document.body.classList.remove('au');$('app').classList.remove('hide');load()}
+async function init(){const {data}=await sb.auth.getSession();if(!data.session)return;if(REC&&!recDone){setMode('rc');return}$('auth').classList.add('hide');document.body.classList.remove('au');$('app').classList.remove('hide');load()}
+$('fpl').onclick=async e=>{e.preventDefault();const em=$('em').value.trim();if(!em)return msg($('am'),'اكتب إيميلك الأول',0);const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+'/account.html'});error?msg($('am'),'ما قدرناش نبعت الرابط دلوقتي، جرّب بعد شوية',0):msg($('am'),'لو الإيميل مسجّل هيوصلك رابط لتغيير كلمة السر.',1)};
+$('npb').onclick=async()=>{const v=$('np').value;if(v.length<8)return msg($('npm'),'كلمة المرور 8 حروف على الأقل',0);const {error}=await sb.auth.updateUser({password:v});error?msg($('npm'),'ما اتحفظتش',0):(msg($('npm'),'اتغيّرت كلمة السر.',1),$('np').value='')};
 init();})();
