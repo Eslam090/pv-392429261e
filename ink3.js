@@ -2,7 +2,7 @@
  const ink='#FFF8E8';
  let st=document.getElementById('ink3css');if(!st){st=document.createElement('style');st.id='ink3css';document.head.appendChild(st)}st.textContent=`
  body .btn,body .cta,body .hm2-ctas a,body .tb,body .tb.on,body .b,body button,body a.b{background:var(--btn-color,#624F39)!important;color:${ink}!important;border-color:#17120d!important;text-shadow:none!important}
- body.gold .card *,body.gold .box *,body.gold .kpi>div *{color:#17120d!important}body.gold .card button,body.gold .box button{color:#fff8e8!important}body .tb.on{outline:2px solid #17120d!important;outline-offset:2px}
+ body.gold .card .nm,body.gold .card .sub,body.gold .kpi>div *{color:#17120d!important}body.gold .card button,body.gold .box button{color:#fff8e8!important}body .tb.on{outline:2px solid #17120d!important;outline-offset:2px}
  body button:disabled{opacity:.58}
  body .pot h2,body .bub{background:var(--accent-color,#346354)!important;color:${ink}!important}
  body a[style*="--btn-color"]{background:var(--btn-color)!important;color:${ink}!important}
