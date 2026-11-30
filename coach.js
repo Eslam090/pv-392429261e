@@ -23,7 +23,8 @@ function lateCard(s){const why=s.lc?`ما تابعش من ${s.days} يوم • �
  ${lastNote(s.p.id)}<div class="st"><div><b>${s.lw??'-'}</b><span>كجم ${delta(s.dl)}</span></div><div><b>${s.ad!=null?s.ad+'%':'-'}</b><span>الالتزام</span></div><div><b>${s.wk7}</b><span>تمارين الأسبوع</span></div></div>
  <div class="bt"><a class="b" href="coach-diet.html?client=${esc(s.p.id)}">تعديل الدايت</a><a class="b" href="#c=${esc(s.p.id)}">افتح الملف</a><a class="b w2" href="#c=${esc(s.p.id)}&n=1">أضف ملاحظة</a></div>${waBtn(s.p.id,"b wa")}</div>`}
 function okRow(s){return `<a class="row" href="#c=${esc(s.p.id)}" style="text-decoration:none"><div class="av ok">${avi(s.p.id,nm(s.p))}</div><div class="n">${esc(nm(s.p))}<span class="pill">نشط</span><br><small>آخر نشاط ${fd(s.la)}</small></div><div class="bar"><i style="width:${Math.min(100,s.ad||0)}%"></i></div>${waBtn(s.p.id,"wa wa-s",1)}<span class="pc">${s.ad!=null?s.ad+'%':'-'}</span><b dir="ltr">${s.lw??'-'}</b></a>`}
-function renderClients(){const q=$('q').value.trim().toLowerCase();const all=P.map(stats);
+function renderToday(){const t=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);const pm={};P.forEach(p=>pm[p.id]=p);const ids=[...new Set(K.filter(r=>r.log_date===t).map(r=>r.user_id))];const names=ids.map(id=>pm[id]?nm(pm[id]):'متدرب');const el=$('td');if(el)el.innerHTML=(names.length?'<b>'+names.length+'</b> سجّل تمرين النهاردة: '+esc(names.join('، ')):'لسه محدش سجّل تمرين النهاردة.')+'<br><small style="opacity:.7">'+fd(t,{weekday:'long',day:'numeric',month:'long'})+'</small>'}
+function renderClients(){renderToday();const q=$('q').value.trim().toLowerCase();const all=P.map(stats);
  const late=all.filter(s=>s.lateF&&!s.fresh),nw=all.filter(s=>s.fresh),act=all.filter(s=>!s.lateF),ads=all.filter(s=>s.ad!=null).map(s=>s.ad);
  $('s1').textContent=all.length;$('s2').textContent=late.length;$('s2').parentNode.classList.toggle('urg',late.length>0);$('s3').textContent=ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length)+'%':'-';
  $('s4').textContent=C.filter(r=>age(r.week_date)<7).length;
@@ -88,7 +89,8 @@ function route(){if(!loaded)return;const h=location.hash.replace('#','');let t='
  document.querySelectorAll('#nv a').forEach(a=>a.classList.toggle('on',a.dataset.t===(t==='file'?'clients':t)));
  if(t==='file')renderFile(id,fn);else if(t==='clients')renderClients();else if(t==='checkins')renderFeed();
  if(t!=='file')window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);$('q').oninput=renderClients;
+window.addEventListener('hashchange',route);
+const cplB=$('cpl');if(cplB)cplB.onclick=async()=>{const late=P.map(stats).filter(s=>s.lateF&&!s.fresh).sort((a,b)=>(b.days??9999)-(a.days??9999));if(!late.length){$('cplm').textContent='مفيش حد متأخر ✓';return}const t=late.map(s=>{const n=waNum(s.p.id);return nm(s.p)+(n?' -> +'+n:'')+(s.lc?' (آخر متابعة من '+s.days+' يوم)':' (لسه ما سجلش)')}).join('\n');try{await navigator.clipboard.writeText(t);$('cplm').textContent='اتنسخت '+late.length+' أسماء ✓'}catch(e){$('cplm').textContent='النسخ مش متاح في المتصفح ده'}setTimeout(()=>$('cplm').textContent='',3000)};$('q').oninput=renderClients;
 $('so').onclick=async()=>{await sb.auth.signOut();location.href='account.html'};
 $('ns').onclick=async()=>{const v=$('nt').value.trim();if(!v||!cur)return;$('ns').disabled=true;const {data,error}=await sb.from('coach_notes').insert({client_id:cur,note:v}).select().single();$('ns').disabled=false;
  if(error){$('nm').className='m er';$('nm').textContent='ما اتحفظتش، حاول تاني.';return}N.push(data);$('nt').value='';$('nm').className='m';$('nm').textContent='اتحفظت ✓';notes()};
