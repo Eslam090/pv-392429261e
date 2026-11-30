@@ -61,11 +61,11 @@ function drawDash(){const el=$('dash');if(!DD)return;const goal=goalOf();
  const V=m=>{const q=S[m];return q.length?q[q.length-1].v:null},zc=m=>{const q=S[m];if(q.length<2)return '#B9B9B9';const g=good(goal,m,+(q[q.length-1].v-q[0].v).toFixed(1));return g===true?'#C8FF2E':g===false?'#FF5A1F':'#B9B9B9'};
  const body=(back)=>`<div class="fw"><img src="fig-${back?'back':'front'}.jpg" alt="" loading="lazy">${back?zsvg(ZB,366,183,zc):zsvg(ZF,359,181,zc)}</div>`;
  const lab=MT.filter(x=>x[0]!=='weight').map(([m,l,u2])=>{const v=V(m),t=(DD.tg.find(x=>x.metric===m)||{}).target,s2=S[m];let pc=0;if(t!=null&&s2.length){const a=s2[0].v,den=a-t,b=s2[s2.length-1].v;pc=den===0?100:Math.max(0,Math.min(100,Math.round((a-b)/den*100)))}return `<div class="tp"><div><span>${l}</span><b>${v!=null?v+' '+u2:'-'}</b></div><small class="en" dir="ltr">${({chest:'Pectoralis Major',arm:'Biceps / Triceps Brachii',waist:'Rectus Abdominis / Obliques',hips:'Gluteus Maximus',thigh:'Quadriceps / Hamstrings'})[m]||''}</small><div class="pbar sm"><i style="width:${pc}%"></i></div></div>`}).join('');
- el.innerHTML=`<div class="dh">لوحتي</div>${sb2}${goal?'':'<div class="m" style="color:#cfc;text-align:center">لما تملا الاستبيان بهدفك، الأسهم تتلون أخضر/أحمر.</div>'}
+ document.body.classList.add('cm');el.innerHTML=`<div class="dh">لوحتي</div>${sb2}${goal?'':'<div class="m" style="color:#cfc;text-align:center">لما تملا الاستبيان بهدفك، الأسهم تتلون أخضر/أحمر.</div>'}
  <div class="dg"><div class="dc"><div class="bub">قياساتي</div><div class="mg">${cards}</div>
  <div class="bub">رسم التقدم</div><div class="c" style="margin-top:6px"><div class="tbs">${tabs}</div>${ch}${pg}</div></div>
- <div class="dc"><div class="bub">جسمي</div><div class="c" style="margin-top:6px"><div class="figs"><div>${body(0)}<div class="fc">أمامي</div></div><div>${body(1)}<div class="fc">خلفي</div></div></div><div class="tps">${lab}</div><a class="up2" href="progress.html">التقدم الأسبوعي ←</a><div class="m" style="color:#555;text-align:center">رسم توضيحي عام. الأخضر = ماشي مع هدفك، البرتقالي = محتاج انتباه، والشريط بيتملا لما الكوتش يحدد هدف.</div></div></div></div>`;
- el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{dm=b.dataset.m;drawDash()})}
+</div>${PO.html(S,goal,good)}`;
+ PO.wire(el);el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{dm=b.dataset.m;drawDash()})}
 async function load(){const u=(await sb.auth.getUser()).data.user;
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
  $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(data&&data.length?(data).map(r=>`<tr><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${esc(r.waist)}</td><td>${esc(r.adherence)}٪</td></tr>`).join(''):'<tr><td colspan="4">لسه ما سجلتش أي متابعة. ابدأ بأول واحدة تحت.</td></tr>');
