@@ -28,13 +28,13 @@ var NM=['kettle','burst','dumb','tape','stop','burst','plates','tick','scale','r
 function over(app){var old=document.querySelectorAll('.pk.ov');[].forEach.call(old,function(x){x.remove()});var big=innerWidth>=900,base=big?124:86,seq=0;
 var cards=[].filter.call(app.querySelectorAll('.c,#stk,.po,.mg,.qk,.wk,.sbw,#pt3'),function(e){return e.id!='fc'&&!e.closest('#fc')&&e.offsetHeight>70&&e.offsetWidth>120&&getComputedStyle(e).display!='none'&&!(e.parentElement&&e.parentElement.closest('.c,.po,#stk,.sbw'))});
 cards.forEach(function(e){var cs=getComputedStyle(e);if(cs.position=='static')e.style.position='relative';var r=e.getBoundingClientRect();if(r.height<70)return;
-var bl=[];function add(rc){if(rc.width>0&&rc.height>0)bl.push([rc.left-r.left-5,rc.top-r.top-5,rc.right-r.left+5,rc.bottom-r.top+5])}
+var bl=[];var interactive=document.querySelectorAll('button,a,input,select,textarea,[role=button]');[].forEach.call(interactive,function(v){var t=v.getBoundingClientRect();if(t.width&&t.height)bl.push([t.left-r.left-18,t.top-r.top-18,t.right-r.left+18,t.bottom-r.top+18])});function add(rc){if(rc.width>0&&rc.height>0)bl.push([rc.left-r.left-5,rc.top-r.top-5,rc.right-r.left+5,rc.bottom-r.top+5])}
 var wk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT,null);var n;while(n=wk.nextNode()){if(!n.nodeValue.trim())continue;var p=n.parentElement;if(p.closest('.pk,.pin,script,style'))continue;var rg=document.createRange();rg.selectNodeContents(n);[].forEach.call(rg.getClientRects(),add)}
 [].forEach.call(e.querySelectorAll('button,a,input,select,textarea,img,canvas,video,.pin,.fw,.bst,.pot h2,svg'),function(x){if(x.closest('.pk'))return;if(x.tagName=='svg'||x.closest('svg')){return}add(x.getBoundingClientRect())});
 [].forEach.call(e.querySelectorAll('svg text,svg circle,svg polyline,svg path[stroke],svg line'),function(x){var rc=x.getBoundingClientRect();if(rc.width<r.width*.6)add(rc)});
 var W=r.width,H=r.height,mx=Math.max(0,Math.min(r.left,innerWidth-r.right)-3),cnt=H<130?1:H<260?2:H<480?3:H<800?4:5,placed=[];
 var tries=0;
-for(var k=0;k<cnt+6&&placed.length<cnt&&tries<60;k++){var nm=NM[seq++%NM.length],w=Math.round(base*WD[nm]*(0.88+((seq*37)%25)/100)),h=Math.round(w*D[nm][2]/D[nm][1]),ok=0;
+for(var k=0;k<cnt+6&&placed.length<cnt&&tries<60;k++){var nm=NM[seq++%NM.length];if(nm==='burst')nm='plates';var w=Math.round(base*WD[nm]*(0.88+((seq*37)%25)/100)),h=Math.round(w*D[nm][2]/D[nm][1]),ok=0;
  var spots=[];var ox=Math.min(mx,w*.5),oy=h*.5;
  // edge/corner candidates: start-side/end-side x, along y
  var ys=[-oy*1.1,H-h+oy*1.1,-oy*.7,H-h+oy*.7,H*.3,H*.55,H*.8-h];
