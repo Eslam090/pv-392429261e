@@ -20,18 +20,37 @@ $('streak').textContent=streak>0?('إنت واصل: '+ar(streak)+(streak>2?' أ�
 const p=(await sb.from('workout_plans').select('*').eq('client_id',me).order('created_at',{ascending:false}).limit(1)).data||[];
 if(!p.length){$('tlist').innerHTML='<div class="tg">مفيش خطة تمرين متسجّلة على الحساب ده لسه.</div>';return}
 const plan=p[0];
-const exs=(await sb.from('plan_exercises').select('id,section,section_label,sets').eq('plan_id',plan.id).order('position')).data||[];
+const exs=(await sb.from('plan_exercises').select('id,section,section_label,sets,name').eq('plan_id',plan.id).order('position')).data||[];
 const today=iso(new Date());
 const doneToday={};logs.filter(l=>l.done&&l.log_date===today).forEach(l=>doneToday[l.exercise_id]=(doneToday[l.exercise_id]||0)+1);
 const secs=[...new Set(exs.map(e=>e.section))];
-const rows=secs.map(s=>{
- const list=exs.filter(e=>e.section===s);
- const tot=list.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0);
- const dn=list.reduce((a,e)=>a+Math.min(doneToday[e.id]||0,Array.isArray(e.sets)?e.sets.length:0),0);
- const full=tot>0&&dn>=tot;
- const lbl=list[0]&&(list[0].section_label||s);
- return `<div class="ti${full?' done':''}"><span class="ck">${full?'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 7"/></svg>':''}</span><span class="cn">${esc(lbl)}</span><span class="ct">${ar(dn)}/${ar(tot)} مجموعة</span></div>`});
-const cardio=(plan.cardio||[]).map(c=>`<div class="ti"><span class="ck"></span><span class="cn">${esc(c.title)}</span><span class="ct">كارديو</span></div>`);
-$('tlist').innerHTML=rows.join('')+cardio.join('')||'<div class="tg">مفيش تمارين متسجّلة في الخطة لسه.</div>';
+const lbl=s=>{const e=exs.find(x=>x.section===s);return e&&(e.section_label||s)};
+const ck='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l5 5L20 7"/></svg>';
+const cardio=(plan.cardio||[]).map(c=>`<div class="ti"><span class="ck"></span><span class="cn">${esc(c.title)}</span><span class="ct">كارديو</span></div>`).join('');
+const anchor=(plan.start_date||plan.created_at||'').slice(0,10);
+if(secs.length===8&&anchor){
+ const diff=Math.floor((new Date(today+'T12:00:00')-new Date(anchor+'T12:00:00'))/864e5);
+ const cd=((diff%12)+12)%12+1;
+ const map=[0,1,2,3,-1,-1,4,5,6,7,-1,-1],si=map[cd-1];
+ let html='';
+ if(si<0){html=`<div class="ti done"><span class="ck"></span><span class="cn">اليوم ${ar(cd)} من ١٢: راحة</span><span class="ct"></span></div><div class="tg" style="margin:6px 2px">يوم راحة، مفيش تمارين النهارده حسب الجدول.</div>`}
+ else{
+  const list=exs.filter(e=>e.section===secs[si]);
+  const tot=list.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0);
+  const dn=list.reduce((a,e)=>a+Math.min(doneToday[e.id]||0,Array.isArray(e.sets)?e.sets.length:0),0);
+  html=`<div class="ti${tot>0&&dn>=tot?' done':''}"><span class="ck">${tot>0&&dn>=tot?ck:''}</span><span class="cn">اليوم ${ar(cd)} من ١٢: ${esc(lbl(secs[si]))}</span><span class="ct">${ar(dn)}/${ar(tot)} مجموعة</span></div>`;
+  html+=list.map(e=>{const t=Array.isArray(e.sets)?e.sets.length:0,n=Math.min(doneToday[e.id]||0,t),f=t>0&&n>=t;
+   return `<div class="ti${f?' done':''}"><span class="ck">${f?ck:''}</span><span class="cn">${esc(e.name)}</span><span class="ct">${ar(n)}/${ar(t)} مجموعة</span></div>`}).join('');
+ }
+ $('tlist').innerHTML=html+cardio;
+}else{
+ const rows=secs.map(s=>{
+  const list=exs.filter(e=>e.section===s);
+  const tot=list.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0);
+  const dn=list.reduce((a,e)=>a+Math.min(doneToday[e.id]||0,Array.isArray(e.sets)?e.sets.length:0),0);
+  const full=tot>0&&dn>=tot;
+  return `<div class="ti${full?' done':''}"><span class="ck">${full?ck:''}</span><span class="cn">${esc(lbl(s))}</span><span class="ct">${ar(dn)}/${ar(tot)} مجموعة</span></div>`});
+ $('tlist').innerHTML=rows.join('')+cardio||'<div class="tg">مفيش تمارين متسجّلة في الخطة لسه.</div>';
+}
 })();
 })();
