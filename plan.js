@@ -17,7 +17,8 @@ function chart(pts,unit){
 function exImgs(e){
  const na='<div class="tg" style="margin:8px 0 10px;border:2px dashed #17120D;padding:8px;border-radius:3px">لا توجد صورة توضيحية متاحة لهذا التمرين</div>';
  const ok=p=>typeof p==='string'&&/^assets\/exercises\/[a-z0-9][a-z0-9_-]*\.(png|webp|jpg)$/i.test(p);
- const f=(p,l)=>ok(p)?`<figure style="margin:0;flex:1 1 0;min-width:0;text-align:center"><img src="${esc(p)}" alt="${l}" loading="lazy" decoding="async" style="width:100%;max-height:220px;object-fit:contain;background:#fff;border:2.5px solid #17120D;border-radius:3px;display:block"><figcaption class="tg" style="margin-top:4px">${l}</figcaption></figure>`:'';
+ const src=p=>ok(p)&&window.EXIMG&&window.EXIMG[p];
+ const f=(p,l)=>src(p)?`<figure style="margin:0;flex:1 1 0;min-width:0;text-align:center"><img src="${window.EXIMG[p]}" alt="${l}" loading="lazy" decoding="async" style="width:100%;max-height:220px;object-fit:contain;background:#fff;border:2.5px solid #17120D;border-radius:3px;display:block"><figcaption class="tg" style="margin-top:4px">${l}</figcaption></figure>`:'';
  const h=f(e.image_start,'الوضع 1')+f(e.image_end,'الوضع 2');
  return h?`<div class="exi" style="display:flex;gap:10px;margin:8px 0 10px">${h}</div><div class="tg" style="margin:-4px 0 8px;font-size:11px">رسم توضيحي عام للحركة، مش صورة العميل.</div>`:na}
 function logOf(eid,d,n){return logs.find(l=>l.exercise_id===eid&&l.log_date===d&&l.set_no===n)}
@@ -51,5 +52,7 @@ document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){const h
  exs=(await sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')).data||[];
  logs=(await sb.from('set_logs').select('*').eq('client_id',cid).order('log_date').limit(5000)).data||[];
  $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=render;
+ {const need=new Set();exs.forEach(e=>[e.image_start,e.image_end].forEach(p=>{if(p&&window.EXIDX&&window.EXIDX[p])need.add(window.EXIDX[p])}));
+ await Promise.all([...need].map(i=>new Promise(r=>{const s=document.createElement('script');s.src='exassets'+i+'.js?v=1';s.onload=s.onerror=r;document.head.appendChild(s)})))}
  sec=exs[0]&&exs[0].section;render()})();
 })();
