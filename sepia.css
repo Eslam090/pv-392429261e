@@ -186,3 +186,5 @@ body.cm .pm{background:transparent!important;box-shadow:none!important;border-co
 body.cm .pfs .pf,body.cm .pfs .pw{background:transparent!important;box-shadow:none!important;border:0!important;filter:none!important}body.cm .pfs .pf:before,body.cm .pfs .pf:after,body.cm .pfs .pw:before,body.cm .pfs .pw:after{display:none!important}
 body.cm .pm{transform:none!important;isolation:auto!important}
 body.cm .lg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:14px;margin:4px 0}body.cm .lg i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-inline-end:6px;vertical-align:middle}
+html{overflow-x:clip}body.cm{overflow-x:clip}
+body.cm::before,body.cm::after{z-index:-1!important}
