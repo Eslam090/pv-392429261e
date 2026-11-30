@@ -219,3 +219,20 @@ body.cm #stk{padding-top:14px;padding-bottom:14px}
 body.cm #svc,body.cm #app>details.c{grid-column:1/-1!important}
 body.cm #dash>.sbw{margin-bottom:-10px!important}
 body.cm #app{row-gap:14px}
+
+/* v23: tab panels, compact empty cards, extra scraps */
+body.cm #pt3{order:9;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+body.cm #pt3 button{min-height:46px;font:900 15px Rubik,sans-serif;background:#FFF4E0;color:#17120D;border:2.5px solid #17120D;border-radius:3px;box-shadow:3px 3px 0 #17120D;cursor:pointer}
+body.cm #pt3 button.on{background:#17120D;color:#F4E8CF;box-shadow:3px 3px 0 #D9391F}
+body.cm #app>.c:has(#h){order:10!important}
+body.cm #svc,body.cm #app>details.c{order:10!important}
+body.cm[data-pp="h"] #svc,body.cm[data-pp="h"] #app>details.c,body.cm[data-pp="sv"] #app>.c:has(#h),body.cm[data-pp="sv"] #app>details.c,body.cm[data-pp="pw"] #app>.c:has(#h),body.cm[data-pp="pw"] #svc{display:none!important}
+body.cm .mc.em{min-height:0!important;padding:10px 12px!important}
+body.cm .mc.em b.no{font-size:12px;font-weight:700;color:#5a4a36;display:block;margin-top:2px}
+body.cm .mc.em small{font-size:15px}
+@media(min-width:900px){body.cm #dash .mg{grid-template-columns:repeat(4,1fr)!important}}
+body.cm #dash .dc>.c:after,body.cm #fc:after{content:"";position:absolute;width:62px;height:42px;bottom:-22px;inset-inline-start:34px;background:var(--i2) center/cover;transform:rotate(-4deg);clip-path:polygon(2% 8%,18% 0,36% 6%,55% 1%,74% 7%,100% 2%,96% 28%,100% 52%,95% 76%,100% 100%,78% 94%,58% 100%,38% 95%,18% 100%,3% 92%,0 60%,4% 30%);z-index:3;pointer-events:none}
+body.cm #fc:after{inset-inline-start:auto;inset-inline-end:24px;background-image:var(--i1);transform:rotate(5deg)}
+body.cm #stk:before{display:block!important;content:"";position:absolute;top:-10px;inset-inline-end:28px;width:54px;height:26px;background:#F4E8CF;border:2px dashed #17120D;transform:rotate(7deg);z-index:3;pointer-events:none}
+body.cm #dash .mg>.mc:last-child{grid-column:span 2!important}
+body.cm #dash .mg>.mc{grid-column:auto}
