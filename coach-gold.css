@@ -85,3 +85,8 @@ body.gold .ph{border:1px solid var(--g)}
  body.gold #lt{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}body.gold #lt .sec{grid-column:1/-1}
 }
 @media(max-width:899px){body.gold .nvb,body.gold .nvt{display:none}body.gold .w{padding-bottom:110px}}
+
+body.gold .wa{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin-top:10px;background:transparent;color:var(--g2);border:1px solid var(--g);box-shadow:none;border-radius:8px;font-weight:900;padding:10px;font-size:15px}
+body.gold .wa:hover{background:#D4AF3722}
+body.gold .wa-s{margin:0 6px;padding:4px 10px;font-size:13px;display:inline-flex;min-height:0}
+body.gold #fwa .wa{display:inline-flex;margin:0 8px;padding:6px 14px}
