@@ -21,7 +21,7 @@ function lastNote(id){const l=N.filter(n=>n.client_id===id).sort((a,b)=>a.create
 function lateCard(s){const why=s.lc?`ما تابعش من ${s.days} يوم • آخر متابعة ${fd(s.lc)}`:'لسه ما سجلش أي متابعة';
  return `<div class="card late"><div class="top"><div class="av">${avi(s.p.id,nm(s.p))}</div><div><div class="nm">${esc(nm(s.p))}</div><div class="why">${why}</div></div><span class="badge">متأخر</span></div>
  ${lastNote(s.p.id)}<div class="st"><div><b>${s.lw??'-'}</b><span>كجم ${delta(s.dl)}</span></div><div><b>${s.ad!=null?s.ad+'%':'-'}</b><span>الالتزام</span></div><div><b>${s.wk7}</b><span>تمارين الأسبوع</span></div></div>
- <div class="bt"><a class="b" href="#c=${esc(s.p.id)}">افتح الملف</a><a class="b w2" href="#c=${esc(s.p.id)}&n=1">أضف ملاحظة</a></div>${waBtn(s.p.id,"b wa")}</div>`}
+ <div class="bt"><a class="b" href="coach-diet.html?client=${esc(s.p.id)}">تعديل الدايت</a><a class="b" href="#c=${esc(s.p.id)}">افتح الملف</a><a class="b w2" href="#c=${esc(s.p.id)}&n=1">أضف ملاحظة</a></div>${waBtn(s.p.id,"b wa")}</div>`}
 function okRow(s){return `<a class="row" href="#c=${esc(s.p.id)}" style="text-decoration:none"><div class="av ok">${avi(s.p.id,nm(s.p))}</div><div class="n">${esc(nm(s.p))}<span class="pill">نشط</span><br><small>آخر نشاط ${fd(s.la)}</small></div><div class="bar"><i style="width:${Math.min(100,s.ad||0)}%"></i></div>${waBtn(s.p.id,"wa wa-s",1)}<span class="pc">${s.ad!=null?s.ad+'%':'-'}</span><b dir="ltr">${s.lw??'-'}</b></a>`}
 function renderClients(){const q=$('q').value.trim().toLowerCase();const all=P.map(stats);
  const late=all.filter(s=>s.lateF&&!s.fresh),nw=all.filter(s=>s.fresh),act=all.filter(s=>!s.lateF),ads=all.filter(s=>s.ad!=null).map(s=>s.ad);
