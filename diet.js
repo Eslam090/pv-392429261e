@@ -8,7 +8,14 @@ const r1=x=>Math.round((+x||0)*10)/10;
 let me,cid,own=true,plan,meals=[],logs=[],water=0;
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return {}}},SS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const swKey=()=>'dsw:'+cid+':'+$('dt').value,shKey=()=>'dshop:'+cid;
-const eff=m=>{const u=LS(swKey())[m.id]||[];return m.items.map((i,x)=>u.includes(x)&&i.swap?{...i.swap,icon:i.icon,swap:{name:i.name,qty:i.qty,kcal:i.kcal,est:i.est},_swapped:1}:i)};
+const effItems=m=>{const u=LS(swKey())[m.id]||[];return m.items.map((i,x)=>u.includes(x)&&i.swap?{...i.swap,icon:i.icon,swap:{name:i.name,qty:i.qty,kcal:i.kcal,est:i.est},_swapped:1}:i)};
+const slotOf=n=>/فطار/.test(n)?'فطار':/قبل/.test(n)?'قبل التمرين':/غداء/.test(n)?'غداء بعد الطبخ':/عشاء/.test(n)?'عشاء':'';
+const altKey=()=>'dalt:'+cid+':'+$('dt').value;
+const getAlt=m=>(window.MEALSWAPS||[]).find(a=>a.id===(LS(altKey())[m.id]||''));
+const eff=m=>{const a=getAlt(m);if(a){const n=a.nutrition_per_serving;return [{name:a.title,qty:a.portion,kcal:n.kcal,p:n.protein_g,c:n.carbs_g,f:n.fat_g,fib:n.fiber_g,uf:n.healthy_fat_g||0,est:1,icon:'',_alt:a}]}return effItems(m)};
+const shopItems=m=>{const a=getAlt(m);return a?a.ingredients.map(i=>({name:i.name,qty:i.grams+' جم'})):effItems(m)};
+const altHtml=m=>{const op=(window.MEALSWAPS||[]).filter(a=>a.meal===slotOf(m.name));if(!op.length)return '';const cur=getAlt(m);const tot=mt(effItems(m)).kcal;
+ return `<div class="sw" style="margin-top:8px"><b>بدائل الوجبة كلها (سعرات قريبة)</b>${cur?`<div style="margin-top:6px"><b>${esc(cur.title)}</b><ul class="sl">${cur.ingredients.map(i=>`<li>${esc(i.name)} - ${esc(i.grams)} جم</li>`).join('')}</ul><ol class="sl">${cur.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="est">الدهون الصحية غير متاحة لهذا البديل ومحسوبة صفر في المجموع. تقديري.</div></div>`:''}<div class="row" style="margin-top:6px;justify-content:flex-start">${op.map(a=>`<button class="s" style="min-height:38px;padding:3px 10px" data-alt="${m.id}:${a.id}">${esc(a.title)} · ${r1(a.nutrition_per_serving.kcal)} سعرة${cur&&cur.id===a.id?' ✓':''}</button>`).join('')}${cur?`<button class="s" style="min-height:38px;padding:3px 10px" data-alt="${m.id}:">ارجع للوجبة الأصلية (${r1(tot)} سعرة)</button>`:''}</div></div>`};
 const say=(t,ok)=>{$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')};
 const mt=its=>its.reduce((a,i)=>({kcal:a.kcal+(+i.kcal||0),p:a.p+(+i.p||0),c:a.c+(+i.c||0),f:a.f+(+i.f||0),fib:a.fib+(+i.fib||0),uf:a.uf+(+i.uf||0)}),{kcal:0,p:0,c:0,f:0,fib:0,uf:0});
 const mi=n=>/فطار/.test(n)?ico('egg'):/قبل/.test(n)?ico('bolt'):/غداء/.test(n)?ico('meat'):/عشاء/.test(n)?ico('moon'):/سناك|سناكس/.test(n)?ico('nut'):ico('fork');
@@ -16,7 +23,7 @@ const anyEst=its=>its.some(i=>i.est||(i.swap&&i.swap.est));
 function macBox(t,tg){const row=(ic,l,v,g,u)=>`<div><b><span class="ic">${ic}</span>${r1(v)}${u}</b><span>${l}${g?' / '+r1(g):''}</span>${g?`<div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div>`:''}</div>`;
  return `<div class="mac">${row(ico('flame'),'سعرات',t.kcal,tg&&tg.kcal,'')}${row(ico('meat'),'بروتين',t.p,tg&&tg.p,'g')}${row(ico('bread'),'كارب',t.c,tg&&tg.c,'g')}${row(ico('leaf'),'ألياف',t.fib,tg&&tg.fib,'g')}${row(ico('avo'),'دهون صحية',t.uf,tg&&tg.uf,'g')}</div>`}
 function render(){
- const d=$('dt').value,all=mt(meals.flatMap(eff)),done=meals.filter(m=>logs.some(l=>l.meal_id===m.id&&l.log_date===d&&l.done));
+ const d=$('dt').value,all=mt(meals.flatMap(effItems)),done=meals.filter(m=>logs.some(l=>l.meal_id===m.id&&l.log_date===d&&l.done));
  const tg={kcal:plan.kcal??all.kcal,p:plan.protein_g??all.p,c:plan.carbs_g??all.c,fib:plan.fiber_g??all.fib,uf:plan.healthy_fat_g??all.uf};
  const eaten=mt(done.flatMap(eff));
  $('top').innerHTML=`<div class="c k"><h2>${esc(plan.title)}${plan.diet_type?' · '+esc(plan.diet_type):''}</h2><div style="font-size:13px;opacity:.8">${plan.kcal==null?'هدف اليوم = مجموع الخطة (تقديري)':'هدف اليوم من الكوتش'}</div>${macBox(eaten,tg)}<div style="font-size:13px;margin-top:6px;opacity:.85">اللي اتأكل النهاردة من الهدف</div>${plan.notes?`<div style="margin-top:8px">${esc(plan.notes)}</div>`:''}</div>`;
@@ -26,13 +33,13 @@ function render(){
   return `<div class="c"><div class="mh"><h3><span class="ic">${mi(m.name)}</span>${esc(m.name)}</h3><small>${esc(m.time_label||'')}</small></div>
   ${E.map((i,x)=>`<div class="it"><div><div class="n"><span class="ic">${eico(i.icon)}</span>${esc(i.name)}</div><div class="q">${esc(i.qty||'')}</div>${i.swap?`<div class="sw">${i._swapped?'الأصلي':'بديل'}: ${esc(i.swap.name)}${i.swap.qty?' ('+esc(i.swap.qty)+')':''} <span dir="ltr">${ico('flame')}${r1(i.swap.kcal)}</span> <button class="s" style="min-height:34px;padding:2px 10px;margin:0" data-sw="${m.id}:${x}">${i._swapped?'ارجع للأصلي':'استخدم البديل'}</button></div>`:''}</div><div class="m2">${r1(i.kcal)} kcal<br>${ico('meat')}${r1(i.p)} ${ico('bread')}${r1(i.c)} ${ico('leaf')}${r1(i.fib)} ${ico('avo')}${r1(i.uf)}</div></div>`).join('')}
   <div style="margin-top:6px"><b>إجمالي الوجبة:</b> <span dir="ltr">${ico('flame')}${r1(t.kcal)} | ${ico('meat')}${r1(t.p)} | ${ico('bread')}${r1(t.c)} | ${ico('leaf')}${r1(t.fib)} | ${ico('avo')}${r1(t.uf)}</span> ${anyEst(E)?'<span class="est">تقديري</span>':''}</div>
-  <label class="chk"><input type="checkbox" data-m="${m.id}" ${dn?'checked':''} ${own?'':'disabled'}> اتأكلت</label></div>`}).join('');
- const seen=new Map();meals.flatMap(eff).forEach(i=>{const k=i.name.trim();if(!seen.has(k))seen.set(k,[]);if(i.qty)seen.get(k).push(i.qty)});
+  ${altHtml(m)}<label class="chk"><input type="checkbox" data-m="${m.id}" ${dn?'checked':''} ${own?'':'disabled'}> اتأكلت</label></div>`}).join('');
+ const seen=new Map();meals.flatMap(shopItems).forEach(i=>{const k=i.name.trim();if(!seen.has(k))seen.set(k,[]);if(i.qty)seen.get(k).push(i.qty)});
  const ck=LS(shKey());
  const qty=q=>{const M=weekly?7:1,PL={'شريحة':'شرائح','علبة':'علب','معلقة صغيرة':'معالق صغيرة','معلقة كبيرة':'معالق كبيرة'};let g=0,u=new Map(),other=[];q.forEach(v=>{v=String(v).trim();const m1=v.match(/^(\d+(?:\.\d+)?)\s*(?:جم|جرام|g)(?:\s|$)/);if(m1){g+=+m1[1]*M;return}const m2=v.match(/^(\d+)\s+(.+)$/);if(m2){u.set(m2[2],(u.get(m2[2])||0)+ +m2[1]*M);return}if(PL[v]){u.set(v,(u.get(v)||0)+M);return}other.push(v==='حسب الرغبة'?'حسب الرغبة، الكمية غير محددة':v+(M>1?' × '+M:''))});const out=[];if(g)out.push(g>=1000?r1(g/1000)+' كجم':r1(g)+' جم');u.forEach((n,k)=>out.push(n+' '+(n>1&&PL[k]?PL[k]:k)));return out.concat(other).join(' + ')};
 
  $('shop').innerHTML=`<h2>${ico('cart')} قايمة المشتريات${weekly?' الأسبوعية':''}</h2><div class="q" style="font-size:13px">${weekly?'الكميات لـ7 أيام حسب الخطة الحالية، بنفس وحدات الخطة.':'الكميات ليوم واحد.'} علّم اللي اشتريته.</div><div>${[...seen].map(([n,q])=>`<label class="chk" style="font-weight:500"><input type="checkbox" data-sh="${esc(n)}" ${ck[n]?'checked':''}> <span style="${ck[n]?'text-decoration:line-through;opacity:.6':''}">${esc(n)}${q.length?' - '+esc(qty(q)):''}</span></label>`).join('')}</div>`}
-document.addEventListener('click',e=>{const k=e.target.dataset&&e.target.dataset.sw;if(!k)return;const [mid,x]=k.split(':'),key=swKey(),st=LS(key),a=st[mid]||[],n=+x;st[mid]=a.includes(n)?a.filter(v=>v!==n):a.concat(n);SS(key,st);render()});
+document.addEventListener('click',e=>{const al=e.target.dataset&&e.target.dataset.alt;if(al!==undefined){const [mid,aid]=al.split(':'),key=altKey(),st=LS(key);if(aid&&st[mid]!==aid)st[mid]=aid;else delete st[mid];SS(key,st);return render()}const k=e.target.dataset&&e.target.dataset.sw;if(!k)return;const [mid,x]=k.split(':'),key=swKey(),st=LS(key),a=st[mid]||[],n=+x;st[mid]=a.includes(n)?a.filter(v=>v!==n):a.concat(n);SS(key,st);render()});
 document.addEventListener('click',async e=>{const t=e.target,d=t.dataset&&t.dataset.w;if(!d||!own)return;const day=$('dt').value,nv=Math.max(0,Math.min(20000,water+ +d));
  const {error}=await sb.from('diet_water').upsert({client_id:me,log_date:day,ml:nv},{onConflict:'client_id,log_date'});if(error)return say('الحفظ ما تمش. حاول تاني بعد شوية.',0);water=nv;say('تم الحفظ ✔',1);render()});
 async function loadWater(){const d=$('dt').value;const r=await sb.from('diet_water').select('ml').eq('client_id',cid).eq('log_date',d).limit(1);water=r.data&&r.data[0]?r.data[0].ml:0}
