@@ -25,7 +25,7 @@ body.cm .hd{background:#17120D}
 body.cm .hd a{color:#F4E8CF}
 body.cm .hd h1{color:#F4E8CF;text-shadow:3px 3px 0 #D9391F}
 body.cm .w{padding:14px 14px 90px}
-body.cm #app{display:flex;flex-direction:column;gap:14px}
+body.cm #app:not(.hide){display:flex;flex-direction:column;gap:14px}
 body.cm #app>*{order:0!important}
 body.cm #ex{display:grid;gap:14px;grid-template-columns:1fr}
 body.cm #ex>.c,body.cm #app .c{margin:0}
@@ -37,7 +37,7 @@ body.cm .sr.d input[type=number]{background:#f6c9bd}
 body.cm .tg{color:#4a3a28}
 body.cm .warn{background:#F2E6CB;border:2px dashed #17120D}
 body.cm .c h3{padding-inline-start:0}
-@media(min-width:860px){body.cm .w{max-width:1100px}body.cm #ex{grid-template-columns:1fr 1fr}body.cm #app{display:flex}}
+@media(min-width:860px){body.cm .w{max-width:1100px}body.cm #ex{grid-template-columns:1fr 1fr}body.cm #app:not(.hide){display:flex}}
 </style><link rel="stylesheet" href="sepia.css?v=25"><style>#bar{position:fixed!important;bottom:0;left:0;right:0;background:#17120D!important;border-top:3px solid #D9391F!important;display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:space-between!important;gap:2px!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important;z-index:50!important;transform:translateZ(0)}#bar #bt{display:none!important}#bar a{flex:1 1 0!important;min-width:0!important;min-height:54px!important;padding:4px 2px!important;gap:3px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;font-size:11px!important;line-height:1.1!important;text-align:center!important;background:none!important;border:0!important;box-shadow:none!important;color:#F4E8CF!important;text-decoration:none!important;border-radius:3px!important}#bar a:before{display:none!important;content:none!important}#bar a b{font-weight:800;font-size:11px;white-space:nowrap}#bar a svg{flex:none;width:22px;height:22px}#bar a:active{background:#F4E8CF22!important}#bar a.bwa{background:#2E7D4F!important;color:#fff!important}#bar a.cur{background:#A83E33!important;color:#fff!important}body.cm{padding-bottom:calc(76px + env(safe-area-inset-bottom))}@media(min-width:760px){#bar a{font-size:13px!important}#bar a b{font-size:13px}}</style><style>body.cm .tabs{flex-wrap:wrap!important;overflow:visible!important;gap:8px!important}body.cm .tabs button{flex:1 1 auto!important;min-width:0!important;white-space:normal!important}body.cm .c.k h2{display:inline-block;background:#17120D!important;color:#F4E8CF!important;padding:4px 12px!important;border-radius:3px;transform:none!important}body.cm .c.k ol{color:#17120D}</style></head><body class="cm pl">
 <div class="hd"><div class="in"><a href="account.html">← حسابي</a><a href="track.html">تتبّع الوزن</a><h1 id="ttl">خطة التمرين</h1><small id="who"></small></div></div>
 <div class="w"><div id="need" class="c hide">لازم تسجّل دخول الأول. <a href="account.html">دخول</a></div>
