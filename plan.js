@@ -1,0 +1,49 @@
+(function(){
+const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me,cid,own=true,plan,exs=[],logs=[],sec;
+function say(t,ok){$('msg').textContent=t;$('msg').className='m '+(ok?'ok':'er')}
+function chart(pts,unit){
+ if(pts.length<2)return '<div class="m">سجّل في يومين على الأقل عشان يظهر الرسم</div>';
+ const W=600,H=200,p=36,t=x=>new Date(x).getTime(),x0=t(pts[0].d),x1=t(pts[pts.length-1].d);
+ const vs=pts.map(a=>a.v),mn=Math.min(...vs),mx=Math.max(...vs),lo=mn-(mx-mn||1)*.15,hi=mx+(mx-mn||1)*.15;
+ const X=d=>p+(W-2*p)*((t(d)-x0)/((x1-x0)||1)),Y=v=>H-p-(H-2*p)*((v-lo)/((hi-lo)||1));
+ const ln=pts.map((a,i)=>(i?'L':'M')+X(a.d).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ');
+ const dots=pts.map(a=>`<circle cx="${X(a.d).toFixed(1)}" cy="${Y(a.v).toFixed(1)}" r="5" fill="#fff" stroke="#000" stroke-width="3"/>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" direction="ltr"><rect width="${W}" height="${H}" fill="#fff" stroke="#000" stroke-width="2"/>
+ <text x="4" y="${Y(mx)+4}" font-size="12">${+mx.toFixed(1)}</text><text x="4" y="${Y(mn)+4}" font-size="12">${+mn.toFixed(1)}</text>
+ <path d="${ln}" fill="none" stroke="#D9391F" stroke-width="4"/>${dots}
+ <text x="${p}" y="${H-8}" font-size="12">${esc(pts[0].d)}</text><text x="${W-p}" y="${H-8}" font-size="12" text-anchor="end">${esc(pts[pts.length-1].d)}</text></svg>`}
+function logOf(eid,d,n){return logs.find(l=>l.exercise_id===eid&&l.log_date===d&&l.set_no===n)}
+function render(){
+ const d=$('dt').value,secs=[...new Set(exs.map(e=>e.section))];
+ $('tabs').innerHTML=secs.map(s=>`<button data-s="${esc(s)}" class="${s===sec?'on':''}">${esc(exs.find(e=>e.section===s).section_label||s)}</button>`).join('');
+ $('ex').innerHTML=exs.filter(e=>e.section===sec).map(e=>{
+  const rows=e.sets.map((s,i)=>{const l=logOf(e.id,d,i+1),w=l?l.weight:s.weight,r=l?l.reps:s.reps,dn=l&&l.done;
+   return `<div class="sr ${dn?'d':''}"><b>${i+1}</b><div><div class="tg">كجم (الهدف ${s.weight??'-'})</div><input type="number" step="0.5" min="0" inputmode="decimal" data-e="${e.id}" data-n="${i+1}" data-f="w" value="${w??''}" ${own?'':'disabled'}></div><div><div class="tg">عدّات (الهدف ${s.reps??'-'})</div><input type="number" min="0" inputmode="numeric" data-e="${e.id}" data-n="${i+1}" data-f="r" value="${r??''}" ${own?'':'disabled'}></div><input type="checkbox" data-e="${e.id}" data-n="${i+1}" data-f="d" ${dn?'checked':''} ${own?'':'disabled'}></div>`}).join('');
+  return `<div class="c"><h3>${esc(e.name)}${/negative/i.test(e.note||'')?'<span class="neg" title="نزّل الوزن ببطء 3-4 ثواني في آخر مجموعة" data-neg="1">NEGATIVE ؟</span><div class="tg hide" data-hint="1">Negative: في آخر مجموعة نزّل الوزن ببطء 3-4 ثواني.</div>':''}</h3>${rows}${e.note&&e.note.replace(/negative\s*\|?\s*/i,'')?`<div class="warn">${esc(e.note.replace(/negative\s*\|?\s*/i,''))}</div>`:''}<button data-ch="${e.id}" style="margin-top:8px">رسم التقدّم</button><div id="ch${e.id}"></div></div>`}).join('');
+ const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
+ $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
+function exChart(id){const by={};logs.filter(l=>l.exercise_id===id&&l.done&&l.weight!=null).forEach(l=>by[l.log_date]=Math.max(by[l.log_date]||0,+l.weight));
+ $('ch'+id).innerHTML='<div class="tg">أعلى وزن في اليوم (كجم)</div>'+chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
+async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,box=inp.closest('.sr');
+ const g=f=>box.querySelector(`[data-f=${f}]`),w=g('w').value,r=g('r').value,dn=g('d').checked;
+ const row={client_id:me,exercise_id:e,log_date:d,set_no:n,weight:w===''?null:+w,reps:r===''?null:+r,done:dn};
+ const {data,error}=await sb.from('set_logs').upsert(row,{onConflict:'client_id,exercise_id,log_date,set_no'}).select().single();
+ if(error)return say(error.message,0);
+ logs=logs.filter(l=>!(l.exercise_id===e&&l.log_date===d&&l.set_no===n));logs.push(data);box.classList.toggle('d',dn);say('تم الحفظ ✔',1);
+ const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));$('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.e)save(e.target)});
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){const h=t.parentNode.querySelector('[data-hint]');h.classList.toggle('hide')}else if(t.dataset.s){sec=t.dataset.s;render()}else if(t.dataset.ch)exChart(t.dataset.ch)});
+(async()=>{const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');return}
+ me=data.session.user.id;cid=new URLSearchParams(location.search).get('client')||me;own=cid===me;
+ const p=(await sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
+ $('app').classList.remove('hide');
+ if(!p.length){$('app').innerHTML='<div class="c">مفيش خطة تمرين متسجّلة على الحساب ده لسه.</div>';return}
+ plan=p[0];$('ttl').textContent=plan.title;if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
+ const cr=(plan.cardio||[]).map(c=>`<div class="c k"><h2>${esc(c.title)}</h2><ol>${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');$('cardio').innerHTML=cr;
+ exs=(await sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')).data||[];
+ logs=(await sb.from('set_logs').select('*').eq('client_id',cid).order('log_date').limit(5000)).data||[];
+ $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=render;
+ sec=exs[0]&&exs[0].section;render()})();
+})();
