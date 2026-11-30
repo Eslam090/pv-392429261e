@@ -783,7 +783,21 @@ st.addEventListener('keydown',function(e){var rtl=document.documentElement.dir==
 addEventListener('resize',ui);ui();
 })();
 </script>
-<script src="navlogo.js"></script><script>var sl=document.querySelector("img[data-sigl]"),sd=document.querySelector("img[data-sigd]");if(sl)sl.src=window.__SIGL;if(sd)sd.src=window.__SIGD</script><script id="col-js">addEventListener('load',function(){setTimeout(function(){var st=document.querySelector('.hm2-stage');if(!st)return;
+<script>window.addEventListener("DOMContentLoaded",function(){(function(){try{
+var U="https://lgutkwkezliikzqmibih.supabase.co",K="sb_publishable_pU-sCjWPajc9SvobgXzoQg_hRx1SIHO",KEY="sb-lgutkwkezliikzqmibih-auth-token";
+var raw=localStorage.getItem(KEY);if(!raw)return;var s=JSON.parse(raw);if(s&&s.currentSession)s=s.currentSession;
+if(!s||!s.access_token||!s.user)return;if(s.expires_at&&s.expires_at*1000<Date.now()-86400000*30)return;
+var u=s.user,md=u.user_metadata||{},nm=md.full_name||md.name||(u.email||'').split('@')[0];
+var st=document.createElement('style');st.textContent='#hchip{position:relative;z-index:99999;direction:rtl;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 12px;background:#17120D;color:#F4E8CF;font:700 14px/1.3 Rubik,Tahoma,sans-serif;border-bottom:3px solid #D9391F}#hchip a,#hchip button{font:inherit;cursor:pointer;text-decoration:none;border:2px solid #F4E8CF;border-radius:3px;padding:4px 12px;color:#17120D;background:#F4E8CF;box-shadow:2px 2px 0 #D9391F}#hchip a.go{background:#D9391F;color:#F4E8CF;border-color:#F4E8CF}#hchip b{color:#FF8A5C}#hchip i{width:26px;height:26px;border-radius:50%;background:#D9391F;color:#F4E8CF;display:inline-flex;align-items:center;justify-content:center;font-style:normal;border:2px solid #F4E8CF}@media(max-width:480px){#hchip{font-size:13px;gap:7px;padding:6px 8px}}';document.head.appendChild(st);
+var d=document.createElement('div');d.id='hchip';d.innerHTML='<i></i><span>أنت في حسابك: <b></b></span><a class="go" href="account.html">افتح حسابي</a><button type="button">خروج</button>';
+d.querySelector('b').textContent=nm||'';d.querySelector('i').textContent=(nm||'؟').trim().charAt(0);
+function mount(){document.body.insertBefore(d,document.body.firstChild)}
+if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+d.querySelector('button').onclick=function(){try{fetch(U+'/auth/v1/logout',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+s.access_token},keepalive:true}).catch(function(){})}catch(e){}
+try{localStorage.removeItem(KEY);localStorage.removeItem('pvrole')}catch(e){}d.remove()};
+fetch(U+'/rest/v1/profiles?select=full_name&id=eq.'+u.id,{headers:{apikey:K,Authorization:'Bearer '+s.access_token}}).then(function(r){return r.json()}).then(function(j){var n=j&&j[0]&&j[0].full_name;if(n){d.querySelector('b').textContent=n;d.querySelector('i').textContent=n.trim().charAt(0)}}).catch(function(){});
+}catch(e){}})();
+});</script><script src="navlogo.js"></script><script>var sl=document.querySelector("img[data-sigl]"),sd=document.querySelector("img[data-sigd]");if(sl)sl.src=window.__SIGL;if(sd)sd.src=window.__SIGD</script><script id="col-js">addEventListener('load',function(){setTimeout(function(){var st=document.querySelector('.hm2-stage');if(!st)return;
 function add(cls,x){var e=document.createElement('i');e.className='hm2-c '+cls;e.style.cssText=x;st.appendChild(e);return e}
 add('hm2-st','top:31%;left:3%;transform:rotate(-12deg)');add('hm2-st','top:62%;right:6%;width:22px;height:22px;transform:rotate(14deg)');add('hm2-st','bottom:9%;left:43%;width:24px;height:24px');add('hm2-sc','bottom:15%;left:2%;transform:rotate(-8deg)');
 [['.fl-avocado','top:3%;left:3%;width:64px'],['.fl-banana','bottom:6%;left:-6px;width:84px'],['.fl-broccoli','bottom:30%;right:-4px;width:70px'],['.fl-eggs','bottom:2%;right:4px;width:80px']].forEach(function(a){var src=document.querySelector(a[0]);if(!src)return;var c=src.cloneNode(true);c.className='hm2-c hm2-fl';c.removeAttribute('style');c.style.cssText=a[1]+';position:absolute;transform:rotate(-8deg);--sp:0';st.appendChild(c)})},1500)});</script><script id="col2-js">(function(){function go(A,B,C){var A2=B;document.querySelectorAll('h1 em').forEach(function(e){var t=(e.getAttribute('data-ar')||'')+(e.getAttribute('data-en')||'');if(/تفهمه|gets it/.test(t)){e.setAttribute('data-ar','خطة تفهمه !');e.setAttribute('data-en','a plan that gets it!');e.textContent=document.documentElement.lang==='en'?'a plan that gets it!':'خطة تفهمه !'}});
