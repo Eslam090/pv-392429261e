@@ -85,6 +85,5 @@ document.addEventListener('click',async e=>{const p=e.target.dataset&&e.target.d
  const r=await sb.storage.from('checkin-photos').createSignedUrl(p,120);if(r.data)open(r.data.signedUrl)});
 async function init(){const {data}=await sb.auth.getSession();if(!data.session)return;if(REC&&!recDone){setMode('rc');return}$('auth').classList.add('hide');document.body.classList.remove('au');$('app').classList.remove('hide');load()}
 $('npb').onclick=async()=>{const v=$('np').value;if(v.length<8)return msg($('npm'),'كلمة المرور 8 حروف على الأقل',0);const {error}=await sb.auth.updateUser({password:v});error?msg($('npm'),'ما اتحفظتش',0):(msg($('npm'),'اتغيّرت كلمة السر.',1),$('np').value='')};
-init();})();
-
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(k==='f')fOpen();else if(k==='sv'){const x=$('svb');if(x){x.click();x.scrollIntoView({behavior:'smooth',block:'center'})}}else if(k==='pw'){const d=document.querySelector('#app details');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}});
+init();document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;if(k==='f')fOpen();else if(k==='sv'){const x=$('sv');if(x){x.classList.remove('hide');x.scrollIntoView({behavior:'smooth',block:'center'})}}else if(k==='pw'){const d=document.querySelector('#app details');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}}});
+})();
