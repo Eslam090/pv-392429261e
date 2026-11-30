@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة النهاردة | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--red:#D9391F;--cream:#FFF4E0;--lime:#C8FF2E}
+*{box-sizing:border-box}body{margin:0;color:#111;font:16px/1.6 Rubik,system-ui,sans-serif;background:var(--cream) radial-gradient(#0000000f 1px,transparent 1.4px) 0 0/6px 6px}
+.hd{background:var(--ink);color:#fff;padding:22px 16px 34px;border-bottom:8px solid var(--red);clip-path:polygon(0 0,100% 0,100% 88%,96% 100%,90% 90%,84% 100%,78% 90%,72% 100%,66% 90%,60% 100%,54% 90%,48% 100%,42% 90%,36% 100%,30% 90%,24% 100%,18% 90%,12% 100%,6% 90%,0 100%)}
+.hd .in{max-width:760px;margin:0 auto}.hd a{color:#fff;font-weight:700;margin-inline-end:14px}.hd h1{margin:10px 0 0;font-weight:900;font-size:clamp(26px,7vw,38px)}.hd small{color:#ffffffb0}
+.w{max-width:760px;margin:0 auto;padding:16px 14px 90px}
+.c{background:#fff;border:3px solid #000;box-shadow:5px 5px 0 var(--red);padding:14px;margin:16px 0;position:relative}
+h2{margin:0 0 8px;font-weight:900;font-size:20px}
+.tg{font-size:12px;color:#555}
+.hide{display:none}
+body.cm .hd{background:#17120D}
+body.cm .hd a{color:#F4E8CF}
+body.cm .hd h1{color:#F4E8CF;text-shadow:3px 3px 0 #D9391F}
+body.cm .tg{color:#4a3a28}
+.gr{display:flex;gap:14px;align-items:center;background:#F4E8CF;border:3px solid #17120D;box-shadow:6px 6px 0 #A83E33;border-radius:4px;padding:16px;margin:16px 0}
+.gr .av{flex:none;width:72px;height:72px;border-radius:50%;border:3px solid #17120D;background:#D9391F;display:flex;align-items:center;justify-content:center;box-shadow:3px 3px 0 #17120D}
+.gr .av svg{width:44px;height:44px;color:#F4E8CF}
+.gr h2{margin:0;font-size:22px;color:#17120D}
+.gr p{margin:2px 0 0;font-weight:700;color:#4a3a28}
+.strip{display:flex;gap:10px;align-items:center;background:#A83E33;color:#FBF3DF;border:3px solid #17120D;box-shadow:5px 5px 0 #17120D;border-radius:4px;padding:12px 16px;margin:16px 0;font-weight:900;flex-wrap:wrap}
+.strip svg{flex:none;width:26px;height:26px;color:#F2C14E}
+.strip .pr{font-size:13px;font-weight:800;background:#17120D;color:#F4E8CF;border-radius:3px;padding:2px 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:560px){.tile .tv{font-size:15px}.tile .tl{font-size:13px}.tile{padding:10px 6px}}
+.tile{background:#F4E8CF;border:3px solid #17120D;box-shadow:4px 4px 0 #17120D;border-radius:4px;padding:12px;text-align:center}
+.tile svg{width:30px;height:30px;color:#A83E33}
+.tile .tl{font-weight:900;font-size:15px;color:#17120D;margin-top:4px}
+.tile .tv{font-weight:900;font-size:18px;color:#17120D}
+.tile .tp{font-size:12px;font-weight:800;color:#6B5636;margin-top:2px}
+.today{background:#F4E8CF;border:3px solid #17120D;box-shadow:6px 6px 0 #346354;border-radius:4px;padding:16px;margin:16px 0}
+.today h2{color:#17120D}
+.ti{display:flex;align-items:center;gap:10px;border:2.5px solid #17120D;background:#FFFAEF;border-radius:3px;padding:8px 12px;margin:8px 0;font-weight:800;color:#17120D}
+.ti .ck{flex:none;width:26px;height:26px;border-radius:50%;border:2.5px solid #17120D;display:flex;align-items:center;justify-content:center;background:#fff}
+.ti.done .ck{background:#2E7D4F;color:#fff;border-color:#17120D}
+.ti .cn{flex:1}
+.ti .ct{font-size:12px;font-weight:800;color:#6B5636}
+.go{display:block;text-align:center;background:#D9391F;color:#fff;border:3px solid #17120D;border-radius:4px;padding:14px;font-weight:900;font-size:19px;text-decoration:none;box-shadow:4px 4px 0 #17120D;margin-top:12px}
+.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #17120D}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#17120D;border-top:3px solid #D9391F;display:flex;flex-direction:row;align-items:stretch;justify-content:space-between;gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:50;transform:translateZ(0)}
+#bar a{flex:1 1 0;min-width:0;min-height:54px;padding:4px 2px;gap:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1;text-align:center;color:#F4E8CF;text-decoration:none;border-radius:3px}
+#bar a b{font-weight:800;font-size:11px;white-space:nowrap}
+#bar a svg{flex:none;width:22px;height:22px}
+#bar a:active{background:#F4E8CF22}
+#bar a.bwa{background:#2E7D4F;color:#fff}
+#bar a.cur{background:#A83E33;color:#fff}
+body.cm{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+@media(min-width:760px){#bar a{font-size:13px}#bar a b{font-size:13px}}
+</style></head><body class="cm">
+<div class="hd"><div class="in"><a href="account.html">حسابي</a><a href="plan.html">التمارين</a><h1>لوحة النهاردة</h1><small id="who"></small></div></div>
+<div class="w"><div id="need" class="c hide">لازم تسجّل دخول الأول. <a href="account.html">دخول</a></div>
+<div id="app" class="hide">
+<div class="gr"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div><h2>عاش يا بطل!</h2><p>جاهز لجرعة الحماس النهاردة <span id="gname"></span>؟</p></div></div>
+<div class="strip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><span>سلسلة الحماس: الهدف ٣ أيام ورا بعض!</span><span class="pr" id="streak">...</span></div>
+<div class="tiles">
+<div class="tile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1.2 4.2-5 5.8-5 11a5 5 0 0 0 10 0c0-2.4-1.2-3.6-1.2-3.6s2.8 1.2 2.8 4.6a6.6 6.6 0 0 1-13.2 0C5.2 8.4 12 6.4 12 2z"/></svg><div class="tl">السعرات</div><div class="tv">الهدف: ٥٢٠</div><div class="tp" id="tcal">لسه مسجلتش</div></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 17c0-2.5 3-3 5.5-5L11 9l3.5 2.5L13 14c2.5 1 8 .5 8 3"/></svg><div class="tl">الخطوات</div><div class="tv">الهدف: ٧٬٤٠٠</div><div class="tp" id="tsteps">لسه مسجلتش</div></div>
+<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.5 17a1.5 1.5 0 0 1-1.5 1.4H9A1.5 1.5 0 0 1 7.5 20z"/><path d="M7.2 9h9.6"/></svg><div class="tl">المياه</div><div class="tv">الهدف: ٨ كوبايات</div><div class="tp" id="twater">لسه مسجلتش</div></div>
+</div>
+<div class="today"><h2>تمرينك النهاردة</h2><div id="tlist"><div class="tg">بنحمّل خطتك...</div></div><a class="go" href="plan.html">ابدأ التمرين دلوقتي!</a></div>
+</div></div>
+<div id="bar"><a href="home.html" class="cur"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><b>الرئيسية</b></a><a href="account.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>حسابي</b></a><a href="plan.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg><b>التمارين</b></a><a href="track.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h14l-2-12H7z"/><path d="M12 8V5M10 14l2-2"/></svg><b>تتبّعي</b></a><a href="progress.html"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16M8 15l4-4 3 3 5-6"/></svg><b>تقدّمي</b></a><a href="https://wa.me/201094042817" target="_blank" rel="noopener" class="bwa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 .8c-1-.4-2-1.400-2.400-2.400L11.400 9.400 10.600 7.400z"/></svg><b>تواصل</b></a></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="home.js?v=1"></script></body></html>
