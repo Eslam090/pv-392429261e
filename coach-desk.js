@@ -54,8 +54,13 @@ function side(){const ci=me?ini(me.full_name):'DR';
  return `<aside id="dsb"><div class="lg"><b class="lgn lt">Dr Eslam</b><small class="wtg">Online Coaching</small></div>
  <nav>${NAV.map(n=>`<a href="#${n[1]}" data-n="${n[1]}">${svg(n[0],20)}<span>${n[2]}</span></a>`).join('')}</nav>
  <div class="uc"><button id="dlo" aria-label="تسجيل خروج" title="تسجيل خروج">${svg('out',20)}</button><div><b>${esc(me?me.full_name:'')}</b><small>كوتش</small></div><span class="uav">${esc(ci)}</span></div></aside>`}
+function aSeenKey(){return 'pv_aseen_'+(uid||'x')}
+function aSeen(){try{return new Set(JSON.parse(localStorage.getItem(aSeenKey())||'[]'))}catch(e){return new Set()}}
+function aKeys(){const k=window.__k;return k&&k.late?k.late.map(function(s){return 'late:'+s.p.id}):[]}
+function aUnseen(){const s=aSeen();return aKeys().filter(function(x){return !s.has(x)})}
+function aMark(){try{const s=aSeen();aKeys().forEach(function(x){s.add(x)});localStorage.setItem(aSeenKey(),JSON.stringify(Array.from(s)))}catch(e){}}
 function top(){const k=window.__k;return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
- <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${k.late.length?`<i>${k.late.length}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
+ <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${un?`<i>${un}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
 function kcard(t,v,sub,sp,cls){return `<div class="kc ${cls||''}"><div class="kh">${t}</div><div class="kb"><div><b>${v}</b><small>${sub}</small></div>${sp}</div></div>`}
 function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>{
@@ -169,7 +174,7 @@ function wire(){
  document.querySelectorAll('.dts').forEach(b=>b.onclick=e=>{e.stopPropagation();location.hash='#c='+b.dataset.m});
  document.querySelectorAll('[data-td]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=tdSet(),id=b.dataset.td;if(s.has(id)){s.delete(id);b.classList.remove('done')}else{s.add(id);b.classList.add('done')}tdSave(s)});
  const dad=$('dad');if(dad)dad.onclick=()=>{const u=location.origin+'/account.html';navigator.clipboard.writeText(u).then(()=>alert('اتنسخ لينك التسجيل. ابعته للمتدرب وهو يعمل حسابه بنفسه:\n'+u),()=>prompt('لينك التسجيل للمتدرب:',u))};
- const dbl=$('dbl');if(dbl)dbl.onclick=()=>{const al=document.querySelector('.al');if(al)al.scrollIntoView({behavior:'smooth',block:'center'});else location.hash='#home'};
+ const dbl=$('dbl');if(dbl)dbl.onclick=()=>{aMark();const bd=dbl.querySelector('i');if(bd)bd.remove();const al=document.querySelector('.al');if(al)al.scrollIntoView({behavior:'smooth',block:'center'});else location.hash='#home'};
  const qs=$('qs');if(qs)qs.onclick=async()=>{const c=$('qc').value,k=$('qk').value,v=$('qv').value,m=$('qm');m.className='m';if(!c||v===''){m.textContent='اختار المتدرب واكتب القيمة.';m.classList.add('er');return}
   const d=DP.filter(x=>x.client_id===c).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];if(!d){m.textContent='المتدرب ده مفيش له دايت. افتح محرر الدايت.';m.classList.add('er');return}
   qs.disabled=true;const r=await sb.from('diet_plans').update({[k]:+v,updated_at:new Date().toISOString()}).eq('id',d.id).select().single();qs.disabled=false;
