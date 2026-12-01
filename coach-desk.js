@@ -11,14 +11,14 @@ const tm=t=>new Date(t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',min
 const dl=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
 let P=[],C=[],W=[],K=[],N=[],A=[],DP=[],WP=[],B=[],V=[],me=null,uid=null,ready=false,sel=null;
 const IC={
- home:'<path d="M3 9.6C6.8 5.4 17.2 5.4 21 9.6"/><path d="M5.2 13.1c2.9-3.4 10.7-3.4 13.6 0-2.9 3.4-10.7 3.4-13.6 0z"/><circle cx="12" cy="13.1" r="1.5"/><path d="M8.6 16.2v4.4"/><path d="M14.2 16.6c1.3 1.7 1.4 3.2-.3 3.6-1.2.3-1.9-.4-2.1-1.2"/>',
- users:'<path d="M12 3.4c2 0 3.3 1.7 3.3 3.7 0 2.2-1.7 3.7-3.3 3.7s-3.3-1.5-3.3-3.7c0-2 1.3-3.7 3.3-3.7z"/><path d="M12 10.8V21"/><path d="M6.4 13.6h11.2"/>',
- chk:'<path d="M7.2 4h9.6v16H7.2z"/><path d="M5 4h14M5 20h14"/><path d="M10 9h4M10 12.5h4M10 16h2.5"/>',
- wk:'<path d="M12 21V8"/><path d="M8.6 8h6.8"/><path d="M8.2 11h7.6"/><path d="M8.8 14h6.4"/><path d="M8.6 21h6.8"/>',
- dt:'<path d="M12 20c-1.7-2.3-2.5-4.5-2.5-6.8 0-2.4 1-4.6 2.5-6.4 1.5 1.8 2.5 4 2.5 6.4 0 2.3-.8 4.5-2.5 6.8z"/><path d="M12 19.2c-2.7-.6-4.6-2.1-5.6-4.4-.8-1.9-1-3.8-.8-5.6 2.3.6 4 1.9 4.8 3.8"/><path d="M12 19.2c2.7-.6 4.6-2.1 5.6-4.4.8-1.9 1-3.8.8-5.6-2.3.6-4 1.9-4.8 3.8"/><path d="M6.2 21c3.9-1.3 7.7-1.3 11.6 0"/>',
- msg:'<path d="M12 3.2c3.1 3.5 4.3 7.4 3.9 11.2-.3 2.7-1.5 4.4-3.9 5.2-2.4-.8-3.6-2.5-3.9-5.2-.4-3.8.8-7.7 3.9-11.2z"/><path d="M12 3.2v17.6"/>',
- an:'<path d="M3.4 19.6h17.2L12 5.2z"/><circle cx="18.6" cy="6" r="2"/>',
- set:'<path d="M12 3.6c2.6 0 4.3 2.3 4.3 5.6v5.9c0 3.3-1.7 5.6-4.3 5.6s-4.3-2.3-4.3-5.6V9.2c0-3.3 1.7-5.6 4.3-5.6z"/><path d="M6.6 21.2h10.8"/><path d="M12 8.4v6.6"/>',
+ home:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 010 7M18 14c2.5.6 3.5 2.6 3.5 6"/>',
+ chk:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>',
+ wk:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
+ dt:'<path d="M5 11h14a7 7 0 01-14 0zM12 4c1 2-1 3 0 5M8 11V9M16 11V9"/>',
+ msg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+ an:'<path d="M5 20V12M12 20V5M19 20v-9"/>',
+ set:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
  logo:'<path d="M3 9.6C6.8 5.4 17.2 5.4 21 9.6"/><path d="M5.2 13.1c2.9-3.4 10.7-3.4 13.6 0-2.9 3.4-10.7 3.4-13.6 0z"/><circle cx="12" cy="13.1" r="1.5"/><path d="M8.6 16.2v4.4"/><path d="M14.2 16.6c1.3 1.7 1.4 3.2-.3 3.6-1.2.3-1.9-.4-2.1-1.2"/>',
  out:'<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/>',
  bell:'<path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/>',
@@ -54,24 +54,42 @@ function side(){const ci=me?ini(me.full_name):'DR';
 function top(){const k=window.__k;return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
  <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${k.late.length?`<i>${k.late.length}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
 function kcard(t,v,sub,sp,cls){return `<div class="kc ${cls||''}"><div class="kh">${t}</div><div class="kb"><div><b>${v}</b><small>${sub}</small></div>${sp}</div></div>`}
-function home(){const k=window.__k;const lateN=k.late.length;
- const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>`<tr data-go="${esc(s.p.id)}"${s.late&&!s.fresh?' class="lt"':''}><td><span class="tn"><span class="av">${esc(ini(nm(s.p)))}</span><b>${esc(nm(s.p))}</b></span></td><td>${ring(s.ad,38)}</td><td>${s.la?ago(s.la):'لسه ما بدأ'}</td><td><span class="ch ${s.fresh?'nw':s.late?'ld':'ok'}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</span></td><td>${waB(s)}<button class="dts" data-m="${esc(s.p.id)}" aria-label="خيارات">⋯</button></td></tr>`).join('')||'<tr><td colspan="5" class="em">لسه مفيش متدربين مسجلين.</td></tr>';
+function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
+ const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>{
+   const cl=s.fresh?'dt3':s.late?'dt2':'dt1', tx=s.fresh?'جديد':s.late?'متأخر':'نشط';
+   return `<tr data-go="${esc(s.p.id)}"><td><span class="tn"><span class="av">${esc(ini(nm(s.p)))}</span><b>${esc(nm(s.p))}</b></span></td><td>${s.la?ago(s.la):'لسه ما بدأ'}</td><td><span class="dot ${cl}"></span>${tx}${waI(s)}</td></tr>`}).join('')||'<tr><td colspan="3" class="em">لسه مفيش متدربين مسجلين.</td></tr>';
  const al=[];
  k.late.slice().sort((a,b)=>(b.days??0)-(a.days??0)).forEach(s=>al.push(`<a href="#c=${esc(s.p.id)}" class="ao"><i></i>تأخر "${esc(nm(s.p))}" عن المتابعة، آخر نشاط من ${s.days} يوم</a>`));
  k.all.filter(s=>s.fresh).forEach(s=>al.push(`<a href="#c=${esc(s.p.id)}" class="ao y"><i></i>"${esc(nm(s.p))}" لسه ما سجّل أي نشاط</a>`));
  const noPlan=P.filter(p=>!WP.some(w=>w.client_id===p.id));noPlan.forEach(p=>al.push(`<a href="#c=${esc(p.id)}" class="ao y"><i></i>"${esc(nm(p))}" مفيش له برنامج تمرين</a>`));
+ const todo=[];
+ k.late.slice().sort((a,b)=>(b.days??0)-(a.days??0)).forEach(s=>todo.push(`<a href="#c=${esc(s.p.id)}" class="chk"><span class="bx"></span><div>كلّم <b>${esc(nm(s.p))}</b> — متأخر ${s.days} يوم</div></a>`));
+ k.all.filter(s=>s.fresh).forEach(s=>todo.push(`<a href="#c=${esc(s.p.id)}" class="chk"><span class="bx"></span><div><b>${esc(nm(s.p))}</b> لسه ما سجّل أي نشاط</div></a>`));
+ noPlan.forEach(p=>todo.push(`<a href="#c=${esc(p.id)}" class="chk"><span class="bx"></span><div>اعمل برنامج تمرين لـ<b>${esc(nm(p))}</b></div></a>`));
+ const tdl=todo.slice(0,5).join('')||'<div class="em">مفيش حاجة مستعجلة النهاردة ✓</div>';
+ const vs=V||[],vt0=NOW-DAY,vt7=NOW-7*DAY;
+ const vToday=vs.length?vs.filter(r=>dts(r.created_at)>=vt0).length:null;
+ const vUniq=vs.length?new Set(vs.filter(r=>dts(r.created_at)>=vt7).map(r=>r.vid)).size:null;
  const ev=[];C.forEach(r=>ev.push({t:r.created_at||r.week_date,n:r.user_id,a:'أرسل متابعة'}));W.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'حدّث الوزن'}));K.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'سجّل تمرين'}));
  ev.sort((a,b)=>dts(a.t)<dts(b.t)?1:-1);const tl=ev.slice(0,6).map(e=>{const p=P.find(x=>x.id===e.n);return `<li><i></i><div><small>${String(e.t).length>10?dl(e.t)+' · '+tm(e.t):dl(e.t)}</small><b>${esc(p?nm(p):'—')} · ${e.a}</b></div></li>`}).join('')||'<li class="em">لسه مفيش متابعات.</li>';
- return `<div class="kr">
- ${kcard('الإيراد','—','مفيش مدفوعات أونلاين متصلة بالموقع','')}
- ${kcard('المشتركين النشطين',k.act,k.tot?Math.round(k.act/k.tot*100)+'٪ من المتدربين':'',spark(k.wkS))}
- ${kcard('المتابعات المتأخرة '+svg('alr',16),lateN,lateN?'محتاجين متابعة':'مفيش متأخر',spark(k.lateS,'or'),'or')}
- ${kcard('نسبة الالتزام العامة',k.ad!=null?k.ad+'%':'—','من آخر متابعة لكل متدرب',spark(k.adS))}</div>
- <div class="g2"><section class="pn tr"><h3>المتدربون النشطون</h3><table><thead><tr><th>المتدرب</th><th>الالتزام</th><th>آخر نشاط</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${rows}</tbody></table></section>
- <div class="rc"><section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,6).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>${bkBox()}${vsBox()}</div></div>
+ return `<div class="hero">
+ <div class="gc"><div class="gauge"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" stroke="#2b2410" stroke-width="9" fill="none"/><circle cx="52" cy="52" r="44" stroke="#c9a227" stroke-width="9" fill="none" stroke-dasharray="2 276" stroke-linecap="round"/></svg><b>—</b></div>
+ <div><div class="gl">هدف الشهر</div><div class="gn">${TGT.toLocaleString('en-US')} جنيه</div><div class="gs">أونلاين كوتشينج<br>المحقق: —</div></div></div>
+ <div class="mini">
+  <div class="mc"><div class="ml">متدربين نشطين</div><div class="mv">${k.act}</div><div class="ms">${k.tot?'من '+k.tot+' متدربين':'مفيش متدربين'}</div></div>
+  <div class="mc${lateN?' bad':''}"><div class="ml">متابعات متأخرة</div><div class="mv">${lateN}</div><div class="ms">${lateN?'محتاج متابعة':'مفيش متأخر'}</div></div>
+  <div class="mc"><div class="ml">زيارات النهاردة</div><div class="mv">${vToday==null?'—':vToday}</div><div class="ms">${vUniq==null?'مفيش زيارات مسجلة':vUniq+' زائر مميز (٧ أيام)'}</div></div>
+ </div></div>
+ <div class="two">
+ <section class="pn tr2"><h3>المتدربين</h3><table><thead><tr><th>المتدرب</th><th>آخر نشاط</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></section>
+ <section class="pn td"><h3>اعمله النهاردة</h3>${tdl}</section></div>
+ <div class="g3x"><section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,6).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>${bkBox()}${vsBox()}</div>
  <div class="g3"><section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
  <section class="pn cv"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
+function waI(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '';
+ const t=encodeURIComponent('أهلاً '+nm(s.p)+'، وحشتنا في المتابعة 😊 آخر نشاط كان من '+(s.days??0)+' يوم. لو محتاج أي تعديل في الخطة قولي.');
+ return `<a class="wai" data-ink4 target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}" title="يفتح واتساب برسالة تذكير جاهزة، وأنت اللي بتبعتها">${svg('wa',14)}</a>`}
 function waB(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '<span class="wab off" data-ink4 title="مفيش رقم تليفون مسجل للمتدرب ده">واتساب</span>';
  const t=encodeURIComponent('أهلاً '+nm(s.p)+'، وحشتنا في المتابعة 😊 آخر نشاط كان من '+(s.days??0)+' يوم. لو محتاج أي تعديل في الخطة قولي.');
  return `<a class="wab" data-ink4 target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}" title="يفتح واتساب برسالة تذكير جاهزة، وأنت اللي بتبعتها بنفسك">واتساب</a>`}
