@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=new Date().toISOString().slice(0,10);document.querySelectorAll('input[type=date]').forEach(i=>i.value=today);
 function msg(el,t,ok){el.textContent=t;el.className='m '+(ok?'ok':'er')}
@@ -28,5 +28,23 @@ async function ins(table,form,m){return async e=>{e.preventDefault();const row={
  const {error}=await sb.from(table).insert(row);if(error)return msg(m,error.message,0);msg(m,'تم الحفظ ✔',1);form.querySelectorAll('input:not([type=date])').forEach(i=>i.value='');load()}}
 document.addEventListener('click',async e=>{const id=e.target.dataset&&e.target.dataset.k;if(!id)return;await sb.from('workout_logs').delete().eq('id',id);load()});
 (async()=>{const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');return}
- $('app').classList.remove('hide');$('wf').onsubmit=await ins('weight_logs',$('wf'),$('wm'));$('kf').onsubmit=await ins('workout_logs',$('kf'),$('km'));load()})();
+ $('app').classList.remove('hide');$('wf').onsubmit=await ins('weight_logs',$('wf'),$('wm'));$('kf').onsubmit=await ins('workout_logs',$('kf'),$('km'));load();dload()
+async function dload(){
+ const u=(await sb.auth.getUser()).data.user;if(!u)return null;
+ const r=(await sb.from('checkins').select('id,water,steps,calories').eq('user_id',u.id).eq('week_date',today).limit(1)).data||[];
+ const c=r[0];
+ $('dd').innerHTML=c?`<span>مياه: ${c.water??0} كوبايات</span><span>خطوات: ${c.steps??0}</span><span>سعرات: ${c.calories??0}</span>`:'لسه مسجلتش النهارده';
+ return c}
+$('df')&&$('df').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const u=(await sb.auth.getUser()).data.user;if(!u)return;
+ const row={};for(const [k,v] of new FormData(e.target).entries())if(v!=='')row[k]=Number(v);
+ if(!Object.keys(row).length)return msg($('dm'),'اكتب قيمة واحدة على الأقل',0);
+ const cur=await dload();
+ let er;
+ if(cur){er=(await sb.from('checkins').update(row).eq('id',cur.id)).error}
+ else{row.user_id=u.id;row.week_date=today;er=(await sb.from('checkins').insert(row)).error}
+ if(er)return msg($('dm'),er.message,0);
+ msg($('dm'),'تم الحفظ ✔',1);dload()});
+})();
 })();
