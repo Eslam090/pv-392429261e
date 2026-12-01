@@ -52,7 +52,7 @@ async function dash(u,ck){const wl=await sb.from('weight_logs').select('log_date
 let exs=[];if(pl.data&&pl.data.length){const ex=await sb.from('plan_exercises').select('section,section_label').eq('plan_id',pl.data[0].id).limit(200);exs=ex.data||[]}
 const dp=await sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
 let meals=[];if(dp.data&&dp.data.length){const dm=await sb.from('diet_meals').select('position').eq('plan_id',dp.data[0].id).limit(20);meals=dm.data||[]}
-DD={ck:(ck||[]).slice().sort((a,b)=>a.week_date<b.week_date?-1:1),wl:wl.data||[],tg,plan:(pl.data||[])[0]||null,exs,diet:(dp.data||[])[0]||null,meals};drawDash()}
+DD={u,ck:(ck||[]).slice().sort((a,b)=>a.week_date<b.week_date?-1:1),wl:wl.data||[],tg,plan:(pl.data||[])[0]||null,exs,diet:(dp.data||[])[0]||null,meals};drawDash()}
 function ser(m){const o={},ap={};DD.ck.forEach(r=>{if(r[m]!=null){o[r.week_date]=+r[m];if(r.date_approx)ap[r.week_date]=1}});if(m==='weight')DD.wl.forEach(r=>{if(r.weight!=null)o[r.log_date]=+r.weight});return Object.keys(o).sort().map(d=>({d,v:o[d],a:!!ap[d]}))}
 function fillHn(){const n=(($('who')||{}).textContent||'').trim(),i=n.includes('@')?n[0].toUpperCase():n.split(/\s+/).slice(0,2).map(x=>x[0]).join('');document.querySelectorAll('.hn').forEach(h=>{h.firstChild.textContent=i;h.lastChild.textContent=n})}
 function drawDash(){const el=$('dash');if(!DD)return;const goal=goalOf();
@@ -91,7 +91,16 @@ return `<div class="qfx"><b class="qft">معلومات سريعة</b><div class=
  <div class="dg"><div class="dc"><div class="bub">قياساتي</div><div class="mg">${cards}</div>
  <div class="bub">رسم التقدم</div><div class="c" style="margin-top:6px"><div class="tbs">${tabs}</div>${ch}${pg}</div></div>
 </div>`;
- fillHn();PO.wire(el);el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{dm=b.dataset.m;drawDash()})}
+ fillHn();PO.wire(el);bodyPix(DD.u,DD.ck);el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{dm=b.dataset.m;drawDash()})}
+async function bodyPix(u,ck){try{const rows=(ck||[]).slice().sort((a,b)=>a.week_date<b.week_date?-1:1);let ph=[];for(const r of rows){if(Array.isArray(r.photos)&&r.photos.length)ph=r.photos}
+ if(!ph.length)return;const pick=k=>ph.find(p=>new RegExp(k,'i').test(p));
+ const F=pick('front'),B=pick('back')||pick('side');if(!F&&!B)return;
+ const box=document.querySelector('#dash .pfs');if(!box)return;
+ const url=async p=>{const r=await sb.storage.from('checkin-photos').createSignedUrl(p,3600);return r.data&&r.data.signedUrl};
+ const [fu,bu]=await Promise.all([F?url(F):null,B?url(B):null]);
+ if(!fu&&!bu)return;
+ box.classList.add('pfp');
+ box.innerHTML=(fu?`<figure class="pfc2"><img src="${fu}" alt="صورتك من الأمام" loading="lazy" decoding="async"><figcaption>أمامي</figcaption></figure>`:'')+(bu?`<figure class="pfc2"><img src="${bu}" alt="صورتك من الخلف" loading="lazy" decoding="async"><figcaption>خلفي</figcaption></figure>`:'')}catch(e){}}
 async function load(){const u=(await sb.auth.getUser()).data.user;
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
  $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(data&&data.length?(data).map(r=>`<tr><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${r.waist!=null&&r.waist!==''?esc(r.waist):'-'}</td><td>${r.adherence!=null&&r.adherence!==''?esc(r.adherence)+'٪':'-'}</td></tr>`).join(''):'<tr><td colspan="4">لسه ما سجلتش أي متابعة. ابدأ بأول واحدة تحت.</td></tr>');
