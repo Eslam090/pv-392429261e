@@ -3,7 +3,7 @@
  let st=document.getElementById('ink3css');if(!st){st=document.createElement('style');st.id='ink3css';document.head.appendChild(st)}st.textContent=`
  body .btn:not(#mbl *):not(#tch *),body .cta:not(#mbl *):not(#tch *),body .hm2-ctas a:not(#mbl *):not(#tch *),body .tb:not(#mbl *):not(#tch *),body .tb.on:not(#mbl *):not(#tch *),body .b:not(#mbl *):not(#tch *),body button:not(#mbl *):not(#tch *),body a.b:not(#mbl *):not(#tch *){background:var(--btn-color,#624F39)!important;color:${ink}!important;border-color:#17120d!important;text-shadow:none!important}
  body.gold .card .nm,body.gold .card .sub,body.gold .kpi>div *{color:#17120d!important}body.gold .card button,body.gold .box button{color:#fff8e8!important}body .tb.on{outline:2px solid #17120d!important;outline-offset:2px}
- body button:disabled{opacity:.58}
+ body button:disabled{opacity:1;color:#17120D!important;-webkit-text-fill-color:#17120D!important;filter:saturate(.5)}
  body .pot h2,body .bub{background:var(--accent-color,#346354)!important;color:${ink}!important}
  body a[style*="--btn-color"]:not(#mbl *):not(#tch *){background:var(--btn-color)!important;color:${ink}!important}
  `;
