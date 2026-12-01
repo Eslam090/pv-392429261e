@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=864e5,NOW=Date.now();
 const dts=d=>new Date(String(d).length<=10?d+'T00:00:00':d).getTime();
