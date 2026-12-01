@@ -17,4 +17,11 @@ p.addEventListener('click',function(e){var x=e.target.closest('[data-mn]');if(!x
  /* k==='q' handled by the page's own data-q listener */
 });
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#bar a[data-bb]');if(!a)return;e.preventDefault();var k=a.dataset.bb;if(k==='top'){window.scrollTo({top:0,behavior:'smooth'})}else{var t=document.querySelector('#nut .nb button[data-n="dt"]');if(t){if(!t.classList.contains('on'))t.click();var n=document.getElementById('nut');if(n)n.scrollIntoView({behavior:'smooth',block:'start'})}}});
+
+/* mnbInNav: menu button lives inside the top nav */
+var st2=document.createElement('style');st2.id='mnbnav';
+st2.textContent='#mnb{position:static!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;display:inline-flex!important;align-items:center!important;gap:7px!important;background:#A83E33!important;color:#fff!important;border:2.5px solid #F4E8CF!important;border-radius:4px!important;box-shadow:2px 2px 0 #F4E8CF!important;padding:5px 12px!important;min-height:34px!important;width:auto!important;margin:0 8px 0 0!important;font:900 13px/1.2 inherit!important;font-family:inherit!important;cursor:pointer!important;flex:0 0 auto!important;transform:none!important}#mnb svg{width:18px!important;height:18px!important;flex:none!important}#mnb span{color:inherit!important}@media(max-width:520px){#mnb span{display:none!important}#mnb{padding:5px 9px!important;margin:0 6px 0 0!important}}';
+document.head.appendChild(st2);
+var tnav=document.querySelector('.topnav'),mbtn=document.getElementById('mnb');
+if(tnav&&mbtn&&mbtn.parentNode!==tnav){tnav.insertBefore(mbtn,tnav.firstChild)}
 })();
