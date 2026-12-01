@@ -1,6 +1,7 @@
 (function(){
-  if(!document.body.classList.contains('dsk')) return;
-  var d=document.getElementById('dsk'); if(!d) return;
+  var d=null;
+  function ready(){ return document.body.classList.contains('dsk') && (d=document.getElementById('dsk')) && d.querySelector('.mz') }
+  if(!ready()){ var iv=setInterval(function(){ if(ready()){clearInterval(iv);run()} },400); return }
   function run(){
     var mz=d.querySelector('.mz'); if(!mz||d.querySelector('.gbar')) return;
     var map=[['td','اعمله النهارده','✓'],['al','التنبيهات العاجلة','!'],['bk','طلبات حجز الاستشارات','◷'],['vb','الزوار','◎']];
@@ -38,7 +39,6 @@
     bar.addEventListener('click',function(e){var b=e.target.closest('.gb2');if(!b)return;pick(b.dataset.g);});
     pick('td');
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run); else run();
-  var obs=new MutationObserver(function(){if(!d.querySelector('.gbar'))run()});
-  obs.observe(d,{childList:true,subtree:false});
+  run();
+  setInterval(function(){ if(d && !d.querySelector('.gbar')) run() },1500);
 })();
