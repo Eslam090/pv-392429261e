@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DAY=864e5,now=Date.now(),age=d=>Math.floor((now-new Date(d+'T00:00:00').getTime())/DAY);
 const fd=(d,o)=>new Date(d+(String(d).length<=10?'T00:00:00':'')).toLocaleDateString('ar-EG-u-nu-latn',o||{day:'numeric',month:'short'});
