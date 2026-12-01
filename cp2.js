@@ -85,4 +85,56 @@ if(document.readyState=='complete')go(0);else addEventListener('load',function()
 (function(){if(/[?&]calc=[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv.js";document.head.appendChild(q)}})();
 (function(){if(/[?&]calc=(10|[6-9])\b/.test(location.search)){var q=document.createElement("script");q.src="cv2.js";document.head.appendChild(q)}})();
 (function(){if(/[?&]calc=1[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv3.js";document.head.appendChild(q)}})();
+(function(){if(/[?&]pf=0/.test(location.search))return;var q=document.createElement("script");q.src="pf.js?v=20261201b";document.head.appendChild(q)})();
+var go_=document.getElementById('calc-go');if(go_){var sp=go_.querySelector('span');if(sp){sp.setAttribute('data-ar','احسب الآن');sp.setAttribute('data-en','Calculate now');sp.textContent=ar()?'احسب الآن':'Calculate now'}var sv=go_.querySelector('svg');if(sv)sv.remove();var h=document.createElement('i');h.className='hd';h.innerHTML=S.hand;go_.appendChild(h);cf.appendChild(go_)}
+/* macro cards: value mirror + icon */
+var map={'m-p':['meat','mgp'],'m-c':['wheat','mgc'],'m-f':['fat','mgf']};
+function dg(n){n=String(n);return ar()?n.replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]}):n}
+function upd(){var k=document.getElementById('cpk-n');if(k)k.textContent=dg(k.textContent.replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}).replace(/٬/g,','));
+Object.keys(map).forEach(function(id){var src=document.getElementById(id),mg=src&&src.closest('.mg');if(!mg)return;var v=mg.querySelector('.cpv');if(!v){v=document.createElement('div');v.className='cpv';mg.appendChild(v);var ic=document.createElement('i');ic.className='cpi';ic.innerHTML=S[map[id][0]];mg.appendChild(ic)}v.textContent=dg(src.textContent)+' '+(ar()?'جم':'g')})}
+var mo=new MutationObserver(function(){mo.disconnect();upd();attach()});
+function attach(){['cpk-n','m-p','m-c','m-f'].forEach(function(i){var e=document.getElementById(i);if(e)mo.observe(e,{childList:true,characterData:true,subtree:true})})}
+/* big number is rewritten by cp.js from #gt, so rebuild from gt each time */
+var gt=document.getElementById('gt');
+function big(){var k=document.getElementById('cpk-n');if(k&&gt){mo.disconnect();k.textContent=dg(Number(gt.textContent.replace(/[^\d.]/g,'')||0).toLocaleString('en-US'));upd2();attach()}}
+function upd2(){Object.keys(map).forEach(function(id){var src=document.getElementById(id),mg=src&&src.closest('.mg');if(!mg)return;var v=mg.querySelector('.cpv');if(!v){v=document.createElement('div');v.className='cpv';mg.appendChild(v);var ic=document.createElement('i');ic.className='cpi';ic.innerHTML=S[map[id][0]];mg.appendChild(ic)}v.textContent=dg(src.textContent)+' '+(ar()?'جم':'g')})}
+new MutationObserver(function(){setTimeout(big,0)}).observe(gt,{childList:true,characterData:true,subtree:true});
+['m-p','m-c','m-f'].forEach(function(i){new MutationObserver(function(){setTimeout(upd2,0)}).observe(document.getElementById(i),{childList:true,characterData:true,subtree:true})});
+document.addEventListener('click',function(){setTimeout(function(){big();var cl=document.getElementById('cpk-l');if(cl)cl.textContent=ar()?'سعرة حرارية':'kcal per day'},120)});
+big();
+var css=
+'html body #calc .calcfoods,html body #calc img,html body #calc .pt,html body #calc [class*=food-collage],html body #calc #cf .ftitle{display:none!important}'+
+'html body #calc .cps{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:visible}'+
+'html body #calc .cps .sv{position:absolute;display:block;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(5px 6px 0 rgba(0,0,0,.55))}html body #calc .cps svg{display:block;width:100%;height:auto}'+
+'html body #calc .cps .av{width:112px;left:1.6%;top:150px;transform:rotate(-12deg)}'+
+'html body #calc .cps .bn{width:170px;right:1%;top:140px;transform:rotate(-8deg)}'+
+'html body #calc .cps .eg{width:150px;left:1.4%;bottom:150px;transform:rotate(-4deg)}'+
+'html body #calc .cps .dbl{width:170px;right:1.4%;bottom:130px;transform:rotate(-24deg)}'+
+'html body #calc .cps .st1,html body #calc .cps .st2,html body #calc .cps .st3{filter:none}html body #calc .cps .st1{width:34px;left:7%;top:50%;transform:rotate(12deg)}html body #calc .cps .st2{width:24px;left:5%;top:56%}html body #calc .cps .st3{width:20px;left:9.5%;top:58%}'+
+'html body #calc .cpt::before,html body #calc .cpt::after{content:none!important}'+
+'html body #calc .cpt .bu{position:absolute;display:block;pointer-events:none;z-index:3}html body #calc .cpt .bu svg{display:block;width:100%;height:auto}html body #calc .cpt .cb1{width:62px;right:-30px;top:-22px}html body #calc .cpt .cb2{width:44px;left:-18px;bottom:-14px}'+
+'html body #calc #cf .f:first-child{order:1}'+
+'html body #calc #cf{display:flex!important;flex-direction:column}'+
+'html body #calc #cf>.f{order:5}html body #calc #cf>.f:nth-of-type(1){order:1}html body #calc #cf>.f:nth-of-type(2){order:2}html body #calc #cf>.f:nth-of-type(4){order:3}html body #calc #cf>.f:nth-of-type(3){order:4}html body #calc #cf>.f:nth-of-type(5){order:5}html body #calc #cf>.f.cpx,html body #calc #cf>.f.cpx:has(select){display:none!important}'+
+'html body #calc #cf .f{background:#fff;border:3px solid #111;border-radius:8px;box-shadow:none;padding:9px 14px}'+
+'html body #calc #cf .f:has(input[type=range]){display:grid!important;grid-template-columns:auto 1fr auto;gap:10px 14px;align-items:center}html body #calc #cf .f:has(input[type=range]) label{display:contents!important}html body #calc #cf .f:has(input[type=range]) label span{grid-column:1;grid-row:1}html body #calc #cf .f:has(input[type=range]) input{grid-column:2;grid-row:1}html body #calc #cf .f:has(input[type=range]) label output{grid-column:3;grid-row:1;min-width:46px;background:#fff;border:2px solid #111;border-radius:6px;font:900 .8rem Cairo,sans-serif}'+
+'html body #calc #cf .f:has(select){display:grid!important;grid-template-columns:auto 1fr;gap:10px 14px}html body #calc #cf .f:has(select) select{border:2px solid #111;border-radius:6px;background:#fff;box-shadow:none}'+
+'html body #calc #cf input[type=range]{-webkit-appearance:none;appearance:none;height:8px;background:#111;border-radius:6px;outline:0}html body #calc #cf input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:#C8FF2E;border:3px solid #111;border-radius:50%}html body #calc #cf input[type=range]::-moz-range-thumb{width:14px;height:14px;background:#C8FF2E;border:3px solid #111;border-radius:50%}'+
+'html body #calc #cf .seg{display:none!important}'+
+'html body #calc #cf .f:has(.cptg){display:grid!important;grid-template-columns:1fr auto;align-items:center}html body #calc #cf .f:has(.cptg) label{margin:0}'+
+'html body #calc #cf .cptg{position:relative;width:86px;height:30px;border:3px solid #111;border-radius:16px;background:#6BCB2A;cursor:pointer;padding:0;display:block}html body #calc #cf .cptg u{position:absolute;top:2px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #111;transition:all .2s}html body #calc #cf .cptg.m u{left:3px}html body #calc #cf .cptg.f u{left:calc(100% - 25px)}html body #calc #cf .cptg.f{background:#FF8A3D}html body #calc #cf .cptg em{position:absolute;top:0;font:900 .72rem/22px Cairo,sans-serif;font-style:normal;color:#111}html body #calc #cf .cptg.m em{right:10px}html body #calc #cf .cptg.f em{left:10px}'+
+'html body #calc #cf .calc-go{order:9;position:relative;display:flex!important;align-items:center;justify-content:center;width:100%!important;margin:10px 0 0!important;padding:10px 20px 10px 70px!important;background:#C8FF2E!important;border:4px solid #111!important;box-shadow:5px 5px 0 #111!important;transform:rotate(-1.5deg)!important;border-radius:6px;cursor:pointer}'+
+'html body #calc #cf .calc-go span{font:900 1.9rem Cairo,sans-serif!important;color:#FF5A1F!important;-webkit-text-fill-color:#FF5A1F!important;-webkit-text-stroke:1.5px #111;paint-order:stroke fill;text-shadow:3px 3px 0 #111}'+
+'html body #calc #cf .calc-go .hd{position:absolute;left:14px;bottom:-14px;width:46px;transform:rotate(-12deg)}html body #calc #cf .calc-go .hd svg{display:block;width:100%}'+
+'html body #calc #calc-res .mg b,html body #calc #calc-res .mg small,html body #calc #calc-res .mg em{display:none!important}'+
+'html body #calc #calc-res .mg{min-height:150px;gap:6px}html body #calc #calc-res .mg .cpv{font:900 1.35rem Cairo,sans-serif;color:#111}html body #calc #calc-res .mg .cpi{display:block;width:44px;height:40px}html body #calc #calc-res .mg .cpi svg{display:block;width:100%;height:100%}'+
+'html body #calc #calc-res .mg span{font:900 1.15rem Cairo,sans-serif}'+
+'html body #calc #calc-res .cpk b{font:900 clamp(3.4rem,7vw,5.6rem)/1.1 Cairo,sans-serif!important;text-shadow:3px 3px 0 #FF5A1F}'+
+'html body #calc #calc-res .cph span{background:none;border:0;font-size:1.6rem;color:#111;padding:0}'+
+'@media(max-width:860px){html body #calc .calc>#cf{padding:30px 12px 20px!important}html body #calc #cf .f:has(input[type=range]){gap:8px!important;padding:9px 10px!important;grid-template-columns:auto minmax(70px,1fr) auto!important}html body #calc #cf .f:has(input[type=range]) label span{font-size:.85rem!important}html body #calc #cf .f:has(input[type=range]) label output{min-width:38px!important}html body #calc #cf .f:has(select){grid-template-columns:auto minmax(0,1fr)!important}html body #calc #cf .f:has(select) select{font-size:.8rem!important}html body #calc .cps .av{width:60px;top:120px;left:0}html body #calc .cps .bn{width:84px;top:112px;right:0}html body #calc .cps .eg{width:80px;bottom:90px;left:0}html body #calc .cps .dbl{width:90px;bottom:80px;right:0}html body #calc .cps .st1,html body #calc .cps .st2,html body #calc .cps .st3{display:none}html body #calc #cf .f:has(input[type=range]){grid-template-columns:auto 1fr auto}html body #calc #cf .calc-go span{font-size:1.6rem!important}html body #calc .cps .bn{width:70px;top:158px}html body #calc #calc-res .mg{padding:10px 2px!important;min-width:0}html body #calc #calc-res .mg .cpv{font-size:1rem;white-space:nowrap}html body #calc #calc-res .mg span{font-size:.95rem;white-space:nowrap}html body #calc #calc-res .mg .cpi{width:34px;height:30px}}';
+var st=document.createElement('style');st.textContent=css;document.head.appendChild(st)}
+if(document.readyState=='complete')go(0);else addEventListener('load',function(){go(0)})})();
+(function(){if(/[?&]calc=[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv.js";document.head.appendChild(q)}})();
+(function(){if(/[?&]calc=(10|[6-9])\b/.test(location.search)){var q=document.createElement("script");q.src="cv2.js";document.head.appendChild(q)}})();
+(function(){if(/[?&]calc=1[1-5]\b/.test(location.search)){var q=document.createElement("script");q.src="cv3.js";document.head.appendChild(q)}})();
 (function(){if(/[?&]pf=0/.test(location.search))return;var q=document.createElement("script");q.src="pf.js?v=20261201a";document.head.appendChild(q)})();
