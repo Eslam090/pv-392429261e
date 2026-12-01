@@ -87,7 +87,7 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  ${bkBox()}${vsBox()}
  <section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
- <section class="pn cv"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
+ <section class="pn cv mzc"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
 function waI(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '';
  const t=encodeURIComponent('أهلاً '+nm(s.p)+'، وحشتنا في المتابعة 😊 آخر نشاط كان من '+(s.days??0)+' يوم. لو محتاج أي تعديل في الخطة قولي.');
  return `<a class="wai" data-ink4 target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}" title="يفتح واتساب برسالة تذكير جاهزة، وأنت اللي بتبعتها">${svg('wa',14)}</a>`}
@@ -107,15 +107,28 @@ function vsBox(){const vs=V||[],t0=NOW-DAY,t7=NOW-7*DAY;
 function qe(){const o=P.map(p=>`<option value="${esc(p.id)}">${esc(nm(p))}</option>`).join('');
  return `<div class="qf"><select id="qc"><option value="">اختر المتدرب</option>${o}</select><select id="qk"><option value="kcal">السعرات (kcal)</option><option value="protein_g">البروتين (جم)</option><option value="carbs_g">الكارب (جم)</option><option value="fat_g">الدهون (جم)</option><option value="water_l">المياه (لتر)</option></select><input id="qv" type="number" step="0.1" min="0" placeholder="القيمة الجديدة"><button class="gb" id="qs">تحديث</button><div class="m" id="qm"></div><a href="coach-diet.html" class="lk">فتح محرر الدايت الكامل</a></div>`}
 function chartBox(){const best=P.map(p=>({p,n:wts(p.id).length})).sort((a,b)=>b.n-a.n)[0];const o=P.map(p=>`<option value="${esc(p.id)}"${best&&p.id===best.p.id?" selected":""}>${esc(nm(p))}</option>`).join('');
- return `<div class="cvh"><select id="cc">${o}</select><div class="sg"><button data-r="6" class="on">٦ أسابيع</button><button data-r="0">الكل</button></div></div><div id="cvs"></div><div class="lgd"><span><i class="g"></i>الوزن</span><span><i class="o"></i>الالتزام</span></div>`}
-function drawChart(){const el=$('cvs');if(!el)return;const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
+ return `<div class="cvh"><select id="cc">${o}</select><div class="sg"><button data-r="6" class="on">٦ أسابيع</button><button data-r="0">الكل</button></div></div><div id="cvs"></div><div class="lgd"><span><i class="g"></i>الوزن (كجم)</span><span><i class="o"></i>الالتزام (٪)</span></div>`}
+function drawChart(){const el=$('cvs');if(!el)return;
+ const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
  let w=wts(id),a=C.filter(r=>r.user_id===id&&r.adherence!=null).map(r=>({d:r.week_date,v:+r.adherence})).sort((x,y)=>x.d<y.d?-1:1);
  if(rg){const lim=NOW-rg*7*DAY;const w2=w.filter(x=>dts(x.d)>=lim),a2=a.filter(x=>dts(x.d)>=lim);if(w2.length>1||a2.length>1){w=w2;a=a2}}
- if(w.length<2&&a.length<2){el.innerHTML='<div class="em">محتاج قياسين على الأقل عشان الرسم.</div>';return}
- const all=[...w,...a].map(x=>dts(x.d)),t0=Math.min(...all),t1=Math.max(...all)||t0+1,W_=420,H=170,px=x=>20+(dts(x)-t0)/((t1-t0)||1)*(W_-40);
- const line=(arr,mn,mx,cls)=>{if(arr.length<1)return '';const py=v=>H-24-(v-mn)/((mx-mn)||1)*(H-48);const d=arr.map((q,i)=>(i?'L':'M')+px(q.d).toFixed(1)+' '+py(q.v).toFixed(1)).join('');return `<path d="${d}" class="${cls}"/>${arr.map(q=>`<circle cx="${px(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="3" class="${cls}d"/>`).join('')}`};
- const wv=w.map(x=>x.v),av=a.map(x=>x.v);
- el.innerHTML=`<svg viewBox="0 0 ${W_} ${H}" class="cs">${[0,1,2,3].map(i=>`<path d="M20 ${24+i*(H-48)/3}H${W_-20}" class="gr"/>`).join('')}${line(w,Math.min(...wv)-1,Math.max(...wv)+1,'cw')}${line(a,0,100,'ca')}<text x="20" y="${H-6}" class="tx">${dl(new Date(t0))}</text><text x="${W_-20}" y="${H-6}" class="tx" text-anchor="end">${dl(new Date(t1))}</text></svg>`}
+ const hasW=w.length>1,hasA=a.length>1;
+ if(!hasW&&!hasA){el.innerHTML='<div class="em">محتاج قياسين على الأقل عشان الرسم.</div>';return}
+ const all=[...(hasW?w:[]),...(hasA?a:[])].map(x=>dts(x.d));const t0=Math.min(...all),t1=Math.max(...all);
+ const W=760,L=46,R=14,px=d=>R+((dts(d)-t0)/((t1-t0)||1))*(W-L-R);
+ const plot=(arr,mn,mx,cls,H,showX)=>{const top=16,bot=showX?26:10;
+  const py=v=>H-bot-((v-mn)/((mx-mn)||1))*(H-top-bot);
+  const grid=[0,1,2,3].map(i=>{const v=mn+(mx-mn)*(3-i)/3,y=top+(H-top-bot)*i/3;
+   return `<path d="M${L} ${y.toFixed(1)}H${W-R}" class="gr"/><text x="${L-8}" y="${(y+3.5).toFixed(1)}" class="tx" text-anchor="end">${(Math.round(v*10)/10).toString()}</text>`}).join('');
+  const d=arr.map((q,i)=>(i?'L':'M')+px(q.d).toFixed(1)+' '+py(q.v).toFixed(1)).join('');
+  const dots=arr.map(q=>`<circle cx="${px(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="3.2" class="${cls}d"/>`).join('');
+  const vals=arr.length<=10?arr.map(q=>`<text x="${px(q.d).toFixed(1)}" y="${(py(q.v)-9).toFixed(1)}" class="tx" text-anchor="middle">${q.v}</text>`).join(''):'';
+  const xl=showX?`<text x="${L}" y="${H-6}" class="tx">${dl(new Date(t0))}</text><text x="${((L+W-R)/2).toFixed(1)}" y="${H-6}" class="tx" text-anchor="middle">${dl(new Date((t0+t1)/2))}</text><text x="${W-R}" y="${H-6}" class="tx" text-anchor="end">${dl(new Date(t1))}</text>`:'';
+  return `<svg viewBox="0 0 ${W} ${H}" class="cs">${grid}<path d="${d}" class="${cls}"/>${dots}${vals}${xl}</svg>`};
+ const wv=w.map(x=>x.v);let html='';
+ if(hasW){const mn=Math.min(...wv),mx=Math.max(...wv);html+=`<div class="csb"><b>الوزن (كجم)</b>${plot(w,mn-1,mx+1,'cw',200,!hasA)}</div>`}
+ if(hasA){html+=`<div class="csb"><b>الالتزام (٪)</b>${plot(a,0,100,'ca',140,true)}</div>`}
+ el.innerHTML=html}
 function listView(title,sub,html){return `<div class="vh"><h2>${title}</h2><small>${sub}</small></div>${html}`}
 function trainees(){return P.map(stat).sort((a,b)=>(a.days??9999)-(b.days??9999))}
 function plansView(){const rows=P.map(p=>{const w=WP.filter(x=>x.client_id===p.id).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];return `<tr><td><span class="tn"><span class="av">${esc(ini(nm(p)))}</span><b>${esc(nm(p))}</b></span></td><td>${w?esc(w.title):'<span class="mut">مفيش برنامج</span>'}</td><td>${w?dl(w.created_at):'—'}</td><td><a class="gb sm" href="#c=${esc(p.id)}">فتح الملف</a></td></tr>`}).join('');

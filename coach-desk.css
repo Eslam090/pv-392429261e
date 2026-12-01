@@ -302,3 +302,17 @@ body.dsk .mz>.mzs{column-span:all;display:block;margin:0 0 18px}
 body.dsk .mz>.mzs table{margin-top:2px}
 body.dsk .two,body.dsk .g3x,body.dsk .g3{display:none}
 }
+
+/* chart: full-width panel, labelled axes, crisp vector text */
+@media(min-width:1100px){
+body.dsk .mz>.mzc{column-span:all;display:block;margin:0 0 18px}
+body.dsk .cv .csb b{display:block;font-size:12px;color:#7a7462;font-weight:600;margin:4px 0 2px}
+body.dsk .cv .csb+.csb{margin-top:8px}
+body.dsk .cv .cs{width:100%;height:auto;shape-rendering:geometricPrecision}
+body.dsk .cv .cs .tx{font-size:11px;font-family:Rubik,sans-serif;text-rendering:optimizeLegibility}
+body.dsk .cv .cs .cw{stroke-width:2.2}
+body.dsk .cv .cs .ca{stroke-width:2.2}
+}
+/* crisper text/edges everywhere on the desk */
+body.dsk{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body.dsk svg{shape-rendering:geometricPrecision}
