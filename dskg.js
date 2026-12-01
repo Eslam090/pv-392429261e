@@ -6,17 +6,16 @@
     var mz=d.querySelector('.mz'); if(!mz||d.querySelector('.gbar')) return;
     var map=[['td','اعمله النهارده','✓'],['al','التنبيهات العاجلة','!'],['bk','طلبات حجز الاستشارات','◷'],['vb','الزوار','◎']];
     var secs={};
-    mz.querySelectorAll('section.pn').forEach(function(s){var h=s.querySelector('h3');if(!h)return;var t=h.textContent.trim();
-      map.forEach(function(m){if(t.indexOf(m[1])>-1)secs[m[0]]=s});});
+    map.forEach(function(m){ var s=mz.querySelector('section.pn.'+m[0]); if(s) secs[m[0]]=s; });
     if(!Object.keys(secs).length) return;
     var bar=document.createElement('div'); bar.className='gbar';
-    map.forEach(function(m){ if(!secs[m[0]])return;
+    map.forEach(function(m){ var sec=secs[m[0]]; if(!sec)return;
       var b=document.createElement('button'); b.type='button'; b.className='gb2'; b.dataset.g=m[0];
       var n='0';
-      if(m[0]==='td'){n=String(secs.td.querySelectorAll('.chk').length)}
-      else if(m[0]==='al'){n=String(secs.al.querySelectorAll('.ao').length)}
-      else if(m[0]==='bk'){n=String(secs.bk.querySelectorAll('tbody tr').length)}
-      else if(m[0]==='vb'){var t2=secs.vb.querySelector('.vsg b');n=t2?t2.textContent.trim():'—'}
+      if(m[0]==='td'){n=String(sec.querySelectorAll('.chk').length)}
+      else if(m[0]==='al'){n=String(sec.querySelectorAll('.ao').length)}
+      else if(m[0]==='bk'){n=String(sec.querySelectorAll('tbody tr').length)}
+      else if(m[0]==='vb'){var g=sec.querySelectorAll('.vsg b'); n=g.length?g[g.length-1].textContent.trim():'—'}
       b.innerHTML='<span class="gi">'+m[2]+'</span>'+m[1]+' <b>'+n+'</b>';
       if(m[0]==='al'&&+n>0)b.className+=' bad';
       bar.appendChild(b);
