@@ -171,7 +171,7 @@ function igBlock(){
  if(!d||!d.hours||!d.hours.length)return sec+'<div class="em">مفيش ملف تصدير محمّل (ig-posts.json).</div></section>';
  const M=d.meta||{},H=d.hours;
  const h12=function(h){var m=(+h)<12?'ص':'م',x=(+h)%12;if(x===0)x=12;return x+':00 '+m};
- const strong=H.filter(function(x){return x[2]>=3}).map(function(x){return {h:x[0],n:x[2],s:x[1],a:x[1]/x[2]}});
+ const strong=H.filter(function(x){return x[2]>=5}).map(function(x){return {h:x[0],n:x[2],s:x[1],a:x[1]/x[2]}});
  const pool=strong.length?strong:H.map(function(x){return {h:x[0],n:x[2],s:x[1],a:x[1]/x[2]}});
  const slots=pool.slice().sort(function(a,b){return b.a-a.a}).slice(0,3);
  const maxS=Math.max.apply(null,H.map(function(x){return x[1]}).concat([1]));
