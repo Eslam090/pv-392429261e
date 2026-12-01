@@ -245,11 +245,11 @@ var CSS='html body #app{display:none!important}'+
 function go(t){var bk=document.getElementById('book'),fq=document.getElementById('faq');if((!bk&&!fq)||!document.getElementById('pf-css')){if((t||0)<120)setTimeout(function(){go((t||0)+1)},400);return}
 if(document.getElementById('pfapp'))return;var L=ar()?0:1;
 var s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);
-var sec=document.createElement('section');sec.id='pfapp';sec.hidden=true;sec.style.display='none';if(bk)bk.insertAdjacentElement('afterend',sec);else fq.insertAdjacentElement('beforebegin',sec)}
+var sec=document.createElement('section');sec.id='pfapp';var h='<div class="pfa-in"><h2 class="pfa-t">التطبيق شغال</h2><p class="pfa-s">الموقع بقى شغال كتطبيق على الموبايل. افتحه من المتصفح واضغط إضافة للشاشة الرئيسية، وهتلاقي حاسبتك وباقاتك وخطتك في جيبك.</p><div class="pfa-b"><a href="account.html">افتح حسابك</a></div></div>';sec.innerHTML=h;if(bk)bk.insertAdjacentElement('afterend',sec);else fq.insertAdjacentElement('beforebegin',sec)}
 go(0)})();
 
-/* nutrition plans feature section, placed before the app section (design from user's image). rollback: ?pf=0 */
-(function(){if(/[?&]pf=0/.test(location.search))return;
+/* nutrition plans feature section: removed from the home page on the user's request (kept on trainee pages). rollback: ?pf=0 */
+(function(){if(/[?&]pf=0/.test(location.search))return;return;/*disabled on home page*/
 function ar(){return document.documentElement.lang!=='en'}
 var K='stroke="#111" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"';
 var V={
