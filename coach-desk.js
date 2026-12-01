@@ -6,6 +6,9 @@ const dts=d=>new Date(String(d).length<=10?d+'T00:00:00':d).getTime();
 const age=d=>Math.floor((NOW-dts(d))/DAY);
 const nm=p=>p.full_name||'بدون اسم';
 const ini=n=>{const a=String(n||'?').trim().split(/\s+/);return (a[0][0]||'?')+(a[1]?a[1][0]:'')};
+const tdKey=()=>{const d=new Date();return 'dsk_td_'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const tdSet=()=>{try{return new Set(JSON.parse(localStorage.getItem(tdKey())||'[]'))}catch(e){return new Set()}};
+const tdSave=s=>{try{localStorage.setItem(tdKey(),JSON.stringify([...s]))}catch(e){}};
 const ago=d=>{if(d==null)return 'لسه ما بدأ';const a=age(d);return a<=0?'النهاردة':a===1?'امبارح':a===2?'من يومين':a+' يوم'};
 const tm=t=>new Date(t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'});
 const dl=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
@@ -62,10 +65,11 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  k.late.slice().sort((a,b)=>(b.days??0)-(a.days??0)).forEach(s=>al.push(`<a href="#c=${esc(s.p.id)}" class="ao"><i></i>تأخر "${esc(nm(s.p))}" عن المتابعة، آخر نشاط من ${s.days} يوم</a>`));
  k.all.filter(s=>s.fresh).forEach(s=>al.push(`<a href="#c=${esc(s.p.id)}" class="ao y"><i></i>"${esc(nm(s.p))}" لسه ما سجّل أي نشاط</a>`));
  const noPlan=P.filter(p=>!WP.some(w=>w.client_id===p.id));noPlan.forEach(p=>al.push(`<a href="#c=${esc(p.id)}" class="ao y"><i></i>"${esc(nm(p))}" مفيش له برنامج تمرين</a>`));
- const todo=[];
- k.late.slice().sort((a,b)=>(b.days??0)-(a.days??0)).forEach(s=>todo.push(`<a href="#c=${esc(s.p.id)}" class="chk"><span class="bx"></span><div>كلّم <b>${esc(nm(s.p))}</b> — متأخر ${s.days} يوم</div></a>`));
- k.all.filter(s=>s.fresh).forEach(s=>todo.push(`<a href="#c=${esc(s.p.id)}" class="chk"><span class="bx"></span><div><b>${esc(nm(s.p))}</b> لسه ما سجّل أي نشاط</div></a>`));
- noPlan.forEach(p=>todo.push(`<a href="#c=${esc(p.id)}" class="chk"><span class="bx"></span><div>اعمل برنامج تمرين لـ<b>${esc(nm(p))}</b></div></a>`));
+ const todo=[],tdDone=tdSet();
+ const mkt=(id,html)=>todo.push(`<button type="button" class="chk${tdDone.has(id)?' done':''}" data-td="${esc(id)}"><span class="bx"></span><div>${html}</div></button>`);
+ k.late.slice().sort((a,b)=>(b.days??0)-(a.days??0)).forEach(s=>mkt('late:'+s.p.id,`كلّم <b>${esc(nm(s.p))}</b> — متأخر ${s.days} يوم`));
+ k.all.filter(s=>s.fresh).forEach(s=>mkt('fresh:'+s.p.id,`<b>${esc(nm(s.p))}</b> لسه ما سجّل أي نشاط`));
+ noPlan.forEach(p=>mkt('plan:'+p.id,`اعمل برنامج تمرين لـ<b>${esc(nm(p))}</b>`));
  const tdl=todo.slice(0,5).join('')||'<div class="em">مفيش حاجة مستعجلة النهاردة ✓</div>';
  const vs=V||[],vt0=NOW-DAY,vt7=NOW-7*DAY;
  const vToday=vs.length?vs.filter(r=>dts(r.created_at)>=vt0).length:null;
@@ -156,6 +160,7 @@ function wire(){
  const sr=$('dsr'),rr=$('dsrr');if(sr){sr.oninput=()=>{const q=sr.value.trim().toLowerCase();if(!q){rr.classList.add('hide');return}const hit=P.filter(p=>nm(p).toLowerCase().includes(q)).slice(0,6);rr.innerHTML=hit.length?hit.map(p=>`<a href="#c=${esc(p.id)}">${esc(nm(p))}</a>`).join(''):'<span class="mut">مفيش نتيجة</span>';rr.classList.remove('hide')}}
  document.querySelectorAll('tr[data-go]').forEach(r=>r.onclick=e=>{if(e.target.closest('a,button'))return;location.hash='#c='+r.dataset.go});
  document.querySelectorAll('.dts').forEach(b=>b.onclick=e=>{e.stopPropagation();location.hash='#c='+b.dataset.m});
+ document.querySelectorAll('[data-td]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=tdSet(),id=b.dataset.td;if(s.has(id)){s.delete(id);b.classList.remove('done')}else{s.add(id);b.classList.add('done')}tdSave(s)});
  const dad=$('dad');if(dad)dad.onclick=()=>{const u=location.origin+'/account.html';navigator.clipboard.writeText(u).then(()=>alert('اتنسخ لينك التسجيل. ابعته للمتدرب وهو يعمل حسابه بنفسه:\n'+u),()=>prompt('لينك التسجيل للمتدرب:',u))};
  const dbl=$('dbl');if(dbl)dbl.onclick=()=>{const al=document.querySelector('.al');if(al)al.scrollIntoView({behavior:'smooth',block:'center'});else location.hash='#home'};
  const qs=$('qs');if(qs)qs.onclick=async()=>{const c=$('qc').value,k=$('qk').value,v=$('qv').value,m=$('qm');m.className='m';if(!c||v===''){m.textContent='اختار المتدرب واكتب القيمة.';m.classList.add('er');return}
