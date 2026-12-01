@@ -72,7 +72,7 @@ if(h){
 var trust=$('.strip.trust')||$('#how');
 if(trust){
  var bs=document.createElement('div');bs.className='bstrip';bs.setAttribute('aria-hidden','true');
- var t1=['برامج مبنية على أسس علمية','★','معيد بجامعة الأزهر','★','لجنة علمية بوزارة الشباب والرياضة','★','محاضر في كورس CPT','★'];
+ var t1=['برامج مبنية على أسس علمية','★','معيد بجامعة الأزهر','★','اللجنة العلمية بكيان شباب الرياضيين','★','محاضر في كورس CPT','★'];
  var t2=['تمرين بخطة = نتيجة بدليل','✦','تدريب + تغذية','✦','علوم الرياضة','✦','CPT','✦'];
  function row(c,a){var s=a.map(function(x){return '<span>'+x+'</span>'}).join('');return '<div class="band '+c+'"><div class="mq">'+s+s+s+s+'</div></div>'}
  bs.innerHTML=row('bd1',t1)+row('bd2',t2);
