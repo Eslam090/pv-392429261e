@@ -215,7 +215,7 @@ async function boot(){
   sb.from('plan_exercises').select('*').order('position').limit(5000),
   sb.from('coach_targets').select('*').limit(2000),
   sb.from('messages').select('*').order('created_at',{ascending:false}).limit(2000)]);
- P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];PX=px.data||[];TG=tg.data||[];MSG=ms.error?[]:(ms.data||[]);
+ P=(p.data||[]).filter(x=>!/تجريب/.test(String(x.full_name||'')));C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];PX=px.data||[];TG=tg.data||[];MSG=ms.error?[]:(ms.data||[]);
  document.body.classList.add('mob');
  const root=document.createElement('div');root.id='mbl';document.body.appendChild(root);
  ready=true;render()}
