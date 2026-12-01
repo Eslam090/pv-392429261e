@@ -113,7 +113,7 @@ function vEditor(){const p=P.find(x=>x.id===V.tid);if(!p)return vPlans();const p
   const open=V.open[e.id];
   return `<div class="mbex"><button class="mbexh" data-tgl="${esc(e.id)}"><span class="ar ${open?'on':''}">${svg('chev',18)}</span><div><b>${esc(ed.name)||'<i>تمرين جديد</i>'}</b><small>${exSum({sets:ed.sets})}</small></div></button>
   ${open?`<div class="mbexb"><label>اسم التمرين</label><input class="mbin" data-f="name" data-id="${esc(e.id)}" value="${esc(ed.name)}" placeholder="مثال: ضغط بار">
-   <label>الجولات</label>${ed.sets.map((s,i)=>`<div class="mbset"><span>${i+1}</span><input class="mbin" type="number" min="0" step="any" data-f="w" data-i="${i}" data-id="${esc(e.id)}" value="${s.weight??''}" placeholder="الوزن"><input class="mbin" type="number" min="0" data-f="r" data-i="${i}" data-id="${esc(e.id)}" value="${s.reps??''}" placeholder="تكرارات"><button class="mbxs" data-act="rmset" data-id="${esc(e.id)}" data-i="${i}">✕</button></div>`).join('')}
+   <label>الجولات</label>${ed.sets.map((s,i)=>`<div class="mbset"><span>${i+1}</span><input class="mbin" type="number" min="0" step="any" data-f="w" data-i="${i}" data-id="${esc(e.id)}" value="${s.weight??''}" placeholder="الوزن"><input class="mbin" type="text" inputmode="decimal" data-f="r" data-i="${i}" data-id="${esc(e.id)}" value="${s.reps??''}" placeholder="تكرارات"><button class="mbxs" data-act="rmset" data-id="${esc(e.id)}" data-i="${i}">✕</button></div>`).join('')}
    <button class="mbq sm" data-act="addset" data-id="${esc(e.id)}">+ جولة</button>
    <label>ملاحظة</label><input class="mbin" data-f="note" data-id="${esc(e.id)}" value="${esc(ed.note)}" placeholder="اختياري"></div>`:''}</div>`}).join('');
  return `<div class="mbh"><button class="mbico" data-go="plans">${svg('back',22)}</button><h2>تعديل الخطة - ${esc(nm(p))}</h2><button class="mbsave" data-act="saveplan">حفظ الخطة</button></div>
@@ -153,7 +153,7 @@ function wire(){const m=$('mbl');
  m.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{V.sec=b.dataset.sec;render()});
  m.querySelectorAll('[data-tgl]').forEach(b=>b.onclick=()=>{const k=b.dataset.tgl;V.open[k]=!V.open[k];render()});
  m.querySelectorAll('.mbin[data-f]').forEach(inp=>inp.oninput=()=>{const id=inp.dataset.id,f=inp.dataset.f;const e=V.ed[id]||(V.ed[id]=curEd(id));
-  if(f==='name')e.name=inp.value;else if(f==='note')e.note=inp.value;else if(f==='w')e.sets[+inp.dataset.i].weight=inp.value===''?null:+inp.value;else if(f==='r')e.sets[+inp.dataset.i].reps=inp.value===''?null:+inp.value});
+  if(f==='name')e.name=inp.value;else if(f==='note')e.note=inp.value;else if(f==='w')e.sets[+inp.dataset.i].weight=inp.value===''?null:+inp.value;else if(f==='r'){const v=inp.value.trim();e.sets[+inp.dataset.i].reps=v===''?null:(isNaN(+v)?v:+v)}});
  m.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>act(b.dataset.act,b));
  const ci=$('mbcin');if(ci)ci.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();act('send')}}}
 function curEd(id){const e=PX.find(x=>x.id===id);return e?{name:e.name,sets:(Array.isArray(e.sets)?e.sets:[]).map(x=>({...x})),note:e.note||''}:{name:'',sets:[{weight:null,reps:null},{weight:null,reps:null},{weight:null,reps:null}],note:''}}
