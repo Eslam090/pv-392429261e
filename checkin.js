@@ -101,7 +101,7 @@ async function bodyPix(u,ck){try{
  const [F,B,S]=await Promise.all([ok(fu),ok(bu),ok(su)]);
  if(!F&&!B&&!S)return;
  box.classList.add('pfp');
- const fig=(src,cap)=>`<figure class="pfc2"><img src="${src}" alt="${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+ const fig=(src,cap)=>`<figure class="pfc2" style="background-image:url(&quot;${src}&quot;)" role="img" aria-label="${cap}"><figcaption>${cap}</figcaption></figure>`;
  box.innerHTML=(F?fig(F,'أمامي'):'')+(B?fig(B,'خلفي'):'')+(S?fig(S,'جنبي'):'')}catch(e){}}
 async function load(){const u=(await sb.auth.getUser()).data.user;
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
