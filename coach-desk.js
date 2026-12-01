@@ -77,7 +77,7 @@ function chartBox(){const best=P.map(p=>({p,n:wts(p.id).length})).sort((a,b)=>b.
  return `<div class="cvh"><select id="cc">${o}</select><div class="sg"><button data-r="6" class="on">٦ أسابيع</button><button data-r="0">الكل</button></div></div><div id="cvs"></div><div class="lgd"><span><i class="g"></i>الوزن</span><span><i class="o"></i>الالتزام</span></div>`}
 function drawChart(){const el=$('cvs');if(!el)return;const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
  let w=wts(id),a=C.filter(r=>r.user_id===id&&r.adherence!=null).map(r=>({d:r.week_date,v:+r.adherence})).sort((x,y)=>x.d<y.d?-1:1);
- if(rg){const lim=NOW-rg*7*DAY;w=w.filter(x=>dts(x.d)>=lim);a=a.filter(x=>dts(x.d)>=lim)}
+ if(rg){const lim=NOW-rg*7*DAY;const w2=w.filter(x=>dts(x.d)>=lim),a2=a.filter(x=>dts(x.d)>=lim);if(w2.length>1||a2.length>1){w=w2;a=a2}}
  if(w.length<2&&a.length<2){el.innerHTML='<div class="em">محتاج قياسين على الأقل عشان الرسم.</div>';return}
  const all=[...w,...a].map(x=>dts(x.d)),t0=Math.min(...all),t1=Math.max(...all)||t0+1,W_=420,H=170,px=x=>20+(dts(x)-t0)/((t1-t0)||1)*(W_-40);
  const line=(arr,mn,mx,cls)=>{if(arr.length<1)return '';const py=v=>H-24-(v-mn)/((mx-mn)||1)*(H-48);const d=arr.map((q,i)=>(i?'L':'M')+px(q.d).toFixed(1)+' '+py(q.v).toFixed(1)).join('');return `<path d="${d}" class="${cls}"/>${arr.map(q=>`<circle cx="${px(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="3" class="${cls}d"/>`).join('')}`};
