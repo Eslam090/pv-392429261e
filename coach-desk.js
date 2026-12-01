@@ -135,26 +135,26 @@ function drawChart(){const el=$('cvs');if(!el)return;
  const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
  let w=wts(id),a=C.filter(r=>r.user_id===id&&r.adherence!=null).map(r=>({d:r.week_date,v:+r.adherence})).sort((x,y)=>x.d<y.d?-1:1);
  if(rg){const lim=NOW-rg*7*DAY;w=w.filter(x=>dts(x.d)>=lim);a=a.filter(x=>dts(x.d)>=lim)}
- const hasW=w.length>1,hasA=a.length>1;
+ const hasW=w.length>=1,hasA=a.length>=1;
  if(!hasW&&!hasA){el.innerHTML='<div class="em">'+(rg?'مفيش قياسين على الأقل في آخر ٦ أسابيع. جرّب "الكل".':'محتاج قياسين على الأقل عشان الرسم.')+'</div>';return}
  const pts=[...(hasW?w:[]),...(hasA?a:[])].map(x=>dts(x.d));const t0=Math.min(...pts),t1=Math.max(...pts);
  const W=760,L=54,R=26,px=d=>R+((dts(d)-t0)/((t1-t0)||1))*(W-L-R);
- const plot=(arr,mn,mx,cls,H,showX)=>{const top=18,bot=showX?40:12;
+ const plot=(arr,mn,mx,cls,H,showX)=>{const top=18,bot=showX?40:12;const one=arr.length===1;const PX=d=>one?(W+R)/2:px(d);
   const py=v=>H-bot-((v-mn)/((mx-mn)||1))*(H-top-bot);
   const grid=[0,1,2,3].map(i=>{const v=mn+(mx-mn)*(3-i)/3,y=top+(H-top-bot)*i/3;
    return `<path d="M${L} ${y.toFixed(1)}H${W-R}" class="gr"/><text x="${L-9}" y="${(y+3.5).toFixed(1)}" class="tx" text-anchor="end">${Math.round(v*10)/10}</text>`}).join('');
-  const d=arr.map((q,i)=>(i?'L':'M')+px(q.d).toFixed(1)+' '+py(q.v).toFixed(1)).join('');
-  const dots=arr.map(q=>`<circle cx="${px(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="3.4" class="${cls}d"/>`).join('');
-  let lastX=-99;const vals=arr.map(q=>{const x=px(q.d);if(x-lastX<44)return '';lastX=x;
-   return `<text x="${x.toFixed(1)}" y="${(py(q.v)-10).toFixed(1)}" class="tx" text-anchor="middle">${q.v}</text>`}).join('');
+  const d=one?"":arr.map((q,i)=>(i?'L':'M')+PX(q.d).toFixed(1)+' '+py(q.v).toFixed(1)).join('');
+  const dots=arr.map(q=>`<circle cx="${PX(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="${one?6.5:3.4}" class="${cls}d"/>`).join('');
+  let lastX=-99;const vals=arr.map(q=>{const x=PX(q.d);if(x-lastX<44)return '';lastX=x;
+   return `<text x="${x.toFixed(1)}" y="${(py(q.v)-(one?14:10)).toFixed(1)}" class="tx${one?" big":""}" text-anchor="middle">${q.v}</text>`}).join('');
   const step=arr.length>8?2:1;
-  const xl=showX?arr.map((q,i)=>{if(i%step)return '';const x=px(q.d);
+  const xl=showX?arr.map((q,i)=>{if(i%step)return '';const x=PX(q.d);
    return `<text x="${x.toFixed(1)}" y="${H-10}" class="tx xlb" text-anchor="end" transform="rotate(-42 ${x.toFixed(1)} ${H-10})">${dl(q.d)}</text>`}).join(''):'';
   return `<svg viewBox="0 0 ${W} ${H}" class="cs">${grid}<path d="${d}" class="${cls}"/>${dots}${vals}${xl}</svg>`};
  const wv=w.map(x=>x.v);let html='';
- if(hasW){const mn=Math.min(...wv),mx=Math.max(...wv);html+=`<div class="csb"><b>الوزن (كجم)</b>${plot(w,mn-1,mx+1,'cw',190,!hasA)}</div>`}
- if(hasA){html+=`<div class="csb"><b>الالتزام (٪)</b>${plot(a,0,100,'ca',150,true)}</div>`}
- el.innerHTML=html;const lw=$('lgw'),la=$('lga');if(lw)lw.style.display=hasW?'':'none';if(la)la.style.display=hasA?'':'none'}
+ if(hasW){const mn=Math.min(...wv),mx=Math.max(...wv);html+=`<div class="csb"><b>الوزن (كجم)</b>${plot(w,mn-1,mx+1,'cw',190,!hasA)}${w.length===1?'<div style="font-size:12px;opacity:.8;text-align:center;margin-top:6px">قياس واحد — محتاج قياسين على الأقل للخط</div>':''}</div>`}
+ if(hasA){html+=`<div class="csb"><b>الالتزام (٪)</b>${plot(a,0,100,'ca',150,true)}${a.length===1?'<div style="font-size:12px;opacity:.8;text-align:center;margin-top:6px">قياس واحد — محتاج قياسين على الأقل للخط</div>':''}</div>`}
+ if(!document.getElementById('cvbig')){const st=document.createElement('style');st.id='cvbig';st.textContent='.cs text.big{font-size:15px;font-weight:700}';document.head.appendChild(st)}el.innerHTML=html;const lw=$('lgw'),la=$('lga');if(lw)lw.style.display=hasW?'':'none';if(la)la.style.display=hasA?'':'none'}
 function listView(title,sub,html){return `<div class="vh"><h2>${title}</h2><small>${sub}</small></div>${html}`}
 function trainees(){return P.map(stat).sort((a,b)=>(a.days??9999)-(b.days??9999))}
 function plansView(){const rows=P.map(p=>{const w=WP.filter(x=>x.client_id===p.id).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];return `<tr><td><span class="tn"><span class="av">${esc(ini(nm(p)))}</span><b>${esc(nm(p))}</b></span></td><td>${w?esc(w.title):'<span class="mut">مفيش برنامج</span>'}</td><td>${w?dl(w.created_at):'—'}</td><td><a class="gb sm" href="#c=${esc(p.id)}">فتح الملف</a></td></tr>`}).join('');
