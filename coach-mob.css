@@ -108,7 +108,8 @@ body.mob>.w,body.mob>#nv{display:none!important}
 #mbl .mbm.ok{color:#7fc98f}
 #mbl .mbm.er{color:#ff8a70}
 #mbl .mbem{color:var(--mu);text-align:center;padding:26px 10px;font-size:14px}
-#mbl .mbchat{display:flex;flex-direction:column;gap:8px;max-height:calc(100vh - 250px);overflow-y:auto;padding:4px 2px}
+#mbl .mbchat{display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 300px);max-height:calc(100vh - 300px);overflow-y:auto;padding:4px 2px;justify-content:flex-end}
+#mbl .mbchat>*{flex:none}
 #mbl .mbbub{max-width:82%;background:#1c1a14;border:1px solid var(--bd);border-radius:16px 16px 4px 16px;padding:9px 12px;align-self:flex-start}
 #mbl .mbbub.me{background:linear-gradient(160deg,#F0CB63,#C79A27);color:#17120a;border:0;align-self:flex-end;border-radius:16px 16px 16px 4px}
 #mbl .mbbub div{font-size:14.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
