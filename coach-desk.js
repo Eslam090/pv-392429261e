@@ -164,25 +164,50 @@ function dietsView(){const rows=P.map(p=>{const d=DP.filter(x=>x.client_id===p.i
 function waNum(id){const a=A.find(x=>x.user_id===id);let d=String((a&&a.phone)||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='20'+d.slice(1);return d.length>=10&&d.length<=15?d:''}
 function msgsView(){const rows=P.map(p=>{const n=waNum(p.id),l=N.filter(x=>x.client_id===p.id).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];return `<div class="mr"><span class="av">${esc(ini(nm(p)))}</span><div class="mi"><b>${esc(nm(p))}</b><small>${l?'آخر ملاحظة: '+esc(String(l.note).slice(0,80)):'مفيش ملاحظات'}</small></div>${n?`<a class="gb sm" target="_blank" rel="noopener" href="https://wa.me/${n}">${svg('wa',16)} واتساب</a>`:'<span class="mut">مفيش رقم</span>'}<a class="gb sm o" href="#c=${esc(p.id)}&n=1">ملاحظة</a></div>`}).join('');
  return listView('الرسائل','التواصل مع المتدربين على واتساب وملاحظاتك عليهم',`<section class="pn">${rows||'<div class="em">لسه مفيش متدربين.</div>'}</section>`)}
-function igBlock(){const d=window.__IG;const sec='<section class="pn ig"><h3>تحليل النشر — إنستجرام</h3>';
-if(!d||!d.posts||!d.posts.length)return sec+'<div class="em">مفيش ملف تصدير محمّل (ig-posts.json).</div></section>';
-const ps=d.posts,n=ps.length,E=function(p){return p.likes+p.comments+p.saves+p.shares};
-const grp=function(f){const o={};ps.forEach(function(p){var k=f(p);(o[k]=o[k]||[]).push(E(p))});return o};
-const ser=function(o,keys,lab){return keys.map(function(k){var a=o[k]||[];return {l:lab(k),v:a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length):0,c:a.length,t:lab(k)+' · '+a.length+' بوست'}})};
-const mo=grp(function(p){return p.publish.slice(0,7)}),mk=Object.keys(mo).sort();
-const mB=ser(mo,mk,function(k){return k.slice(2).replace('-','/')});
-const dn=['الاتنين','التلاتا','الأربعا','الخميس','الجمعة','السبت','الأحد'];
-const dB=ser(grp(function(p){return String(p.dow)}),['0','1','2','3','4','5','6'],function(k){return dn[+k]});
-const hg=grp(function(p){return String(p.hour)}),hk=Object.keys(hg).sort(function(a,b){return a-b});
-const hB=ser(hg,hk,function(k){return k});
-const ag={};ps.forEach(function(p){var k=p.dow+'-'+p.hour,a=ag[k]=ag[k]||{dow:p.dow,h:p.hour,c:0,s:0};a.c++;a.s+=E(p)});
-const best=Object.keys(ag).map(function(k){return ag[k]}).sort(function(a,b){return b.s/b.c-a.s/a.c}).slice(0,5);
-const bars=function(it){var mx=1;it.forEach(function(x){if(x.v>mx)mx=x.v});return '<div class="igb">'+it.map(function(x){return '<span class="igv" title="'+esc(x.t)+'"><i style="height:'+Math.max(2,Math.round(x.v/mx*100))+'%"></i></span>'}).join('')+'</div><div class="igl">'+it.map(function(x){return '<span>'+esc(x.l)+'</span>'}).join('')+'</div>'};
-return sec+'<p class="igs">المصدر: تصدير إنستجرام @dr.eslam.rashed · <b>'+n+' بوست</b> · التفاعل = لايكات + كومنتات + سيفز + شير · التوقيت زي ما في الملف (بتوقيت الحساب) ومش متحوّل.</p><div class="igg">'
-+'<div class="igc"><h4>التفاعل عبر الشهور <span class="ign">'+n+' بوست · '+mk.length+' شهر</span></h4>'+bars(mB)+'</div>'
-+'<div class="igc"><h4>حسب يوم الأسبوع <span class="ign">'+n+' بوست</span></h4>'+bars(dB)+'</div>'
-+'<div class="igc"><h4>حسب ساعة النشر <span class="ign">'+n+' بوست · '+hk.length+' ساعة</span></h4>'+bars(hB)+'</div>'
-+'<div class="igc"><h4>أفضل السلوطس <span class="ign">متوسط التفاعل</span></h4><table class="igt"><thead><tr><th>اليوم · الساعة</th><th>متوسط</th><th>بوستات</th></tr></thead><tbody>'+best.map(function(b){return '<tr><td>'+dn[b.dow]+' · '+b.h+':00</td><td dir="ltr">'+Math.round(b.s/b.c)+'</td><td>'+b.c+'</td></tr>'}).join('')+'</tbody></table><div class="igw">كل سلوط فيه ٣ بوستات أو أقل — دي قراءة أولية مش نمط ثابت. لما يوصل تصدير أوسع الأرقام تبقى أوضح.</div></div></div></section>'}function anView(){const k=window.__k,all=k.all,wl=[];
+<style id="igx1">.ig .iglead{font-size:15px;font-weight:700;color:#221f18;margin:0 0 10px}.ig .igslots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}.ig .igslot{background:#fffdf6;border:1px solid #e4ddc8;border-radius:14px;padding:14px 16px;position:relative}.ig .igsk{position:absolute;inset-inline-end:12px;top:10px;width:22px;height:22px;border-radius:50%;background:#0d0c09;color:#e6c65c;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}.ig .igsd{font-size:13px;color:#8b8676}.ig .igsh{font-size:26px;font-weight:900;color:#221f18;margin:2px 0 4px}.ig .igsa{font-size:14px;color:#221f18}.ig .igsc{font-size:12.5px;color:#8b8676;margin-top:2px}.ig .igct{font-size:14px;font-weight:700;color:#221f18;margin:0 0 4px}.ig .igsvg{width:100%;height:auto;display:block}.ig .igleg{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 6px;font-size:13px;color:#221f18}.ig .igleg span{display:inline-flex;align-items:center;gap:7px}.ig .igd{width:13px;height:13px;border-radius:50%;display:inline-block}.ig .igd.g1{background:#c9a227}.ig .igd.g2{background:#c0392b;border-radius:2px}.ig .igd.g3{background:#0f7b6c;border-radius:3px}</style>
+function igBlock(){
+ const d=window.__IG;
+ const sec='<section class="pn ig"><h3>مواعيد النشر — إنستجرام</h3>';
+ if(!d||!d.posts||!d.posts.length)return sec+'<div class="em">مفيش ملف تصدير محمّل (ig-posts.json).</div></section>';
+ const ps=d.posts.slice(),n=ps.length,E=function(p){return p.likes+p.comments+p.saves+p.shares};
+ const dn=['الاتنين','التلاتا','الأربعا','الخميس','الجمعة','السبت','الأحد'];
+ const h12=function(h){var m=(+h)<12?'ص':'م',x=(+h)%12;if(x===0)x=12;return x+':00 '+m};
+ const ag={};
+ ps.forEach(function(p){var k=p.dow+'-'+p.hour,a=ag[k]=ag[k]||{dow:p.dow,h:p.hour,c:0,s:0};a.c++;a.s+=E(p)});
+ const slots=Object.keys(ag).map(function(k){return ag[k]}).sort(function(a,b){return b.s/b.c-a.s/a.c}).slice(0,3);
+ const maxE=Math.max.apply(null,ps.map(E).concat([1]));
+ const yMax=Math.ceil(maxE/10)*10;
+ const W=820,H=360,pl=54,pr=26,pt=72,pb=96;
+ const plotW=W-pl-pr,plotH=H-pt-pb;
+ const xh=function(h){return pl+(23.5-h)*(plotW/24)};
+ const yv=function(v){return pt+(1-v/yMax)*plotH};
+ var g='';
+ [0,Math.round(yMax/2),yMax].forEach(function(v){var y=yv(v);g+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#e4ddc8" stroke-width="1"/><text x="'+(W-pr+6)+'" y="'+(y+4)+'" font-size="13" fill="#6b6455" text-anchor="start">'+v+'</text>'});
+ for(var h=0;h<24;h+=3){g+='<text x="'+xh(h)+'" y="'+(pt+plotH+24)+'" font-size="13" fill="#6b6455" text-anchor="middle">'+(h===0?'12ص':(h<12?h+'ص':(h===12?'12م':(h-12)+'م')))+'</text>'}
+ slots.forEach(function(s){var x=xh(s.h);
+   g+='<line x1="'+x+'" y1="'+(pt-6)+'" x2="'+x+'" y2="'+(pt+plotH)+'" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>';
+   g+='<text x="'+x+'" y="'+(pt-14)+'" font-size="14" font-weight="700" fill="#c0392b" text-anchor="middle">'+esc(dn[s.dow])+' '+esc(h12(s.h))+'</text>';
+   g+='<rect x="'+(x-9)+'" y="'+(pt+plotH+34)+'" width="18" height="18" rx="4" fill="#0f7b6c"/>';
+ });
+ var byHour={};
+ ps.forEach(function(p){(byHour[p.hour]=byHour[p.hour]||[]).push(p)});
+ Object.keys(byHour).forEach(function(hh){var arr=byHour[hh].sort(function(a,b){return E(b)-E(a)});
+   arr.forEach(function(p,i){var x=xh(+hh)+(arr.length>1?(i-(arr.length-1)/2)*16:0),y=yv(E(p)),r=6+Math.round(E(p)/maxE*8);
+     g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#c9a227" stroke="#fffdf6" stroke-width="2"/>';
+     g+='<text x="'+x.toFixed(1)+'" y="'+(y-r-7).toFixed(1)+'" font-size="12.5" font-weight="700" fill="#221f18" text-anchor="middle">'+esc(dn[p.dow])+'</text>';
+   });
+ });
+ const svg='<svg class="igsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="خط زمني لمواعيد النشر">'+g+'</svg>';
+ const cards=slots.map(function(s,i){var av=Math.round(s.s/s.c);
+   return '<div class="igslot"><div class="igsk">'+(i+1)+'</div><div class="igsd">'+esc(dn[s.dow])+'</div><div class="igsh">'+esc(h12(s.h))+'</div><div class="igsa">متوسط '+av+' تفاعل</div><div class="igsc">'+(s.c===1?'بوست واحد':s.c+' بوستات')+'</div></div>'}).join('');
+ return sec
+ +'<div class="igtop"><div class="iglead">انشر في الأوقات دي:</div><div class="igslots">'+cards+'</div></div>'
+ +'<div class="igchart"><div class="igct">مواعيدك على مدار اليوم</div>'+svg+'</div>'
+ +'<div class="igleg"><span><i class="igd g1"></i>بوستاتك — أرقام حقيقية ('+n+' بوست)</span><span><i class="igd g2"></i>موعد مقترح للنشر</span><span><i class="igd g3"></i>مخطط — لسه ما اتنشرش</span></div>'
+ +'<p class="igs">المصدر: تصدير إنستجرام · التفاعل = لايكات + كومنتات + سيفز + شير · التوقيت زي ما في الملف. القراءة دي من '+n+' بوست بس — الأرقام الأولية مش نمط ثابت، وكل ما التصدير يكبر الصورة تبقى أوضح.</p>'
+ +'</section>';
+}
+function anView(){const k=window.__k,all=k.all,wl=[];
  all.forEach(s=>{if(s.w.length>1)wl.push({n:nm(s.p),d:+(s.w[s.w.length-1].v-s.w[0].v).toFixed(1)})});
  const bars=all.filter(s=>s.ad!=null).map(s=>`<div class="br"><span>${esc(nm(s.p))}</span><div><i style="width:${Math.min(100,s.ad)}%"></i></div><b>${s.ad}%</b></div>`).join('')||'<div class="em">محتاج متابعات فيها نسبة التزام.</div>';
  return listView('التحليلات','أرقام حقيقية من متابعات المتدربين',`<div class="kr">${kcard('إجمالي المتدربين',k.tot,'',spark(k.totS))}${kcard('متابعات الأسبوع',k.wkc,'',spark(k.wkS))}${kcard('الالتزام العام',k.ad!=null?k.ad+'%':'—','',spark(k.adS))}${kcard('متأخرين',k.late.length,'',spark(k.lateS,'or'),'or')}</div>
