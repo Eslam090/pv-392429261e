@@ -91,9 +91,8 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;con
  return `<div class="hero">
  <div class="gc"><div class="gauge"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" stroke="#2b2410" stroke-width="9" fill="none"/><circle cx="52" cy="52" r="44" stroke="#c9a227" stroke-width="9" fill="none" stroke-dasharray="${Math.max(2,Math.round(COL/TGT*276))} 276" stroke-linecap="round"/></svg><b>${COLPC}%</b></div>
  <div><div class="gl">هدف الشهر</div><div class="gn">${TGT.toLocaleString('en-US')} جنيه</div><div class="gs">أونلاين كوتشينج<br>المحقق: ${COL.toLocaleString('en-US')} جنيه من ${TGT.toLocaleString('en-US')}</div><button type="button" class="gpb" id="gpb">+ سجّل دفعة</button></div></div>
- <div class="mini">
+ <div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr))">
   <div class="mc"><div class="ml">متدربين نشطين</div><div class="mv">${k.act}</div><div class="ms">${k.tot?'من '+k.tot+' متدربين':'مفيش متدربين'}</div></div>
-  <div class="mc${lateN?' bad':''}"><div class="ml">متابعات متأخرة</div><div class="mv">${lateN}</div><div class="ms">${lateN?'محتاج متابعة':'مفيش متأخر'}</div></div>
   <div class="mc"><div class="ml">زيارات النهاردة</div><div class="mv">${vToday==null?'—':vToday}</div><div class="ms">${vUniq==null?'مفيش زيارات مسجلة':vUniq+' زائر مميز (٧ أيام)'}</div></div>
  </div></div>
  <div class="mz">
