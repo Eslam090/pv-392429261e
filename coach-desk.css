@@ -347,3 +347,9 @@ body.dsk #dsk .td .chk.done .bx:after{content:"";position:absolute;left:4px;top:
 body.dsk #dsk .td .chk.done div{text-decoration:line-through;color:#a39d8b!important}
 body.dsk #dsk .td .chk.done b{color:#a39d8b!important;text-decoration:line-through}
 }
+
+/* chart: rotated per-point date labels, no clipping */
+@media(min-width:1100px){
+body.dsk .cv .cs .xlb{font-size:9.5px}
+body.dsk .cv{padding-bottom:14px}
+}

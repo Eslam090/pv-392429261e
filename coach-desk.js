@@ -89,7 +89,6 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  <section class="pn td"><h3>اعمله النهاردة</h3>${tdl}</section>
  <section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,4).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>
  ${bkBox()}${vsBox()}
- <section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
  <section class="pn cv mzc"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
 function waI(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '';
@@ -115,23 +114,26 @@ function chartBox(){const best=P.map(p=>({p,n:wts(p.id).length})).sort((a,b)=>b.
 function drawChart(){const el=$('cvs');if(!el)return;
  const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
  let w=wts(id),a=C.filter(r=>r.user_id===id&&r.adherence!=null).map(r=>({d:r.week_date,v:+r.adherence})).sort((x,y)=>x.d<y.d?-1:1);
- if(rg){const lim=NOW-rg*7*DAY;const w2=w.filter(x=>dts(x.d)>=lim),a2=a.filter(x=>dts(x.d)>=lim);if(w2.length>1||a2.length>1){w=w2;a=a2}}
+ if(rg){const lim=NOW-rg*7*DAY;w=w.filter(x=>dts(x.d)>=lim);a=a.filter(x=>dts(x.d)>=lim)}
  const hasW=w.length>1,hasA=a.length>1;
- if(!hasW&&!hasA){el.innerHTML='<div class="em">محتاج قياسين على الأقل عشان الرسم.</div>';return}
- const all=[...(hasW?w:[]),...(hasA?a:[])].map(x=>dts(x.d));const t0=Math.min(...all),t1=Math.max(...all);
- const W=760,L=46,R=14,px=d=>R+((dts(d)-t0)/((t1-t0)||1))*(W-L-R);
- const plot=(arr,mn,mx,cls,H,showX)=>{const top=16,bot=showX?26:10;
+ if(!hasW&&!hasA){el.innerHTML='<div class="em">'+(rg?'مفيش قياسين على الأقل في آخر ٦ أسابيع. جرّب "الكل".':'محتاج قياسين على الأقل عشان الرسم.')+'</div>';return}
+ const pts=[...(hasW?w:[]),...(hasA?a:[])].map(x=>dts(x.d));const t0=Math.min(...pts),t1=Math.max(...pts);
+ const W=760,L=54,R=26,px=d=>R+((dts(d)-t0)/((t1-t0)||1))*(W-L-R);
+ const plot=(arr,mn,mx,cls,H,showX)=>{const top=18,bot=showX?40:12;
   const py=v=>H-bot-((v-mn)/((mx-mn)||1))*(H-top-bot);
   const grid=[0,1,2,3].map(i=>{const v=mn+(mx-mn)*(3-i)/3,y=top+(H-top-bot)*i/3;
-   return `<path d="M${L} ${y.toFixed(1)}H${W-R}" class="gr"/><text x="${L-8}" y="${(y+3.5).toFixed(1)}" class="tx" text-anchor="end">${(Math.round(v*10)/10).toString()}</text>`}).join('');
+   return `<path d="M${L} ${y.toFixed(1)}H${W-R}" class="gr"/><text x="${L-9}" y="${(y+3.5).toFixed(1)}" class="tx" text-anchor="end">${Math.round(v*10)/10}</text>`}).join('');
   const d=arr.map((q,i)=>(i?'L':'M')+px(q.d).toFixed(1)+' '+py(q.v).toFixed(1)).join('');
-  const dots=arr.map(q=>`<circle cx="${px(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="3.2" class="${cls}d"/>`).join('');
-  const vals=arr.length<=10?arr.map(q=>`<text x="${px(q.d).toFixed(1)}" y="${(py(q.v)-9).toFixed(1)}" class="tx" text-anchor="middle">${q.v}</text>`).join(''):'';
-  const xl=showX?`<text x="${L}" y="${H-6}" class="tx">${dl(new Date(t0))}</text><text x="${((L+W-R)/2).toFixed(1)}" y="${H-6}" class="tx" text-anchor="middle">${dl(new Date((t0+t1)/2))}</text><text x="${W-R}" y="${H-6}" class="tx" text-anchor="end">${dl(new Date(t1))}</text>`:'';
+  const dots=arr.map(q=>`<circle cx="${px(q.d).toFixed(1)}" cy="${py(q.v).toFixed(1)}" r="3.4" class="${cls}d"/>`).join('');
+  let lastX=-99;const vals=arr.map(q=>{const x=px(q.d);if(x-lastX<44)return '';lastX=x;
+   return `<text x="${x.toFixed(1)}" y="${(py(q.v)-10).toFixed(1)}" class="tx" text-anchor="middle">${q.v}</text>`}).join('');
+  const step=arr.length>8?2:1;
+  const xl=showX?arr.map((q,i)=>{if(i%step)return '';const x=px(q.d);
+   return `<text x="${x.toFixed(1)}" y="${H-10}" class="tx xlb" text-anchor="end" transform="rotate(-42 ${x.toFixed(1)} ${H-10})">${dl(q.d)}</text>`}).join(''):'';
   return `<svg viewBox="0 0 ${W} ${H}" class="cs">${grid}<path d="${d}" class="${cls}"/>${dots}${vals}${xl}</svg>`};
  const wv=w.map(x=>x.v);let html='';
- if(hasW){const mn=Math.min(...wv),mx=Math.max(...wv);html+=`<div class="csb"><b>الوزن (كجم)</b>${plot(w,mn-1,mx+1,'cw',200,!hasA)}</div>`}
- if(hasA){html+=`<div class="csb"><b>الالتزام (٪)</b>${plot(a,0,100,'ca',140,true)}</div>`}
+ if(hasW){const mn=Math.min(...wv),mx=Math.max(...wv);html+=`<div class="csb"><b>الوزن (كجم)</b>${plot(w,mn-1,mx+1,'cw',190,!hasA)}</div>`}
+ if(hasA){html+=`<div class="csb"><b>الالتزام (٪)</b>${plot(a,0,100,'ca',150,true)}</div>`}
  el.innerHTML=html;const lw=$('lgw'),la=$('lga');if(lw)lw.style.display=hasW?'':'none';if(la)la.style.display=hasA?'':'none'}
 function listView(title,sub,html){return `<div class="vh"><h2>${title}</h2><small>${sub}</small></div>${html}`}
 function trainees(){return P.map(stat).sort((a,b)=>(a.days??9999)-(b.days??9999))}
