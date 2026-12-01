@@ -234,3 +234,8 @@ body.dsk table td{color:#221f18}
 body.dsk .g2,body.dsk .g2b,body.dsk .g3,body.dsk .rc{align-items:start}
 body.dsk .rc{align-content:start}
 }
+
+/* G3 fix2: .rc is a vertical flex column - children must stretch full width */
+@media(min-width:1100px){
+body.dsk .rc{align-items:stretch}
+}
