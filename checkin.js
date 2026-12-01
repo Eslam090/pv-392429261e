@@ -103,7 +103,7 @@ async function bodyPix(u,ck){try{
  box.classList.add('pfp');
  const fig=(src,cap)=>`<figure class="pfc2" data-bg="${src}" role="img" aria-label="${cap}"><figcaption>${cap}</figcaption></figure>`;
  box.innerHTML=(F?fig(F,'أمامي'):'')+(B?fig(B,'خلفي'):'')+(S?fig(S,'جنبي'):'');box.querySelectorAll('.pfc2').forEach(f=>{f.style.setProperty('background-image','url("'+f.dataset.bg+'")','important');f.style.setProperty('background-size','contain','important');f.style.setProperty('background-position','center top','important');f.style.setProperty('background-repeat','no-repeat','important')})}catch(e){}}
-async function load(){const u=(await sb.auth.getUser()).data.user;
+async function load(){const u=(await sb.auth.getUser()).data.user;if(!u){try{await sb.auth.signOut()}catch(e){}location.reload();return}
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
  $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(data&&data.length?(data).map(r=>`<tr><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${r.waist!=null&&r.waist!==''?esc(r.waist):'-'}</td><td>${r.adherence!=null&&r.adherence!==''?esc(r.adherence)+'٪':'-'}</td></tr>`).join(''):'<tr><td colspan="4">لسه ما سجلتش أي متابعة. ابدأ بأول واحدة تحت.</td></tr>');
  stats(data||[]);
