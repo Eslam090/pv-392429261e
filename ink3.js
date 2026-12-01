@@ -56,7 +56,7 @@
    document.querySelectorAll('a.sig').forEach(a=>{a.style.setProperty('background','transparent','important');a.style.setProperty('box-shadow','none','important')});
    const els=document.querySelectorAll('body *');
    for(const e of els){
-     if(e.closest('#mbl,#tch,a.sig,.pvi,[data-ink4]'))continue;
+     if(e.closest('#mbl,#tch,a.sig,.pvi,.pvh,[data-ink4]'))continue;
      let own=false;for(const n of e.childNodes){if(n.nodeType===3&&n.textContent.trim()){own=true;break}}
      if(!own)continue;
      const cs=getComputedStyle(e);

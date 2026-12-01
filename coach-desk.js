@@ -9,7 +9,7 @@ const ini=n=>{const a=String(n||'?').trim().split(/\s+/);return (a[0][0]||'?')+(
 const ago=d=>{if(d==null)return 'لسه ما بدأ';const a=age(d);return a<=0?'النهاردة':a===1?'امبارح':a===2?'من يومين':a+' يوم'};
 const tm=t=>new Date(t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit'});
 const dl=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
-let P=[],C=[],W=[],K=[],N=[],A=[],DP=[],WP=[],me=null,uid=null,ready=false,sel=null;
+let P=[],C=[],W=[],K=[],N=[],A=[],DP=[],WP=[],B=[],V=[],me=null,uid=null,ready=false,sel=null;
 const IC={
  home:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 010 7M18 14c2.5.6 3.5 2.6 3.5 6"/>',
@@ -44,7 +44,7 @@ function kpis(){const all=P.map(stat),late=all.filter(s=>s.late&&!s.fresh),ads=a
  const lateS=ws.map(t=>P.filter(p=>{const acts=[...C.filter(r=>r.user_id===p.id).map(r=>r.week_date),...K.filter(r=>r.user_id===p.id).map(r=>r.log_date),...W.filter(r=>r.user_id===p.id).map(r=>r.log_date)].filter(d=>dts(d)<=t).sort();const la=acts.pop();return la&&(t-dts(la))/DAY>=7}).length);
  const wkS=ws.map(t=>C.filter(r=>{const x=dts(r.week_date);return x<=t&&t-x<7*DAY}).length);
  const adS=ws.map(t=>{const a=C.filter(r=>r.adherence!=null&&dts(r.week_date)<=t&&t-dts(r.week_date)<28*DAY).map(r=>+r.adherence);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null});
- return {all,late,tot:P.length,totS:tot,lateS,wkc,wkS,ad:ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length):null,adS}}
+ return {all,late,tot:P.length,act:all.filter(s=>!s.late).length,totS:tot,lateS,wkc,wkS,ad:ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length):null,adS}}
 function today(){return new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 function side(){const ci=me?ini(me.full_name):'DR';
  return `<aside id="dsb"><div class="lg"><div class="lgs"><img src="icon-192.png" alt=""></div><b class="lgn">د. إسلام راشد</b><small>مدرب لياقة بدنية</small></div>
@@ -54,7 +54,7 @@ function top(){const k=window.__k;return `<div class="dtb"><div class="tw"><h2>�
  <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${k.late.length?`<i>${k.late.length}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
 function kcard(t,v,sub,sp,cls){return `<div class="kc ${cls||''}"><div class="kh">${t}</div><div class="kb"><div><b>${v}</b><small>${sub}</small></div>${sp}</div></div>`}
 function home(){const k=window.__k;const lateN=k.late.length;
- const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>`<tr data-go="${esc(s.p.id)}"><td><span class="tn"><span class="av">${esc(ini(nm(s.p)))}</span><b>${esc(nm(s.p))}</b></span></td><td>${ring(s.ad,38)}</td><td>${s.la?ago(s.la):'لسه ما بدأ'}</td><td><span class="ch ${s.fresh?'nw':s.late?'ld':'ok'}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</span></td><td><button class="dts" data-m="${esc(s.p.id)}" aria-label="خيارات">⋯</button></td></tr>`).join('')||'<tr><td colspan="5" class="em">لسه مفيش متدربين مسجلين.</td></tr>';
+ const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>`<tr data-go="${esc(s.p.id)}"${s.late&&!s.fresh?' class="lt"':''}><td><span class="tn"><span class="av">${esc(ini(nm(s.p)))}</span><b>${esc(nm(s.p))}</b></span></td><td>${ring(s.ad,38)}</td><td>${s.la?ago(s.la):'لسه ما بدأ'}</td><td><span class="ch ${s.fresh?'nw':s.late?'ld':'ok'}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</span></td><td>${waB(s)}<button class="dts" data-m="${esc(s.p.id)}" aria-label="خيارات">⋯</button></td></tr>`).join('')||'<tr><td colspan="5" class="em">لسه مفيش متدربين مسجلين.</td></tr>';
  const al=[];
  k.late.slice().sort((a,b)=>(b.days??0)-(a.days??0)).forEach(s=>al.push(`<a href="#c=${esc(s.p.id)}" class="ao"><i></i>تأخر "${esc(nm(s.p))}" عن المتابعة، آخر نشاط من ${s.days} يوم</a>`));
  k.all.filter(s=>s.fresh).forEach(s=>al.push(`<a href="#c=${esc(s.p.id)}" class="ao y"><i></i>"${esc(nm(s.p))}" لسه ما سجّل أي نشاط</a>`));
@@ -62,15 +62,28 @@ function home(){const k=window.__k;const lateN=k.late.length;
  const ev=[];C.forEach(r=>ev.push({t:r.created_at||r.week_date,n:r.user_id,a:'أرسل متابعة'}));W.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'حدّث الوزن'}));K.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'سجّل تمرين'}));
  ev.sort((a,b)=>dts(a.t)<dts(b.t)?1:-1);const tl=ev.slice(0,6).map(e=>{const p=P.find(x=>x.id===e.n);return `<li><i></i><div><small>${String(e.t).length>10?dl(e.t)+' · '+tm(e.t):dl(e.t)}</small><b>${esc(p?nm(p):'—')} · ${e.a}</b></div></li>`}).join('')||'<li class="em">لسه مفيش متابعات.</li>';
  return `<div class="kr">
- ${kcard('نسبة الالتزام العامة',k.ad!=null?k.ad+'%':'—','من آخر متابعة لكل متدرب',spark(k.adS))}
- ${kcard('المتابعات الأسبوعية',k.wkc,k.tot?Math.round(k.wkc/k.tot*100)+'٪ من المتدربين':'',spark(k.wkS))}
+ ${kcard('الإيراد','—','مفيش مدفوعات أونلاين متصلة بالموقع','')}
+ ${kcard('المشتركين النشطين',k.act,k.tot?Math.round(k.act/k.tot*100)+'٪ من المتدربين':'',spark(k.wkS))}
  ${kcard('المتابعات المتأخرة '+svg('alr',16),lateN,lateN?'محتاجين متابعة':'مفيش متأخر',spark(k.lateS,'or'),'or')}
- ${kcard('إجمالي المتدربين',k.tot,'مسجلين',spark(k.totS))}</div>
+ ${kcard('نسبة الالتزام العامة',k.ad!=null?k.ad+'%':'—','من آخر متابعة لكل متدرب',spark(k.adS))}</div>
  <div class="g2"><section class="pn tr"><h3>المتدربون النشطون</h3><table><thead><tr><th>المتدرب</th><th>الالتزام</th><th>آخر نشاط</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody>${rows}</tbody></table></section>
- <section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,6).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section></div>
+ <div class="rc"><section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,6).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>${bkBox()}${vsBox()}</div></div>
  <div class="g3"><section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
  <section class="pn cv"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
+function waB(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '<span class="wab off" title="مفيش رقم تليفون مسجل للمتدرب ده">واتساب</span>';
+ const t=encodeURIComponent('أهلاً '+nm(s.p)+'، وحشتنا في المتابعة 😊 آخر نشاط كان من '+(s.days??0)+' يوم. لو محتاج أي تعديل في الخطة قولي.');
+ return `<a class="wab" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}" title="يفتح واتساب برسالة تذكير جاهزة، وأنت اللي بتبعتها بنفسك">واتساب</a>`}
+function bkBox(){const rows=B.map(r=>{const p=P.find(x=>x.id===r.client_id);return `<tr><td>${esc(p?nm(p):'—')}</td><td>${esc(r.kind||'استشارة')}</td><td>${r.preferred_at?dl(r.preferred_at):'—'}</td><td>${dl(r.created_at)}</td><td><span class="ch ${r.status==='pending'?'ld':'ok'}">${r.status==='pending'?'معلّق':esc(r.status)}</span></td></tr>`}).join('');
+ return `<section class="pn bk"><h3>طلبات حجز الاستشارات</h3>${B.length?`<table><thead><tr><th>المتدرب</th><th>النوع</th><th>الوقت المفضل</th><th>أُرسل</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="em">مفيش طلبات حجز لسه.</div>'}</section>`}
+function vsBox(){const vs=V||[],t0=NOW-DAY,t7=NOW-7*DAY;
+ if(!vs.length)return `<section class="pn vb"><h3>الزوار</h3><div class="em">لسه مفيش زيارات مسجّلة. العدّاد شغال من وقت التحديث، وبيسجّل الصفحة ومصدر الزيارة بس من غير أي بيانات شخصية، ومبيحددش هوية الزائر إلا لو سجّل حساب.</div></section>`;
+ const today=vs.filter(r=>dts(r.created_at)>=t0).length,week=vs.filter(r=>dts(r.created_at)>=t7).length;
+ const uniq=new Set(vs.filter(r=>dts(r.created_at)>=t7).map(r=>r.vid)).size;
+ const cnt={};vs.forEach(r=>{cnt[r.path]=(cnt[r.path]||0)+1});
+ const tops=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,5).map(p=>`<div class="br"><span dir="ltr">${esc(p)}</span><b>${cnt[p]}</b></div>`).join('');
+ const recent=vs.slice(0,6).map(r=>`<li><i></i><div><small>${dl(r.created_at)} · ${tm(r.created_at)}</small><b dir="ltr">${esc(r.path)}</b>${r.referrer?`<small class="mut">من ${esc(r.referrer)}</small>`:''}</div></li>`).join('');
+ return `<section class="pn vb"><h3>الزوار</h3><div class="vsg"><div><b>${today}</b><span>زيارات النهاردة</span></div><div><b>${week}</b><span>آخر ٧ أيام</span></div><div><b>${uniq}</b><span>زائر مميز (٧ أيام)</span></div></div><h4>أعلى الصفحات</h4>${tops}<h4>آخر الزيارات</h4><ul class="vsl">${recent}</ul></section>`}
 function qe(){const o=P.map(p=>`<option value="${esc(p.id)}">${esc(nm(p))}</option>`).join('');
  return `<div class="qf"><select id="qc"><option value="">اختر المتدرب</option>${o}</select><select id="qk"><option value="kcal">السعرات (kcal)</option><option value="protein_g">البروتين (جم)</option><option value="carbs_g">الكارب (جم)</option><option value="fat_g">الدهون (جم)</option><option value="water_l">المياه (لتر)</option></select><input id="qv" type="number" step="0.1" min="0" placeholder="القيمة الجديدة"><button class="gb" id="qs">تحديث</button><div class="m" id="qm"></div><a href="coach-diet.html" class="lk">فتح محرر الدايت الكامل</a></div>`}
 function chartBox(){const best=P.map(p=>({p,n:wts(p.id).length})).sort((a,b)=>b.n-a.n)[0];const o=P.map(p=>`<option value="${esc(p.id)}"${best&&p.id===best.p.id?" selected":""}>${esc(nm(p))}</option>`).join('');
@@ -121,10 +134,10 @@ function wire(){
 async function boot(){
  const {data}=await sb.auth.getSession();if(!data.session)return;uid=data.session.user.id;
  const mr=(await sb.from('profiles').select('role,full_name').eq('id',uid).single()).data;if(!mr||mr.role!=='coach')return;me=mr;
- const [p,c,w,k,n,as,dp,wp]=await Promise.all([sb.from('profiles').select('id,full_name,role,created_at').eq('role','trainee'),sb.from('checkins').select('*').order('week_date',{ascending:false}).limit(2000),sb.from('weight_logs').select('*').order('log_date').limit(5000),sb.from('workout_logs').select('*').order('log_date',{ascending:false}).limit(5000),sb.from('coach_notes').select('*').limit(2000),sb.from('assessments').select('user_id,phone').limit(500),sb.from('diet_plans').select('*').limit(500),sb.from('workout_plans').select('id,client_id,title,created_at').limit(500)]);
- P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];
  document.body.classList.add('dsk');
- const root=document.createElement('div');root.id='dsk';root.innerHTML=side()+'<main id="dm"></main>';document.body.appendChild(root);
+ const root=document.createElement('div');root.id='dsk';root.innerHTML=side()+'<main id="dm"><div class="kr"><div class="kc sk"><i></i><i></i></div><div class="kc sk"><i></i><i></i></div><div class="kc sk"><i></i><i></i></div><div class="kc sk"><i></i><i></i></div></div><div class="g2"><section class="pn sk2"></section><section class="pn sk2"></section></div></main>';document.body.appendChild(root);
+ const [p,c,w,k,n,as,dp,wp,b,pv]=await Promise.all([sb.from('profiles').select('id,full_name,role,created_at').eq('role','trainee'),sb.from('checkins').select('*').order('week_date',{ascending:false}).limit(2000),sb.from('weight_logs').select('*').order('log_date').limit(5000),sb.from('workout_logs').select('*').order('log_date',{ascending:false}).limit(5000),sb.from('coach_notes').select('*').limit(2000),sb.from('assessments').select('user_id,phone').limit(500),sb.from('diet_plans').select('*').limit(500),sb.from('workout_plans').select('id,client_id,title,created_at').limit(500),sb.from('booking_requests').select('*').order('created_at',{ascending:false}).limit(200),sb.from('page_views').select('*').order('created_at',{ascending:false}).limit(5000)]);
+ P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];B=(b&&b.data)||[];V=(pv&&pv.data)||[];
  ready=true;render();window.addEventListener('hashchange',render)}
 if(matchMedia('(min-width:1100px)').matches)boot().catch(e=>console.warn(e));
 })();

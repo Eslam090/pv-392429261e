@@ -93,3 +93,31 @@ body.dsk #dsk .se{background:#151410!important}
 body.dsk #dsk .dts{color:#17120a!important}
 body.dsk #dsk select,body.dsk #dsk input{box-shadow:none!important}
 }
+
+/* piece 2: late glow, wa buttons, bookings/visitors, skeleton */
+@media(min-width:1100px){
+.rc{display:flex;flex-direction:column;gap:18px;min-width:0}
+tr.lt td{background:#1d0f08}
+tr.lt td:first-child{box-shadow:inset 3px 0 0 #FF5A1F}
+tr.lt .ch.ld{box-shadow:0 0 14px rgba(255,90,31,.6);animation:ltp 2.2s ease-in-out infinite}
+@keyframes ltp{0%,100%{opacity:.6}50%{opacity:1}}
+.wab{display:inline-block;background:#1fae54!important;color:#fff!important;border:0!important;border-radius:10px;padding:5px 12px;font-size:13px;font-weight:800;text-decoration:none;margin-inline-end:6px;box-shadow:0 3px 12px rgba(31,174,84,.35)!important}
+.wab.off{background:#2a2a2a!important;color:#8a8a8a!important;box-shadow:none!important;cursor:not-allowed}
+.pn.bk table,.pn.vb table{font-size:13px}
+.pn.vb h4{margin:14px 0 6px;font-size:13px;color:var(--g2)}
+.vsg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.vsg div{background:#151410;border:1px solid #3a2f12;border-radius:12px;padding:10px 4px}
+.vsg b{display:block;font-size:22px;color:#F3DB8F}
+.vsg span{font-size:12px;color:#9d9376}
+.vsl{list-style:none;margin:0;padding:0}
+.vsl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #3a2f12}
+.vsl li:last-child{border:0}
+.vsl i{width:8px;height:8px;border-radius:50%;background:#E2B84A;margin-top:6px;flex:none}
+.vsl small{display:block;color:#9d9376;font-size:12px}
+.vsl b{font-size:13px;color:#EFE6CF;font-weight:600}
+.kc.sk{display:flex;flex-direction:column;justify-content:center;animation:skp 1.2s ease-in-out infinite}
+.kc.sk i{display:block;height:13px;border-radius:6px;background:#241f14;margin:7px 0}
+.kc.sk i:last-child{height:32px;width:55%;background:#2c2410}
+.pn.sk2{min-height:280px;animation:skp 1.2s ease-in-out infinite}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
+}
