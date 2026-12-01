@@ -67,7 +67,7 @@ tr[data-go]{cursor:pointer}tr[data-go]:hover td{background:#1a1810}
 .tl ul{list-style:none;margin:0;padding:0 14px 0 0;border-inline-start:0;position:relative}
 .tl li{display:flex;gap:12px;padding:8px 0;position:relative}.tl li i{width:10px;height:10px;border-radius:50%;background:var(--g);margin-top:8px;flex:none;box-shadow:0 0 8px var(--g)}
 .tl li small{color:var(--mu);display:block;font-size:12px}.tl li b{font-weight:600;font-size:15px}
-.cvh{display:flex;gap:10px;justify-content:space-between;margin-bottom:8px}.cvh select{width:55%}
+.cvh{display:flex;gap:8px;justify-content:space-between;margin-bottom:8px;flex-wrap:nowrap}.cvh select{width:auto!important;flex:1 1 auto!important;min-width:0!important}.cvh .sg{flex:none}
 .sg{display:flex;gap:6px}.sg button{background:#1a1913;border:1px solid var(--bd);color:var(--mu);border-radius:10px;padding:0 12px;min-height:44px;cursor:pointer;font-size:13px}.sg .on{border-color:var(--g);color:var(--g2)}
 .cs{width:100%;height:auto}.cs .gr{stroke:#2a2512;stroke-width:1}.cs .cw{fill:none;stroke:var(--g);stroke-width:2.4}.cs .ca{fill:none;stroke:var(--or);stroke-width:2.4}.cs .cwd{fill:var(--g)}.cs .cad{fill:var(--or)}.cs .tx{fill:var(--mu);font-size:10px}
 .lgd{display:flex;gap:16px;color:var(--mu);font-size:13px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}.lgd .g{background:var(--g)}.lgd .o{background:var(--or)}
