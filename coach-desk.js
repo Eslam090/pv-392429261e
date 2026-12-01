@@ -165,7 +165,7 @@ function igBlock(){const d=window.__IG;const sec='<section class="pn ig"><h3>ت�
 if(!d||!d.posts||!d.posts.length)return sec+'<div class="em">مفيش ملف تصدير محمّل (ig-posts.json).</div></section>';
 const ps=d.posts,n=ps.length,E=function(p){return p.likes+p.comments+p.saves+p.shares};
 const grp=function(f){const o={};ps.forEach(function(p){var k=f(p);(o[k]=o[k]||[]).push(E(p))});return o};
-const ser=function(o,keys,lab){return keys.map(function(k){var a=o[k];return {l:lab(k),v:Math.round(a.reduce(function(x,y){return x+y},0)/a.length),c:a.length,t:lab(k)+' · '+a.length+' بوست'}})};
+const ser=function(o,keys,lab){return keys.map(function(k){var a=o[k]||[];return {l:lab(k),v:a.length?Math.round(a.reduce(function(x,y){return x+y},0)/a.length):0,c:a.length,t:lab(k)+' · '+a.length+' بوست'}})};
 const mo=grp(function(p){return p.publish.slice(0,7)}),mk=Object.keys(mo).sort();
 const mB=ser(mo,mk,function(k){return k.slice(2).replace('-','/')});
 const dn=['الاتنين','التلاتا','الأربعا','الخميس','الجمعة','السبت','الأحد'];
