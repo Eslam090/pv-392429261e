@@ -44,7 +44,7 @@ const allUnread=()=>MSG.filter(m=>m.recipient_id===uid&&!m.read_at).length;
 /* ---------- views ---------- */
 function vHome(){const all=P.map(stat),late=all.filter(s=>s.late&&!s.fresh),act=all.filter(s=>!s.late),wkc=C.filter(r=>age(r.week_date)<7).length,withPlan=P.filter(p=>planOf(p.id)).length;
  const dis=sessionStorage.getItem('mbAlHide')==='1';
- const cards=all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>`<button class="mbtc" data-go="profile" data-id="${esc(s.p.id)}">${ring(s.ad,64)}<span class="tav">${esc(ini(nm(s.p)))}</span><b>${esc(nm(s.p))}</b><small class="${s.late?'lt':''}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</small></button>`).join('');
+ const cards=all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>`<button class="mbtc" data-go="profile" data-id="${esc(s.p.id)}"><span class="mbwrap">${ring(s.ad,64)}<span class="tav">${esc(ini(nm(s.p)))}</span></span><b>${esc(nm(s.p))}</b><small class="${s.late?'lt':''}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</small></button>`).join('');
  return `<div class="mbtop"><button class="mbico" data-go="alerts" aria-label="التنبيهات">${svg('bell',22)}${late.length?`<i>${late.length}</i>`:''}</button><div class="mbbrand"><img src="icon-192.png" alt=""><div><b>د. إسلام راشد</b><small>مدرب لياقة بدنية</small></div></div></div>
  <h1 class="mbgr">أهلاً بك، د. إسلام</h1><div class="mbdate">${fd(new Date().toISOString(),{weekday:'long',day:'numeric',month:'long'})}</div>
  <div class="mbkp">
@@ -73,7 +73,7 @@ function vProfile(){const p=P.find(x=>x.id===V.tid);if(!p)return vHome();const s
  const notes=N.filter(n=>n.client_id===p.id).sort((a,b)=>a.created_at<b.created_at?1:-1);
  const hist=s.cs.slice(0,8);
  return `<div class="mbh"><button class="mbico" data-go="home">${svg('back',22)}</button><h2>ملف المتدرب</h2><span class="mbchip ${s.fresh?'y':s.late?'r':'g'}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</span></div>
- <div class="mbpc">${ring(s.ad,88)}<span class="tav lg">${esc(ini(nm(p)))}</span><h3>${esc(nm(p))}</h3>
+ <div class="mbpc"><span class="mbwrap">${ring(s.ad,88)}<span class="tav lg">${esc(ini(nm(p)))}</span></span><h3>${esc(nm(p))}</h3>
  <div class="mbps">${s.lw!=null?`<span>الوزن <b>${s.lw}</b> كغ</span>`:''}${fat!=null?`<span>الدهون <b>${fat}</b>٪</span>`:''}${mus!=null?`<span>العضل <b>${mus}</b> كغ</span>`:''}</div></div>
  <div class="mbkpr">
   <div class="mbkr">${ring(s.ad,64)}<small>الالتزام</small></div>
