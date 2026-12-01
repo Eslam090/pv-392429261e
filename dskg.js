@@ -22,14 +22,7 @@
     });
     mz.parentNode.insertBefore(bar,mz);
     var st=document.createElement('style');
-    st.textContent='.gbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}'+
-      '.gbar .gb2{display:inline-flex;align-items:center;gap:8px;border:1px solid #d8cfb2;background:#fffdf6;border-radius:99px;padding:8px 14px;font-family:inherit;font-size:12.5px;cursor:pointer;color:#221f18}'+
-      '.gbar .gb2:hover{border-color:#c9a227;background:#fdf8e8}'+
-      '.gbar .gb2.on{background:#0d0c09;border-color:#0d0c09;color:#f3e7bd}'+
-      '.gbar .gb2.on b{color:#e6c65c}'+
-      '.gbar .gb2 b{font-weight:900;color:#a8811a}'+
-      '.gbar .gb2.bad{border-color:#e6b8b3}.gbar .gb2.bad b{color:#b3261e}'+
-      '.gbar .gi{width:18px;height:18px;border-radius:50%;background:#0d0c09;color:#e6c65c;display:inline-flex;align-items:center;justify-content:center;font-size:11px}';
+    st.textContent='.gbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}'+'body.dsk #dsk .gbar .gb2{display:inline-flex;align-items:center;gap:8px;background:#fffdf6!important;color:#221f18!important;border:1px solid #d8cfb2!important;border-radius:99px!important;padding:8px 14px!important;font-family:inherit!important;font-size:12.5px!important;font-weight:400!important;cursor:pointer!important;box-shadow:none!important;min-height:0!important;line-height:1.4!important}'+'body.dsk #dsk .gbar .gb2:hover{border-color:#c9a227!important;background:#fdf8e8!important}'+'body.dsk #dsk .gbar .gb2.on{background:#0d0c09!important;border-color:#0d0c09!important;color:#f3e7bd!important}'+'body.dsk #dsk .gbar .gb2 b{font-weight:900!important;color:#a8811a!important}'+'body.dsk #dsk .gbar .gb2.on b{color:#e6c65c!important}'+'body.dsk #dsk .gbar .gb2.bad{border-color:#e6b8b3!important}'+'body.dsk #dsk .gbar .gb2.bad b{color:#b3261e!important}'+'body.dsk #dsk .gbar .gi{width:18px!important;height:18px!important;border-radius:50%!important;background:#0d0c09!important;color:#e6c65c!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:11px!important;flex:none!important}';
     document.head.appendChild(st);
     function pick(k){
       bar.querySelectorAll('.gb2').forEach(function(b){b.classList.toggle('on',b.dataset.g===k)});
