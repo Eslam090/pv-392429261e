@@ -5,15 +5,16 @@
   function run(){
     var mz=d.querySelector('.mz'); if(!mz||d.querySelector('.gbar')) return;
     var map=[['td','اعمله النهارده','✓'],['al','التنبيهات العاجلة','!'],['bk','طلبات حجز الاستشارات','◷'],['vb','الزوار','◎']];
+    var ALCHIP=true;
     var secs={};
     map.forEach(function(m){ var s=mz.querySelector('section.pn.'+m[0]); if(s) secs[m[0]]=s; });
     if(!Object.keys(secs).length) return;
     var bar=document.createElement('div'); bar.className='gbar';
-    map.forEach(function(m){ var sec=secs[m[0]]; if(!sec)return;
+    map.forEach(function(m){ var sec=secs[m[0]]; if(!sec&&m[0]!=='al')return;
       var b=document.createElement('button'); b.type='button'; b.className='gb2'; b.dataset.g=m[0];
       var n='0';
       if(m[0]==='td'){n=String(sec.querySelectorAll('.chk').length)}
-      else if(m[0]==='al'){n=String(sec.querySelectorAll('.ao').length)}
+      else if(m[0]==='al'){n=String((window.__unseenAlerts?window.__unseenAlerts():0))}
       else if(m[0]==='bk'){n=String(sec.querySelectorAll('tbody tr').length)}
       else if(m[0]==='vb'){var g=sec.querySelectorAll('.vsg b'); n=g.length?g[g.length-1].textContent.trim():'—'}
       b.innerHTML='<span class="gi">'+m[2]+'</span>'+m[1]+' <b>'+n+'</b>';
@@ -28,7 +29,7 @@
       bar.querySelectorAll('.gb2').forEach(function(b){b.classList.toggle('on',b.dataset.g===k)});
       Object.keys(secs).forEach(function(id){secs[id].style.display=(id===k)?'':'none'});if(mz)mz.classList.add('gsolo');
     }
-    bar.addEventListener('click',function(e){var b=e.target.closest('.gb2');if(!b)return;pick(b.dataset.g);});
+    bar.addEventListener('click',function(e){var b=e.target.closest('.gb2');if(!b)return;if(b.dataset.g==='al'){if(window.__openAlerts)window.__openAlerts();var nb=b.querySelector('b');if(nb)nb.textContent='0';b.classList.remove('bad');return}pick(b.dataset.g);});
     pick('td');
   }
   run();

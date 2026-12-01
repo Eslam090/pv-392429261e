@@ -54,8 +54,18 @@ function side(){const ci=me?ini(me.full_name):'DR';
  return `<aside id="dsb"><div class="lg"><b class="lgn lt">Dr Eslam</b><small class="wtg">Online Coaching</small></div>
  <nav>${NAV.map(n=>`<a href="#${n[1]}" data-n="${n[1]}">${svg(n[0],20)}<span>${n[2]}</span></a>`).join('')}</nav>
  <div class="uc"><button id="dlo" aria-label="تسجيل خروج" title="تسجيل خروج">${svg('out',20)}</button><div><b>${esc(me?me.full_name:'')}</b><small>كوتش</small></div><span class="uav">${esc(ci)}</span></div></aside>`}
-function top(){const k=window.__k;return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
- <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${k.late.length?`<i>${k.late.length}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
+function seenKey(){return 'pv_seen_'+(uid||'x')}
+function seenAll(){try{return JSON.parse(localStorage.getItem(seenKey())||'{}')}catch(e){return {}}}
+function seenHas(kind,key){const s=seenAll();return !!(s[kind]&&s[kind].indexOf(key)>=0)}
+function seenMark(kind,keys){try{const s=seenAll();s[kind]=keys.slice();localStorage.setItem(seenKey(),JSON.stringify(s))}catch(e){}}
+function alertsData(){const k=window.__k;const a=[];if(!k)return a;
+ (k.late||[]).slice().sort(function(x,y){return (y.days||0)-(x.days||0)}).forEach(function(s){a.push({key:'late:'+s.p.id,cls:'',href:'#c='+s.p.id,txt:'تأخر "'+nm(s.p)+'" عن المتابعة، آخر نشاط من '+s.days+' يوم'})});
+ (k.all||[]).filter(function(s){return s.fresh}).forEach(function(s){a.push({key:'fresh:'+s.p.id,cls:'y',href:'#c='+s.p.id,txt:'"'+nm(s.p)+'" لسه ما سجّل أي نشاط'})});
+ P.filter(function(p){return !WP.some(function(w){return w.client_id===p.id})}).forEach(function(p){a.push({key:'plan:'+p.id,cls:'y',href:'#c='+p.id,txt:'"'+nm(p)+'" مفيش له برنامج تمرين'})});
+ return a}
+function unseenAlerts(){return alertsData().filter(function(x){return !seenHas('al',x.key)})}
+function top(){const k=window.__k;const un=unseenAlerts().length;window.__unseenAlerts=function(){return unseenAlerts().length};window.__openAlerts=function(){var b=document.getElementById('dbl');if(b)b.click()};return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
+ <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${un?`<i>${un}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
 function kcard(t,v,sub,sp,cls){return `<div class="kc ${cls||''}"><div class="kh">${t}</div><div class="kb"><div><b>${v}</b><small>${sub}</small></div>${sp}</div></div>`}
 function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>{
@@ -87,7 +97,7 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  <div class="mz">
  <section class="pn tr2 mzs"><h3>المتدربين</h3><table><thead><tr><th>المتدرب</th><th>آخر نشاط</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></section>
  <section class="pn td"><h3>اعمله النهاردة</h3>${tdl}</section>
- <section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,4).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>
+ 
  ${bkBox()}${vsBox()}
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
  <section class="pn cv mzc"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
@@ -169,7 +179,7 @@ function wire(){
  document.querySelectorAll('.dts').forEach(b=>b.onclick=e=>{e.stopPropagation();location.hash='#c='+b.dataset.m});
  document.querySelectorAll('[data-td]').forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const s=tdSet(),id=b.dataset.td;if(s.has(id)){s.delete(id);b.classList.remove('done')}else{s.add(id);b.classList.add('done')}tdSave(s)});
  const dad=$('dad');if(dad)dad.onclick=()=>{const u=location.origin+'/account.html';navigator.clipboard.writeText(u).then(()=>alert('اتنسخ لينك التسجيل. ابعته للمتدرب وهو يعمل حسابه بنفسه:\n'+u),()=>prompt('لينك التسجيل للمتدرب:',u))};
- const dbl=$('dbl');if(dbl)dbl.onclick=()=>{const al=document.querySelector('.al');if(al)al.scrollIntoView({behavior:'smooth',block:'center'});else location.hash='#home'};
+ const dbl=$('dbl');if(dbl)dbl.onclick=()=>{const old=document.getElementById('aldd');if(old){old.remove();return}const a=alertsData();const box=document.createElement('div');box.id='aldd';box.className='aldd';box.innerHTML='<div class="ah">التنبيهات</div>'+(a.length?a.slice(0,12).map(function(x){return '<a href="'+x.href+'" class="ao '+(x.cls||'')+'"><i></i>'+esc(x.txt)+'</a>'}).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>');const w=dbl.parentNode;w.style.position='relative';w.appendChild(box);seenMark('al',a.map(function(x){return x.key}));const bd=dbl.querySelector('i');if(bd)bd.remove();document.addEventListener('click',function h(e){if(!box.contains(e.target)&&!dbl.contains(e.target)){box.remove();document.removeEventListener('click',h)}});};
  const qs=$('qs');if(qs)qs.onclick=async()=>{const c=$('qc').value,k=$('qk').value,v=$('qv').value,m=$('qm');m.className='m';if(!c||v===''){m.textContent='اختار المتدرب واكتب القيمة.';m.classList.add('er');return}
   const d=DP.filter(x=>x.client_id===c).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];if(!d){m.textContent='المتدرب ده مفيش له دايت. افتح محرر الدايت.';m.classList.add('er');return}
   qs.disabled=true;const r=await sb.from('diet_plans').update({[k]:+v,updated_at:new Date().toISOString()}).eq('id',d.id).select().single();qs.disabled=false;
