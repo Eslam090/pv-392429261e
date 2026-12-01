@@ -67,7 +67,9 @@ function unseenAlerts(){return alertsData().filter(function(x){return !seenHas('
 function top(){const k=window.__k;const un=unseenAlerts().length;window.__unseenAlerts=function(){return unseenAlerts().length};window.__openAlerts=function(){var b=document.getElementById('dbl');if(b)b.click()};return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
  <div class="dtt"><button class="gb" id="dad">${svg('plus',18)} إضافة متدرب</button><div class="bl"><button id="dbl" aria-label="التنبيهات">${svg('bell',20)}${un?`<i>${un}</i>`:''}</button></div><label class="se">${svg('srch',18)}<input id="dsr" placeholder="البحث عن متدرب" autocomplete="off"><div id="dsrr" class="srr hide"></div></label></div></div>`}
 function kcard(t,v,sub,sp,cls){return `<div class="kc ${cls||''}"><div class="kh">${t}</div><div class="kb"><div><b>${v}</b><small>${sub}</small></div>${sp}</div></div>`}
-function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
+function pays(){return (N||[]).map(function(r){var m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean)}
+function monthCollected(){var p=pays(),d=new Date(NOW),y=d.getFullYear(),mo=d.getMonth(),s=new Date(y,mo,1).getTime(),e=new Date(y,mo+1,1).getTime();return p.filter(function(x){var t=dts(x.date);return t>=s&&t<e}).reduce(function(a,b){return a+b.amt},0)}
+function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;const COL=monthCollected();const COLPC=Math.min(100,Math.round(COL/TGT*100));
  const rows=k.all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>{
    const cl=s.fresh?'dt3':s.late?'dt2':'dt1', tx=s.fresh?'جديد':s.late?'متأخر':'نشط';
    return `<tr data-go="${esc(s.p.id)}"><td><span class="tn"><span class="av">${esc(ini(nm(s.p)))}</span><b>${esc(nm(s.p))}</b></span></td><td>${s.la?ago(s.la):'لسه ما بدأ'}</td><td><span class="dot ${cl}"></span>${tx}${waI(s)}</td></tr>`}).join('')||'<tr><td colspan="3" class="em">لسه مفيش متدربين مسجلين.</td></tr>';
@@ -87,8 +89,8 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  const ev=[];C.forEach(r=>ev.push({t:r.created_at||r.week_date,n:r.user_id,a:'أرسل متابعة'}));W.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'حدّث الوزن'}));K.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'سجّل تمرين'}));
  ev.sort((a,b)=>dts(a.t)<dts(b.t)?1:-1);const tl=ev.slice(0,4).map(e=>{const p=P.find(x=>x.id===e.n);return `<li><i></i><div><small>${String(e.t).length>10?dl(e.t)+' · '+tm(e.t):dl(e.t)}</small><b>${esc(p?nm(p):'—')} · ${e.a}</b></div></li>`}).join('')||'<li class="em">لسه مفيش متابعات.</li>';
  return `<div class="hero">
- <div class="gc"><div class="gauge"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" stroke="#2b2410" stroke-width="9" fill="none"/><circle cx="52" cy="52" r="44" stroke="#c9a227" stroke-width="9" fill="none" stroke-dasharray="2 276" stroke-linecap="round"/></svg><b>—</b></div>
- <div><div class="gl">هدف الشهر</div><div class="gn">${TGT.toLocaleString('en-US')} جنيه</div><div class="gs">أونلاين كوتشينج<br>المحقق: —</div></div></div>
+ <div class="gc"><div class="gauge"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" stroke="#2b2410" stroke-width="9" fill="none"/><circle cx="52" cy="52" r="44" stroke="#c9a227" stroke-width="9" fill="none" stroke-dasharray="${Math.max(2,Math.round(COL/TGT*276))} 276" stroke-linecap="round"/></svg><b>${COLPC}%</b></div>
+ <div><div class="gl">هدف الشهر</div><div class="gn">${TGT.toLocaleString('en-US')} جنيه</div><div class="gs">أونلاين كوتشينج<br>المحقق: ${COL.toLocaleString('en-US')} جنيه من ${TGT.toLocaleString('en-US')}</div><button type="button" class="gpb" id="gpb">+ سجّل دفعة</button></div></div>
  <div class="mini">
   <div class="mc"><div class="ml">متدربين نشطين</div><div class="mv">${k.act}</div><div class="ms">${k.tot?'من '+k.tot+' متدربين':'مفيش متدربين'}</div></div>
   <div class="mc${lateN?' bad':''}"><div class="ml">متابعات متأخرة</div><div class="mv">${lateN}</div><div class="ms">${lateN?'محتاج متابعة':'مفيش متأخر'}</div></div>
@@ -181,6 +183,29 @@ function wire(){
  const dad=$('dad');if(dad)dad.onclick=()=>{const u=location.origin+'/account.html';navigator.clipboard.writeText(u).then(()=>alert('اتنسخ لينك التسجيل. ابعته للمتدرب وهو يعمل حسابه بنفسه:\n'+u),()=>prompt('لينك التسجيل للمتدرب:',u))};
  const dbl=$('dbl');if(dbl)dbl.onclick=()=>{const old=document.getElementById('aldd');if(old){old.remove();return}const a=alertsData();const box=document.createElement('div');box.id='aldd';box.className='aldd';box.innerHTML='<div class="ah">التنبيهات</div>'+(a.length?a.slice(0,12).map(function(x){return '<a href="'+x.href+'" class="ao '+(x.cls||'')+'"><i></i>'+esc(x.txt)+'</a>'}).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>');const w=dbl.parentNode;w.style.position='relative';w.appendChild(box);seenMark('al',a.map(function(x){return x.key}));const bd=dbl.querySelector('i');if(bd)bd.remove();const cg=document.querySelector('.gbar .gb2[data-g="al"]');if(cg){const nb=cg.querySelector('b');if(nb)nb.textContent='0';cg.classList.remove('bad')}document.addEventListener('click',function h(e){if(!box.contains(e.target)&&!dbl.contains(e.target)){box.remove();document.removeEventListener('click',h)}});};
  const vrb=$('vrbtn');if(vrb)vrb.onclick=()=>{const l=$('vrlist');if(l)l.classList.toggle('hide');vrb.classList.toggle('on')};
+ const gpb=$('gpb');if(gpb)gpb.onclick=function(){
+  if(document.getElementById('gpf'))return;
+  const card=gpb.closest('.gc');if(!card)return;
+  const f=document.createElement('div');f.id='gpf';f.className='gpf';
+  const opts=P.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(nm(p))+'</option>'}).join('');
+  const tdy=new Date(NOW).toISOString().slice(0,10);
+  f.innerHTML='<div class="gr"><select id="gpc"><option value="">— متدرب مسجّل —</option>'+opts+'</select><input id="gpn" placeholder="أو اكتب الاسم"></div>'
+   +'<div class="gr"><input id="gpa" type="number" min="1" placeholder="المبلغ (جنيه)"><input id="gpd" type="date" value="'+tdy+'"><input id="gpm" type="number" min="1" value="1" title="عدد الشهور"></div>'
+   +'<div class="gr"><button type="button" id="gps">حفظ الدفعة</button><span id="gpm2" class="gm"></span></div>';
+  card.appendChild(f);
+  $('gps').onclick=async function(){
+    const cid=$('gpc').value,txt=($('gpn').value||'').trim(),amt=+$('gpa').value,dt=$('gpd').value,mn=+($('gpm').value||1),msg=$('gpm2');
+    if(!amt||!dt){msg.textContent='اكتب المبلغ والتاريخ.';return}
+    const p=P.find(function(x){return x.id===cid});
+    const nmn=p?nm(p):txt;
+    if(!nmn){msg.textContent='اختار المتدرب أو اكتب الاسم.';return}
+    msg.textContent='بيتحفظ...';
+    const row={note:'PAY|'+amt+'|'+dt+'|'+mn+'|'+nmn};if(p)row.client_id=p.id;
+    const r=await sb.from('coach_notes').insert(row).select().single();
+    if(r.error){msg.textContent='ما اتحفظش: '+r.error.message;return}
+    N.push(r.data);render(location.hash.replace('#','')||'home');
+  };
+ };
  const qs=$('qs');if(qs)qs.onclick=async()=>{const c=$('qc').value,k=$('qk').value,v=$('qv').value,m=$('qm');m.className='m';if(!c||v===''){m.textContent='اختار المتدرب واكتب القيمة.';m.classList.add('er');return}
   const d=DP.filter(x=>x.client_id===c).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];if(!d){m.textContent='المتدرب ده مفيش له دايت. افتح محرر الدايت.';m.classList.add('er');return}
   qs.disabled=true;const r=await sb.from('diet_plans').update({[k]:+v,updated_at:new Date().toISOString()}).eq('id',d.id).select().single();qs.disabled=false;
