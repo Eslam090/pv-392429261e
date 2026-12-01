@@ -125,3 +125,100 @@ tr.lt .ch.ld{box-shadow:0 0 14px rgba(255,90,31,.6);animation:ltp 2.2s ease-in-o
 .pn.bk{overflow-x:auto}
 .pn.bk table{min-width:430px}
 }
+
+/* === G3 Coach Workspace: black sidebar, ivory content, gold accents (picked design) === */
+@media(min-width:1100px){
+body.dsk{--g:#c9a227;--g2:#8a6d1c;--bd:#e4ddc8;--pn:#fffdf6;--tx:#221f18;--mu:#7a7462;--or:#c0392b;background:#f3efe4!important;background-image:none!important;color:#221f18}
+body.dsk tr:first-child+tr td{background:transparent}
+body.dsk #dsb{background:#0d0c09;border-inline-start:1px solid #242016}
+body.dsk #dsb .lg{border-bottom-color:#242016}
+body.dsk #dsb .lgs{border-color:#c9a227;box-shadow:0 0 22px #c9a22733;background:#000}
+body.dsk #dsb .lgn{color:#f5f2ea}
+body.dsk #dsb .lg small{color:#8b8676}
+body.dsk #dsk #dsb nav a{color:#a39d8b!important}
+body.dsk #dsk #dsb nav a:hover{background:#1d1910;border-color:#2e2711}
+body.dsk #dsk #dsb nav a.on{background:#c9a227!important;color:#171307!important;box-shadow:0 4px 14px #c9a22744}
+body.dsk #dsb .uc{background:#151310;border-color:#26221a}
+body.dsk #dsb .uc b{color:#f5f2ea}
+body.dsk #dsb .uc small{color:#8b8676}
+body.dsk #dsb .uav{background:#26221a;border-color:#c9a227;color:#e6c65c}
+body.dsk #dsk #dlo{color:#c9a227!important}
+body.dsk #dsk .tw h2{font-family:Rubik,Cairo,sans-serif;font-weight:800;font-size:30px;color:#221f18!important}
+body.dsk #dsk .tw small{color:#7a7462!important}
+body.dsk #dsk .vh h2{font-family:Rubik,Cairo,sans-serif;font-weight:800;font-size:26px;color:#221f18}
+body.dsk .vh small{color:#7a7462}
+body.dsk #dsk .gb,body.dsk #dsk button.gb,body.dsk #dsk a.gb{background:#0d0c09!important;color:#e6c65c!important;box-shadow:0 3px 12px #0d0c0933!important;border-radius:9px}
+body.dsk #dsk .gb.o{background:transparent!important;border:1px solid #c9a227!important;color:#8a6d1c!important;box-shadow:none!important}
+body.dsk #dsk .bl button{background:#fffdf6!important;border-color:#e4ddc8!important;color:#8a6d1c!important}
+body.dsk #dsk .bl i{background:#c0392b}
+body.dsk #dsk .se{background:#fffdf6!important;border-color:#e4ddc8;color:#7a7462}
+body.dsk #dsk .se input{color:#221f18!important}
+body.dsk .srr{background:#fffdf6;border-color:#e4ddc8;box-shadow:0 10px 30px #221f181a}
+body.dsk .srr a{color:#221f18}
+body.dsk .srr a:hover{background:#f3efe4}
+body.dsk .kc{background:#fffdf6;border:1px solid #e4ddc8;border-radius:12px;box-shadow:0 1px 3px #221f180d}
+body.dsk .kc.or{background:#fdf3f1;border-color:#e7b7b1;box-shadow:none}
+body.dsk .kc .kh{color:#221f18}
+body.dsk .kb b{color:#221f18;font-size:40px}
+body.dsk .kc.or .kb b{color:#c0392b}
+body.dsk .kb small{color:#7a7462}
+body.dsk .sp .ln{stroke:#c9a227}
+body.dsk .sp .ar{fill:#c9a22722}
+body.dsk .sp .dt{fill:#c9a227}
+body.dsk .sp .fl{stroke:#e4ddc8}
+body.dsk .sp.or .ln{stroke:#c0392b}
+body.dsk .sp.or .ar{fill:#c0392b22}
+body.dsk .sp.or .dt{fill:#c0392b}
+body.dsk .pn{background:#fffdf6;border:1px solid #e4ddc8;border-radius:12px;box-shadow:0 1px 3px #221f180d}
+body.dsk .pn h3{color:#221f18;font-size:18px}
+body.dsk th{color:#7a7462;border-bottom:1px solid #e4ddc8;background:none}
+body.dsk td{border-bottom:1px solid #f4efdf;color:#221f18}
+body.dsk tr[data-go]:hover td{background:#f8f4e8}
+body.dsk tr.lt td{background:#fdf3f1}
+body.dsk tr.lt td:first-child{box-shadow:inset 3px 0 0 #c0392b}
+body.dsk .av{background:#f2ead0;border-color:#d9c98f;color:#8a6d1c}
+body.dsk .rg .b{stroke:#efe9d6}
+body.dsk .rg .v{stroke:#c9a227}
+body.dsk .rg b{color:#8a6d1c}
+body.dsk .ch{background:#f2ead0;border-color:#e0d3a8;color:#8a6d1c}
+body.dsk .ch.ld{background:#f9e8e6;border-color:#e7b7b1;color:#c0392b}
+body.dsk .ch.nw{background:#eef2f7;border-color:#c3cede;color:#4a5b77}
+body.dsk .dts{background:#0d0c09;color:#e6c65c}
+body.dsk .ao{color:#c0392b;border-bottom-color:#f4efdf}
+body.dsk .ao i{background:#c0392b}
+body.dsk .ao.y{color:#8a6d1c}
+body.dsk .ao.y i{background:#c9a227}
+body.dsk .em,body.dsk .mut{color:#7a7462}
+body.dsk .qf select,body.dsk .qf input,body.dsk .cvh select{background:#fffdf6;border-color:#e4ddc8;color:#221f18}
+body.dsk #dsk .sg button{background:#fffdf6!important;color:#7a7462!important;border-color:#e4ddc8!important}
+body.dsk #dsk .sg button.on{border-color:#c9a227!important;color:#8a6d1c!important;background:#f8f1dc!important}
+body.dsk .tl li i{background:#c9a227;box-shadow:none}
+body.dsk .tl li small{color:#7a7462}
+body.dsk .cs .gr{stroke:#efe9d6}
+body.dsk .cs .cw{stroke:#8a6d1c}
+body.dsk .cs .ca{stroke:#c0392b}
+body.dsk .cs .cwd{fill:#8a6d1c}
+body.dsk .cs .cad{fill:#c0392b}
+body.dsk .cs .tx{fill:#7a7462}
+body.dsk .lgd{color:#7a7462}
+body.dsk .lgd .g{background:#8a6d1c}
+body.dsk .lgd .o{background:#c0392b}
+body.dsk .br span{color:#7a7462}
+body.dsk .br div{background:#efe9d6}
+body.dsk .br i{background:linear-gradient(90deg,#c9b26a,#8a6d1c)}
+body.dsk .br b{color:#8a6d1c}
+body.dsk .vsg div{background:#fffdf6;border-color:#e4ddc8}
+body.dsk .vsg b{color:#8a6d1c}
+body.dsk .vsg span{color:#7a7462}
+body.dsk .vsl li{border-bottom-color:#efe9d6}
+body.dsk .vsl i{background:#c9a227}
+body.dsk .vsl b{color:#221f18}
+body.dsk .vsl small{color:#7a7462}
+body.dsk .mr{border-bottom-color:#f4efdf}
+body.dsk .mi small{color:#7a7462}
+body.dsk .kc.sk i{background:#efe9d6}
+body.dsk .kc.sk i:last-child{background:#e4ddc8}
+body.dsk .gl,body.dsk .qf .lk{color:#8a6d1c}
+body.dsk .qf .m.er{color:#c0392b}
+body.dsk .qf .m.ok{color:#2f7d46}
+}
