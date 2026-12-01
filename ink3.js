@@ -1,5 +1,5 @@
 (function(){const colors=['#A73E33','#346354','#3C587A','#A26A24','#70518B','#AF5636','#547744','#9B4D69','#327C81','#82713C','#5D6293','#8D6047'];function paint(){
- const ink='#FFF8E8';
+ if(document.documentElement.classList.contains('ct'))return;const ink='#FFF8E8';
  let st=document.getElementById('ink3css');if(!st){st=document.createElement('style');st.id='ink3css';document.head.appendChild(st)}st.textContent=`
  body .btn:not(#mbl *):not(#tch *),body .cta:not(#mbl *):not(#tch *),body .hm2-ctas a:not(#mbl *):not(#tch *),body .tb:not(#mbl *):not(#tch *),body .tb.on:not(#mbl *):not(#tch *),body .b:not(#mbl *):not(#tch *),body button:not(#mbl *):not(#tch *),body a.b:not(#mbl *):not(#tch *){background:var(--btn-color,#624F39)!important;color:${ink}!important;border-color:#17120d!important;text-shadow:none!important}
  body.gold .card .nm,body.gold .card .sub,body.gold .kpi>div *{color:#17120d!important}body.gold .card button,body.gold .box button{color:#fff8e8!important}body .tb.on{outline:2px solid #17120d!important;outline-offset:2px}

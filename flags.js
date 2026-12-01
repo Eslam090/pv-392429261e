@@ -26,6 +26,27 @@ window.FEATURES={store:false,blog:false,dashboard:false,visitors:true};
     body:JSON.stringify({vid:vid,path:location.pathname,referrer:ref||null})}).catch(function(){});
   }catch(e){}
  }
- if(window.SB)beacon();
- else{var s=document.createElement('script');s.src='config.js';s.onload=beacon;document.head.appendChild(s)}
+ /* 3) coach gold theme: trainee pages render in the coach black/gold theme only for the coach's own session */
+ function applyCT(){
+  var de=document.documentElement;if(de.classList.contains('ct'))return;de.classList.add('ct');
+  var l=document.createElement('link');l.rel='stylesheet';l.href='coach-theme.css?v=1';document.head.appendChild(l);
+  var bs=document.querySelectorAll('[style*="--btn-color"]');for(var i=0;i<bs.length;i++)bs[i].style.removeProperty('--btn-color');
+  var xs=document.querySelectorAll('.po,.c,.mg,.qk,.wk,.pot,.tbp,.ac,.mb,.ckc,.mcd,.mc,.np,.box,.card,.plan,.cz-card,.kpi>div');
+  for(var j=0;j<xs.length;j++){xs[j].style.removeProperty('background');xs[j].style.removeProperty('color');xs[j].style.removeProperty('border-bottom-color')}
+ }
+ function coachTheme(){
+  try{
+   if(!window.SB||!SB.url)return;
+   if(/(\/|index\.html|coach\.html|coach-diet\.html)$/.test(location.pathname))return;
+   var k=Object.keys(localStorage).filter(function(x){return /sb-.*-auth-token/.test(x)})[0];
+   if(!k)return;
+   var sess=JSON.parse(localStorage.getItem(k));
+   if(!sess||!sess.access_token||!sess.user)return;
+   fetch(SB.url+'/rest/v1/profiles?select=role&id=eq.'+sess.user.id,{headers:{'apikey':SB.key,'Authorization':'Bearer '+sess.access_token}})
+    .then(function(r){return r.json()}).then(function(rows){if(rows&&rows[0]&&rows[0].role==='coach')applyCT()}).catch(function(){});
+  }catch(e){}
+ }
+ function afterSB(){beacon();coachTheme()}
+ if(window.SB)afterSB();
+ else{var s=document.createElement('script');s.src='config.js';s.onload=afterSB;document.head.appendChild(s)}
 })();

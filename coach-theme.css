@@ -1,0 +1,23 @@
+/* Coach black/gold theme for trainee-area pages. Only loaded when the signed-in user is the coach (html.ct). */
+html.ct{--lime:#D4AF37;--or:#E2B84A;--red:#D4AF37}
+html.ct body{background:#0c0c0c!important;color:#EFE6CF!important}
+html.ct .topnav{background:#0f0e0b!important;border-bottom-color:#D4AF37!important}
+html.ct .hd{background:#0f0e0b!important;border-bottom-color:#D4AF37!important;color:#F3DB8F!important}
+html.ct .c,html.ct .mc,html.ct .po,html.ct .s,html.ct .on,html.ct .k,html.ct .g,
+html.ct .card,html.ct .box,html.ct .qk,html.ct .qfx,html.ct .mg,html.ct .mb,html.ct .np,
+html.ct .plan,html.ct .pot,html.ct .tbp,html.ct .ac,html.ct .ckc,html.ct .mcd,html.ct .wk,
+html.ct .cz-card,html.ct .kpi>div,html.ct section.pn,html.ct .mcd *,html.ct .res,html.ct .frm,html.ct .st>div
+{background:#151410!important;border-color:#3a2f12!important;color:#EFE6CF!important}
+html.ct h1,html.ct h2,html.ct h3,html.ct h4,html.ct .sb h1,html.ct .hd h1,html.ct .t
+{color:#F3DB8F!important;-webkit-text-fill-color:#F3DB8F!important;text-shadow:none!important}
+html.ct a{color:#E2B84A}
+html.ct button,html.ct .b,html.ct a.b,html.ct .btn,html.ct .cta,html.ct input[type=submit]
+{background:linear-gradient(180deg,#F0CB63,#C79A27)!important;color:#17120a!important;border-color:#8d6c17!important;box-shadow:0 3px 14px #E2B84A33!important}
+html.ct input:not([type=submit]),html.ct select,html.ct textarea
+{background:#0f0e0b!important;color:#EFE6CF!important;border-color:#3a2f12!important}
+html.ct ::placeholder{color:#9d9376}
+html.ct .topnav a,html.ct .topnav button{color:#d9cfa8!important;background:transparent!important;box-shadow:none!important}
+html.ct .topnav a.on,html.ct .topnav a[aria-current]{color:#17120a!important;background:linear-gradient(90deg,#8d6c17,#E2B84A)!important}
+html.ct svg [fill="#C8FF2E"]{fill:#D4AF37}
+html.ct svg [stroke="#C8FF2E"]{stroke:#D4AF37}
+html.ct .mut,html.ct small{color:#9d9376}
