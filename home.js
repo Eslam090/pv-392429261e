@@ -65,6 +65,12 @@ if(secs.length===8&&anchor){
   const ses=await sb.auth.getSession();if(!ses.data.session)return;
   const me=ses.data.session.user.id;
   const iso0=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const U={calories:'سعر',steps:'خطوة',water:'كوبايات'};
+  (async()=>{
+   const tr=(await sb.from('coach_targets').select('metric,target').eq('client_id',me).in('metric',['calories','steps','water'])).data||[];
+   const T={};tr.forEach(t=>T[t.metric]=t.target);
+   for(const [id,f] of Object.entries(F)){const el=document.getElementById(id);if(!el)continue;const tv=el.closest('.tile').querySelector('.tgoal');if(tv){if(T[f]!=null){tv.textContent='الهدف: '+ar0(T[f])+' '+U[f]}else{tv.style.display='none'}}}
+  })();
   async function fill(){
    const r=(await sb.from('checkins').select('id,water,steps,calories').eq('user_id',me).eq('week_date',iso0).limit(1)).data||[];
    const c=r[0];
