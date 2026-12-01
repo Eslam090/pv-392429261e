@@ -48,7 +48,7 @@ function kpis(){const all=P.map(stat),late=all.filter(s=>s.late&&!s.fresh),ads=a
  return {all,late,tot:P.length,act:all.filter(s=>!s.late).length,totS:tot,lateS,wkc,wkS,ad:ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length):null,adS}}
 function today(){return new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 function side(){const ci=me?ini(me.full_name):'DR';
- return `<aside id="dsb"><div class="lg"><div class="lgs"><svg class="mg" viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${IC.logo}</svg></div><b class="lgn lt">Dr Eslam</b><small>مدرب لياقة بدنية</small></div>
+ return `<aside id="dsb"><div class="lg"><b class="lgn lt">Dr Eslam</b><small class="tag">Online Coaching</small></div>
  <nav>${NAV.map(n=>`<a href="#${n[1]}" data-n="${n[1]}">${svg(n[0],20)}<span>${n[2]}</span></a>`).join('')}</nav>
  <div class="uc"><button id="dlo" aria-label="تسجيل خروج" title="تسجيل خروج">${svg('out',20)}</button><div><b>${esc(me?me.full_name:'')}</b><small>كوتش</small></div><span class="uav">${esc(ci)}</span></div></aside>`}
 function top(){const k=window.__k;return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
@@ -107,7 +107,7 @@ function vsBox(){const vs=V||[],t0=NOW-DAY,t7=NOW-7*DAY;
 function qe(){const o=P.map(p=>`<option value="${esc(p.id)}">${esc(nm(p))}</option>`).join('');
  return `<div class="qf"><select id="qc"><option value="">اختر المتدرب</option>${o}</select><select id="qk"><option value="kcal">السعرات (kcal)</option><option value="protein_g">البروتين (جم)</option><option value="carbs_g">الكارب (جم)</option><option value="fat_g">الدهون (جم)</option><option value="water_l">المياه (لتر)</option></select><input id="qv" type="number" step="0.1" min="0" placeholder="القيمة الجديدة"><button class="gb" id="qs">تحديث</button><div class="m" id="qm"></div><a href="coach-diet.html" class="lk">فتح محرر الدايت الكامل</a></div>`}
 function chartBox(){const best=P.map(p=>({p,n:wts(p.id).length})).sort((a,b)=>b.n-a.n)[0];const o=P.map(p=>`<option value="${esc(p.id)}"${best&&p.id===best.p.id?" selected":""}>${esc(nm(p))}</option>`).join('');
- return `<div class="cvh"><select id="cc">${o}</select><div class="sg"><button data-r="6" class="on">٦ أسابيع</button><button data-r="0">الكل</button></div></div><div id="cvs"></div><div class="lgd"><span><i class="g"></i>الوزن (كجم)</span><span><i class="o"></i>الالتزام (٪)</span></div>`}
+ return `<div class="cvh"><select id="cc">${o}</select><div class="sg"><button data-r="6" class="on">٦ أسابيع</button><button data-r="0">الكل</button></div></div><div id="cvs"></div><div class="lgd"><span id="lgw"><i class="g"></i>الوزن (كجم)</span><span id="lga"><i class="o"></i>الالتزام (٪)</span></div>`}
 function drawChart(){const el=$('cvs');if(!el)return;
  const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
  let w=wts(id),a=C.filter(r=>r.user_id===id&&r.adherence!=null).map(r=>({d:r.week_date,v:+r.adherence})).sort((x,y)=>x.d<y.d?-1:1);
@@ -128,7 +128,7 @@ function drawChart(){const el=$('cvs');if(!el)return;
  const wv=w.map(x=>x.v);let html='';
  if(hasW){const mn=Math.min(...wv),mx=Math.max(...wv);html+=`<div class="csb"><b>الوزن (كجم)</b>${plot(w,mn-1,mx+1,'cw',200,!hasA)}</div>`}
  if(hasA){html+=`<div class="csb"><b>الالتزام (٪)</b>${plot(a,0,100,'ca',140,true)}</div>`}
- el.innerHTML=html}
+ el.innerHTML=html;const lw=$('lgw'),la=$('lga');if(lw)lw.style.display=hasW?'':'none';if(la)la.style.display=hasA?'':'none'}
 function listView(title,sub,html){return `<div class="vh"><h2>${title}</h2><small>${sub}</small></div>${html}`}
 function trainees(){return P.map(stat).sort((a,b)=>(a.days??9999)-(b.days??9999))}
 function plansView(){const rows=P.map(p=>{const w=WP.filter(x=>x.client_id===p.id).sort((a,b)=>a.created_at<b.created_at?1:-1)[0];return `<tr><td><span class="tn"><span class="av">${esc(ini(nm(p)))}</span><b>${esc(nm(p))}</b></span></td><td>${w?esc(w.title):'<span class="mut">مفيش برنامج</span>'}</td><td>${w?dl(w.created_at):'—'}</td><td><a class="gb sm" href="#c=${esc(p.id)}">فتح الملف</a></td></tr>`}).join('');
