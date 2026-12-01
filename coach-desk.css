@@ -250,3 +250,9 @@ body.dsk #dsb nav a:not(.on) .ic{color:#b8932f}
 body.dsk #dsb nav a.on .ic{color:#171307}
 body.dsk #dsb nav a{letter-spacing:0}
 }
+
+/* brand polish: finer, slightly larger hieroglyph icons */
+@media(min-width:1100px){
+body.dsk #dsb nav a .ic{width:22px;height:22px;stroke-width:1.45}
+body.dsk #dsb .lgs .mg{width:52px;height:52px;stroke-width:1.25}
+}
