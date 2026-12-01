@@ -111,10 +111,9 @@ async function load(){const u=(await sb.auth.getUser()).data.user;if(!u){try{awa
  (data||[]).forEach(r=>{const k=r.week_date;const c0=mm.get(k)||{d:k,w:null,waist:null,adh:null};if(r.weight!=null)c0.w=Number(r.weight);if(r.waist!=null&&r.waist!=='')c0.waist=r.waist;if(r.adherence!=null&&r.adherence!=='')c0.adh=r.adherence;mm.set(k,c0)});
  const rows=[...mm.values()].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
  let ideal=null,refLabel='';
- try{const ar2=await sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle();const a=ar2.data||{};
-  const h=Number(a.height_cm);const gw=Number(a.goal_weight||a.target_weight);
-  if(gw>0){ideal=gw;refLabel='وزن الهدف ('+gw+' كجم)'}
-  else if(h>0){ideal=Math.round(24.9*(h/100)*(h/100)*10)/10;refLabel='أعلى مدى BMI صحي ('+ideal+' كجم)'}}catch(e){}
+ try{const tg=await sb.from('coach_targets').select('metric,target').eq('client_id',u.id);const wt=(tg.data||[]).find(x=>x.metric==='weight');const gw=wt?Number(wt.target):0;
+  if(gw>0){ideal=gw;refLabel='الوزن المثالي '+gw+' كجم'}
+  else{const ar2=await sb.from('assessments').select('height_cm').eq('user_id',u.id).maybeSingle();const h=Number((ar2.data||{}).height_cm);if(h>0){ideal=Math.round(24.9*(h/100)*(h/100)*10)/10;refLabel='أعلى مدى BMI صحي ('+ideal+' كجم)'}}}catch(e){}
  let prev=null;
  const bodyRows=rows.map(r=>{
   let col='',arrow='';
