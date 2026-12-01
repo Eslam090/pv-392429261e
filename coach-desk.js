@@ -11,14 +11,15 @@ const tm=t=>new Date(t).toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',min
 const dl=t=>new Date(t).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'short'});
 let P=[],C=[],W=[],K=[],N=[],A=[],DP=[],WP=[],B=[],V=[],me=null,uid=null,ready=false,sel=null;
 const IC={
- home:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
- users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 010 7M18 14c2.5.6 3.5 2.6 3.5 6"/>',
- chk:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>',
- wk:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/>',
- dt:'<path d="M5 11h14a7 7 0 01-14 0zM12 4c1 2-1 3 0 5M8 11V9M16 11V9"/>',
- msg:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
- an:'<path d="M5 20V12M12 20V5M19 20v-9"/>',
- set:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ home:'<path d="M3 9.6C6.8 5.4 17.2 5.4 21 9.6"/><path d="M5.2 13.1c2.9-3.4 10.7-3.4 13.6 0-2.9 3.4-10.7 3.4-13.6 0z"/><circle cx="12" cy="13.1" r="1.5"/><path d="M8.6 16.2v4.4"/><path d="M14.2 16.6c1.3 1.7 1.4 3.2-.3 3.6-1.2.3-1.9-.4-2.1-1.2"/>',
+ users:'<path d="M12 3.4c2 0 3.3 1.7 3.3 3.7 0 2.2-1.7 3.7-3.3 3.7s-3.3-1.5-3.3-3.7c0-2 1.3-3.7 3.3-3.7z"/><path d="M12 10.8V21"/><path d="M6.4 13.6h11.2"/>',
+ chk:'<path d="M7.2 4h9.6v16H7.2z"/><path d="M5 4h14M5 20h14"/><path d="M10 9h4M10 12.5h4M10 16h2.5"/>',
+ wk:'<path d="M12 21V8"/><path d="M8.6 8h6.8"/><path d="M8.2 11h7.6"/><path d="M8.8 14h6.4"/><path d="M8.6 21h6.8"/>',
+ dt:'<path d="M12 20c-1.7-2.3-2.5-4.5-2.5-6.8 0-2.4 1-4.6 2.5-6.4 1.5 1.8 2.5 4 2.5 6.4 0 2.3-.8 4.5-2.5 6.8z"/><path d="M12 19.2c-2.7-.6-4.6-2.1-5.6-4.4-.8-1.9-1-3.8-.8-5.6 2.3.6 4 1.9 4.8 3.8"/><path d="M12 19.2c2.7-.6 4.6-2.1 5.6-4.4.8-1.9 1-3.8.8-5.6-2.3.6-4 1.9-4.8 3.8"/><path d="M6.2 21c3.9-1.3 7.7-1.3 11.6 0"/>',
+ msg:'<path d="M12 3.2c3.1 3.5 4.3 7.4 3.9 11.2-.3 2.7-1.5 4.4-3.9 5.2-2.4-.8-3.6-2.5-3.9-5.2-.4-3.8.8-7.7 3.9-11.2z"/><path d="M12 3.2v17.6"/>',
+ an:'<path d="M3.4 19.6h17.2L12 5.2z"/><circle cx="18.6" cy="6" r="2"/>',
+ set:'<path d="M12 3.6c2.6 0 4.3 2.3 4.3 5.6v5.9c0 3.3-1.7 5.6-4.3 5.6s-4.3-2.3-4.3-5.6V9.2c0-3.3 1.7-5.6 4.3-5.6z"/><path d="M6.6 21.2h10.8"/><path d="M12 8.4v6.6"/>',
+ logo:'<path d="M3 9.6C6.8 5.4 17.2 5.4 21 9.6"/><path d="M5.2 13.1c2.9-3.4 10.7-3.4 13.6 0-2.9 3.4-10.7 3.4-13.6 0z"/><circle cx="12" cy="13.1" r="1.5"/><path d="M8.6 16.2v4.4"/><path d="M14.2 16.6c1.3 1.7 1.4 3.2-.3 3.6-1.2.3-1.9-.4-2.1-1.2"/>',
  out:'<path d="M9 4H5a1 1 0 00-1 1v14a1 1 0 001 1h4M16 8l4 4-4 4M20 12H9"/>',
  bell:'<path d="M6 17V11a6 6 0 0112 0v6l1.5 2h-15zM10 21h4"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
@@ -47,7 +48,7 @@ function kpis(){const all=P.map(stat),late=all.filter(s=>s.late&&!s.fresh),ads=a
  return {all,late,tot:P.length,act:all.filter(s=>!s.late).length,totS:tot,lateS,wkc,wkS,ad:ads.length?Math.round(ads.reduce((a,b)=>a+b,0)/ads.length):null,adS}}
 function today(){return new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 function side(){const ci=me?ini(me.full_name):'DR';
- return `<aside id="dsb"><div class="lg"><div class="lgs"><img src="icon-192.png" alt=""></div><b class="lgn">د. إسلام راشد</b><small>مدرب لياقة بدنية</small></div>
+ return `<aside id="dsb"><div class="lg"><div class="lgs"><svg class="mg" viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${IC.logo}</svg></div><b class="lgn lt">Dr Eslam</b><small>مدرب لياقة بدنية</small></div>
  <nav>${NAV.map(n=>`<a href="#${n[1]}" data-n="${n[1]}">${svg(n[0],20)}<span>${n[2]}</span></a>`).join('')}</nav>
  <div class="uc"><button id="dlo" aria-label="تسجيل خروج" title="تسجيل خروج">${svg('out',20)}</button><div><b>${esc(me?me.full_name:'')}</b><small>كوتش</small></div><span class="uav">${esc(ci)}</span></div></aside>`}
 function top(){const k=window.__k;return `<div class="dtb"><div class="tw"><h2>أهلاً بك، د. إسلام</h2><small>${today()}</small></div>
