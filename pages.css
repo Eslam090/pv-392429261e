@@ -107,3 +107,6 @@ header .tools{display:flex;gap:8px;align-items:center;order:2;flex-shrink:0}
 [data-theme="dark"] .nav ul a.on{background:#FF5A1F;color:#111}
 [data-theme="dark"] .prod,[data-theme="dark"] .mini,[data-theme="dark"] .water,[data-theme="dark"] .week,[data-theme="dark"] .cheat,[data-theme="dark"] .post{background:#17140f;color:#FFF4E0}
 [data-theme="dark"] .post p{color:#e8dfcc}
+
+/* dash title: give the line box room so Arabic glyphs are not clipped */
+body[data-page="dash"] .ph1 h1{line-height:1.6}
