@@ -292,3 +292,13 @@ body.dsk .td .chk b{color:#8a6f18}
 body.dsk .td .bx{width:15px;height:15px;border:1.5px solid #c9a227;border-radius:4px;flex:none;margin-top:3px}
 body.dsk .g3x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:start}
 }
+
+/* tidy page: masonry column flow, no empty rows */
+@media(min-width:1100px){
+body.dsk .tr2{margin-bottom:0}
+body.dsk .mz{columns:3;column-gap:18px;margin-top:18px}
+body.dsk .mz>.pn{break-inside:avoid;page-break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 18px;display:inline-block;width:100%;vertical-align:top}
+body.dsk .mz>.mzs{column-span:all;display:block;margin:0 0 18px}
+body.dsk .mz>.mzs table{margin-top:2px}
+body.dsk .two,body.dsk .g3x,body.dsk .g3{display:none}
+}

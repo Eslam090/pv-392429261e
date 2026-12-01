@@ -71,7 +71,7 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
  const vToday=vs.length?vs.filter(r=>dts(r.created_at)>=vt0).length:null;
  const vUniq=vs.length?new Set(vs.filter(r=>dts(r.created_at)>=vt7).map(r=>r.vid)).size:null;
  const ev=[];C.forEach(r=>ev.push({t:r.created_at||r.week_date,n:r.user_id,a:'أرسل متابعة'}));W.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'حدّث الوزن'}));K.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'سجّل تمرين'}));
- ev.sort((a,b)=>dts(a.t)<dts(b.t)?1:-1);const tl=ev.slice(0,6).map(e=>{const p=P.find(x=>x.id===e.n);return `<li><i></i><div><small>${String(e.t).length>10?dl(e.t)+' · '+tm(e.t):dl(e.t)}</small><b>${esc(p?nm(p):'—')} · ${e.a}</b></div></li>`}).join('')||'<li class="em">لسه مفيش متابعات.</li>';
+ ev.sort((a,b)=>dts(a.t)<dts(b.t)?1:-1);const tl=ev.slice(0,4).map(e=>{const p=P.find(x=>x.id===e.n);return `<li><i></i><div><small>${String(e.t).length>10?dl(e.t)+' · '+tm(e.t):dl(e.t)}</small><b>${esc(p?nm(p):'—')} · ${e.a}</b></div></li>`}).join('')||'<li class="em">لسه مفيش متابعات.</li>';
  return `<div class="hero">
  <div class="gc"><div class="gauge"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" stroke="#2b2410" stroke-width="9" fill="none"/><circle cx="52" cy="52" r="44" stroke="#c9a227" stroke-width="9" fill="none" stroke-dasharray="2 276" stroke-linecap="round"/></svg><b>—</b></div>
  <div><div class="gl">هدف الشهر</div><div class="gn">${TGT.toLocaleString('en-US')} جنيه</div><div class="gs">أونلاين كوتشينج<br>المحقق: —</div></div></div>
@@ -80,11 +80,12 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;
   <div class="mc${lateN?' bad':''}"><div class="ml">متابعات متأخرة</div><div class="mv">${lateN}</div><div class="ms">${lateN?'محتاج متابعة':'مفيش متأخر'}</div></div>
   <div class="mc"><div class="ml">زيارات النهاردة</div><div class="mv">${vToday==null?'—':vToday}</div><div class="ms">${vUniq==null?'مفيش زيارات مسجلة':vUniq+' زائر مميز (٧ أيام)'}</div></div>
  </div></div>
- <div class="two">
- <section class="pn tr2"><h3>المتدربين</h3><table><thead><tr><th>المتدرب</th><th>آخر نشاط</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></section>
- <section class="pn td"><h3>اعمله النهاردة</h3>${tdl}</section></div>
- <div class="g3x"><section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,6).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>${bkBox()}${vsBox()}</div>
- <div class="g3"><section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
+ <div class="mz">
+ <section class="pn tr2 mzs"><h3>المتدربين</h3><table><thead><tr><th>المتدرب</th><th>آخر نشاط</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></section>
+ <section class="pn td"><h3>اعمله النهاردة</h3>${tdl}</section>
+ <section class="pn al"><h3>التنبيهات العاجلة</h3>${al.length?al.slice(0,4).join(''):'<div class="em">مفيش تنبيهات دلوقتي ✓</div>'}</section>
+ ${bkBox()}${vsBox()}
+ <section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
  <section class="pn cv"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
 function waI(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '';
@@ -100,8 +101,8 @@ function vsBox(){const vs=V||[],t0=NOW-DAY,t7=NOW-7*DAY;
  const today=vs.filter(r=>dts(r.created_at)>=t0).length,week=vs.filter(r=>dts(r.created_at)>=t7).length;
  const uniq=new Set(vs.filter(r=>dts(r.created_at)>=t7).map(r=>r.vid)).size;
  const cnt={};vs.forEach(r=>{cnt[r.path]=(cnt[r.path]||0)+1});
- const tops=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,5).map(p=>`<div class="br"><span dir="ltr">${esc(p)}</span><b>${cnt[p]}</b></div>`).join('');
- const recent=vs.slice(0,6).map(r=>`<li><i></i><div><small>${dl(r.created_at)} · ${tm(r.created_at)}</small><b dir="ltr">${esc(r.path)}</b>${r.referrer?`<small class="mut">من ${esc(r.referrer)}</small>`:''}</div></li>`).join('');
+ const tops=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,3).map(p=>`<div class="br"><span dir="ltr">${esc(p)}</span><b>${cnt[p]}</b></div>`).join('');
+ const recent=vs.slice(0,3).map(r=>`<li><i></i><div><small>${dl(r.created_at)} · ${tm(r.created_at)}</small><b dir="ltr">${esc(r.path)}</b>${r.referrer?`<small class="mut">من ${esc(r.referrer)}</small>`:''}</div></li>`).join('');
  return `<section class="pn vb"><h3>الزوار</h3><div class="vsg"><div><b>${today}</b><span>زيارات النهاردة</span></div><div><b>${week}</b><span>آخر ٧ أيام</span></div><div><b>${uniq}</b><span>زائر مميز (٧ أيام)</span></div></div><h4>أعلى الصفحات</h4>${tops}<h4>آخر الزيارات</h4><ul class="vsl">${recent}</ul></section>`}
 function qe(){const o=P.map(p=>`<option value="${esc(p.id)}">${esc(nm(p))}</option>`).join('');
  return `<div class="qf"><select id="qc"><option value="">اختر المتدرب</option>${o}</select><select id="qk"><option value="kcal">السعرات (kcal)</option><option value="protein_g">البروتين (جم)</option><option value="carbs_g">الكارب (جم)</option><option value="fat_g">الدهون (جم)</option><option value="water_l">المياه (لتر)</option></select><input id="qv" type="number" step="0.1" min="0" placeholder="القيمة الجديدة"><button class="gb" id="qs">تحديث</button><div class="m" id="qm"></div><a href="coach-diet.html" class="lk">فتح محرر الدايت الكامل</a></div>`}
@@ -156,7 +157,7 @@ async function boot(){
  document.body.classList.add('dsk');
  const root=document.createElement('div');root.id='dsk';root.innerHTML=side()+'<main id="dm"><div class="kr"><div class="kc sk"><i></i><i></i></div><div class="kc sk"><i></i><i></i></div><div class="kc sk"><i></i><i></i></div><div class="kc sk"><i></i><i></i></div></div><div class="g2"><section class="pn sk2"></section><section class="pn sk2"></section></div></main>';document.body.appendChild(root);
  const [p,c,w,k,n,as,dp,wp,b,pv]=await Promise.all([sb.from('profiles').select('id,full_name,role,created_at').eq('role','trainee'),sb.from('checkins').select('*').order('week_date',{ascending:false}).limit(2000),sb.from('weight_logs').select('*').order('log_date').limit(5000),sb.from('workout_logs').select('*').order('log_date',{ascending:false}).limit(5000),sb.from('coach_notes').select('*').limit(2000),sb.from('assessments').select('user_id,phone').limit(500),sb.from('diet_plans').select('*').limit(500),sb.from('workout_plans').select('id,client_id,title,created_at').limit(500),sb.from('booking_requests').select('*').order('created_at',{ascending:false}).limit(200),sb.from('page_views').select('*').order('created_at',{ascending:false}).limit(5000)]);
- P=p.data||[];C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];B=(b&&b.data)||[];V=(pv&&pv.data)||[];
+ P=(p.data||[]).filter(x=>!/تجريب/.test(String(x.full_name||'')));C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];B=(b&&b.data)||[];V=(pv&&pv.data)||[];
  ready=true;render();window.addEventListener('hashchange',render)}
 if(matchMedia('(min-width:1100px)').matches)boot().catch(e=>console.warn(e));
 })();
