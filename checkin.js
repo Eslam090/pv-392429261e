@@ -92,15 +92,17 @@ return `<div class="qfx"><b class="qft">معلومات سريعة</b><div class=
  <div class="bub">رسم التقدم</div><div class="c" style="margin-top:6px"><div class="tbs">${tabs}</div>${ch}${pg}</div></div>
 </div>`;
  fillHn();PO.wire(el);bodyPix(DD.u,DD.ck);el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{dm=b.dataset.m;drawDash()})}
-async function bodyPix(u,ck){try{const rows=(ck||[]).slice().sort((a,b)=>a.week_date<b.week_date?-1:1);let ph=[];for(const r of rows){if(Array.isArray(r.photos)&&r.photos.length)ph=r.photos}
- if(!ph.length)return;const pick=k=>ph.find(p=>new RegExp(k,'i').test(p));
- const F=pick('front'),B=pick('back')||pick('side');if(!F&&!B)return;
+async function bodyPix(u,ck){try{
  const box=document.querySelector('#dash .pfs');if(!box)return;
- const url=async p=>{const r=await sb.storage.from('checkin-photos').createSignedUrl(p,3600);return r.data&&r.data.signedUrl};
- const [fu,bu]=await Promise.all([F?url(F):null,B?url(B):null]);
- if(!fu&&!bu)return;
+ const url=async p=>{const r=await sb.storage.from('checkin-photos').createSignedUrl(p,3600);return (r.data&&r.data.signedUrl)||null};
+ const base=u.id+'/avatar-';
+ const [fu,bu,su]=await Promise.all([url(base+'front.jpg'),url(base+'back.jpg'),url(base+'side.jpg')]);
+ const ok=async x=>{if(!x)return null;try{const r=await fetch(x,{method:'HEAD'});return r.ok?x:null}catch(e){return null}};
+ const [F,B,S]=await Promise.all([ok(fu),ok(bu),ok(su)]);
+ if(!F&&!B&&!S)return;
  box.classList.add('pfp');
- box.innerHTML=(fu?`<figure class="pfc2"><img src="${fu}" alt="صورتك من الأمام" loading="lazy" decoding="async"><figcaption>أمامي</figcaption></figure>`:'')+(bu?`<figure class="pfc2"><img src="${bu}" alt="صورتك من الخلف" loading="lazy" decoding="async"><figcaption>خلفي</figcaption></figure>`:'')}catch(e){}}
+ const fig=(src,cap)=>`<figure class="pfc2"><img src="${src}" alt="${cap}" loading="lazy" decoding="async"><figcaption>${cap}</figcaption></figure>`;
+ box.innerHTML=(F?fig(F,'أمامي'):'')+(B?fig(B,'خلفي'):'')+(S?fig(S,'جنبي'):'')}catch(e){}}
 async function load(){const u=(await sb.auth.getUser()).data.user;
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
  $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(data&&data.length?(data).map(r=>`<tr><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${r.waist!=null&&r.waist!==''?esc(r.waist):'-'}</td><td>${r.adherence!=null&&r.adherence!==''?esc(r.adherence)+'٪':'-'}</td></tr>`).join(''):'<tr><td colspan="4">لسه ما سجلتش أي متابعة. ابدأ بأول واحدة تحت.</td></tr>');
