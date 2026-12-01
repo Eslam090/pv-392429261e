@@ -71,9 +71,9 @@ function home(){const k=window.__k;const lateN=k.late.length;
  <div class="g3"><section class="pn qe"><h3>محرر الخطط السريع</h3><small class="gl">تعديل سريع لأهداف الدايت</small>${qe()}</section>
  <section class="pn tl"><h3>الخط الزمني للمتابعات اليومية</h3><ul>${tl}</ul></section>
  <section class="pn cv"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
-function waB(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '<span class="wab off" title="مفيش رقم تليفون مسجل للمتدرب ده">واتساب</span>';
+function waB(s){if(s.fresh||!s.late)return '';const n=waNum(s.p.id);if(!n)return '<span class="wab off" data-ink4 title="مفيش رقم تليفون مسجل للمتدرب ده">واتساب</span>';
  const t=encodeURIComponent('أهلاً '+nm(s.p)+'، وحشتنا في المتابعة 😊 آخر نشاط كان من '+(s.days??0)+' يوم. لو محتاج أي تعديل في الخطة قولي.');
- return `<a class="wab" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}" title="يفتح واتساب برسالة تذكير جاهزة، وأنت اللي بتبعتها بنفسك">واتساب</a>`}
+ return `<a class="wab" data-ink4 target="_blank" rel="noopener" href="https://wa.me/${n}?text=${t}" title="يفتح واتساب برسالة تذكير جاهزة، وأنت اللي بتبعتها بنفسك">واتساب</a>`}
 function bkBox(){const rows=B.map(r=>{const p=P.find(x=>x.id===r.client_id);return `<tr><td>${esc(p?nm(p):'—')}</td><td>${esc(r.kind||'استشارة')}</td><td>${r.preferred_at?dl(r.preferred_at):'—'}</td><td>${dl(r.created_at)}</td><td><span class="ch ${r.status==='pending'?'ld':'ok'}">${r.status==='pending'?'معلّق':esc(r.status)}</span></td></tr>`}).join('');
  return `<section class="pn bk"><h3>طلبات حجز الاستشارات</h3>${B.length?`<table><thead><tr><th>المتدرب</th><th>النوع</th><th>الوقت المفضل</th><th>أُرسل</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="em">مفيش طلبات حجز لسه.</div>'}</section>`}
 function vsBox(){const vs=V||[],t0=NOW-DAY,t7=NOW-7*DAY;

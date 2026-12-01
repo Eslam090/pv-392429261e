@@ -5,7 +5,7 @@
  body.gold .card .nm,body.gold .card .sub,body.gold .kpi>div *{color:#17120d!important}body.gold .card button,body.gold .box button{color:#fff8e8!important}body .tb.on{outline:2px solid #17120d!important;outline-offset:2px}
  body button:disabled{opacity:1;color:#17120D!important;-webkit-text-fill-color:#17120D!important;filter:saturate(.5)}
  body .pot h2,body .bub{background:var(--accent-color,#346354)!important;color:${ink}!important}
- body a[style*="--btn-color"]:not(#mbl *):not(#tch *){background:var(--btn-color)!important;color:${ink}!important}
+ body a[style*="--btn-color"]:not(#mbl *):not(#tch *):not(.wab){background:var(--btn-color)!important;color:${ink}!important}
  `;
  const groups=[...document.querySelectorAll('button,a.b,.tb,input[type=submit],.ac a,.btn,.cta,.nav a,.hm2-ctas a')].filter(e=>!(e.closest&&e.closest('#mbl,#tch')));let k=0;
  for(const e of groups){e.style.setProperty('--btn-color',colors[k++%colors.length]);}
@@ -15,7 +15,7 @@
  const boxes=[...document.querySelectorAll('.po,.c,.mg,.qk,.wk,.pot,.tbp,.ac,.mb,.ckc,.mcd,.mc,.np,.box,.card,.plan,.cz-card,.kpi>div')].filter(e=>e.getBoundingClientRect().width>20&&!(e.closest&&e.closest('#mbl,#tch'))&&!(e.closest&&e.closest('a.sig,.pvi')));
  boxes.forEach((e,i)=>{e.style.setProperty('background',tints[i%tints.length],'important');e.style.setProperty('color','#17120D','important');e.style.setProperty('border-bottom-color',colors[i%colors.length],'important')});
  // Cover styled links and navigation controls not covered by the shared button class.
- const extra=[...document.querySelectorAll('a')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>40&&r.height>25&&(c.borderTopStyle==='solid'||c.backgroundColor!=='rgba(0, 0, 0, 0)')&&!e.closest('.pot')&&!(e.closest&&e.closest('#mbl,#tch,a.sig'))});
+ const extra=[...document.querySelectorAll('a')].filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>40&&r.height>25&&(c.borderTopStyle==='solid'||c.backgroundColor!=='rgba(0, 0, 0, 0)')&&!e.closest('.pot')&&!(e.closest&&e.closest('#mbl,#tch,a.sig,.wab,[data-ink4]'))});
  for(const e of extra){if(!e.style.getPropertyValue('--btn-color'))e.style.setProperty('--btn-color',colors[k++%colors.length]);}
 
 }let timer;const ob=new MutationObserver(ms=>{if(ms.some(m=>m.target.nodeName!=='STYLE'&&m.target.id!=='ink3css')){clearTimeout(timer);timer=setTimeout(paint,100)}});ob.observe(document.body,{childList:true,subtree:true});paint()
