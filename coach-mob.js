@@ -45,7 +45,7 @@ const allUnread=()=>MSG.filter(m=>m.recipient_id===uid&&!m.read_at).length;
 function vHome(){const all=P.map(stat),late=all.filter(s=>s.late&&!s.fresh),act=all.filter(s=>!s.late),wkc=C.filter(r=>age(r.week_date)<7).length,withPlan=P.filter(p=>planOf(p.id)).length;
  const dis=sessionStorage.getItem('mbAlHide')==='1';
  const cards=all.slice().sort((a,b)=>(a.days??9999)-(b.days??9999)).map(s=>`<button class="mbtc" data-go="profile" data-id="${esc(s.p.id)}"><span class="mbwrap">${ring(s.ad,64)}<span class="tav">${esc(ini(nm(s.p)))}</span></span><b>${esc(nm(s.p))}</b><small class="${s.late?'lt':''}">${s.fresh?'جديد':s.late?'متأخر':'نشط'}</small></button>`).join('');
- return `<div class="mbtop"><button class="mbico" data-go="alerts" aria-label="التنبيهات">${svg('bell',22)}${late.length?`<i>${late.length}</i>`:''}</button><div class="mbbrand"><div><b class="lt">Dr Eslam</b><small class="tag">Online Coaching</small></div></div></div>
+ return `<div class="mbtop"><button class="mbico" data-go="alerts" aria-label="التنبيهات">${svg('bell',22)}${late.length?`<i>${late.length}</i>`:''}</button><div class="mbbrand"><div><b class="lt">Dr Eslam</b><small class="wtg">Online Coaching</small></div></div></div>
  <h1 class="mbgr">أهلاً بك، د. إسلام</h1><div class="mbdate">${fd(new Date().toISOString(),{weekday:'long',day:'numeric',month:'long'})}</div>
  <div class="mbkp">
   <div class="mbk on"><span>المتدربون النشطون</span><b>${act.length}</b></div>

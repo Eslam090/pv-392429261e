@@ -321,5 +321,5 @@ body.dsk svg{shape-rendering:geometricPrecision}
 @media(min-width:1100px){
 body.dsk #dsb .lg{padding-bottom:18px}
 body.dsk #dsb .lgn.lt{margin-top:2px;font-size:29px;line-height:1.15}
-body.dsk #dsb .lg .tag{display:block;margin-top:4px;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#a39d8b}
+body.dsk #dsb .lg .wtg{display:block;margin-top:4px;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#a39d8b}
 }
