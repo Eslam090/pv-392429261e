@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
@@ -54,3 +54,38 @@ if(secs.length===8&&anchor){
 }
 })();
 })();
+
+;(function __tiles(){try{
+ const F={tcal:'calories',tsteps:'steps',twater:'water'};
+ const L={calories:'سعرات',steps:'خطوة',water:'كوبايات'};
+ const ar0=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+ (async()=>{
+  const sb=window.__sb||(window.supabase&&window.SB?(window.__sb=supabase.createClient(SB.url,SB.key)):null);
+  if(!sb)return;
+  const ses=await sb.auth.getSession();if(!ses.data.session)return;
+  const me=ses.data.session.user.id;
+  const iso0=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  async function fill(){
+   const r=(await sb.from('checkins').select('id,water,steps,calories').eq('user_id',me).eq('week_date',iso0).limit(1)).data||[];
+   const c=r[0];
+   for(const [id,f] of Object.entries(F)){const el=document.getElementById(id);if(el)el.textContent=c&&c[f]!=null?('النهارده: '+ar0(c[f])+' '+L[f]):'اضغط للتسجيل'}
+   return c;
+  }
+  for(const [id,f] of Object.entries(F)){
+   const el=document.getElementById(id);if(!el)continue;
+   const tile=el.closest('.tile')||el;tile.style.cursor='pointer';tile.title='اضغط للتسجيل';
+   tile.addEventListener('click',async()=>{
+    const cur=await fill();
+    const v=prompt('سجّل '+L[f]+' النهارده (رقم):',cur&&cur[f]!=null?cur[f]:'');
+    if(v===null)return;
+    const n=parseInt(v,10);
+    if(!(n>=0&&n<1000000)){alert('قيمة مش صحيحة');return}
+    let er;
+    if(cur){er=(await sb.from('checkins').update({[f]:n}).eq('id',cur.id)).error}
+    else{er=(await sb.from('checkins').insert({user_id:me,week_date:iso0,[f]:n})).error}
+    if(er)alert('مقدرتش أحفظ: '+er.message);else fill();
+   });
+  }
+  fill();
+ })();
+}catch(e){}})();
