@@ -175,48 +175,40 @@ function igBlock(){
  const ag={};
  ps.forEach(function(p){var k=p.dow+'-'+p.hour,a=ag[k]=ag[k]||{dow:p.dow,h:p.hour,c:0,s:0};a.c++;a.s+=E(p)});
  const slots=Object.keys(ag).map(function(k){return ag[k]}).sort(function(a,b){return b.s/b.c-a.s/a.c}).slice(0,3);
- const maxE=Math.max.apply(null,ps.map(E).concat([1]));
- const yMax=Math.ceil(maxE/10)*10;
- const W=820,H=360,pl=54,pr=26,pt=72,pb=96;
+ const byHour={},sumHour={};
+ ps.forEach(function(p){var h=+p.hour;(byHour[h]=byHour[h]||[]).push(p);sumHour[h]=(sumHour[h]||0)+E(p)});
+ const maxS=Math.max.apply(null,Object.keys(sumHour).map(function(h){return sumHour[h]}).concat([1]));
+ const yMax=Math.ceil(maxS/10)*10;
+ const W=820,H=400,pl=54,pr=26,pt=118,pb=104;
  const plotW=W-pl-pr,plotH=H-pt-pb;
  const xh=function(h){return pl+(23.5-h)*(plotW/24)};
  const yv=function(v){return pt+(1-v/yMax)*plotH};
  var g='';
- [0,Math.round(yMax/2),yMax].forEach(function(v){var y=yv(v);g+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#e4ddc8" stroke-width="1"/><text x="'+(W-pr+6)+'" y="'+(y+4)+'" font-size="13" fill="#6b6455" text-anchor="start">'+v+'</text>'});
+ [0,Math.round(yMax/2),yMax].forEach(function(v){var y=yv(v);
+   g+='<line x1="'+pl+'" y1="'+y+'" x2="'+(W-pr)+'" y2="'+y+'" stroke="#e4ddc8" stroke-width="1"/>';
+   g+='<text x="'+(W-pr+6)+'" y="'+(y+4)+'" font-size="13" fill="#6b6455" text-anchor="start">'+v+'</text>'});
  for(var h=0;h<24;h+=3){g+='<text x="'+xh(h)+'" y="'+(pt+plotH+24)+'" font-size="13" fill="#6b6455" text-anchor="middle">'+(h===0?'12ص':(h<12?h+'ص':(h===12?'12م':(h-12)+'م')))+'</text>'}
+ var bw=plotW/24*0.5;
+ Object.keys(sumHour).forEach(function(hh){var x=xh(+hh),v=sumHour[hh],y=yv(v);
+   g+='<rect x="'+(x-bw/2).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(pt+plotH-y).toFixed(1)+'" rx="4" fill="#c9a227"/>';
+   g+='<text x="'+x.toFixed(1)+'" y="'+(y-8).toFixed(1)+'" font-size="13" font-weight="700" fill="#221f18" text-anchor="middle">'+v+'</text>';
+ });
  var sl=slots.map(function(s){return {s:s,x:xh(s.h)}}).sort(function(a,b){return a.x-b.x});
  var lastX=-999,lvl=0;
- sl.forEach(function(o){var x=o.x;
-   if(x-lastX<70)lvl++;else lvl=0;lastX=x;
-   var s=o.s;
-   g+='<line x1="'+x+'" y1="'+(pt-6)+'" x2="'+x+'" y2="'+(pt+plotH)+'" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>';
-   g+='<text x="'+x+'" y="'+(pt-14-lvl*19)+'" font-size="14" font-weight="700" fill="#c0392b" text-anchor="middle">'+esc(dn[s.dow])+' '+esc(h12(s.h))+'</text>';
-   g+='<rect x="'+(x-9)+'" y="'+(pt+plotH+34)+'" width="18" height="18" rx="4" fill="#0f7b6c"/>';
- });
- var byHour={};
- ps.forEach(function(p){(byHour[p.hour]=byHour[p.hour]||[]).push(p)});
- var dots=[];
- Object.keys(byHour).forEach(function(hh){var arr=byHour[hh].sort(function(a,b){return E(b)-E(a)});
-   arr.forEach(function(p,i){var x=xh(+hh)+(arr.length>1?(i-(arr.length-1)/2)*18:0),y=yv(E(p)),r=6+Math.round(E(p)/maxE*8);
-     g+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="#c9a227" stroke="#fffdf6" stroke-width="2"/>';
-     dots.push({x:x,y:y,r:r,p:p});
-   });
- });
- dots.sort(function(a,b){return a.x-b.x||a.y-b.y});
- var lx=-999,ly=-999,dl=0;
- dots.forEach(function(d){var ly2=d.y-d.r-8;
-   if(Math.abs(d.x-lx)<46&&Math.abs(ly2-ly)<20)dl++;else dl=0;
-   lx=d.x;ly=ly2;
-   g+='<text x="'+d.x.toFixed(1)+'" y="'+(ly2-dl*15).toFixed(1)+'" font-size="12.5" font-weight="700" fill="#221f18" text-anchor="middle">'+esc(dn[d.p.dow])+'</text>';
+ sl.forEach(function(o){var x=o.x,s=o.s;
+   if(x-lastX<80)lvl++;else lvl=0;lastX=x;
+   g+='<line x1="'+x+'" y1="'+(pt-10)+'" x2="'+x+'" y2="'+(pt+plotH)+'" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="7 5"/>';
+   g+='<text x="'+x+'" y="'+(pt-22-lvl*20)+'" font-size="14" font-weight="700" fill="#c0392b" text-anchor="middle">'+esc(dn[s.dow])+' '+esc(h12(s.h))+'</text>';
+   g+='<rect x="'+(x-10)+'" y="'+(pt+plotH+36)+'" width="20" height="20" rx="4" fill="#0f7b6c"/>';
  });
  const svg='<svg class="igsvg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="خط زمني لمواعيد النشر">'+g+'</svg>';
  const cards=slots.map(function(s,i){var av=Math.round(s.s/s.c);
    return '<div class="igslot"><div class="igsk">'+(i+1)+'</div><div class="igsd">'+esc(dn[s.dow])+'</div><div class="igsh">'+esc(h12(s.h))+'</div><div class="igsa">متوسط '+av+' تفاعل</div><div class="igsc">'+(s.c===1?'بوست واحد':s.c+' بوستات')+'</div></div>'}).join('');
  return sec
  +'<div class="igtop"><div class="iglead">انشر في الأوقات دي:</div><div class="igslots">'+cards+'</div></div>'
- +'<div class="igchart"><div class="igct">مواعيدك على مدار اليوم</div>'+svg+'</div>'
- +'<div class="igleg"><span><i class="igd g1"></i>بوستاتك — أرقام حقيقية ('+n+' بوست)</span><span><i class="igd g2"></i>موعد مقترح للنشر</span><span><i class="igd g3"></i>مخطط — لسه ما اتنشرش</span></div>'
-+'</section>';
+ +'<div class="igchart"><div class="igct">تفاعل بوستاتك على مدار اليوم — والخطوط الحمرا هي المواعيد المقترحة</div>'+svg+'</div>'
+ +'<div class="igleg"><span><i class="igd g1"></i>تفاعل بوستاتك — أرقام حقيقية ('+n+' بوست)</span><span><i class="igd g2"></i>موعد مقترح للنشر</span><span><i class="igd g3"></i>مخطط — لسه ما اتنشرش</span></div>'
+ +'</section>';
 }
 function igNote(){const d=window.__IG;const n=(d&&d.posts)?d.posts.length:0;return '<section class="pn ig"><h3>مصدر الأرقام</h3><p class="igs">المصدر: تصدير إنستجرام · التفاعل = لايكات + كومنتات + سيفز + شير · التوقيت زي ما في الملف (بتوقيت الحساب) ومش متحوّل. القراءة دي من '+n+' بوست بس — الأرقام الأولية مش نمط ثابت، وكل ما التصدير يكبر الصورة تبقى أوضح.</p></section>'}
 function anView(){const k=window.__k,all=k.all,wl=[];
