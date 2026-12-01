@@ -228,3 +228,9 @@ body.dsk .qf .m.ok{color:#2f7d46}
 body.dsk table th{background:none;color:#7a7462;border-bottom:1px solid #e4ddc8}
 body.dsk table td{color:#221f18}
 }
+
+/* G3 fix: panels size to content, no stretch-empty areas */
+@media(min-width:1100px){
+body.dsk .g2,body.dsk .g2b,body.dsk .g3,body.dsk .rc{align-items:start}
+body.dsk .rc{align-content:start}
+}
