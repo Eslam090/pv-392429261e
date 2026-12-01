@@ -38,7 +38,7 @@ var css='html.pv .hero2,html.pv .hm2{display:none!important}'+
 function go(){
 var h=document.querySelector('.hero2');if(!h)return;
 var h1=h.querySelector('h1'),sub=h.querySelector('.sub'),as=h.querySelectorAll('.ctas a');
-var spans=h1.querySelector('span'),em=h1.querySelector('em');var EN=document.documentElement.lang==='en';if(em){em.setAttribute('data-ar','خطة تفهمه');em.setAttribute('data-en','a plan that gets it');em.textContent=EN?'a plan that gets it':'خطة تفهمه'}if(spans){spans.setAttribute('data-ar','جسمك يستاهل');spans.setAttribute('data-en','Your body deserves it');spans.textContent=EN?'Your body deserves it':'جسمك يستاهل'}var ws=h.querySelector('.ctas a.btn.wa span');if(ws){ws.setAttribute('data-ar','ابدأ رحلتك الآن 🚀');ws.setAttribute('data-en','Start your journey 🚀');ws.textContent=EN?'Start your journey 🚀':'ابدأ رحلتك الآن 🚀'}
+var spans=h1.querySelector('span'),em=h1.querySelector('em');var EN=document.documentElement.lang==='en';if(em){em.setAttribute('data-ar','خطة تفهمه');em.setAttribute('data-en','a plan that gets it');em.textContent=EN?'a plan that gets it':'خطة تفهمه'}if(spans){spans.setAttribute('data-ar','جسمك يستاهل');spans.setAttribute('data-en','Your body deserves it');spans.textContent=EN?'Your body deserves it':'جسمك يستاهل'}var ws=h.querySelector('.ctas a.btn.wa span');if(ws){ws.setAttribute('data-ar','ابدأ رحلتك الآن');ws.setAttribute('data-en','Start your journey');ws.textContent=EN?'Start your journey':'ابدأ رحلتك الآن'}
 function t(e,c){return '<'+c+' data-ar="'+e.getAttribute('data-ar')+'" data-en="'+e.getAttribute('data-en')+'">'+e.textContent+'</'+c+'>'}
 var a1=as[0],a2=as[1];
 var wa=a1.querySelector('span');
