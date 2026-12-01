@@ -105,7 +105,26 @@ async function bodyPix(u,ck){try{
  box.innerHTML=(F?fig(F,'أمامي'):'')+(B?fig(B,'خلفي'):'')+(S?fig(S,'جنبي'):'');box.querySelectorAll('.pfc2').forEach(f=>{f.style.setProperty('background-image','url("'+f.dataset.bg+'")','important');f.style.setProperty('background-size','contain','important');f.style.setProperty('background-position','center top','important');f.style.setProperty('background-repeat','no-repeat','important')})}catch(e){}}
 async function load(){const u=(await sb.auth.getUser()).data.user;if(!u){try{await sb.auth.signOut()}catch(e){}location.reload();return}
  const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
- $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(data&&data.length?(data).map(r=>`<tr><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${r.waist!=null&&r.waist!==''?esc(r.waist):'-'}</td><td>${r.adherence!=null&&r.adherence!==''?esc(r.adherence)+'٪':'-'}</td></tr>`).join(''):'<tr><td colspan="4">لسه ما سجلتش أي متابعة. ابدأ بأول واحدة تحت.</td></tr>');
+ const {data:wl}=await sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).order('log_date',{ascending:true}).limit(200);
+ const mm=new Map();
+ (wl||[]).forEach(r=>{if(r.log_date&&r.weight!=null)mm.set(r.log_date,{d:r.log_date,w:Number(r.weight),waist:null,adh:null})});
+ (data||[]).forEach(r=>{const k=r.week_date;const c0=mm.get(k)||{d:k,w:null,waist:null,adh:null};if(r.weight!=null)c0.w=Number(r.weight);if(r.waist!=null&&r.waist!=='')c0.waist=r.waist;if(r.adherence!=null&&r.adherence!=='')c0.adh=r.adherence;mm.set(k,c0)});
+ const rows=[...mm.values()].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+ let ideal=null,refLabel='';
+ try{const ar2=await sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle();const a=ar2.data||{};
+  const h=Number(a.height_cm);const gw=Number(a.goal_weight||a.target_weight);
+  if(gw>0){ideal=gw;refLabel='وزن الهدف ('+gw+' كجم)'}
+  else if(h>0){ideal=Math.round(24.9*(h/100)*(h/100)*10)/10;refLabel='أعلى مدى BMI صحي ('+ideal+' كجم)'}}catch(e){}
+ let prev=null;
+ const bodyRows=rows.map(r=>{
+  let col='',arrow='';
+  if(r.w!=null&&ideal){col=r.w<=ideal?'#1f7a4d':'#b23b2e'}
+  if(r.w!=null&&prev!=null&&r.w!==prev){const up=r.w>prev;arrow='<span style="color:'+(up?'#b23b2e':'#1f7a4d')+';font-size:12px"> '+(up?'▲':'▼')+'</span>'}
+  const wh=r.w==null?'—':'<span style="'+(col?'color:'+col+';font-weight:700':'')+'">'+r.w+arrow+'</span>';
+  if(r.w!=null)prev=r.w;
+  return '<tr><td>'+r.d+'</td><td>'+wh+'</td><td>'+(r.waist!=null?r.waist:'—')+'</td><td>'+(r.adh!=null?r.adh+'٪':'—')+'</td></tr>';
+ }).join('');
+ $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(rows.length?bodyRows:'<tr><td colspan="4">لسه ما فيش قياسات مسجلة.</td></tr>')+(ideal?'<tr><td colspan="4" style="font-size:12px;opacity:.8;line-height:1.5">الأحمر فوق '+refLabel+' — الأخضر عنده أو أقل. ▲▼ مقارنة بالقياس اللي قبله.</td></tr>':'');
  stats(data||[]);
  try{const ar=await sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle();fillSv(ar.data||null);if(!ar.data){const md=u.user_metadata||{};if(md.height_cm)$('sv').elements.height_cm.value=md.height_cm;if(md.goal)$('sv').elements.goal.value=md.goal}}catch(e){}
  try{await dash(u,data||[])}catch(e){}
