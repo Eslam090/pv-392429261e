@@ -25,12 +25,14 @@ body.mob>.w,body.mob>#nv{display:none!important}
 #mbl .mbsec small{color:var(--mu);font-size:12px}
 #mbl .mbtrow{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
 #mbl .mbtrow::-webkit-scrollbar{display:none}
-#mbl .mbtc{flex:0 0 auto;width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(180deg,#1a1812,#12110d);border:1px solid var(--bd);border-radius:18px;padding:14px 8px;position:relative}
+#mbl .mbtc{flex:0 0 auto;width:108px;display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(180deg,#1a1812,#12110d);border:1px solid var(--bd);border-radius:18px;padding:14px 8px;position:relative}
 #mbl .mbtc b{font-size:13.5px;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #mbl .mbtc small{font-size:11px;color:#7fc98f}
 #mbl .mbtc small.lt{color:#ff8a70}
 #mbl .tav{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#241f0e;border:1.5px solid var(--g);color:var(--g2);font-weight:800;font-size:14px}
-#mbl .mbtc .tav,#mbl .mbpc .tav{position:absolute;inset:0;margin:auto;width:56%;height:56%;font-size:18px}
+#mbl .mbwrap{position:relative;display:inline-grid;place-items:center}
+#mbl .mbwrap .tav{position:absolute;inset:0;margin:auto;width:38px;height:38px;font-size:14px}
+#mbl .mbwrap .tav.lg{width:52px;height:52px;font-size:19px}
 #mbl .mbtc .mbr,#mbl .mbpc .mbr{position:relative}
 #mbl .mbr{display:inline-grid;place-items:center;position:relative}
 #mbl .mbr svg{position:absolute;inset:0;width:100%;height:100%}
@@ -62,7 +64,7 @@ body.mob>.w,body.mob>#nv{display:none!important}
 #mbl .mbt{color:var(--mu);font-size:11px;flex:none}
 #mbl .mbpc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 0 4px;text-align:center}
 #mbl .mbpc h3{margin:0;font-size:21px;font-weight:900;color:var(--tx)}
-#mbl .mbpc .tav.lg{position:absolute;inset:0;margin:auto;width:60%;height:60%;font-size:24px}
+
 #mbl .mbps{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--mu);font-size:13px}
 #mbl .mbps b{color:var(--g2)}
 #mbl .mbalarm{margin-top:14px;color:#ff8a70;font-weight:800;font-size:14px;text-align:center}
