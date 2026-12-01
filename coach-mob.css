@@ -124,3 +124,7 @@ body.mob>.w,body.mob>#nv{display:none!important}
 #mbl .mbnav>button.on{color:var(--g)}
 #mbl .mbplus{width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#F0CB63,#C79A27);color:#17120a;display:grid;place-items:center;justify-self:center;margin-top:-22px;box-shadow:0 6px 18px #E2B84A44;border:3px solid #0c0b09}
 }
+
+/* brand: Eye of Horus mark + Dr Eslam wordmark (coach mobile header) */
+.mbbrand .mg{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--g,#c9a227);background:radial-gradient(circle at 50% 40%,#1c1708,#0a0906 70%);display:grid;place-items:center;color:#e6c65c;flex:none}
+.mbbrand b.lt{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:18px;letter-spacing:.4px;color:#f0e3bd;line-height:1.15}
