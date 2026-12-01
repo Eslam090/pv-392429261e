@@ -86,7 +86,7 @@ if(n>=0){const d=days[((n%days.length)+days.length)%days.length];today=d.r?'يو
 const wtr=DD.diet&&DD.diet.water_l?DD.diet.water_l+' لتر':'—';
 const mn=(DD.meals||[]).length;const mc=DD.diet&&DD.diet.kcal?DD.diet.kcal+' سعر':'';
 const lc=(DD.ck||[])[0];const last=lc?String(lc.week_date).slice(0,10):'—';
-return `<div class="qfx"><b class="qft">معلومات سريعة</b><div class="qx"><span>تمرين النهاردة</span><b>${esc(today)}</b></div><div class="qx"><span>مياه اليوم</span><b>${wtr}</b></div><div class="qx"><span>الدايت</span><b>${mn?mn+' وجبة':'—'}${mc?' · '+mc:''}</b></div><div class="qx"><span>آخر متابعة</span><b>${esc(last)}</b></div></div>`})();
+return `<div class="qfx"><b class="qft"><span class="qtx">معلومات سريعة</span><span class="stmp">متابعة</span></b><div class="qx"><span>تمرين النهاردة</span><b>${esc(today)}</b></div><div class="qx"><span>مياه اليوم</span><b>${wtr}</b></div><div class="qx"><span>الدايت</span><b>${mn?mn+' وجبة':'—'}${mc?' · '+mc:''}</b></div><div class="qx"><span>آخر متابعة</span><b>${esc(last)}</b></div></div>`})();
  document.body.classList.add('cm');el.innerHTML=`<div class="dh">لوحتي</div>${sb2.replace(/<\/div>$/,qf+'</div>')}${PO.html(S,goal,good)}<div class="qk"><button type="button" data-q="f">متابعة الأسبوع</button><a href="track.html">سجّل وزنك اليوم</a><a href="progress.html">تقدّمي</a><button type="button" data-q="sv">الاستبيان</button><button type="button" data-q="pw">تغيير كلمة السر</button><a href="index.html">الصفحة الرئيسية</a></div>
  <div class="dg"><div class="dc"><div class="bub">قياساتي</div><div class="mg">${cards}</div>
  <div class="bub">رسم التقدم</div><div class="c" style="margin-top:6px"><div class="tbs">${tabs}</div>${ch}${pg}</div></div>
