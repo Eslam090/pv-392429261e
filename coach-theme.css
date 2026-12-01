@@ -30,3 +30,5 @@ html.ct td{color:#EFE6CF!important;border-color:#2a2418!important}
 html.ct h1,html.ct h1 *{background:transparent!important;color:#F3DB8F!important;-webkit-text-fill-color:#F3DB8F!important;border:none!important;box-shadow:none!important;text-shadow:none!important}
 html.ct .tabs button,html.ct .tb{background:#151410!important;color:#F3DB8F!important;border-color:#3a2f12!important}
 html.ct .tabs button[aria-selected=true],html.ct .tb.on{background:linear-gradient(180deg,#F0CB63,#C79A27)!important;color:#17120a!important}
+html.ct [style*="#FF5A1F"]{background-color:#D4AF37!important}
+html.ct footer,html.ct footer *{background-color:#0f0e0b!important;color:#d9c98a!important;border-color:#3a2f12!important}
