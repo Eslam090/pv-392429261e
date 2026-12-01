@@ -1,5 +1,5 @@
 (function(){
-const $=id=>document.getElementById(id),sb=supabase.createClient(SB.url,SB.key);
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 (function(){let p=[],n=18;for(let i=0;i<n*2;i++){const a=Math.PI*2*i/(n*2),r=i%2?[44,16]:[50,20];p.push((50+r[0]*Math.cos(a)).toFixed(1)+','+(20+r[1]*Math.sin(a)).toFixed(1))}$('sp').setAttribute('points',p.join(' '))})();
 const MT=[['weight','الوزن','كجم'],['waist','الخصر','سم'],['abdomen_cm','البطن','سم'],['chest','الصدر','سم'],['shoulder_cm','عرض الكتف','سم'],['arm','الذراع','سم'],['forearm_cm','الساعد','سم'],['thigh','الفخذ','سم'],['calf_cm','السمانة','سم'],['hips','الأرداف','سم'],['body_fat','نسبة الدهون','%'],['skeletal_muscle_kg','العضلات','كجم']],COL=['#FF5A1F','#7BC61E'];
