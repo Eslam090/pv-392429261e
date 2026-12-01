@@ -73,7 +73,7 @@ function home(){const k=window.__k;const lateN=k.late.length;
  <section class="pn cv"><h3>منحنى الوزن والالتزام</h3>${chartBox()}</section></div>`}
 function qe(){const o=P.map(p=>`<option value="${esc(p.id)}">${esc(nm(p))}</option>`).join('');
  return `<div class="qf"><select id="qc"><option value="">اختر المتدرب</option>${o}</select><select id="qk"><option value="kcal">السعرات (kcal)</option><option value="protein_g">البروتين (جم)</option><option value="carbs_g">الكارب (جم)</option><option value="fat_g">الدهون (جم)</option><option value="water_l">المياه (لتر)</option></select><input id="qv" type="number" step="0.1" min="0" placeholder="القيمة الجديدة"><button class="gb" id="qs">تحديث</button><div class="m" id="qm"></div><a href="coach-diet.html" class="lk">فتح محرر الدايت الكامل</a></div>`}
-function chartBox(){const o=P.map(p=>`<option value="${esc(p.id)}">${esc(nm(p))}</option>`).join('');
+function chartBox(){const best=P.map(p=>({p,n:wts(p.id).length})).sort((a,b)=>b.n-a.n)[0];const o=P.map(p=>`<option value="${esc(p.id)}"${best&&p.id===best.p.id?" selected":""}>${esc(nm(p))}</option>`).join('');
  return `<div class="cvh"><select id="cc">${o}</select><div class="sg"><button data-r="6" class="on">٦ أسابيع</button><button data-r="0">الكل</button></div></div><div id="cvs"></div><div class="lgd"><span><i class="g"></i>الوزن</span><span><i class="o"></i>الالتزام</span></div>`}
 function drawChart(){const el=$('cvs');if(!el)return;const id=$('cc').value,rg=+document.querySelector('.sg .on').dataset.r;
  let w=wts(id),a=C.filter(r=>r.user_id===id&&r.adherence!=null).map(r=>({d:r.week_date,v:+r.adherence})).sort((x,y)=>x.d<y.d?-1:1);
