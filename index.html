@@ -787,5 +787,27 @@ document.querySelectorAll('#how .step').forEach(function(c,k){var i=new Image();
 var id2=['icon_nutrition','icon_followup','icon_discipline','icon_science'];
 document.querySelectorAll('#nutrition .feat .box').forEach(function(c,k){var i=new Image();i.src=A[id2[k%4]];i.className='ic2';c.appendChild(i)});
 [['calc','strip_black_halftone'],['results','strip_cream_halftone'],['plans','strip_black_halftone'],['faq','strip_cream_halftone']].forEach(function(p){var e=document.getElementById(p[0]);if(!e)return;var i=new Image();i.src=A[p[1]];i.className='sdiv';e.parentNode.insertBefore(i,e)})}
-addEventListener('load',function(){var st=0;function run(){if(st)return;st=1;Promise.all([fetch('res7.html').then(function(r){return r.json()}),fetch('res8.html').then(function(r){return r.json()}),fetch('res10.html').then(function(r){return r.json()}),fetch('res5.html').then(function(r){return r.json()})]).then(function(x){window.__R11=x[3];go(x[0],x[1],x[2])})}var rs=document.getElementById('results');if(rs&&window.IntersectionObserver){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();run()}},{rootMargin:'500px 0px'}).observe(rs)}else setTimeout(run,1600);setTimeout(run,20000)})})();</script><script src="ink3.js?v=7" defer></script><script src="flags.js?v=2"></script></body>
+addEventListener('load',function(){var st=0;function run(){if(st)return;st=1;Promise.all([fetch('res7.html').then(function(r){return r.json()}),fetch('res8.html').then(function(r){return r.json()}),fetch('res10.html').then(function(r){return r.json()}),fetch('res5.html').then(function(r){return r.json()})]).then(function(x){window.__R11=x[3];go(x[0],x[1],x[2])})}var rs=document.getElementById('results');if(rs&&window.IntersectionObserver){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();run()}},{rootMargin:'500px 0px'}).observe(rs)}else setTimeout(run,1600);setTimeout(run,20000)})})();</script><script src="ink3.js?v=7" defer></script><script src="flags.js?v=2"></script><style id="herofit">
+/* hero text clearance: text sits beside the body, never on it */
+@media(min-width:800px){
+ .hero2 .stage .hcol{flex:0 0 39%!important;width:39%!important;padding:0 4.5% 0 0.5%!important}
+ .hero2 .stage .paper{width:min(53%,880px)!important}
+ .hero2 .hcol p.sub{font-size:clamp(12px,1.02vw,14.5px)!important;line-height:1.9!important;max-width:100%!important}
+ .hero2 .hcol h1 span,.hero2 .hcol h1 em{font-size:clamp(44px,5.1vw,74px)!important}
+}
+@media(max-width:799px){
+ .hm2{height:auto!important;min-height:calc(100svh - 70px)!important}
+ .hm2-stage{display:flex!important;flex-direction:column!important;overflow:visible!important;padding:8px 0 14px!important}
+ .hm2-stage::before{inset:8px!important}
+ .hm2-dome{display:none!important}
+ .hm2-pic{position:relative!important;bottom:auto!important;left:auto!important;transform:none!important;height:auto!important;max-height:44vh!important;width:auto!important;max-width:86%!important;margin:6px auto 4px!important;display:block!important;z-index:2}
+ .hm2-txt{position:static!important;width:100%!important;padding:6px 12px 0!important;align-items:flex-start!important;z-index:6!important}
+ .hm2-sub{max-width:none!important;font-size:11px!important;line-height:1.8!important}
+ .hm2-ctas{flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important}
+ .hm2-b1,.hm2-b2{font-size:12px!important;padding:7px 14px!important}
+ .hm2-stk,.hm2-burst{display:none!important}
+}
+</style>
+
+</body>
  </html>
