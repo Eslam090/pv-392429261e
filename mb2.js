@@ -22,6 +22,11 @@ function stat(p){const cs=C.filter(r=>r.user_id===p.id).sort((a,b)=>a.week_date<
  const acts=[...cs.map(r=>r.week_date),...ks.map(r=>r.log_date),...w.map(x=>x.d)].filter(Boolean).sort(),la=acts[acts.length-1]||null;
  const ad=cs.find(r=>r.adherence!=null);
  return {p,cs,w,ks,la,ad:ad?ad.adherence:null,lw:w.length?w[w.length-1].v:null,late:!la||age(la)>=7,fresh:!la,days:la?age(la):null}}
+function mSpk(id){const m={};C.filter(r=>r.user_id===id&&r.weight!=null).forEach(r=>m[r.week_date]=+r.weight);W.filter(r=>r.user_id===id).forEach(r=>{const v=(r.weight!=null?r.weight:r.kg);if(v!=null)m[r.log_date]=+v});const vs=Object.keys(m).sort().map(d=>m[d]);
+ if(vs.length<2)return '<svg class="mb-sp" viewBox="0 0 96 30"><path d="M2 24H94" fill="none" stroke="#C9BFA4" stroke-width="2.5"/></svg>';
+ const mn=Math.min(...vs),mx=Math.max(...vs),r=mx-mn||1,pt=vs.map((v,i)=>[2+i*92/(vs.length-1),24-(v-mn)/r*20]);
+ const d=pt.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('');
+ return `<svg class="mb-sp" viewBox="0 0 96 30" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#17120D" stroke-width="2.5" vector-effect="non-scaling-stroke"/><circle cx="${pt[pt.length-1][0].toFixed(1)}" cy="${pt[pt.length-1][1].toFixed(1)}" r="2.4" fill="#B3261E"/></svg>`}
 function planOf(id){return WP.filter(x=>x.client_id===id).sort((a,b)=>a.created_at<b.created_at?1:-1)[0]||null}
 function waNum(id){const a=A.find(x=>x.user_id===id);let d=String((a&&a.phone)||'').replace(/[^0-9]/g,'');if(!d)return '';if(d.startsWith('00'))d=d.slice(2);else if(d.startsWith('0'))d='20'+d.slice(1);return d.length>=10&&d.length<=15?d:''}
 function pays(){return N.map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean)}
@@ -76,7 +81,7 @@ function tCard(s){
  return `<button class="mb-tc" data-go="profile" data-id="${esc(s.p.id)}">
   <span class="mb-av">${esc(ini(nm(s.p)))}</span>
   <span class="mb-tcn"><b>${esc(nm(s.p))}</b><small>آخر نشاط: ${s.la?ago(s.la):'—'}${s.lw!=null?' · '+s.lw+' كجم':''}</small></span>
-  <span class="mb-ch ${st}">${lbl}</span>
+  ${mSpk(s.p.id)}<span class="mb-ch ${st}">${lbl}</span>
   ${ic('back',18)}
  </button>`}
 
