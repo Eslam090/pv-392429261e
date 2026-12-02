@@ -62,11 +62,7 @@ function postureOverlay(root){
  const lab=(x,y,s)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('fill',R);e.setAttribute('font-size','13');e.setAttribute('font-weight','700');e.setAttribute('text-anchor','middle');e.textContent=s;return e};
  svg.appendChild(lab(92,44,'A'));svg.appendChild(lab(92,88,'B'));svg.appendChild(lab(92,170,'C'));
  side.appendChild(svg);
- const btn=document.createElement('button');
- btn.className='pst';btn.type='button';btn.textContent='إخفاء خطوط التحليل';
- btn.style.cssText='position:absolute;top:6px;inset-inline-start:6px;z-index:4;font:700 11px/1 Rubik,sans-serif;background:#FFF4E0;color:#17120D;border:2px solid #17120D;border-radius:6px;padding:5px 7px;cursor:pointer;box-shadow:2px 2px 0 #17120D';
- btn.onclick=()=>{const off=svg.style.display==='none';svg.style.display=off?'block':'none';btn.textContent=off?'إخفاء خطوط التحليل':'إظهار خطوط التحليل'};
- side.appendChild(btn);
+
 }
 function wire(root){const g=root.querySelector('.pgx'),sv=g&&g.querySelector('.cn');if(!sv)return;try{postureOverlay(root)}catch(e){}const draw=()=>{sv.innerHTML='';return;if(window.innerWidth<860)return;const gr=g.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${gr.width} ${gr.height}`);sv.setAttribute('width',gr.width);sv.setAttribute('height',gr.height);let h='';g.querySelectorAll('.mcd').forEach(c=>{const n=g.querySelector(`.pf .nc[data-n="${c.dataset.c}"]`);if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect(),right=c.dataset.c[0]==='F',x1=(right?a.left:a.right)-gr.left,y1=a.top+a.height/2-gr.top,x2=b.left+b.width/2-gr.left,y2=b.top+b.height/2-gr.top;h+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#111" stroke-width="1.5" fill="none" opacity=".55"/><circle cx="${x1}" cy="${y1}" r="4" fill="#111"/>`});sv.innerHTML=h};draw();if(!window.__poR){window.__poR=1;window.addEventListener('resize',()=>{const r=document.querySelector('.po');r&&wire(r.parentNode)})}
  g.querySelectorAll('img').forEach(i=>i.complete||i.addEventListener('load',draw))}
