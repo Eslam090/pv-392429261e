@@ -9,7 +9,7 @@ function setMode(m){mode=m;const su=m==='su';const rc=m==='rc';$('fpl').classLis
  $('swt').textContent=su?'عندك حساب؟':'لسه ما عندكش حساب؟';$('swl').textContent=su?'تسجيل الدخول':'إنشاء حساب جديد';$('pw').autocomplete=su?'new-password':'current-password';if($('pwl'))$('pwl').textContent=su?'كلمة المرور (8 حروف على الأقل)':'كلمة المرور';$('am').textContent=''}
 if($('eye'))$('eye').onclick=()=>{const h=$('pw').type==='password';$('pw').type=h?'text':'password';$('eyes').style.display=h?'':'none';$('eye').setAttribute('aria-label',h?'إخفاء كلمة المرور':'إظهار كلمة المرور')};
 $('swl').onclick=e=>{e.preventDefault();setMode(mode==='su'?'li':'su')};
-if(/mode=login/.test(location.search))setMode('li');
+setMode(/mode=(su|signup)/.test(location.search)?'su':'li');
 $('go').onclick=async()=>{if(mode==='rc'){if($('pw').value.length<8)return msg($('am'),'كلمة المرور 8 حروف على الأقل',0);const {error}=await sb.auth.updateUser({password:$('pw').value});if(error)return msg($('am'),'ما اتحفظتش: '+error.message,0);recDone=true;history.replaceState(null,'',location.pathname);$('pw').value='';return init()}if(mode==='li'){const {error}=await sb.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)return msg($('am'),'بيانات الدخول غلط',0);sessionStorage.setItem('goCoach','1');return init()}
  if(!$('nm').value.trim())return msg($('am'),'اكتب اسمك',0);if($('pw').value.length<8)return msg($('am'),'كلمة المرور 8 حروف على الأقل',0);
   const md={full_name:$('nm').value.trim()};if($('wt').value)md.weight_kg=Number($('wt').value);if($('ht').value)md.height_cm=Number($('ht').value);if($('gl').value.trim())md.goal=$('gl').value.trim();
