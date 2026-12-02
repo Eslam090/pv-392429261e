@@ -385,7 +385,8 @@ body.dsk .cv{padding-bottom:14px}
 
 /* == hero row fix == */
 @media(min-width:901px){
-.hero{grid-template-columns:minmax(0,1fr) 250px 250px!important;align-items:stretch!important}
+.hero{grid-template-columns:minmax(0,1fr) 340px!important;align-items:stretch!important;gap:18px!important}
+.hero .gcard .gin{justify-content:space-between!important;width:100%!important}
 .hero .gcard{grid-column:auto!important;max-width:none!important;justify-self:stretch!important;width:auto!important}
 .hero .mini{min-height:100%!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
 }
