@@ -61,7 +61,7 @@ const AL={gender:{male:'ذكر',female:'أنثى'},job_activity:{sedentary:'مك
 function assess(id){const a=A.find(x=>x.user_id===id);if(!a)return '<div class="empty">لسه ما ملاش الاستبيان.</div>';const rows=AF.filter(f=>a[f[0]]!=null&&a[f[0]]!=='').map(f=>`<tr><th style="width:42%">${f[1]}</th><td>${esc(f[2]?(AL[f[2]][a[f[0]]]||a[f[0]]):a[f[0]])}</td></tr>`).join('');return `<table>${rows}</table>`+(a.updated_at?`<div class="m" style="margin-top:6px">آخر تحديث ${fd(String(a.updated_at).slice(0,10))}</div>`:'')}
 function notes(){const l=N.filter(n=>n.client_id===cur).sort((a,b)=>a.created_at<b.created_at?1:-1);$('nl').innerHTML=l.map(n=>`<div class="nt"><small>${fd(n.created_at.slice(0,10))}</small>${esc(n.note)}</div>`).join('')}
 
-const MT=[['weight','الوزن','كجم'],['waist','الخصر','سم'],['chest','الصدر','سم'],['arm','الذراع','سم'],['hips','الأرداف','سم'],['thigh','الفخذ','سم']];let mcur='weight';
+const MT=[['weight','الوزن','كجم'],['body_fat','الدهون','٪'],['waist','الخصر','سم'],['chest','الصدر','سم'],['arm','الذراع','سم'],['hips','الأرداف','سم'],['thigh','الفخذ','سم']];let mcur='weight';
 function goalOf(id){const a=A.find(x=>x.user_id===id),g=a&&a.goal?String(a.goal):'';if(/نزول|تنشيف|خسار|دهون|رشاقة|تخسيس/.test(g))return 'lose';if(/زياد|عضل|تضخيم|بناء|ضخامة/.test(g))return 'gain';return null}
 function good(goal,m,d){if(!goal||d===0)return null;const up=d>0;if(goal==='lose')return (m==='chest'||m==='arm'||m==='thigh')?up:!up;return m==='waist'?!up:up}
 function series(id,m){if(m==='weight')return weights(id).map(x=>({d:x.d,v:x.v}));return C.filter(r=>r.user_id===id&&r[m]!=null).sort((a,b)=>a.week_date<b.week_date?-1:1).map(r=>({d:r.week_date,v:+r[m]}))}
