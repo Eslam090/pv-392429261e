@@ -78,7 +78,7 @@ var K='pv-posts-dec-2026';
 var ticks={};try{ticks=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){ticks={}}
 function save(){try{localStorage.setItem(K,JSON.stringify(ticks))}catch(e){}}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){el.classList.remove('on')},1600)}
-function count(){var all=document.querySelectorAll('.card'),n=0;all.forEach(function(c){if(ticks[c.dataset.id])n++});document.getElementById('cnt').textContent=n+' من '+all.length}
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}function count(){var all=document.querySelectorAll('.card'),n=0;all.forEach(function(c){if(ticks[c.dataset.id])n++});document.getElementById('cnt').textContent=ar(n)+' من '+ar(all.length)}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 fetch('posts-dec.json?v=1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   var total=0,html='';
@@ -99,7 +99,7 @@ fetch('posts-dec.json?v=1',{cache:'no-store'}).then(function(r){return r.json()}
     html+='</div></section>';
   });
   document.getElementById('body').innerHTML=html;
-  document.getElementById('ftl').textContent=(d.label||'')+' · '+total+' بوست';
+  document.getElementById('ftl').textContent=(d.label||'')+' · '+ar(total)+' بوست';
   document.querySelectorAll('[data-tick]').forEach(function(cb){
     var id=cb.getAttribute('data-tick');
     if(ticks[id]){cb.checked=true;cb.closest('.card').classList.add('done')}
