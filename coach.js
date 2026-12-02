@@ -94,7 +94,7 @@ const cplB=$('cpl');if(cplB)cplB.onclick=async()=>{const late=P.map(stats).filte
 $('so').onclick=async()=>{await sb.auth.signOut();location.href='account.html'};
 $('ns').onclick=async()=>{const v=$('nt').value.trim();if(!v||!cur)return;$('ns').disabled=true;const {data,error}=await sb.from('coach_notes').insert({client_id:cur,note:v}).select().single();$('ns').disabled=false;
  if(error){$('nm').className='m er';$('nm').textContent='ما اتحفظتش، حاول تاني.';return}N.push(data);$('nt').value='';$('nm').className='m';$('nm').textContent='اتحفظت ✓';notes()};
-(async()=>{const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');return}
+(async()=>{const {data}=await sb.auth.getSession();if(!data.session){location.replace('account.html');return}
  const mr=(await sb.from('profiles').select('role,full_name').eq('id',data.session.user.id).single()).data;
  if(!mr||mr.role!=='coach'){$('need').textContent='هذه الصفحة للكوتش فقط.';$('need').classList.remove('hide');return}
  me=mr;$('app').classList.remove('hide');$('nv').classList.remove('hide');
