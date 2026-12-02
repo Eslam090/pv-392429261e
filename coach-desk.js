@@ -89,8 +89,20 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;con
  const ev=[];C.forEach(r=>ev.push({t:r.created_at||r.week_date,n:r.user_id,a:'أرسل متابعة'}));W.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'حدّث الوزن'}));K.forEach(r=>ev.push({t:r.created_at||r.log_date,n:r.user_id,a:'سجّل تمرين'}));
  ev.sort((a,b)=>dts(a.t)<dts(b.t)?1:-1);const tl=ev.slice(0,4).map(e=>{const p=P.find(x=>x.id===e.n);return `<li><i></i><div><small>${String(e.t).length>10?dl(e.t)+' · '+tm(e.t):dl(e.t)}</small><b>${esc(p?nm(p):'—')} · ${e.a}</b></div></li>`}).join('')||'<li class="em">لسه مفيش متابعات.</li>';
  return `<div class="hero">
- <div class="gc"><div class="gauge"><svg viewBox="0 0 104 104" width="104" height="104"><circle cx="52" cy="52" r="44" stroke="#2b2410" stroke-width="9" fill="none"/><circle cx="52" cy="52" r="44" stroke="#c9a227" stroke-width="9" fill="none" stroke-dasharray="${Math.max(2,Math.round(COL/TGT*276))} 276" stroke-linecap="round"/></svg><b>${COLPC}%</b></div>
- <div><div class="gl">هدف الشهر</div><div class="gn">${TGT.toLocaleString('en-US')} جنيه</div><div class="gs">أونلاين كوتشينج<br>المحقق: ${COL.toLocaleString('en-US')} جنيه من ${TGT.toLocaleString('en-US')}</div><button type="button" class="gpb" id="gpb">+ سجّل دفعة</button></div></div>
+ <div class="gc gcard">
+ <div class="gtag">الهدف الشهري</div><div class="gtape gt1"></div><div class="gtape gt2"></div>
+ <div class="gin">
+  <div class="gframe"><div class="ght"></div><div class="gdisc"></div>
+   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="41" fill="none" stroke="#17120D" stroke-width="13" opacity=".10"/><circle cx="50" cy="50" r="41" fill="none" stroke="#C8FF2E" stroke-width="13" stroke-linecap="round" stroke-dasharray="${Math.max(1,Math.round(COL/TGT*258))} 300" transform="rotate(-90 50 50)"/></svg>
+   <div class="gpct"><b>${COLPC}%</b><s>من الهدف</s></div></div>
+  <div class="gtx"><h3>هدف الشهر</h3>
+   <div class="gnum">${TGT.toLocaleString("en-US")} <span>جنيه</span></div>
+   <div class="gsub">أونلاين كوتشينج · المحقق ${COL.toLocaleString("en-US")}</div>
+   <div class="gbrand">معيد بجامعة الأزهر · محاضر</div>
+   <button type="button" class="gpb" id="gpb">+ سجّل دفعة</button></div>
+ </div>
+ <div class="gfoot"><div class="gmn">فاضل ${Math.max(0,TGT-COL).toLocaleString("en-US")} جنيه على الهدف</div><div class="gstamp">${COLPC}% خلصوا</div></div>
+</div>
  <div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr))">
   <div class="mc"><div class="ml">متدربين نشطين</div><div class="mv">${k.act}</div><div class="ms">${k.tot?'من '+k.tot+' متدربين':'مفيش متدربين'}</div></div>
   <div class="mc"><div class="ml">زيارات النهاردة</div><div class="mv">${vToday==null?'—':vToday}</div><div class="ms">${vUniq==null?'مفيش زيارات مسجلة':vUniq+' زائر مميز (٧ أيام)'}</div></div>
