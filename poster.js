@@ -70,4 +70,8 @@ function postureOverlay(root){
 }
 function wire(root){const g=root.querySelector('.pgx'),sv=g&&g.querySelector('.cn');if(!sv)return;try{postureOverlay(root)}catch(e){}const draw=()=>{sv.innerHTML='';return;if(window.innerWidth<860)return;const gr=g.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${gr.width} ${gr.height}`);sv.setAttribute('width',gr.width);sv.setAttribute('height',gr.height);let h='';g.querySelectorAll('.mcd').forEach(c=>{const n=g.querySelector(`.pf .nc[data-n="${c.dataset.c}"]`);if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect(),right=c.dataset.c[0]==='F',x1=(right?a.left:a.right)-gr.left,y1=a.top+a.height/2-gr.top,x2=b.left+b.width/2-gr.left,y2=b.top+b.height/2-gr.top;h+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#111" stroke-width="1.5" fill="none" opacity=".55"/><circle cx="${x1}" cy="${y1}" r="4" fill="#111"/>`});sv.innerHTML=h};draw();if(!window.__poR){window.__poR=1;window.addEventListener('resize',()=>{const r=document.querySelector('.po');r&&wire(r.parentNode)})}
  g.querySelectorAll('img').forEach(i=>i.complete||i.addEventListener('load',draw))}
+try{const boot=()=>{const r=document.querySelector('.po');if(r&&document.querySelector('.pfs figure'))postureOverlay(r)};
+ const mo=new MutationObserver(()=>{if(document.querySelector('.pfs figure'))boot()});
+ mo.observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(boot,300);setTimeout(boot,1200);setTimeout(boot,2600);}catch(e){}
 return {html,wire}})();
