@@ -390,3 +390,11 @@ body.dsk .cv{padding-bottom:14px}
 .hero .gcard{grid-column:auto!important;max-width:none!important;justify-self:stretch!important;width:auto!important}
 .hero .mini{min-height:100%!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
 }
+
+.wc{display:inline-flex;align-items:center;gap:10px}
+.sp.wt{width:104px;height:32px}
+.sp.wt .ln{stroke-width:3}
+body.dsk .sp.wt .ln{stroke:#17120D}
+body.dsk .sp.wt .ar{fill:#17120D10}
+body.dsk .sp.wt .dt{fill:#B3261E}
+body.dsk .sp.wt .fl{stroke:#C9BFA4}
