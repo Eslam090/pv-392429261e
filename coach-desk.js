@@ -30,6 +30,7 @@ const IC={
  alr:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',
  wa:'<path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z"/>'
 };
+const arN=(n,one,two,few,many)=>{n=+n||0;return n===1?one:n===2?two:(n>=3&&n<=10?few:many)};
 const svg=(k,s)=>`<svg class="ic" viewBox="0 0 24 24" width="${s||20}" height="${s||20}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const NAV=[['home','home','لوحة التحكم'],['users','clients','المتدربين'],['chk','checkins','المتابعات'],['wk','plans','خطط التمارين'],['dt','diets','خطط التغذية'],['msg','msgs','الرسائل'],['an','analytics','التحليلات'],['set','set','الإعدادات']];
 function stat(p){const cs=C.filter(r=>r.user_id===p.id).sort((a,b)=>a.week_date<b.week_date?1:-1),w=wts(p.id),ks=K.filter(r=>r.user_id===p.id);
@@ -104,8 +105,8 @@ function home(){const k=window.__k;const lateN=k.late.length;const TGT=10000;con
  <div class="gfoot"><div class="gmn">فاضل ${Math.max(0,TGT-COL).toLocaleString("en-US")} جنيه على الهدف</div><div class="gstamp">${COLPC}% خلصوا</div></div>
 </div>
  <div class="mini" style="grid-template-columns:repeat(2,minmax(0,1fr))">
-  <div class="mc"><div class="ml">متدربين نشطين</div><div class="mv">${k.act}</div><div class="ms">${k.tot?'من '+k.tot+' متدربين':'مفيش متدربين'}</div></div>
-  <div class="mc"><div class="ml">زيارات النهاردة</div><div class="mv">${vToday==null?'—':vToday}</div><div class="ms">${vUniq==null?'مفيش زيارات مسجلة':vUniq+' زائر مميز (٧ أيام)'}</div></div>
+  <div class="mc"><div class="ml">${arN(k.act,'متدرب نشط','متدربين نشطين','متدربين نشطين','متدرب نشط')}</div><div class="mv">${k.act}</div><div class="ms">${k.tot?(k.tot===1?'من متدرب واحد':k.tot===2?'من متدربين':'من '+k.tot+(k.tot<=10?' متدربين':' متدرب')):'مفيش متدربين'}</div></div>
+  <div class="mc"><div class="ml">زيارات النهاردة</div><div class="mv">${vToday==null?'—':vToday}</div><div class="ms">${vUniq==null?'مفيش زيارات مسجلة':arN(vUniq,'زائر واحد مميز','زائرين مميزين',vUniq+' زوار مميزين',vUniq+' زائر مميز')+' (٧ أيام)'}</div></div>
  </div></div>
  <div class="mz">
  <section class="pn tr2 mzs"><h3>المتدربين</h3><table><thead><tr><th>المتدرب</th><th>آخر نشاط</th><th>الحالة</th></tr></thead><tbody>${rows}</tbody></table></section>
