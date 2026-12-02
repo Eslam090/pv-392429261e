@@ -355,7 +355,7 @@ body.dsk .cv{padding-bottom:14px}
 }
 
 /* ==== goal card (brand collage) ==== */
-.hero .gcard{grid-column:1/-1}
+.hero .gcard{grid-column:1/-1;max-width:700px;justify-self:center}
 .gcard{position:relative!important;background:#FFF4E0!important;color:#17120D!important;border:4px solid #17120D!important;box-shadow:8px 8px 0 #17120D!important;padding:18px 20px 16px!important;transform:rotate(-.5deg);overflow:visible!important}
 .gcard:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#FF5A1F 1.5px,transparent 1.9px);background-size:11px 11px;opacity:.09}
 .gcard .gtag{position:absolute;left:16px;top:-13px;background:#346354;color:#FFF4E0;font:900 11.5px Cairo,sans-serif;padding:5px 12px;border:3px solid #17120D;box-shadow:3px 3px 0 #17120D;transform:rotate(-4deg);z-index:9}
