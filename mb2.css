@@ -110,3 +110,6 @@ body.mob>*:not(#mbl){}
 .mb-sh select,.mb-sh input{width:100%;padding:12px;border:2.5px solid var(--ink);border-radius:11px;background:var(--paper);
  font-family:inherit;font-size:14px;color:var(--ink)}
 .mb-msg{margin-top:10px;font-size:12px;font-weight:800;color:#A32B08;text-align:center}
+
+/* trainee weight sparkline */
+.mb-sp{width:76px;height:26px;flex:0 0 auto}
