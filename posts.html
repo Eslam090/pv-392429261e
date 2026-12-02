@@ -1,0 +1,127 @@
+<!doctype html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>بوستات الشهر | د. إسلام راشد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400..1000&family=Rubik:wght@400..900&display=swap">
+<style>
+:root{--l:#C8FF2E;--o:#FF5A1F;--c:#FFF4E0;--k:#17120D;--red:#D9391F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--c);color:var(--k);font-family:Cairo,system-ui,sans-serif;background-image:linear-gradient(#17120D0d 1px,transparent 1px),linear-gradient(90deg,#17120D0d 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+header.top{position:sticky;top:0;z-index:20;background:var(--k);color:var(--c);border-bottom:4px solid var(--red);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header.top .ttl{font-weight:900;font-size:20px}
+header.top .ttl small{display:block;font-size:12.5px;font-weight:700;opacity:.85;margin-top:2px}
+header.top .cnt{background:var(--l);color:var(--k);border:3px solid var(--k);padding:4px 12px;font-weight:900;font-size:14px;box-shadow:3px 3px 0 var(--o)}
+header.top a.back{color:var(--c);font-weight:800;font-size:13.5px;text-decoration:none;border:2px solid var(--c);padding:4px 10px;border-radius:3px}
+.note{background:#fff;border:3px dashed var(--k);padding:10px 14px;margin:18px 0 8px;font-weight:700;font-size:14px;line-height:1.6;box-shadow:5px 5px 0 var(--k)}
+.note b{background:var(--l);padding:0 4px}
+.hero{padding:22px 0 6px;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.hero h1{margin:0;font-family:Rubik,Cairo,sans-serif;font-weight:900;font-size:clamp(30px,6vw,52px);line-height:1.05;letter-spacing:-1px}
+.hero h1 span{background:var(--l);box-shadow:6px 6px 0 var(--k);padding:0 10px;display:inline-block;transform:rotate(-1.5deg)}
+.hero p{margin:10px 0 0;font-weight:700;font-size:15px;color:#4a4238}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.legend span{font-size:12.5px;font-weight:800;border:2px solid var(--k);background:#fff;padding:3px 10px;box-shadow:2px 2px 0 var(--k)}
+.wk{margin:26px 0 0}
+.wk-h{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.wk-h b{background:var(--k);color:var(--c);font-weight:900;font-size:15px;padding:5px 14px}
+.wk-h i{font-style:normal;font-weight:800;font-size:13px;color:#5B5347;direction:ltr}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:#fff;border:3px solid var(--k);box-shadow:6px 6px 0 var(--k);padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.card.done{background:#f6ffe0;box-shadow:6px 6px 0 var(--l)}
+.card .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card .day{background:var(--o);color:#fff;font-weight:900;font-size:13px;padding:3px 10px;border:2px solid var(--k)}
+.card .dt{font-family:Rubik,Cairo,sans-serif;font-weight:800;font-size:12.5px;direction:ltr;color:#5B5347}
+.card .plat{background:var(--l);border:2px solid var(--k);font-weight:900;font-size:12px;padding:2px 8px;margin-inline-start:auto}
+.card .meta{font-size:12.5px;font-weight:700;color:#5B5347;line-height:1.5}
+.card h3{margin:2px 0 0;font-size:16.5px;font-weight:900;line-height:1.5}
+.card .cap{font-size:13.5px;line-height:1.75;color:#2b251d;white-space:pre-wrap;max-height:5.2em;overflow:hidden;position:relative;border-inline-start:3px solid var(--l);padding-inline-start:10px}
+.card .cap.open{max-height:none}
+.card .more{background:none;border:0;color:var(--red);font-family:inherit;font-weight:900;font-size:12.5px;padding:0;cursor:pointer;text-align:start}
+.card .bar{display:flex;gap:8px;align-items:center;margin-top:auto;padding-top:8px;border-top:2px dashed #d9cdb6;flex-wrap:wrap}
+.card .cp{font-family:inherit;font-weight:900;font-size:12.5px;background:var(--c);border:2px solid var(--k);padding:6px 12px;cursor:pointer;box-shadow:3px 3px 0 var(--k)}
+.card .cp:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--k)}
+.card .ap{margin-inline-start:auto;display:flex;align-items:center;gap:7px;font-weight:900;font-size:13px;cursor:pointer;user-select:none}
+.card .ap input{appearance:none;width:24px;height:24px;border:3px solid var(--k);background:#fff;cursor:pointer;display:grid;place-items:center;margin:0}
+.card .ap input:checked{background:var(--l)}
+.card .ap input:checked::after{content:"✓";font-size:16px;font-weight:900;line-height:1;color:var(--k)}
+.stamp{position:absolute;top:-12px;inset-inline-start:-8px;background:var(--l);border:3px solid var(--k);font-weight:900;font-size:11.5px;padding:2px 8px;transform:rotate(-6deg);display:none}
+.card.done .stamp{display:block}
+footer.ft{margin-top:36px;border-top:4px solid var(--k);padding-top:14px;font-size:13px;font-weight:700;color:#5B5347;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:var(--k);color:var(--c);font-weight:900;font-size:14px;padding:10px 18px;border:3px solid var(--l);opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
+.toast.on{opacity:1}
+</style></head>
+<body>
+<header class="top">
+  <div class="ttl">بوستات الشهر<small>محتوى جاهز للمراجعة — مفيش حاجة بتتنشر من هنا</small></div>
+  <div class="cnt" id="cnt">٠ من ١٦</div>
+  <a class="back" href="dashboard.html">لوحة الكوتش ←</a>
+</header>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1><span id="lbl">ديسمبر ٢٠٢٦</span></h1>
+      <p id="sub">بوستات الشهر بالترتيب. علّم على اللي موافق عليه، والباقي سايبه.</p>
+    </div>
+  </div>
+  <div class="note">كل الكابشنات والهوكات هنا <b>مقترحة</b>. علّم «موافق للنشر» على اللي عاجبك — ولحد ما تعلّم، مفيش حاجة بتتنشر ولا بتتجدول.</div>
+  <div class="legend"><span>انسخ الكابشن = جاهز في الكليبورد</span><span>موافق للنشر = علامتك انت بس</span><span>العلامات محفوظة على الجهاز</span></div>
+  <div id="body"></div>
+  <footer class="ft"><span id="ftl">ديسمبر ٢٠٢٦ · 16 بوست</span><span>د. إسلام راشد</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var K='pv-posts-dec-2026';
+var ticks={};try{ticks=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){ticks={}}
+function save(){try{localStorage.setItem(K,JSON.stringify(ticks))}catch(e){}}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){el.classList.remove('on')},1600)}
+function count(){var all=document.querySelectorAll('.card'),n=0;all.forEach(function(c){if(ticks[c.dataset.id])n++});document.getElementById('cnt').textContent=n+' من '+all.length}
+function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+fetch('posts-dec.json?v=1',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  var total=0,html='';
+  document.getElementById('lbl').textContent=d.label||'';
+  d.weeks.forEach(function(w){
+    html+='<section class="wk"><div class="wk-h"><b>'+esc(w.label)+'</b><i>'+esc(w.from)+' → '+esc(w.to)+'</i></div><div class="grid">';
+    w.posts.forEach(function(p){
+      total++;
+      html+='<article class="card" data-id="'+esc(p.id)+'"><span class="stamp">موافق للنشر</span>'+
+        '<div class="hd"><span class="day">'+esc(p.weekday)+'</span><span class="dt">'+esc(p.date)+'</span><span class="plat">'+esc(p.platform)+'</span></div>'+
+        '<div class="meta">'+esc(p.time)+' · '+esc(p.format)+'</div>'+
+        '<h3>'+esc(p.hook)+'</h3>'+
+        '<div class="cap" id="cap-'+esc(p.id)+'">'+esc(p.caption)+'</div>'+
+        '<button class="more" data-for="'+esc(p.id)+'">اقرأ الكابشن كامل</button>'+
+        '<div class="bar"><button class="cp" data-copy="'+esc(p.id)+'">انسخ الكابشن</button>'+
+        '<label class="ap"><input type="checkbox" data-tick="'+esc(p.id)+'">موافق للنشر</label></div></article>';
+    });
+    html+='</div></section>';
+  });
+  document.getElementById('body').innerHTML=html;
+  document.getElementById('ftl').textContent=(d.label||'')+' · '+total+' بوست';
+  document.querySelectorAll('[data-tick]').forEach(function(cb){
+    var id=cb.getAttribute('data-tick');
+    if(ticks[id]){cb.checked=true;cb.closest('.card').classList.add('done')}
+    cb.addEventListener('change',function(){
+      if(cb.checked){ticks[id]=1;cb.closest('.card').classList.add('done')}else{delete ticks[id];cb.closest('.card').classList.remove('done')}
+      save();count();
+    });
+  });
+  document.querySelectorAll('.more').forEach(function(b){
+    b.addEventListener('click',function(){var c=document.getElementById('cap-'+b.dataset.for);var open=c.classList.toggle('open');b.textContent=open?'اقفل الكابشن':'اقرأ الكابشن كامل'});
+  });
+  var CAPS={};d.weeks.forEach(function(w){w.posts.forEach(function(p){CAPS[p.id]=p.caption})});
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=CAPS[b.dataset.copy]||'';
+      function ok(){toast('اتنسخ ✓');b.textContent='اتنسخ ✓';setTimeout(function(){b.textContent='انسخ الكابشن'},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){fb()})}else{fb()}
+      function fb(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){toast('مش قادر أنسخ')}ta.remove()}
+    });
+  });
+  count();
+}).catch(function(){document.getElementById('body').innerHTML='<div class="note">تعذّر تحميل بوستات الشهر. جرّب تحديث الصفحة.</div>'});
+})();
+</script>
+</body></html>
