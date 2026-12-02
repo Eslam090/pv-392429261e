@@ -34,6 +34,40 @@ function html(S,goal,good){const V={},st=m=>{const q=S[m]||[];if(q.length<2)retu
  return `<section class="po"><div class="pot"><span class="bst"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><polygon points="${bst}" fill="#C8FF2E" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><h2>خريطة جسمك</h2></span></div>
  <div class="pgx">${deco}<div class="pc fc">${[0,1,2].map(i=>card(i,'F',st,V,S)).join('')}<div class="mcd n" data-c="PD" style="--r:.7deg;background:#FFF1ED;border-color:#E5252A"><i class="tape"></i><div class="mi"><strong style="color:#C40000">انحراف قوامي</strong><small class="en2" dir="ltr">Postural deviation</small><span class="mv" style="color:#C40000;display:block;text-align:right;font-size:11.5px;line-height:1.55"><b style="color:#C40000">أ. رأس متقدم</b><br>المشكلة: الرقبة مايلة لقدام عن خط الكتف<br><span style="color:#C40000">السبب: شغل المكتب والموبايل، شد في مشدات الرقبة الأمامية وضعف في مقربات الكتف</span><br><br><b style="color:#C40000">ب. كتفين مدورين</b><br>المشكلة: الكتف مدفوع لقدام والصدر مقفول<br><span style="color:#C40000">السبب: ضعف الرومبويد والترابز السفلي وقصر في البكتيراليس الصغير</span><br><br><b style="color:#C40000">ج. ميل حوض أمامي مع تقويس زيادة في أسفل الظهر</b><br>المشكلة: البطن مدفوع لقدام والحوض مايل لقدام<br><span style="color:#C40000">السبب: قصر مشدات الورك (البسواس) وضعف الجلوتس والبطن العميق</span></span></div></div></div><div class="pm"><i class="tp1"></i><i class="tp2"></i><div class="pfs">${fig('F',359,PZ.fa,st)}${fig('B',366,PZ.ba,st)}</div></div><div class="pc bc">${[3,4].map(i=>card(i,'B',st,V,S)).join('')}${[["arm","Arm","Biceps / Triceps"],["waist","Waist","Obliques"],["forearm_cm","Forearm","Brachioradialis"],["shoulder_cm","Shoulders","Deltoids"]].map((x,j)=>{const q=st(x[0]),v=V[x[0]],mt=MN[x[0]],k=q.k;return `<div class="mcd ${k}" data-c="X${j}" style="--r:${j%2?-.7:.7}deg"><i class="tape"></i><b class="nc ${k}">${j+6}</b>${spark(x[0],S)}<div class="mi"><strong dir="ltr">${x[1]}</strong><small class="en2" dir="ltr">${x[2]}</small>${v!=null?`<span class="mv"><em>${mt[0]}</em> <u dir="ltr">${v} ${mt[1]}</u>${q.d?`<s class="dp ${k}" dir="ltr">${q.d>0?'+':'−'}${Math.abs(q.d)}</s>`:''}</span>`:`<span class="mv no">لسه مفيش قياس</span>`}</div></div>`}).join('')}</div><svg class="cn"></svg></div>
  </section>`}
-function wire(root){const g=root.querySelector('.pgx'),sv=g&&g.querySelector('.cn');if(!sv)return;const draw=()=>{sv.innerHTML='';return;if(window.innerWidth<860)return;const gr=g.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${gr.width} ${gr.height}`);sv.setAttribute('width',gr.width);sv.setAttribute('height',gr.height);let h='';g.querySelectorAll('.mcd').forEach(c=>{const n=g.querySelector(`.pf .nc[data-n="${c.dataset.c}"]`);if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect(),right=c.dataset.c[0]==='F',x1=(right?a.left:a.right)-gr.left,y1=a.top+a.height/2-gr.top,x2=b.left+b.width/2-gr.left,y2=b.top+b.height/2-gr.top;h+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#111" stroke-width="1.5" fill="none" opacity=".55"/><circle cx="${x1}" cy="${y1}" r="4" fill="#111"/>`});sv.innerHTML=h};draw();if(!window.__poR){window.__poR=1;window.addEventListener('resize',()=>{const r=document.querySelector('.po');r&&wire(r.parentNode)})}
+function postureOverlay(root){
+ const pfs=root.querySelector('.pfs');if(!pfs)return;
+ const panels=[...pfs.querySelectorAll('figure')];
+ if(!panels.length)return;
+ let side=panels.find(f=>/side/i.test(f.getAttribute('data-bg')||''))||panels[0];
+ side.style.position='relative';
+ if(side.querySelector('.psg'))return;
+ const NS='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(NS,'svg');
+ svg.setAttribute('class','psg');svg.setAttribute('viewBox','0 0 100 320');svg.setAttribute('preserveAspectRatio','none');
+ svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';
+ const R='#C40000';
+ const mk=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);return e};
+ svg.appendChild(mk('line',{x1:62,y1:8,x2:62,y2:314,stroke:R,'stroke-width':1.4}));
+ [['shoulder',72,46,80],['waist',150,38,74],['knee',252,42,82]].forEach(a=>{
+   const y=a[1],p1=a[2],p2=a[3];
+   svg.appendChild(mk('line',{x1:p1,y1:y,x2:p2,y2:y,stroke:R,'stroke-width':1.6}));
+   svg.appendChild(mk('line',{x1:p1,y1:y-4,x2:p1,y2:y+4,stroke:R,'stroke-width':1.6}));
+   svg.appendChild(mk('line',{x1:p2,y1:y-4,x2:p2,y2:y+4,stroke:R,'stroke-width':1.6}));
+ });
+ svg.appendChild(mk('path',{d:'M84 40 L70 44',stroke:R,'stroke-width':1.6,fill:'none'}));
+ svg.appendChild(mk('path',{d:'M74 41 L70 44 L75 46',stroke:R,'stroke-width':1.6,fill:'none'}));
+ svg.appendChild(mk('path',{d:'M84 88 L70 82',stroke:R,'stroke-width':1.6,fill:'none'}));
+ svg.appendChild(mk('path',{d:'M75 80 L70 82 L74 86',stroke:R,'stroke-width':1.6,fill:'none'}));
+ svg.appendChild(mk('path',{d:'M84 132 C92 152 92 172 84 190',stroke:R,'stroke-width':1.6,fill:'none'}));
+ const lab=(x,y,s)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('fill',R);e.setAttribute('font-size','13');e.setAttribute('font-weight','700');e.setAttribute('text-anchor','middle');e.textContent=s;return e};
+ svg.appendChild(lab(92,44,'A'));svg.appendChild(lab(92,88,'B'));svg.appendChild(lab(92,170,'C'));
+ side.appendChild(svg);
+ const btn=document.createElement('button');
+ btn.className='pst';btn.type='button';btn.textContent='إخفاء خطوط التحليل';
+ btn.style.cssText='position:absolute;top:6px;inset-inline-start:6px;z-index:4;font:700 11px/1 Rubik,sans-serif;background:#FFF4E0;color:#17120D;border:2px solid #17120D;border-radius:6px;padding:5px 7px;cursor:pointer;box-shadow:2px 2px 0 #17120D';
+ btn.onclick=()=>{const off=svg.style.display==='none';svg.style.display=off?'block':'none';btn.textContent=off?'إخفاء خطوط التحليل':'إظهار خطوط التحليل'};
+ side.appendChild(btn);
+}
+function wire(root){const g=root.querySelector('.pgx'),sv=g&&g.querySelector('.cn');if(!sv)return;try{postureOverlay(root)}catch(e){}const draw=()=>{sv.innerHTML='';return;if(window.innerWidth<860)return;const gr=g.getBoundingClientRect();sv.setAttribute('viewBox',`0 0 ${gr.width} ${gr.height}`);sv.setAttribute('width',gr.width);sv.setAttribute('height',gr.height);let h='';g.querySelectorAll('.mcd').forEach(c=>{const n=g.querySelector(`.pf .nc[data-n="${c.dataset.c}"]`);if(!n)return;const a=c.getBoundingClientRect(),b=n.getBoundingClientRect(),right=c.dataset.c[0]==='F',x1=(right?a.left:a.right)-gr.left,y1=a.top+a.height/2-gr.top,x2=b.left+b.width/2-gr.left,y2=b.top+b.height/2-gr.top;h+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#111" stroke-width="1.5" fill="none" opacity=".55"/><circle cx="${x1}" cy="${y1}" r="4" fill="#111"/>`});sv.innerHTML=h};draw();if(!window.__poR){window.__poR=1;window.addEventListener('resize',()=>{const r=document.querySelector('.po');r&&wire(r.parentNode)})}
  g.querySelectorAll('img').forEach(i=>i.complete||i.addEventListener('load',draw))}
 return {html,wire}})();
