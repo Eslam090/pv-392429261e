@@ -359,7 +359,7 @@ st.addEventListener('scroll',function(){if(tick)return;tick=requestAnimationFram
 st.addEventListener('keydown',function(e){var rtl=document.documentElement.dir==='rtl';if(e.key==='ArrowRight'){gt(cur+(rtl?-1:1));e.preventDefault()}if(e.key==='ArrowLeft'){gt(cur+(rtl?1:-1));e.preventDefault()}});
 addEventListener('resize',ui);ui();
 var ld=0;function fill(){var T=window.__TR||{};st.querySelectorAll('img[data-tr]').forEach(function(im){var u=T[+im.dataset.tr];if(u&&!im.src)im.src=u})}
-function lz(){if(ld)return;ld=1;['trA.js','trB.js'].forEach(function(u){var sc=document.createElement('script');sc.src=u+'?v=20261129b';sc.onload=function(){fill();ui()};ha.call(document.head,sc)})}
+function lz(){if(ld)return;ld=1;['trA.js','trB.js'].forEach(function(u){var sc=document.createElement('script');sc.src=u+'?v=20261202a';sc.onload=function(){fill();ui()};ha.call(document.head,sc)})}
 if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();lz()}},{rootMargin:'1500px 0px'}).observe(rs)}else lz();
 addEventListener('load',function(){setTimeout(lz,6000)})}
 go(0)})();
