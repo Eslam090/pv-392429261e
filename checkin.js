@@ -108,7 +108,7 @@ async function bodyPix(u,ck){try{
  const fig=(src,cap)=>`<figure class="pfc2" data-bg="${src}" role="img" aria-label="${cap}"><figcaption>${cap}</figcaption></figure>`;
  box.innerHTML=(F?fig(F,'أمامي'):'')+(B?fig(B,'خلفي'):'')+(S?fig(S,'جنبي'):'');box.querySelectorAll('.pfc2').forEach(f=>{f.style.setProperty('background-image','url("'+f.dataset.bg+'")','important');f.style.setProperty('background-size','contain','important');f.style.setProperty('background-position','center top','important');f.style.setProperty('background-repeat','no-repeat','important')})}catch(e){}}
 async function load(){const u=(await sb.auth.getUser()).data.user;if(!u){try{await sb.auth.signOut()}catch(e){}location.reload();return}
- const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(30);
+ const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(500);
  const {data:wl}=await sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).order('log_date',{ascending:true}).limit(200);
  const mm=new Map();
  (wl||[]).forEach(r=>{if(r.log_date&&r.weight!=null)mm.set(r.log_date,{d:r.log_date,w:Number(r.weight),waist:null,adh:null})});
