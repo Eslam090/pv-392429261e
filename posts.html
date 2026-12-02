@@ -74,7 +74,7 @@ footer.ft{margin-top:36px;border-top:4px solid var(--k);padding-top:14px;font-si
 <div class="toast" id="toast"></div>
 <script>
 (function(){
-var K='pv-posts-dec-2026';
+var K='pv-posts-dec-2026b';
 var ticks={};try{ticks=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){ticks={}}
 function save(){try{localStorage.setItem(K,JSON.stringify(ticks))}catch(e){}}
 function toast(t){var el=document.getElementById('toast');el.textContent=t;el.classList.add('on');clearTimeout(window.__tt);window.__tt=setTimeout(function(){el.classList.remove('on')},1600)}
@@ -86,15 +86,15 @@ fetch('posts-dec.json?v=1',{cache:'no-store'}).then(function(r){return r.json()}
   d.weeks.forEach(function(w){
     html+='<section class="wk"><div class="wk-h"><b>'+esc(w.label)+'</b><i>'+esc(w.from)+' → '+esc(w.to)+'</i></div><div class="grid">';
     w.posts.forEach(function(p){
-      total++;
-      html+='<article class="card" data-id="'+esc(p.id)+'"><span class="stamp">موافق للنشر</span>'+
+      total++;var uid='w'+w.week+'-'+p.id;
+      html+='<article class="card" data-id="'+esc(uid)+'"><span class="stamp">موافق للنشر</span>'+
         '<div class="hd"><span class="day">'+esc(p.weekday)+'</span><span class="dt">'+esc(p.date)+'</span><span class="plat">'+esc(p.platform)+'</span></div>'+
         '<div class="meta">'+esc(p.time)+' · '+esc(p.format)+'</div>'+
         '<h3>'+esc(p.hook)+'</h3>'+
-        '<div class="cap" id="cap-'+esc(p.id)+'">'+esc(p.caption)+'</div>'+
-        '<button class="more" data-for="'+esc(p.id)+'">اقرأ الكابشن كامل</button>'+
-        '<div class="bar"><button class="cp" data-copy="'+esc(p.id)+'">انسخ الكابشن</button>'+
-        '<label class="ap"><input type="checkbox" data-tick="'+esc(p.id)+'">موافق للنشر</label></div></article>';
+        '<div class="cap" id="cap-'+esc(uid)+'">'+esc(p.caption)+'</div>'+
+        '<button class="more" data-for="'+esc(uid)+'">اقرأ الكابشن كامل</button>'+
+        '<div class="bar"><button class="cp" data-copy="'+esc(uid)+'">انسخ الكابشن</button>'+
+        '<label class="ap"><input type="checkbox" data-tick="'+esc(uid)+'">موافق للنشر</label></div></article>';
     });
     html+='</div></section>';
   });
@@ -111,7 +111,7 @@ fetch('posts-dec.json?v=1',{cache:'no-store'}).then(function(r){return r.json()}
   document.querySelectorAll('.more').forEach(function(b){
     b.addEventListener('click',function(){var c=document.getElementById('cap-'+b.dataset.for);var open=c.classList.toggle('open');b.textContent=open?'اقفل الكابشن':'اقرأ الكابشن كامل'});
   });
-  var CAPS={};d.weeks.forEach(function(w){w.posts.forEach(function(p){CAPS[p.id]=p.caption})});
+  var CAPS={};d.weeks.forEach(function(w){w.posts.forEach(function(p){CAPS['w'+w.week+'-'+p.id]=p.caption})});
   document.querySelectorAll('[data-copy]').forEach(function(b){
     b.addEventListener('click',function(){
       var t=CAPS[b.dataset.copy]||'';
