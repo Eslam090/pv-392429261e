@@ -1,0 +1,220 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حسابي | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Rubik:wght@500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tchat.css?v=1">
+<style>
+:root{--ik:#17120D;--rd:#D3341F;--paper:#F4E8CF;--sp:#E6D6B8;--cream:#FFF4E0;--sh:4px 4px 0 #17120D}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sp);font-family:Cairo,Rubik,system-ui,sans-serif;color:var(--ik);line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+.hide{display:none!important}
+.pg{max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding:22px 14px 112px;background-color:var(--paper);background-image:linear-gradient(#17120D12 1px,transparent 1px),linear-gradient(90deg,#17120D12 1px,transparent 1px);background-size:20px 20px;border-inline:3px solid var(--ik)}
+.pin{position:absolute;top:8px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a73,var(--rd) 55%,#8d1a0c);border:2.5px solid var(--ik);box-shadow:2px 3px 0 var(--ik);z-index:5}
+.tp{position:absolute;width:56px;height:16px;background:#D8C9A0e0;border:1.5px solid #17120D33;z-index:3}
+/* header */
+.hd{display:flex;align-items:center;gap:8px;margin-top:6px}
+.av{width:56px;height:56px;border-radius:50%;border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);background:#C8FF2E;display:grid;place-items:center;font-weight:900;font-size:20px;flex:0 0 auto}
+.bub{position:relative;flex:1;min-width:0;background:#fff;border:3px solid var(--ik);border-radius:18px;padding:6px 12px;font-weight:900;font-size:14.5px;box-shadow:3px 3px 0 var(--ik);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub:after{content:"";position:absolute;right:-9px;top:50%;margin-top:-6px;border:6px solid transparent;border-left-color:var(--ik);transform:rotate(180deg)}
+.ib{position:relative;width:40px;height:40px;border:3px solid var(--ik);background:var(--cream);box-shadow:3px 3px 0 var(--ik);border-radius:11px;display:grid;place-items:center;padding:0;flex:0 0 auto}
+.ib:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ik)}
+.ib svg{width:22px;height:22px;fill:none;stroke:var(--ik);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bd{position:absolute;top:-9px;left:-7px;min-width:20px;height:20px;border-radius:10px;background:var(--rd);color:#fff;border:2px solid var(--ik);font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 4px;transform:rotate(-8deg)}
+/* weight card */
+.wc{position:relative;margin:20px 0 0;background:var(--rd);border:3.5px solid var(--ik);box-shadow:6px 6px 0 var(--ik);padding:14px 16px 12px;color:#fff;transform:rotate(-.6deg)}
+.wc h2{margin:0;font-size:17px;font-weight:900;text-align:center;color:#FFE9DC}
+.wc .v{font:900 52px/1.1 Cairo,sans-serif;text-align:center;text-shadow:3px 3px 0 var(--ik)}
+.wc .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:4px}
+.chip{display:inline-block;background:var(--cream);color:var(--ik);border:2.5px solid var(--ik);font-weight:900;font-size:12.5px;padding:1px 9px;box-shadow:2px 2px 0 var(--ik)}
+.wc svg{width:46%;height:34px;overflow:visible}
+/* sections */
+.st{display:flex;align-items:center;gap:8px;margin:24px 2px 10px;font-size:20px;font-weight:900}
+.st small{font-size:11.5px;font-weight:800;color:#5b4d33}
+.card{position:relative;background:var(--cream);border:3.5px solid var(--ik);box-shadow:var(--sh);padding:12px}
+/* OPT */
+.opt{background:#EFE2C6}
+.steps{display:flex;gap:6px;align-items:flex-end;padding-top:16px}
+.stp{flex:1;height:50px;border:3px solid var(--ik);background:#E9DFC6;opacity:.75;display:grid;place-items:center;font:900 22px Rubik,sans-serif;color:#8a7d62;padding:0;position:relative}
+.stp.done{background:#E9DFC6;color:#8a7d62;opacity:.6}
+.stp.next{background:var(--cream);border-style:dashed;opacity:1;color:#5b4d33}
+.stp.cur{background:var(--rd);color:#fff;opacity:1;height:70px;transform:translateY(-4px);box-shadow:4px 4px 0 var(--ik);font:900 14.5px/1.2 Cairo,sans-serif;text-align:center;z-index:2}
+.stp.cur b{display:block;font:900 24px Rubik,sans-serif}
+.stp:focus-visible{outline:3px solid var(--ik);outline-offset:2px}
+.wkchip{display:inline-block;margin:12px 0 8px;background:#C8FF2E;border:2.5px solid var(--ik);box-shadow:2px 2px 0 var(--ik);font-weight:900;font-size:13px;padding:1px 10px;transform:rotate(-1.5deg)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc{background:var(--cream);border:2.5px solid var(--ik);padding:5px 8px;min-width:0}
+.cc small{display:block;font-size:10.5px;font-weight:800;color:#5b4d33}.cc b{display:block;font-size:13.5px;font-weight:900;overflow-wrap:anywhere}
+.cc bdi{unicode-bidi:isolate}
+.note{font-size:11px;font-weight:800;color:#5b4d33;margin-top:8px}
+.nm{font-weight:900;font-size:13px;margin:8px 0 0;text-align:center}
+/* quick */
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qb{background:var(--cream);border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:11.5px;line-height:1.25;text-align:center}
+.qb:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ik)}
+.qb svg{width:34px;height:34px;fill:none;stroke:var(--ik);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* week table */
+.wt{padding:0;background:#fff;background-image:linear-gradient(transparent 38px,#17120D22 39px);transform:rotate(.3deg)}
+.wt .th{padding:10px 14px 6px;font-size:18px;font-weight:900;position:relative}
+.wt .tag{position:absolute;top:-14px;right:12px;background:#C8FF2E;border:2.5px solid var(--ik);box-shadow:2px 2px 0 var(--ik);font-weight:900;font-size:13px;padding:0 10px;transform:rotate(-3deg)}
+.rw{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:2px solid #17120D55;font-weight:900;font-size:15px}
+.rw .l{flex:1;min-width:0}.rw .t{font-size:10.5px;border:2px solid var(--ik);padding:0 7px;background:#FFD7CC}
+.ck{width:26px;height:26px;border:2.5px solid var(--ik);display:grid;place-items:center;background:#fff;flex:0 0 auto}
+.rw.dn .ck{background:#C8FF2E}.ck svg{width:18px;height:18px;stroke:var(--ik);stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rw.dn .l{opacity:.55;text-decoration:line-through}
+/* charts */
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sn{position:relative;padding:18px 10px 8px;border:2.5px solid var(--ik);box-shadow:3px 3px 0 var(--ik)}
+.sn.a{background:#EBD9B4;transform:rotate(-1deg)}.sn.b{background:#DCE4EE;transform:rotate(1deg)}
+.sn h3{margin:0 0 4px;font-size:14px;font-weight:900;text-align:center}.sn svg{width:100%;height:96px;display:block}
+.sn .tp{top:-9px;left:50%;margin-left:-28px}
+.em{font-size:11.5px;font-weight:800;text-align:center;padding:26px 4px;color:#5b4d33}
+/* nav */
+.nv{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:3.5px solid var(--ik);z-index:30;border-inline:3px solid var(--ik)}
+.nv a,.nv button{flex:1;text-align:center;border:3px solid var(--ik);background:var(--cream);box-shadow:3px 3px 0 var(--ik);font-weight:900;font-size:12.5px;padding:7px 0;min-height:44px;display:grid;place-items:center}
+.nv .on{background:var(--rd);color:#fff;transform:translateY(-6px);box-shadow:4px 5px 0 var(--ik)}
+/* sheet + toast */
+.sh{position:fixed;inset:0;background:#17120D99;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sh>div{width:100%;max-width:430px;background:var(--paper);border:3.5px solid var(--ik);border-bottom:0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -5px 0 var(--ik)}
+.sh h3{margin:0 0 10px;font-size:18px;font-weight:900}
+.sh .li{display:block;width:100%;text-align:right;padding:12px 14px;margin:8px 0;background:var(--cream);border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);font-weight:900;font-size:15px;min-height:46px}
+.sh .x{background:var(--rd);color:#fff}
+.ts{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--ik);color:#fff;font-weight:900;font-size:13px;padding:8px 16px;border:3px solid var(--rd);z-index:60;max-width:90%;text-align:center}
+.need{margin:60px 20px;padding:20px;text-align:center;font-weight:900}
+.need a{display:inline-block;margin-top:10px;background:var(--rd);color:#fff;border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);padding:8px 18px}
+</style></head><body>
+<div class="pg" id="pg"><i class="pin"></i>
+<div id="need" class="card need hide">لازم تسجّل دخول الأول.<br><a href="account.html">دخول</a></div>
+<div id="app" class="hide">
+<div class="hd">
+ <div class="av" id="av">؟</div>
+ <div class="bub" id="bub">يا هلا كابتن!</div>
+ <button class="ib" id="bBell" type="button" aria-label="رسائل الكوتش"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="bd hide" id="bdg">0</span></button>
+ <button class="ib" id="bSet" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+ <button class="ib" id="bShr" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button>
+</div>
+<div class="wc"><i class="tp" style="top:-9px;right:30px;transform:rotate(4deg)"></i><h2>الوزن الحالي</h2><div class="v" id="wv">—</div>
+ <div class="row"><div><span class="chip" id="wd">—</span><div style="margin-top:6px"><span class="chip" id="wg">الهدف: مش متسجل</span></div></div><svg id="ws" viewBox="0 0 100 34" preserveAspectRatio="none"></svg></div></div>
+
+<div class="st">موقعك في OPT <small id="osrc"></small></div>
+<div class="card opt"><i class="tp" style="top:-9px;left:24px;transform:rotate(-5deg)"></i>
+ <div class="steps" id="steps"></div>
+ <div style="text-align:center"><span class="wkchip" id="wkc">—</span></div>
+ <div class="cg" id="cg"></div>
+ <div class="nm" id="onm"></div><div class="note" id="onote"></div>
+</div>
+
+<div class="st">الوصول السريع</div>
+<div class="qa">
+ <a class="qb" href="plan.html"><svg viewBox="0 0 40 40"><path d="M4 15v10M9 11v18M31 11v18M36 15v10M9 20h22"/></svg>تمرين النهاردة</a>
+ <a class="qb" href="track.html"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="5"/><path d="M13 16a8 8 0 0 1 14 0M20 20l4-4"/></svg>تسجيل قياس</a>
+ <button class="qb" id="qWater" type="button"><svg viewBox="0 0 40 40"><path d="M9 6h22l-3 28H12z"/><path d="M11 17h18"/></svg><span id="qWl">شرب مياه</span></button>
+ <button class="qb" id="qCoach" type="button"><svg viewBox="0 0 40 40"><path d="M6 8h28v18H18l-8 7v-7H6z"/><path d="M13 15h14M13 20h9"/></svg>تواصل مع الكوتش</button>
+</div>
+
+<div class="st">جدول الأسبوع</div>
+<div class="card wt" id="wt"><span class="tag" id="wtag">—</span><div class="th">جدول الأسبوع</div><div id="rows"></div></div>
+
+<div class="st">تقدّمك</div>
+<div class="ch">
+ <div class="sn a"><i class="tp"></i><h3>وزن الجسم</h3><div id="c1"></div></div>
+ <div class="sn b"><i class="tp"></i><h3>نسبة الدهون</h3><div id="c2"></div></div>
+</div>
+</div></div>
+<nav class="nv" id="nv"><a href="home.html" class="on">الرئيسية</a><a href="plan.html">التمارين</a><a href="diet.html">التغذية</a><a href="progress.html">التقدم</a><button type="button" id="bMore">المزيد</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const SHORT=['تحمل التثبيت','تحمل القوة','التضخيم العضلي','القوة القصوى','القدرة (الباور)'];
+const TAG=['تثبيت','قوة','تضخيم','قصوى','باور'];
+let me=null,toastT;
+function toast(t){let e=document.querySelector('.ts');if(e)e.remove();e=document.createElement('div');e.className='ts';e.textContent=t;document.body.appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2600)}
+function sheet(title,html){const s=document.createElement('div');s.className='sh';s.innerHTML='<div><h3>'+title+'</h3>'+html+'<button class="li x" data-x>إغلاق</button></div>';s.addEventListener('click',e=>{if(e.target===s||e.target.dataset.x!==undefined)s.remove()});document.body.appendChild(s);return s}
+function spark(pts,w,h,col){if(pts.length<2)return '';const mn=Math.min(...pts),mx=Math.max(...pts),r=(mx-mn)||1;return pts.map((v,i)=>(i?'L':'M')+(i/(pts.length-1)*w).toFixed(1)+' '+(h-3-(v-mn)/r*(h-6)).toFixed(1)).join(' ')}
+function chart(el,pts,unit,col){
+ if(pts.length<2){el.innerHTML='<div class="em">سجّل قياسين على الأقل عشان يظهر الرسم</div>';return}
+ pts=pts.slice(-12);const W=160,H=96,p=10,vs=pts.map(a=>a.v),mn=Math.min(...vs),mx=Math.max(...vs),r=(mx-mn)||1;
+ const X=i=>p+(W-2*p)*i/(pts.length-1),Y=v=>H-14-(H-30)*(v-mn)/r;
+ const d=pts.map((a,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ');const last=pts[pts.length-1];
+ const id='f'+Math.random().toString(36).slice(2,7);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><filter id="${id}"><feTurbulence baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+ <g filter="url(#${id})" fill="none" stroke="#17120D" stroke-linecap="round" stroke-linejoin="round"><path d="M${p} 8V${H-8}H${W-4}" stroke-width="2.2"/><path d="${d}" stroke="${col}" stroke-width="3.2"/></g>
+ <circle cx="${X(pts.length-1)}" cy="${Y(last.v)}" r="4" fill="${col}" stroke="#17120D" stroke-width="2"/>
+ <text x="${W-4}" y="${Math.max(12,Y(last.v)-8)}" font-size="11" font-weight="900" text-anchor="end" fill="#17120D" direction="ltr">${+last.v.toFixed(1)}${unit}</text></svg>`}
+async function phaseState(){
+ const r=await sb.from('client_phases').select('*').eq('client_id',me).maybeSingle();
+ if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.started_on};
+ return null}
+function wkRange(w){const m=/(\d+)(?:\D+(\d+))?/.exec(String(w));return m?{min:+m[1],max:+(m[2]||m[1])}:{min:4,max:4}}
+async function opt(PH){
+ const st=await phaseState(),cc=(l,v)=>`<div class="cc"><small>${l}</small><b>${v}</b></div>`;
+ if(!st){
+  $('steps').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="stp next" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${ar(n)}</button>`).join('');
+  $('wkc').textContent='حدد المرحلة';$('wkc').style.background='#FFD7CC';
+  $('cg').innerHTML=cc('الشدة %1RM','مش متسجل')+cc('الحجم (مجموعات × عدّات)','مش متسجل')+cc('التمبو','مش متسجل')+cc('الراحة (ث)','مش متسجل');
+  $('onm').textContent='';$('onote').textContent='الكوتش لسه ما حدّدش مرحلتك في نموذج OPT.';$('osrc').textContent='';$('wtag').textContent='بدون مرحلة';$('wtag').style.background='#FFD7CC';
+ }else{
+ const i=Math.min(5,Math.max(1,+st.phase||1)),ph=PH.find(x=>x.phase_id===i);
+ const days=st.start?Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)):null,wk=days==null?null:Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
+ $('steps').innerHTML=[1,2,3,4,5].map(n=>{const c=n===i,cl=c?'cur':n<i?'done':'next';return `<button type="button" class="stp ${cl}" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${c?`<span><b>${ar(n)}</b>${esc(SHORT[n-1])}</span>`:ar(n)}</button>`}).join('');
+ $('wkc').textContent=wk==null?'تاريخ البداية مش متسجل':'أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks);
+ const v=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
+ $('cg').innerHTML=cc('الشدة %1RM',v(ph.intensity_pct+'%'))+cc('الحجم (مجموعات × عدّات)',v(ph.sets+' × '+ph.reps))+cc('التمبو',v(ph.tempo))+cc('الراحة (ث)',v(ph.rest_sec));
+ $('onm').textContent=ph.name_ar+' · '+ph.name_en;
+ $('onote').textContent=wk==null?'':wk>rg.max?'عدّى المدة المعتادة للمرحلة، الكوتش هو اللي يحدد الانتقال.':wk>=rg.min?'قربت تخلّص المرحلة، الكوتش هيحدد الخطوة الجاية.':'';
+ $('wtag').textContent=TAG[i-1]}
+ $('steps').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const n=+b.dataset.p,p=PH.find(x=>x.phase_id===n);
+  sheet('المرحلة '+ar(n)+': '+esc(p.name_ar),'<div class="cg"><div class="cc"><small>الهدف</small><b style="font-size:12.5px">'+esc(p.goal_ar)+'</b></div><div class="cc"><small>الطريقة</small><b style="font-size:12.5px">'+esc(p.modality_ar)+'</b></div></div><div class="note">تمارين مثال: '+esc(p.sample_exercises.join(' · '))+'</div>')}}
+async function weekTable(){
+ const rows=$('rows'),p=(await sb.from('workout_plans').select('id').eq('client_id',me).order('created_at',{ascending:false}).limit(1)).data||[];
+ if(!p.length){rows.innerHTML='<div class="em">مفيش خطة تمرين متسجّلة لسه.</div>';return}
+ const exs=(await sb.from('plan_exercises').select('id,section,section_label,sets').eq('plan_id',p[0].id).order('position')).data||[];
+ const from=iso(new Date(Date.now()-6*864e5)),logs=(await sb.from('set_logs').select('exercise_id,log_date,done').eq('client_id',me).gte('log_date',from).limit(3000)).data||[];
+ const cnt={};logs.filter(l=>l.done).forEach(l=>cnt[l.exercise_id]=(cnt[l.exercise_id]||0)+1);
+ const secs=[...new Set(exs.map(e=>e.section))].slice(0,5);
+ const ck='<svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></svg>';
+ rows.innerHTML=secs.map(s=>{const l=exs.filter(e=>e.section===s),tot=l.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0),dn=l.reduce((a,e)=>a+Math.min(cnt[e.id]||0,Array.isArray(e.sets)?e.sets.length:0),0),full=tot>0&&dn>=tot;
+  return `<a class="rw${full?' dn':''}" href="plan.html"><span class="ck">${full?ck:''}</span><span class="l">${esc(l[0].section_label||s)}</span><span class="t">${esc($('wtag').textContent)}</span></a>`}).join('')||'<div class="em">مفيش تمارين في الخطة لسه.</div>'}
+async function unread(){const cr=(await sb.from('profiles').select('id').eq('role','coach').limit(1)).data;if(!cr||!cr[0])return;
+ const r=await sb.from('messages').select('id',{count:'exact',head:true}).eq('recipient_id',me).eq('sender_id',cr[0].id).is('read_at',null);
+ if(!r.error&&r.count){$('bdg').textContent=ar(r.count);$('bdg').classList.remove('hide')}}
+function openChat(){const b=document.getElementById('tchb');if(b){b.click();return true}return false}
+function bind(){
+ $('bBell').onclick=()=>{if(!openChat())toast('مفيش رسايل جديدة من الكوتش')};
+ $('qCoach').onclick=()=>{if(!openChat())window.open('https://wa.me/201094042817','_blank','noopener')};
+ $('bShr').onclick=async()=>{const u='https://dr-eslam.de5.net/',t='د. إسلام راشد: تدريب أونلاين';try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);toast('اتنسخ لينك الموقع')}catch(e){sheet('مشاركة','<a class="li" href="https://wa.me/?text='+encodeURIComponent(t+' '+u)+'" target="_blank" rel="noopener">إرسال على واتساب</a>')}};
+ $('bSet').onclick=()=>sheet('الإعدادات','<a class="li" href="account-classic.html?classic=1">حسابي الكامل (المتابعة الأسبوعية، الاستبيان، كلمة المرور)</a><a class="li" href="terms.html">الشروط والسياسات</a><button class="li" data-out>تسجيل الخروج</button>').addEventListener('click',async e=>{if(e.target.dataset.out!==undefined){await sb.auth.signOut();location.href='account.html'}});
+ $('bMore').onclick=()=>sheet('المزيد','<a class="li" href="account-classic.html?classic=1">حسابي الكامل</a><a class="li" href="track.html">تتبّعي (الوزن والمياه)</a><a class="li" href="terms.html">الشروط والسياسات</a><a class="li" href="https://wa.me/201094042817" target="_blank" rel="noopener">واتساب الكوتش</a><a class="li" href="index.html">الموقع الرئيسي</a>');
+ let cups=0,cur=null;const today=iso(new Date());
+ async function loadW(){const r=(await sb.from('checkins').select('id,water').eq('user_id',me).eq('week_date',today).limit(1)).data||[];cur=r[0]||null;cups=cur&&cur.water||0;$('qWl').textContent=cups?'مياه '+ar(cups)+' كوباية':'شرب مياه'}
+ loadW();
+ $('qWater').onclick=async()=>{$('qWater').disabled=true;const n=cups+1;let er;
+  if(cur)er=(await sb.from('checkins').update({water:n}).eq('id',cur.id)).error;else er=(await sb.from('checkins').insert({user_id:me,week_date:today,water:n})).error;
+  $('qWater').disabled=false;if(er){toast('ما اتسجّلتش، جرّب من صفحة تتبّعي');return}toast('اتسجّلت كوباية: '+ar(n)+' النهاردة');await loadW()}}
+(async()=>{
+ const {data}=await sb.auth.getSession();if(!data.session){location.replace('account-classic.html'+location.search+location.hash);return}
+ me=data.session.user.id;const pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;if(!pr||pr.role!=='trainee'){location.replace('account-classic.html'+location.search+location.hash);return}
+$('app').classList.remove('hide');
+ const prof=(await sb.from('profiles').select('full_name').eq('id',me).maybeSingle()).data||{},fn=(prof.full_name||'').trim().split(/\s+/)[0];
+ if(fn){$('bub').textContent='يا هلا كابتن '+fn+'!';$('av').textContent=fn[0]}
+ bind();
+ const [wl,ck,PH]=await Promise.all([sb.from('weight_logs').select('log_date,weight').eq('user_id',me).order('log_date').limit(365),sb.from('checkins').select('week_date,weight,body_fat').eq('user_id',me).order('week_date').limit(200),fetch('opt-phases.json').then(r=>r.json())]);
+ const m={};(ck.data||[]).forEach(r=>{if(r.weight!=null)m[r.week_date]=+r.weight});(wl.data||[]).forEach(r=>{if(r.weight!=null)m[r.log_date]=+r.weight});
+ const wp=Object.keys(m).sort().map(k=>({d:k,v:m[k]}));
+ if(wp.length){const l=wp[wp.length-1].v,d=+(l-wp[0].v).toFixed(1);$('wv').textContent=ar(+l.toFixed(1))+' كجم';$('wd').textContent=wp.length>1?(d>0?'▲ ':d<0?'▼ ':'')+ar(Math.abs(d))+' منذ البداية':'أول قياس';
+  $('ws').innerHTML=wp.length>1?`<path d="${spark(wp.slice(-10).map(a=>a.v),100,34)}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:''}
+ else{$('wv').textContent='مش متسجل';$('wd').textContent='لسه مفيش قياس'}
+ const tg=(await sb.from('coach_targets').select('target').eq('client_id',me).eq('metric','weight').limit(1)).data||[];
+ if(tg[0]&&tg[0].target!=null){const t=+tg[0].target;let tx='الهدف: '+ar(t)+' كجم';if(wp.length){const a=wp[0].v,b=wp[wp.length-1].v,den=a-t;if(den!==0)tx+=' · تقدّم '+ar(Math.round((a-b)/den*100))+'%'}$('wg').textContent=tx}
+ chart($('c1'),wp,' كجم','#D3341F');
+ chart($('c2'),(ck.data||[]).filter(r=>r.body_fat!=null&&r.body_fat!=='').map(r=>({d:r.week_date,v:+r.body_fat})),'٪','#2F5D8A');
+ opt(PH);weekTable();unread();
+ const s=document.createElement('script');s.src='tchat.js?v=1';document.body.appendChild(s);
+})();
+})();
+</script></body></html>
