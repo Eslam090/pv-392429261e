@@ -39,6 +39,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SN={done:'خلصت',working:'شغال',todo:'لسه'};
 const un=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n<11?few:many);
 const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(s<60)return 'قبل ثواني';const m=Math.floor(s/60);if(m<60)return 'قبل '+un(m,'دقيقة','دقيقتين','دقايق','دقيقة');const h=Math.floor(m/60);if(h<24)return 'قبل '+un(h,'ساعة','ساعتين','ساعات','ساعة');const d=Math.floor(h/24);return 'قبل '+un(d,'يوم','يومين','أيام','يوم')};
+const tm=t=>{const p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).formatToParts(new Date(t)),h=+p.find(x=>x.type==='hour').value%24,m=p.find(x=>x.type==='minute').value;
+ const per=h<12?'ص':h<15?'ظهرًا':h<18?'عصرًا':'مساءً';return '<bdi dir="ltr">'+ar((h%12||12)+':'+m)+'</bdi> '+per};
 let framed={};
 function scaleF(){document.querySelectorAll('.fr').forEach(f=>{const k=f.clientWidth/1366,i=f.firstElementChild;if(i)i.style.transform='scale('+k+')';f.style.height=Math.round(768*k)+'px'})}
 async function load(hard){
@@ -51,7 +53,7 @@ async function load(hard){
   const fr=(s==='done'&&t.path)?`<div class="fr"><iframe loading="lazy" src="${esc(t.path)}" title="${esc(t.name)}" tabindex="-1"></iframe></div>`:'';
   return `<div class="t s-${s}"><div class="h"><b>${esc(t.name)}</b><span class="st ${s}">${SN[s]}</span></div><div class="pb"><i style="width:${p}%"></i></div><div class="r"><span><bdi dir="ltr">${ar(p)}</bdi>٪</span>${op}</div><div class="n">${esc(t.note||'')}</div>${fr}</div>`}).join(''):'<div class="em">مفيش مهام لسه</div>';
  const E=(j.events||[]).slice().sort((a,b)=>a.ts<b.ts?1:-1).slice(0,40);
- $('fd').innerHTML=E.length?E.map(e=>`<div class="ev"><time><bdi dir="ltr">${ar(new Date(e.ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}))}</bdi></time><span>${esc(e.text)}</span></div>`).join(''):'<div class="em">لسه مفيش خطوات</div>';
+ $('fd').innerHTML=E.length?E.map(e=>`<div class="ev"><time>${tm(e.ts)}</time><span>${esc(e.text)}</span></div>`).join(''):'<div class="em">لسه مفيش خطوات</div>';
  if(hard)document.querySelectorAll('.fr iframe').forEach(f=>{f.src=f.getAttribute('src')});scaleF()}
 $('up').onclick=async()=>{const b=$('up');if(b.disabled)return;b.disabled=true;b.textContent='بيحدّث...';await load(true);setTimeout(()=>{b.disabled=false},600)};load();setInterval(()=>load(false),15000);addEventListener('resize',scaleF);
 })();
