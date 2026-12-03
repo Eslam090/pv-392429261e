@@ -257,5 +257,5 @@ html body #plans#plans .plan .btn *,html body #plans#plans .plan a.btn *{color:#
 html body #plans#plans .plan .btn svg,html body #plans#plans .plan .btn svg *{fill:#FFF7E6!important;stroke:#FFF7E6!important}
 
 /* QA: calc results popup must sit above section decorations */
-html body #calc-res.box.pop{z-index:900!important}
+html body #calc-res.box.pop{z-index:900!important;-webkit-mask-image:none!important;mask-image:none!important}
 html body #calc-res .cpk{position:relative;z-index:2}
