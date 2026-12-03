@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>لوحة الكوتش | د. إسلام راشد</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="tv.css?v=1796306035">
+<link rel="stylesheet" href="tv.css?v=73">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lalezar-ar.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="type.css?v=1796306035"></head><body>
 <div class="tv" id="pg"><i class="pin"></i>
 <aside class="sd cs" id="sd"><div class="lg" id="lg"><svg viewBox="0 -24 100 124" id="lgs2" overflow="visible"><path d="M22 -2l-4-20 16 11 16-15 16 15 16-11-4 20z" fill="#17120D" stroke="#17120D" stroke-width="4" stroke-linejoin="round"/><circle cx="18" cy="-22" r="3.5" fill="#17120D"/><circle cx="50" cy="-26" r="3.5" fill="#17120D"/><circle cx="82" cy="-22" r="3.5" fill="#17120D"/><circle cx="50" cy="50" r="46" fill="#FFF4E0" stroke="#17120D" stroke-width="5"/><clipPath id="lc"><circle cx="50" cy="50" r="43"/></clipPath><g clip-path="url(#lc)"><rect x="0" y="62" width="100" height="40" fill="#D3341F" stroke="#17120D" stroke-width="3"/><path d="M14 30h72" stroke="#17120D" stroke-width="5" stroke-linecap="round"/><rect x="10" y="22" width="7" height="16" fill="#17120D"/><rect x="83" y="22" width="7" height="16" fill="#17120D"/><circle cx="50" cy="30" r="8" fill="#F4C9A0" stroke="#17120D" stroke-width="3"/><path d="M36 60c0-14 6-20 14-20s14 6 14 20z" fill="#C6E34B" stroke="#17120D" stroke-width="3"/></g><text id="lgx" x="50" y="82" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="system-ui,Tahoma,sans-serif" style="paint-order:stroke" stroke="#17120D" stroke-width="3">OPT</text></svg></div><a href="coach-home.html" class="on"><svg viewBox="0 0 32 32"><path d="M4 15L16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>الرئيسية</a><a href="coach.html#clients"><svg viewBox="0 0 32 32"><circle cx="12" cy="11" r="4"/><path d="M4 26c0-5 4-8 8-8s8 3 8 8M21 8a4 4 0 0 1 0 7M24 26c0-3-1-5-3-6"/></svg>المتدربين</a><a href="coach.html#plans"><svg viewBox="0 0 32 32"><path d="M3 13v6M7 10v12M25 10v12M29 13v6M7 16h18"/></svg>البرامج</a><a href="coach.html#diets"><svg viewBox="0 0 32 32"><path d="M16 28c-7 0-11-5-11-10h22c0 5-4 10-11 10zM10 14c0-4 3-5 3-9M19 14c0-3 3-4 3-8"/></svg>التغذية</a><a href="coach.html#analytics"><svg viewBox="0 0 32 32"><path d="M4 27h24M7 22l6-7 5 4 8-11M20 8h6v6"/></svg>التحليلات</a><button type="button" id="sPay"><svg viewBox="0 0 32 32"><rect x="4" y="8" width="24" height="16" rx="3"/><circle cx="16" cy="16" r="3.5"/></svg>المدفوعات</button><a href="live.html"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="3.5"/><path d="M8 8a11 11 0 0 0 0 16M24 8a11 11 0 0 1 0 16M12 11.5a6 6 0 0 0 0 9M20 11.5a6 6 0 0 1 0 9"/></svg>المتابعة المباشرة</a><button type="button" id="sMore"><svg viewBox="0 0 32 32"><path d="M6 10h20M6 16h20M6 22h20"/></svg>المزيد</button><button type="button" id="sAdd" class="addb">+ إضافة متدرب</button><div class="me"><div class="av" id="av2">؟</div><span id="nm2"></span></div></aside>
@@ -56,6 +56,18 @@ function chartAd(el,pts,nt){
  const avl=few?`<path d="M${L} ${Y(av)}H${W-R}" stroke="#D3341F" stroke-width="2.6" stroke-dasharray="7 5"/><text x="${W-R}" y="${Y(av)-7}" text-anchor="end" font-size="12" font-weight="900" fill="#D3341F" stroke="none">متوسط ${ar(Math.round(av))}٪</text>`:'';
  const dots=q.map((a,i)=>`<circle cx="${X(i+off)}" cy="${Y(a.v)}" r="4.5" fill="#D3341F" stroke="#17120D" stroke-width="2"/>`).join('');
  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="chs"><g fill="none" stroke="#17120D" stroke-linecap="round" stroke-linejoin="round">${g.replace(/<text/g,'<text stroke="none"')}<path d="M${L} ${T-4}V${H-B}H${W-R}" stroke-width="2.2"/>${q.length>1?`<path d="${d}" stroke="#D3341F" stroke-width="3.2"/>`:''}${avl}</g>${dots}</svg>${q.length?'':'<div class="em1 cem">لسه مفيش متابعات اتسجّلت. أول متابعة هتظهر هنا.</div>'}<div class="em1 cax">${q.length&&nt?'من متابعات '+(nt===1?'متدرب واحد':ar(nt)+(nt<11?' متدربين':' متدربًا')):'الأسابيع'}</div>`}
+const COL=['#D3341F','#2D7DD2','#2E9E4F','#E0A800','#8E44AD','#FF5A1F','#0AA5A5','#17120D'];
+function chartMulti(el,C,P){
+ const rows=C.filter(r=>r.adherence!=null&&r.adherence!=='');const weeks=[...new Set(rows.map(r=>r.week_date))].sort().slice(-8);
+ const S=P.map((p,i)=>({p,c:COL[i%COL.length],pts:weeks.map((w,wi)=>{const v=rows.filter(r=>r.user_id===p.id&&r.week_date===w).map(r=>+r.adherence);return v.length?{wi,v:v.reduce((a,b)=>a+b,0)/v.length}:null}).filter(Boolean)})).filter(s=>s.pts.length);
+ if(!S.length){chartAd(el,[],0);return}
+ const W=230,H=190,L=34,R=8,T=14,B=30,off=8-weeks.length,X=i=>L+(W-L-R)*(i+off+.5)/8,Y=v=>T+(H-T-B)*(1-Math.max(0,Math.min(100,v))/100);
+ let g='';[0,50,100].forEach(v=>{g+=`<path d="M${L} ${Y(v)}H${W-R}" stroke="#17120D33" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" font-weight="800" fill="#17120D" stroke="none">${ar(v)}</text>`});
+ for(let i=0;i<8;i++)g+=`<text x="${L+(W-L-R)*(i+.5)/8}" y="${H-12}" text-anchor="middle" font-size="11" font-weight="800" fill="#17120D" stroke="none">${ar(i+1)}</text>`;
+ const all=S.flatMap(s=>s.pts.map(a=>a.v)),av=all.reduce((a,b)=>a+b,0)/all.length;
+ const avl=weeks.length<3?`<path d="M${L} ${Y(av)}H${W-R}" stroke="#6b6455" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-R}" y="${Y(av)-7}" text-anchor="end" font-size="12" font-weight="900" fill="#6b6455" stroke="none">متوسط ${ar(Math.round(av))}٪</text>`:'';
+ const ln=S.map(s=>(s.pts.length>1?`<path d="${s.pts.map((a,i)=>(i?'L':'M')+X(a.wi).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ')}" stroke="${s.c}" stroke-width="3"/>`:'')+s.pts.map(a=>`<circle cx="${X(a.wi)}" cy="${Y(a.v)}" r="4.5" fill="${s.c}" stroke="#17120D" stroke-width="2"/>`).join('')).join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="chs"><g fill="none" stroke="#17120D" stroke-linecap="round" stroke-linejoin="round">${g}<path d="M${L} ${T-4}V${H-B}H${W-R}" stroke-width="2.2"/>${avl}${ln}</g></svg><div class="lgds">${S.map(s=>`<span class="lgd"><i style="background:${s.c}"></i><bdi>${esc(nm(s.p))}</bdi></span>`).join('')}</div><div class="em1 cax">من متابعات ${S.length===1?'متدرب واحد':ar(S.length)+(S.length<11?' متدربين':' متدربًا')}</div>`}
 function strip(ph){return [1,2,3,4,5].map(n=>`<i class="${ph&&ph.phase===n?'on':ph&&(ph.completed_phases||[]).includes(n)?'dn':''}" title="${NM[n-1]}"></i>`).join('')}
 function render(){
  const wk0=iso(new Date(Date.now()-7*DAY)),cw=C.filter(r=>r.week_date>=wk0);
@@ -70,8 +82,7 @@ function render(){
   +card('k3','إيراد الشهر',rev.length?'<bdi dir="ltr">'+ar(Math.round(rv).toLocaleString('en'))+'</bdi><u> ج</u>':'—',rev.length?trend:'لسه مفيش مدفوعات الشهر ده')
   +card('k4','مراجعات معلقة',P.length?'<bdi dir="ltr">'+ar(nn)+'</bdi>':'—',P.length?(nn?'متابعات متأخرة وطلبات حجز':'مفيش حاجة معلقة'):'')
   +'';
- document.querySelector('.kc.k4').insertAdjacentHTML('afterbegin','<svg class="bst" viewBox="0 0 100 100"><polygon points="50.0,2.0 58.0,14.9 70.8,6.8 72.4,21.9 87.5,20.1 82.4,34.4 96.8,39.3 86.0,50.0 96.8,60.7 82.4,65.6 87.5,79.9 72.4,78.1 70.8,93.2 58.0,85.1 50.0,98.0 42.0,85.1 29.2,93.2 27.6,78.1 12.5,79.9 17.6,65.6 3.2,60.7 14.0,50.0 3.2,39.3 17.6,34.4 12.5,20.1 27.6,21.9 29.2,6.8 42.0,14.9" fill="#D3341F" stroke="#17120D" stroke-width="3"/></svg>');
- const n=late.length+bk;if(n){$('bdg').textContent=ar(n);$('bdg').classList.remove('hide')}
+ const bkeys=late.map(p=>'l'+p.id).concat(bk?['b'+bk]:[]);window.__bk=bkeys;let sn=[];try{sn=JSON.parse(localStorage.getItem('pvBellSeen')||'[]')}catch(e){}const un=bkeys.filter(k=>!sn.includes(k)).length;if(un){$('bdg').textContent=ar(un);$('bdg').classList.remove('hide')}else $('bdg').classList.add('hide')
  $('cn').textContent=P.length?'('+ar(P.length)+')':'';
  const L=P.slice().sort((a,b)=>nm(a).localeCompare(nm(b),'ar')).slice(0,5);
  $('cl').innerHTML=L.length?L.map((p,ix)=>{const ph=PH[p.id],w=wkOf(ph),pk=pkgOf(p.id);
@@ -81,7 +92,7 @@ function render(){
   <span class="bts"><a class="bt" href="coach.html#c=${p.id}">فتح</a><button class="bt e" type="button" data-e="${p.id}">تعديل</button></span></div>`}).join(''):'<div class="em">مفيش متدربين لسه. اضغط «إضافة متدرب».</div>';
  $('all').classList.toggle('hide',P.length<=5);
  const wk={};C.forEach(r=>{if(r.adherence!=null&&r.adherence!==''){(wk[r.week_date]=wk[r.week_date]||[]).push(+r.adherence)}});
- const pts=Object.keys(wk).sort().slice(-8).map(k=>({d:k,v:wk[k].reduce((a,b)=>a+b,0)/wk[k].length}));chartAd($('ch'),pts,new Set(C.filter(r=>r.adherence!=null&&r.adherence!=='').map(r=>r.user_id)).size)}
+ const pts=Object.keys(wk).sort().slice(-8).map(k=>({d:k,v:wk[k].reduce((a,b)=>a+b,0)/wk[k].length}));chartMulti($('ch'),C,P)}
 function lockNote(cur,al){const d=[1,2,3,4,5].filter(n=>!(n in al));if(!d.length)return '';
  const L=d.map(ar).join(' و');
  let why='بتتفتح بالتدريج حسب قواعد البرنامج.';
@@ -132,7 +143,7 @@ function bind(){
  const wm=()=>{more();$('lo').onclick=async()=>{try{localStorage.removeItem('pvrole')}catch(e){}await sb.auth.signOut();location.href='account.html'}};
  $('sMore').onclick=wm;$('bMore').onclick=wm;
  $('bSet').onclick=()=>{sheet('الإعدادات','<a class="li" href="coach.html#set">إعدادات الكوتش</a><a class="li" href="coach.html">لوحة التحكم الكاملة</a>')};
- $('bBell').onclick=()=>{const items=late.slice(0,10).map(p=>`<a class="li" href="coach.html#c=${p.id}"><bdi>${esc(nm(p))}</bdi> <small>ما سجّلش متابعة آخر ٧ أيام</small></a>`).join('')+(bk?`<a class="li" href="coach.html">${ar(bk)} طلب حجز مستني ردّك</a>`:'');
+ $('bBell').onclick=()=>{try{localStorage.setItem('pvBellSeen',JSON.stringify(window.__bk||[]))}catch(e){}$('bdg').classList.add('hide');const items=late.slice(0,10).map(p=>`<a class="li" href="coach.html#c=${p.id}"><bdi>${esc(nm(p))}</bdi> <small>ما سجّلش متابعة آخر ٧ أيام</small></a>`).join('')+(bk?`<a class="li" href="coach.html">${ar(bk)} طلب حجز مستني ردّك</a>`:'');
   sheet('التنبيهات',items||'<div class="em">مفيش تنبيهات دلوقتي.</div>')};
  const q=$('q'),box=$('sres');let t;
  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const k=q.value.trim();if(!k){box.classList.add('hide');return}
