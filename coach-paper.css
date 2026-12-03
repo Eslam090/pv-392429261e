@@ -55,3 +55,8 @@ nav.mb-tabs{background:var(--cream)!important;border-top:3.5px solid var(--ink)!
 .pro .nav{border-top-color:var(--ink)!important}
 .hd{background:transparent!important;color:var(--ink)!important;border-bottom:3.5px solid var(--ink)!important}
 .hd h1,.hd b,.hd small{color:var(--ink)!important}
+/* بقايا الثيم القديم */
+.kick{display:inline-block;background:var(--or)!important;color:#FFF7E6!important;border:3px solid var(--ink)!important;border-radius:99px!important;padding:2px 12px!important;box-shadow:2px 2px 0 var(--ink)!important;letter-spacing:0!important;font-weight:900!important}
+.crest{filter:brightness(0) saturate(100%)!important;width:42px!important;height:42px!important}
+#v-clients .box,section .box{background:#FFFDF6!important;color:var(--ink)!important}
+.box h3{color:var(--ink)!important;font-family:Lalezar,Cairo,sans-serif!important}
