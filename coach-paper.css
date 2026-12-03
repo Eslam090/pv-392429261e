@@ -41,3 +41,10 @@ label{color:var(--ink)!important}
 /* سطح المكتب (body.dsk) */
 body.dsk{background-color:var(--paper)!important;background-image:linear-gradient(#17120D14 1px,transparent 1px),linear-gradient(90deg,#17120D14 1px,transparent 1px)!important;background-size:24px 24px!important;color:var(--ink)!important}
 body.dsk #dsb{background:var(--cream)!important;border-inline-start:3.5px solid var(--ink)!important;color:var(--ink)!important;box-shadow:none!important}
+/* شريط الموبايل الثاني (mb2) */
+nav.mb-tabs{background:var(--cream)!important;border-top:3.5px solid var(--ink)!important;gap:6px!important;padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;box-shadow:0 -4px 0 #17120D22!important}
+.mb-tab{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:0 4px 0 var(--ink)!important;color:var(--ink)!important;font-weight:900!important;margin:0 2px}
+.mb-tab.on,.mb-tab[aria-current]{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important}
+.mb-tab svg{stroke:var(--ink)!important;filter:drop-shadow(1.5px 1.5px 0 rgba(23,18,13,.3))}
+.mb-tab.on svg{stroke:#FFF7E6!important}
+#nv{background:var(--cream)!important;border-top:3.5px solid var(--ink)!important}
