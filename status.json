@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T16:24:33+02:00",
+ "updated": "2026-12-03T16:26:18+02:00",
  "tasks": [
   {
    "name": "الرئيسية (المتدرب)",
@@ -478,7 +478,7 @@
    "text": "خلصت ملاحظات صفحة التمارين"
   }
  ],
- "rev": 14,
+ "rev": 15,
  "peer": {
   "name": "الشات التاني",
   "steps": [
@@ -493,6 +493,70 @@
    {
     "name": "٣ أفكار كاروسيل جديدة",
     "done": true
+   },
+   {
+    "name": "بند ٤",
+    "done": true
+   },
+   {
+    "name": "بند ٥",
+    "done": true
+   },
+   {
+    "name": "بند ٦",
+    "done": true
+   },
+   {
+    "name": "بند ٧",
+    "done": true
+   },
+   {
+    "name": "بند ٨",
+    "done": true
+   },
+   {
+    "name": "بند ٩",
+    "done": true
+   },
+   {
+    "name": "بند ١٠",
+    "done": false
+   },
+   {
+    "name": "بند ١١",
+    "done": false
+   },
+   {
+    "name": "بند ١٢",
+    "done": false
+   },
+   {
+    "name": "بند ١٣",
+    "done": false
+   },
+   {
+    "name": "بند ١٤",
+    "done": false
+   },
+   {
+    "name": "بند ١٥",
+    "done": false
+   },
+   {
+    "name": "بند ١٦",
+    "done": false
+   },
+   {
+    "name": "بند ١٧",
+    "done": false
+   },
+   {
+    "name": "بند ١٨",
+    "done": false
+   },
+   {
+    "name": "بند ١٩",
+    "done": false
    }
   ],
   "tasks": [
@@ -500,7 +564,8 @@
     "name": "محتوى",
     "status": "working"
    }
-  ]
+  ],
+  "last_done": "٣ أفكار كاروسيل جديدة"
  },
  "now": {
   "page": "التغذية",
