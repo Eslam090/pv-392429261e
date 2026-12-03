@@ -1,6 +1,6 @@
 /* Feature flags + lightweight first-party visitors beacon.
    Flags hide unfinished pages WITHOUT deleting them: flip a flag to true to re-enable. */
-window.FEATURES={store:true,blog:true,dashboard:false,visitors:true};
+window.FEATURES={store:false,blog:false,dashboard:false,visitors:true};
 (function(){
  "use strict";
  /* 1) hide links to flagged-off pages */
