@@ -567,3 +567,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 
 /* peeled sticker corner on the current OPT phase square */
 .stp.cur::before{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(45deg,#fff,#EAE4D6);clip-path:polygon(0 0,100% 0,100% 100%);border-radius:0 12px 0 0;filter:drop-shadow(-2px 2px 2px #17120D33);z-index:3}
+
+/* home OPT: caption scraps row positioned inside fixed-canvas card */
+@media(min-width:900px){
+ .mn.hm .c-opt .caps{position:absolute;left:40px;right:40px;top:184px;direction:ltr;gap:12px;margin:0}
+ .mn.hm .caps .cp{padding:1px 2px;box-shadow:2px 2px 0 var(--ik)}
+ .mn.hm .caps .cp small{font-size:9.5px}
+ .mn.hm .caps .cp bdi{font-size:13px}
+ .mn.hm .c-opt .cg{display:none}
+ .mn.hm .stp.cur:after{bottom:-26px;left:6px;width:44px;height:24px}
+}
