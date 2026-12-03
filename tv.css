@@ -525,3 +525,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .pl .c.kz{background-color:var(--cream);color:var(--ik)}.pl .c.kz li{margin:6px 0;font-weight:800}
 
 .cn-ed{margin-top:10px;display:grid;gap:6px}.cn-ed textarea{width:100%;font:inherit;padding:8px;border:2.5px solid #17120D;border-radius:3px;background:#FFF4E0;color:#17120D;resize:vertical}.cn-ed button{justify-self:start;background:#17120D;color:#FFF4E0}
+/* home mini progress: last single measurement */
+.fv{text-align:center;padding:14px 4px}
+.fv b{display:block;font-size:26px;font-weight:900}
+.fv small{font-size:11.5px;font-weight:800;color:var(--mut)}
