@@ -53,7 +53,7 @@ function chart(el,pts,unit,col){
 </svg>`}
 async function phaseState(){
  const r=await sb.from('client_phases').select('*').eq('client_id',me).maybeSingle();
- if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.phase_started};
+ if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.phase_started,note:r.data.note||''};
  return null}
 function wkRange(w){const m=/(\d+)(?:\D+(\d+))?/.exec(String(w));return m?{min:+m[1],max:+(m[2]||m[1])}:{min:4,max:4}}
 async function opt(PH){
@@ -79,7 +79,7 @@ async function opt(PH){
  rep=f1(ph.reps,/\d+(?:-\d+)?/),tmp=f1(ph.tempo,/\d\/\d\/\d/),
  v=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
  $('cg').innerHTML=cc('الشدة',v(num(ph.intensity_pct)+'٪'))+cc('السيتات',v(num(ph.sets)))+cc('التكرار',v(num(rep)))+cc('التمبو',v(tmp?ar(tmp):'—'))+cc('الراحة',v(num(ph.rest_sec)+'ث'));
- $('onm').textContent=ph.name_ar;
+ $('onm').textContent=ph.name_ar+(/تقديري/.test(st.note||'')?' · ~تقديري':'');
  $('onote').textContent=wk==null?'':wk>rg.max?'عدّى المدة المعتادة للمرحلة، الكوتش هو اللي يحدد الانتقال.':wk>=rg.min?'قربت تخلّص المرحلة، الكوتش هيحدد الخطوة الجاية.':'';
  $('wtag').textContent=TAG[i-1]}
  $('steps').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const n=+b.dataset.p,p=PH.find(x=>x.phase_id===n);
