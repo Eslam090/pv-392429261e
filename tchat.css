@@ -1,7 +1,7 @@
 #tch{position:fixed;inset:auto 0 0 auto;z-index:99990;font-family:inherit}
 #tchb{position:fixed;right:16px;bottom:88px;width:58px;height:58px;border-radius:50%;border:2px solid #E9C46A;background:linear-gradient(160deg,#E9C46A,#C9A227);color:#17120D;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.45);z-index:99991}
 #tchb svg{width:26px;height:26px}
-#tchd{position:absolute;top:-4px;left:-4px;min-width:22px;height:22px;border-radius:11px;background:#D9391F;color:#fff;font:900 12px/22px system-ui,sans-serif;text-align:center;padding:0 5px}
+#tchd{position:absolute;top:-4px;left:-4px;min-width:22px;height:22px;border-radius:11px;background:#D9391F;color:#fff;font:900 12px/22px Cairo,sans-serif;text-align:center;padding:0 5px}
 #tchp{position:fixed;right:16px;bottom:156px;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 200px));background:#12100C;border:2px solid #E9C46A;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:99992}
 #tchp.hide,#tchb #tchd.hide{display:none!important}
 .tchh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid rgba(233,196,106,.28);background:#1A1610}

@@ -19,3 +19,4 @@ text{font-family:var(--fd)!important;font-weight:400!important}
 .rd,.rd *{font-family:var(--ft)!important;text-shadow:none!important;transform:none!important;font-weight:800}
 .rd .bg,.rd .bg *{font-weight:900}
 .rd .lb{font-family:var(--fd)!important;font-weight:400}
+svg text{font-family:Cairo,sans-serif}svg text[font-family=Lalezar]{font-family:Lalezar,Cairo,sans-serif}
