@@ -13,6 +13,8 @@ function paper(c){
  f.style.borderRadius=cs.borderRadius;
  f.style.boxShadow=cs.boxShadow;
  b.style.transform='rotate('+((n++%2)?-1.1:1.1)+'deg)';
+ if(c.classList.contains('wc'))b.style.background='#FFFDF6';
+ if(c.classList.contains('k'))b.style.background='#EFE3C2';
  c.prepend(b);c.prepend(f);
  c.classList.add('pshed');
 }
