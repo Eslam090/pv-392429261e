@@ -174,3 +174,5 @@ body.cm .hd{border:0!important}
 body.cm .w{padding-top:10px!important}
 body.cm h1,body.cm h2,body.cm h3,body.cm .hd b,body.cm .today b,body.cm .tg b{color:var(--ik)!important;-webkit-text-fill-color:var(--ik)!important;text-shadow:none!important}
 body.cm .topnav{flex-wrap:wrap!important;row-gap:6px!important}
+
+html[data-pft] body.cm h1,html[data-pft] body.cm .today b,html[data-pft] body.cm .hd h1{color:#17120D!important;-webkit-text-fill-color:#17120D!important;background:none!important;text-shadow:none!important}
