@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T00:17:01+02:00",
- "last_global_update": "00:17",
+ "generated_at": "2026-12-04T00:27:12+02:00",
+ "last_global_update": "00:27",
  "step_minutes": 6,
  "build": {
-  "commit": "c3010ba",
-  "message": "home: tile sizing on paper shell"
+  "commit": "12273ce",
+  "message": "v2 v14: paper sidebar for sd.cs shell"
  },
  "live_image_url": "",
  "tasks": [
@@ -157,6 +157,11 @@
   }
  ],
  "history": [
+  {
+   "time": "00:27",
+   "task": "الموقع",
+   "action": "v2 v14: paper sidebar for sd.cs shell"
+  },
   {
    "time": "00:17",
    "task": "الموقع",
