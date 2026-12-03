@@ -78,6 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .bn a,.bn button{flex:1;text-align:center;border:3px solid var(--ik);background:var(--cream);box-shadow:3px 3px 0 var(--ik);font-weight:900;font-size:12.5px;padding:7px 0;min-height:44px;display:grid;place-items:center}
 .bn .on{background:var(--rd);color:#fff;transform:translateY(-6px);box-shadow:4px 5px 0 var(--ik)}
 .bn svg,.sd svg{display:none}
+.bn a svg.ci,.bn button svg.ci{display:block;width:24px;height:24px;margin:0 auto 2px}
 /* sheet + toast */
 .sh{position:fixed;inset:0;background:#17120D99;z-index:50;display:flex;align-items:flex-end;justify-content:center}
 .sh>div{width:100%;max-width:560px;background:var(--paper);border:3.5px solid var(--ik);border-bottom:0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -5px 0 var(--ik);max-height:86vh;overflow:auto}
