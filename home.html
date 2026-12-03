@@ -5,7 +5,7 @@
 <style>
 /* لوحة النهاردة - ورق */
 body{background:var(--cream,#F3E9CF)}
-.mn.hm{display:block}
+.mn.hm{display:block;padding-bottom:96px}
 #need{margin:24px auto;max-width:520px}
 .tb{position:relative}
 .bub{background:#FFFDF6!important;border:3px solid #17120D!important;box-shadow:4px 5px 0 #17120D!important;color:#17120D!important;border-radius:14px!important;font-weight:900!important}
@@ -16,11 +16,11 @@ body{background:var(--cream,#F3E9CF)}
 .c-streak b{font:900 1.05rem Cairo,sans-serif;color:#17120D}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:2px 0}
 @media(max-width:520px){.tiles{gap:8px}}
-.tile{position:relative;background:#FFFDF6!important;border:3px solid #17120D!important;box-shadow:4px 5px 0 #17120D!important;border-radius:6px!important;padding:12px 8px!important;text-align:center;cursor:pointer}
+.tile{position:relative;background:#FFFDF6!important;border:3px solid #17120D!important;box-shadow:4px 5px 0 #17120D!important;border-radius:6px!important;padding:12px 8px 16px!important;text-align:center;cursor:pointer;min-height:124px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px}
 .tile svg{width:28px;height:28px;color:#D9391F}
 .tile .tl{font:900 14px Cairo,sans-serif;color:#17120D;margin-top:4px}
 .tile .tv{font:900 15px Cairo,sans-serif;color:#17120D}
-.tile .tp{font:800 11.5px Cairo,sans-serif;color:#5b5347;margin-top:2px}
+.tile .tp{font:800 11.5px Cairo,sans-serif;color:#5b5347;margin-top:2px;min-height:15px}
 .c-wk{position:relative;background:#FFFDF6!important;border:3px solid #17120D!important;box-shadow:5px 6px 0 #17120D!important;border-radius:6px!important;padding:16px!important}
 .c-wk h2{font-family:Lalezar,Cairo,sans-serif!important;color:#17120D!important;margin:0 0 10px!important}
 .ti{display:flex;align-items:center;gap:10px;border:2.5px solid #17120D;background:#FFF7E4;border-radius:8px;padding:8px 12px;margin:8px 0;font:800 14px Cairo,sans-serif;color:#17120D}
