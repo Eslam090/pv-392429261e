@@ -48,3 +48,9 @@ footer *,[data-theme="dark"] footer *{color:#FFFDF6!important}
 /* blog band: paper instead of black pop */
 .bgn{background:var(--paper)!important;background-image:linear-gradient(#17120D12 1px,transparent 1px),linear-gradient(90deg,#17120D12 1px,transparent 1px)!important;background-size:22px 22px!important;color:var(--ik)!important}
 .nbg{background:#17120Dcc!important}
+
+/* home.html (لوحة النهاردة): site fonts + paper cards */
+body.cm,body.cm button,body.cm input{font-family:var(--ft)!important}
+body.cm h1,body.cm h2,body.cm .go,body.cm .tl,body.cm .tv,body.cm .topnav a,body.cm #bar a b,body.cm .strip{font-family:var(--fd)!important;font-weight:400!important}
+body.cm .hd h1{background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;color:#F4E8CF!important;text-shadow:3px 3px 0 var(--rd)}
+.w .c{background:#FFFDF6!important;border:3px solid var(--ik)!important;border-radius:13px 21px 9px 23px/21px 9px 23px 13px;box-shadow:0 0 0 5px #FFFDF6,0 14px 20px -4px #17120D38!important}
