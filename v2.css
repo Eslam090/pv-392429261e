@@ -183,3 +183,5 @@ html[data-pft] body.cm .go,html[data-pft] body.cm .strip,html[data-pft] body.cm 
 /* coach-theme.css القديم بيحط fill ذهبي على العناوين */
 html.ct body h1,html.ct body h2,html.ct body h3,html.ct body h4,html.ct body .sb,html.ct body.cm h1{color:#17120D!important;-webkit-text-fill-color:#17120D!important;text-shadow:none!important;background-image:none!important}
 html.ct body.cm .strip,html.ct body.cm .strip b{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important}
+
+html.ct body.cm .go,html.ct body.cm .go b,html[data-pft] body.cm .go,body.cm .go{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important;text-shadow:none!important}
