@@ -20,6 +20,7 @@ h1{margin:0;font-size:34px;font-weight:900}h2{margin:0 0 10px;font-size:20px;fon
 .t b{font-size:19px}.st{padding:1px 12px;border:2.5px solid var(--ik);font-weight:900;font-size:14px}
 .st.done{background:var(--lm)}.st.working{background:#FFD23F}.st.todo{background:#E7DCC0}
 .pb{height:18px;border:2.5px solid var(--ik);margin-top:8px;background:var(--cr);overflow:hidden}.pb i{display:block;height:100%;background:var(--or)}.t.s-done .pb i{background:#3BB54A}
+.sl{font-size:13px;font-weight:700;margin-top:4px}.sl summary{cursor:pointer}.sx{padding:2px 0}.sx.d{opacity:.6}
 .eta{font-size:14px;margin-top:6px;font-weight:900}.eta.late{color:var(--rd)}
 .t .n{font-size:13.5px;margin-top:6px;font-weight:700;opacity:.85}
 .t .r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-weight:900}
@@ -48,15 +49,15 @@ let framed={};
 function scaleF(){document.querySelectorAll('.fr').forEach(f=>{const k=f.clientWidth/1366,i=f.firstElementChild;if(i)i.style.transform='scale('+k+')';f.style.height=Math.round(768*k)+'px'})}
 async function load(hard){
  let j;try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});j=await r.json()}catch(e){$('up').textContent='مش قادر أقرا الحالة دلوقتي';return}
- const T=j.tasks||[];const tot=T.length?Math.round(T.reduce((a,t)=>a+(+t.pct||0),0)/T.length*10)/10:null;
+ const T=j.tasks||[];const stp=t=>Array.isArray(t.steps)?t.steps:[];const SD=T.reduce((a,t)=>a+stp(t).filter(s=>s.done).length,0),ST=T.reduce((a,t)=>a+stp(t).length,0);const tot=ST?Math.round(SD/ST*1000)/10:null;
  if(tot==null){$('dn').textContent='مفيش مهام لسه'}else{$('bar').style.width=tot+'%';const ip=Math.floor(tot),dp=Math.round((tot-ip)*10),rm=Math.round((100-tot)*10)/10,ri=Math.floor(rm),rd=Math.round((rm-ri)*10);$('dn').innerHTML='<bdi dir="ltr">'+ar(ip)+'</bdi><small style="font-size:.6em">٫'+ar(dp)+'</small>٪ خلص';$('lf').innerHTML='<bdi dir="ltr">'+ar(ri)+'</bdi><small style="font-size:.6em">٫'+ar(rd)+'</small>٪ فاضل'}
  $('up').textContent='آخر تحديث '+ago(j.updated);
  const rev=String(j.rev||j.updated),chg=rev!==window.__rev;window.__rev=rev;window.__T=T;window.__oe=j.overall_eta||'';
  if(chg||hard){const sv={};document.querySelectorAll('.fr iframe').forEach(f=>{try{sv[f.getAttribute('src')]=[f.contentWindow.scrollX,f.contentWindow.scrollY]}catch(x){}});window.__sv=Object.assign(window.__sv||{},sv);
- $('tk').innerHTML=T.length?T.map((t,i)=>{const s=SN[t.status]?t.status:'todo',p=Math.max(0,Math.min(100,+t.pct||0));
+ $('tk').innerHTML=T.length?T.map((t,i)=>{const s=SN[t.status]?t.status:'todo',sp=stp(t),sdn=sp.filter(x=>x.done).length,p=sp.length?Math.round(sdn/sp.length*100):Math.max(0,Math.min(100,+t.pct||0));
   const op=t.path?`<a class="op" href="${esc(t.path)}" target="_blank" rel="noopener">افتح</a>`:'<span></span>';
   const fr=(s==='done'&&t.path)?`<div class="fr"><iframe loading="lazy" src="${esc(t.path)}" title="${esc(t.name)}" tabindex="-1"></iframe></div>`+`<button class="zm" type="button" data-z="${esc(t.path)}" data-n="${esc(t.name)}">تكبير</button>`:'';
-  return `<div class="t s-${s}"><div class="h"><b>${esc(t.name)}</b><span class="st ${s}">${SN[s]}</span></div><div class="pb"><i style="width:${p}%"></i></div><div class="r"><span><bdi dir="ltr">${ar(p)}</bdi>٪</span>${op}</div><div class="eta" id="eta${i}"></div><div class="n">${esc(t.note||'')}</div>${fr}</div>`}).join(''):'<div class="em">مفيش مهام لسه</div>';
+  return `<div class="t s-${s}"><div class="h"><b>${esc(t.name)}</b><span class="st ${s}">${SN[s]}</span></div><div class="pb"><i style="width:${p}%"></i></div><div class="r"><span><bdi dir="ltr">${ar(p)}</bdi>٪</span>${op}</div><div class="eta" id="eta${i}"></div>${sp.length?`<div class="n"><bdi dir="ltr">${ar(sdn)}</bdi> من <bdi dir="ltr">${ar(sp.length)}</bdi> خطوات</div><details class="sl"><summary>الخطوات</summary>${sp.map(x=>`<div class="sx${x.done?" d":""}">${x.done?"✔":"○"} ${esc(x.name)}</div>`).join("")}</details>`:""}<div class="n">${esc(t.note||'')}</div>${fr}</div>`}).join(''):'<div class="em">مفيش مهام لسه</div>';
  document.querySelectorAll('.fr iframe').forEach(f=>{f.addEventListener('load',()=>{const p=(window.__sv||{})[f.getAttribute('src')];if(p)try{f.contentWindow.scrollTo(p[0],p[1])}catch(x){}})});
  if(chg&&window.__ov)ovReload()}
  const E=(j.events||[]).slice().sort((a,b)=>a.ts<b.ts?1:-1).slice(0,40);
