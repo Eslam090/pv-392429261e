@@ -335,3 +335,9 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .pl .tb .srch{flex:1}.pl .tb .bub{flex:0 1 560px}
 }
 .pl .nai{display:inline-block;margin:4px 0 6px;padding:2px 10px;border:2px dashed var(--ik);font-size:11px;font-weight:800}
+.pl .ib{background:var(--cream);padding:0;min-height:0;width:40px;height:40px;flex:0 0 40px}
+.pl .tb .bub{font-size:14px}
+@media(min-width:900px){
+ .pl .ib{width:52px;height:52px;flex:0 0 52px}.pl .tb .bub{font-size:22px}
+ .pl .tabs{display:flex;flex-wrap:nowrap}.pl .tabs button{flex:1 1 0;min-width:0}
+}
