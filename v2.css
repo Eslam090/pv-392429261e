@@ -267,4 +267,4 @@ html body #calc-res .cpk{position:relative;z-index:2}
 }
 
 /* QA: revenue unit must match the number colour */
-html body .kc b u{color:inherit!important;text-decoration:none!important;font-style:normal!important}
+html body .kc b u{color:#17120D!important;-webkit-text-fill-color:#17120D!important;text-decoration:none!important;font-style:normal!important}
