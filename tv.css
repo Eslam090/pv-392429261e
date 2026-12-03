@@ -148,3 +148,6 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .qa{grid-template-columns:1fr 1fr;gap:12px}
 .qb{padding:16px 6px;font-size:15px;flex-direction:column;gap:8px}.qb svg{width:46px;height:46px}
 .rw{border-top:2.5px solid var(--ik)}.wt .tag{right:auto;left:-6px;top:50px;transform:rotate(-3deg);background:#E4F37A}
+.wkc:empty,.cg:empty{display:none}
+.sd .on svg{stroke:var(--ik)}
+@media(min-width:900px){.hg{margin-top:34px}}
