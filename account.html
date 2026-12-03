@@ -62,8 +62,7 @@ async function opt(PH){
   $('steps').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="stp next" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${ar(n)}</button>`).join('');
   $('wkc').textContent='';$('wkc').style.background='#FFD7CC';
   $('optx').classList.add('e0');$('cg').innerHTML='';$('wkc').textContent='';
-  $('onm').innerHTML='<div class="oi">'+PH.map(p=>'<div class="or" title="'+esc(p.goal_ar)+'"><b><bdi dir="ltr">'+ar(p.phase_id)+'</bdi></b><span><strong>'+esc(p.name_ar)+'</strong> · '+esc(p.goal_ar)+'</span></div>').join('')+'</div>';
-  $('onote').textContent='الكوتش هيحدد مرحلتك قريب، وأول ما يحددها هتظهر هنا بكل تفاصيلها. دي المراحل الخمس اللي بنمشي عليها:';$('onote').title=$('onote').textContent;$('osrc').textContent='';$('wtag').textContent='';$('wtag').style.background='#FFD7CC';
+  $('onm').innerHTML='';$('onote').textContent='';$('osrc').textContent='';$('wtag').textContent='';$('wtag').style.background='#FFD7CC';
  }else{
  st.start=st.start||st.phase_started; const i=Math.min(5,Math.max(1,+st.phase||1)),ph=PH.find(x=>x.phase_id===i);
  const days=st.start?Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)):null,wk=days==null?null:Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
