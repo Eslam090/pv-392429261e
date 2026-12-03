@@ -184,3 +184,30 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .wt .tag{font-size:17px;padding:6px 14px}
  .sn h3{font-size:20px}.ch{gap:22px}
 }
+/* ===== desktop v4: 3-column spec, palette ===== */
+@media(min-width:900px){
+ :root{--or:#FF5A1F;--lm2:#C8FF2E}
+ .sd .me .chip,.sd #pkg{display:inline-block;font-size:13px}
+ .hg{display:grid;grid-template-columns:3.1fr 5.2fr 4.1fr;grid-template-rows:auto 1fr;gap:30px}
+ .hg .c-wc{grid-column:1;grid-row:1/3;display:flex;flex-direction:column;justify-content:flex-start;background-color:var(--or);background-image:var(--ht);background-size:7px 7px}
+ .hg .c-opt{grid-column:2;grid-row:1}.hg .c-wk{grid-column:2;grid-row:2}
+ .hg .c-qa{grid-column:3;grid-row:1}.hg .c-pr{grid-column:3;grid-row:2}
+ .wc .v{font-size:68px;margin-top:14px}
+ .wc .row{flex-direction:column;align-items:center;gap:16px;margin-top:18px}.wc .row>div{text-align:center}
+ .wc svg{width:100%;height:150px;margin-top:auto}
+ .stp.cur{background:var(--or);color:#fff}
+ .stp.cur b{text-shadow:2px 2px 0 var(--ik)}
+ .stp.nx{background:#FFD0B8}
+ .steps{gap:8px}.stp{height:80px;font-size:36px}.stp.cur{height:104px;font-size:13px;flex:1.5}.stp.cur b{font-size:32px}
+ .cg{grid-template-columns:1fr 1fr}.cc b{font-size:18px}
+ .qa{gap:16px}.qb{padding:20px 6px;font-size:18px}.qb svg{width:64px;height:64px}
+ .qa .qb:nth-child(1){background:#D3341F;color:#fff}.qa .qb:nth-child(1) svg{stroke:#fff}
+ .qa .qb:nth-child(2){background:var(--lm2)}
+ .qa .qb:nth-child(3){background:#58B4EE}
+ .qa .qb:nth-child(4){background:var(--or);color:#fff}.qa .qb:nth-child(4) svg{stroke:#fff}
+ .wt{background-color:#fff;background-image:linear-gradient(90deg,transparent 46px,#D3341F66 46px,#D3341F66 49px,transparent 49px),linear-gradient(#5AA0D822 1px,transparent 1px);background-size:100% 100%,100% 34px}
+ .wt .th{padding:16px 62px 8px 14px;font-size:24px}
+ .rw{padding:14px 12px;font-size:18px;border-top:2px solid #5AA0D866}
+ .rw .l{overflow-wrap:anywhere}
+ .ch{grid-template-columns:1fr}
+}
