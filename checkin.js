@@ -47,11 +47,11 @@ function good(goal,m,d){if(!goal||d===0)return null;const up=d>0;if(m==='skeleta
 let DD=null;
 const ZF=[["arm", ["M102,184 C84,181 64,196 56,226 L58,262 C74,262 90,254 102,238 C98,222 98,202 102,184Z"]], ["chest", ["M104,200 C128,190 160,196 179,208 L179,282 C152,296 122,290 102,270 C98,245 100,220 104,200Z"]], ["arm", ["M62,266 C74,262 88,262 96,266 L93,322 C82,328 70,326 63,320 C58,300 58,282 62,266Z"]], ["arm", ["M50,338 C62,332 90,334 96,340 L88,420 C76,426 62,426 55,420 C50,392 48,364 50,338Z"]], ["waist", ["M164,300 H179 V322 H164Z", "M164,326 H179 V348 H164Z", "M164,352 H179 V376 H164Z"]], ["waist", ["M104,296 C124,308 148,318 161,330 L161,380 C132,384 112,376 101,360 C98,335 100,314 104,296Z"]], ["thigh", ["M108,442 C130,432 164,436 176,446 L173,542 C150,550 126,547 110,538 C104,505 104,470 108,442Z"]], [null, ["M108,592 C124,586 144,590 150,606 L143,692 C131,696 120,694 114,688 C106,660 104,620 108,592Z"]]],ZB=[[null, ["M181,144 C165,145 150,150 135,158 C120,165 108,172 104,178 C125,190 150,215 181,266Z"]], [null, ["M101,180 C86,178 66,195 58,225 L60,256 C75,253 92,246 102,232 C98,214 98,196 101,180Z"]], [null, ["M178,200 L152,208 C149,224 152,240 160,252 L178,240Z"]], [null, ["M104,238 C108,270 125,300 150,326 L180,326 L180,290 C166,272 156,258 152,250 C130,252 115,248 104,238Z"]], ["arm", ["M62,258 C76,255 92,253 100,257 L97,318 C85,324 71,322 63,314 C58,295 59,276 62,258Z"]], [null, ["M171,290 C177,302 180,330 180,354 L166,354 C160,326 160,306 163,290Z"]], ["hips", ["M114,428 C130,418 170,420 181,432 L181,484 C160,496 128,492 112,474 C108,460 108,442 114,428Z"]], ["thigh", ["M116,506 C140,500 172,504 177,512 L171,586 C150,594 128,592 118,584 C112,556 112,530 116,506Z"]], [null, ["M110,612 C126,604 158,606 168,622 L161,696 C149,701 129,699 121,691 C110,664 108,634 110,612Z"]]];
 function zsvg(Z,vw,ax,zc){return `<svg class="zs" viewBox="0 0 ${vw} 768">`+Z.map(([m,ps])=>{const c=m?zc(m):'#B9B9B9',d=ps.join(' ');return `<g fill="${c}" fill-opacity=".72" stroke="#111" stroke-width="1.5" stroke-linejoin="round" style="mix-blend-mode:multiply"><path d="${d}"/><path d="${d}" transform="translate(${2*ax} 0) scale(-1 1)"/></g>`}).join('')+'</svg>'}
-async function dash(u,ck){const wl=await sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).limit(500);let tg=[];try{const t=await sb.from('coach_targets').select('*').eq('client_id',u.id);if(!t.error)tg=t.data||[]}catch(e){}
- const pl=await sb.from('workout_plans').select('id,title,created_at').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
-let exs=[];if(pl.data&&pl.data.length){const ex=await sb.from('plan_exercises').select('section,section_label').eq('plan_id',pl.data[0].id).limit(200);exs=ex.data||[]}
-const dp=await sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1);
-let meals=[];if(dp.data&&dp.data.length){const dm=await sb.from('diet_meals').select('position').eq('plan_id',dp.data[0].id).limit(20);meals=dm.data||[]}
+async function dash(u,ck){const wl=await PF.wl;let tg=[];try{const t=await PF.tg;if(!t.error)tg=t.data||[]}catch(e){}
+ const pl=await PF.pl;
+let exs=[];{const ex=await PF.exs;exs=ex.data||[]}
+const dp=await PF.dp;
+let meals=[];{const dm=await PF.meals;meals=dm.data||[]}
 DD={u,ck:(ck||[]).slice().sort((a,b)=>a.week_date<b.week_date?-1:1),wl:wl.data||[],tg,plan:(pl.data||[])[0]||null,exs,diet:(dp.data||[])[0]||null,meals};drawDash()}
 function ser(m){const o={},ap={};DD.ck.forEach(r=>{if(r[m]!=null){o[r.week_date]=+r[m];if(r.date_approx)ap[r.week_date]=1}});if(m==='weight')DD.wl.forEach(r=>{if(r.weight!=null)o[r.log_date]=+r.weight});return Object.keys(o).sort().map(d=>({d,v:o[d],a:!!ap[d]}))}
 function fillHn(){const n=(($('who')||{}).textContent||'').trim(),i=n.includes('@')?n[0].toUpperCase():n.split(/\s+/).slice(0,2).map(x=>x[0]).join('');document.querySelectorAll('.hn').forEach(h=>{h.firstChild.textContent=i;h.lastChild.textContent=n})}
@@ -107,17 +107,24 @@ async function bodyPix(u,ck){try{
  box.classList.add('pfp');
  const fig=(src,cap)=>`<figure class="pfc2" data-bg="${src}" role="img" aria-label="${cap}"><figcaption>${cap}</figcaption></figure>`;
  box.innerHTML=(F?fig(F,'أمامي'):'')+(B?fig(B,'خلفي'):'')+(S?fig(S,'جنبي'):'');box.querySelectorAll('.pfc2').forEach(f=>{f.style.setProperty('background-image','url("'+f.dataset.bg+'")','important');f.style.setProperty('background-size','contain','important');f.style.setProperty('background-position','center top','important');f.style.setProperty('background-repeat','no-repeat','important')})}catch(e){}}
-async function load(){const u=(await sb.auth.getUser()).data.user;if(!u){try{await sb.auth.signOut()}catch(e){}location.reload();return}
- const {data}=await sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(500);
- const {data:wl}=await sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).order('log_date',{ascending:true}).limit(200);
+var PF={};
+async function curUser(){try{const {data}=await sb.auth.getSession();if(data&&data.session&&data.session.user)return data.session.user}catch(e){}return (await sb.auth.getUser()).data.user}
+function prefetch(u){const R=b=>Promise.resolve(b);const pl=R(sb.from('workout_plans').select('id,title,created_at').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));const dp=R(sb.from('diet_plans').select('id,kcal,water_l').eq('client_id',u.id).order('created_at',{ascending:false}).limit(1));
+ PF={ck:R(sb.from('checkins').select('*').eq('user_id',u.id).order('week_date',{ascending:false}).limit(500)),wlo:R(sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).order('log_date',{ascending:true}).limit(200)),wl:R(sb.from('weight_logs').select('log_date,weight').eq('user_id',u.id).limit(500)),tg:R(sb.from('coach_targets').select('*').eq('client_id',u.id)),as:R(sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle()),pr:R(sb.from('profiles').select('role,full_name').eq('id',u.id).single()),pl,dp,
+ exs:pl.then(p=>p.data&&p.data.length?sb.from('plan_exercises').select('section,section_label').eq('plan_id',p.data[0].id).limit(200):{data:[]}),
+ meals:dp.then(p=>p.data&&p.data.length?sb.from('diet_meals').select('position').eq('plan_id',p.data[0].id).limit(20):{data:[]})};
+ Object.values(PF).forEach(p=>p.catch&&p.catch(()=>{}))}
+async function load(){const u=await curUser();if(u)prefetch(u);if(!u){try{await sb.auth.signOut()}catch(e){}location.reload();return}
+ const {data}=await PF.ck;
+ const {data:wl}=await PF.wlo;
  const mm=new Map();
  (wl||[]).forEach(r=>{if(r.log_date&&r.weight!=null)mm.set(r.log_date,{d:r.log_date,w:Number(r.weight),waist:null,adh:null})});
  (data||[]).forEach(r=>{const k=r.week_date;const c0=mm.get(k)||{d:k,w:null,waist:null,adh:null};if(r.weight!=null)c0.w=Number(r.weight);if(r.waist!=null&&r.waist!=='')c0.waist=r.waist;if(r.adherence!=null&&r.adherence!=='')c0.adh=r.adherence;mm.set(k,c0)});
  const rows=[...mm.values()].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
  let ideal=null,refLabel='';
- try{const tg=await sb.from('coach_targets').select('metric,target').eq('client_id',u.id);const wt=(tg.data||[]).find(x=>x.metric==='weight');const gw=wt?Number(wt.target):0;
+ try{const tg=await PF.tg;const wt=(tg.data||[]).find(x=>x.metric==='weight');const gw=wt?Number(wt.target):0;
   if(gw>0){ideal=gw;refLabel='الوزن المثالي '+gw+' كجم'}
-  else{const ar2=await sb.from('assessments').select('height_cm').eq('user_id',u.id).maybeSingle();const h=Number((ar2.data||{}).height_cm);if(h>0){ideal=Math.round(24.9*(h/100)*(h/100)*10)/10;refLabel='أعلى مدى BMI صحي ('+ideal+' كجم)'}}}catch(e){}
+  else{const ar2=await PF.as;const h=Number((ar2.data||{}).height_cm);if(h>0){ideal=Math.round(24.9*(h/100)*(h/100)*10)/10;refLabel='أعلى مدى BMI صحي ('+ideal+' كجم)'}}}catch(e){}
  let prev=null;
  const bodyRows=rows.map(r=>{
   let col='',arrow='';
@@ -129,9 +136,9 @@ async function load(){const u=(await sb.auth.getUser()).data.user;if(!u){try{awa
  }).join('');
  $('h').innerHTML='<tr><th>التاريخ</th><th>الوزن</th><th>الخصر</th><th>الالتزام</th></tr>'+(rows.length?bodyRows:'<tr><td colspan="4">لسه ما فيش قياسات مسجلة.</td></tr>')+(ideal?'<tr><td colspan="4" style="font-size:12px;opacity:.8;line-height:1.5">الأحمر فوق '+refLabel+' — الأخضر عنده أو أقل. ▲▼ مقارنة بالقياس اللي قبله.</td></tr>':'');
  stats(data||[]);
- try{const ar=await sb.from('assessments').select('*').eq('user_id',u.id).maybeSingle();fillSv(ar.data||null);if(!ar.data){const md=u.user_metadata||{};if(md.height_cm)$('sv').elements.height_cm.value=md.height_cm;if(md.goal)$('sv').elements.goal.value=md.goal}}catch(e){}
+ try{const ar=await PF.as;fillSv(ar.data||null);if(!ar.data){const md=u.user_metadata||{};if(md.height_cm)$('sv').elements.height_cm.value=md.height_cm;if(md.goal)$('sv').elements.goal.value=md.goal}}catch(e){}
  try{await dash(u,data||[])}catch(e){}
- avatarUserId=u.id;const p=(await sb.from('profiles').select('role,full_name').eq('id',u.id).single()).data||{};$('who').textContent=p.full_name||u.email;fillHn();
+ avatarUserId=u.id;const p=(await PF.pr).data||{};$('who').textContent=p.full_name||u.email;fillHn();
  try{localStorage.setItem('pvrole',p.role||'')}catch(e){}const go=sessionStorage.getItem('goCoach');sessionStorage.removeItem('goCoach');if(p.role==='coach'){$('cb').classList.remove('hide');$('who').insertAdjacentHTML('beforeend',' <span class="pb">♛ PRO</span>');if(go){location.href='coach.html';return}$('coach').classList.remove('hide');const all=await sb.from('checkins').select('*,profiles(full_name)').order('created_at',{ascending:false}).limit(60);
   $('ct').innerHTML='<tr><th>المتدرب</th><th>التاريخ</th><th>الوزن</th><th>الالتزام</th><th>ملاحظات</th><th>صور</th></tr>'+(all.data||[]).map(r=>`<tr><td>${esc(r.profiles?.full_name)}</td><td>${esc(r.week_date)}</td><td>${esc(r.weight)}</td><td>${esc(r.adherence)}٪</td><td>${esc(r.notes)}</td><td>${(r.photos||[]).map((x,i)=>`<a href="#" data-p="${esc(x)}">${i+1}</a>`).join(' ')}</td></tr>`).join('')}}
 document.addEventListener('click',async e=>{const p=e.target.dataset&&e.target.dataset.p;if(!p)return;e.preventDefault();
