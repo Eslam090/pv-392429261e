@@ -92,7 +92,7 @@ html body.dsk #dsk .gbar .gb2.on b{color:#FFF7E6!important}
 html body.dsk #dsk .gbar .gb2.bad{border-color:var(--ink)!important}
 html body.dsk #dsk .gbar .gb2.bad b{color:var(--red)!important}
 /* بطاقات صغيرة ورق */
-html body.dsk #dsk .mc,.mc{background:#FFFFFF!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:drop-shadow(3px 4px 0 rgba(23,18,13,.32)) drop-shadow(0 0 1px rgba(23,18,13,.45))}
+html body.dsk #dsk .mc,.mc{background:#FFFDF6!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:inset 0 0 0 3px #17120D!important;-webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:none!important}
 html body.dsk #dsk .mc .ml,html body.dsk #dsk .mc .mv,html body.dsk #dsk .mc .ms{color:var(--ink)!important}
 html body.dsk #dsk .mc .mv{color:var(--red)!important}
 /* زر «سجل دفعة» الذهبي -> ستيكر ورقي */
