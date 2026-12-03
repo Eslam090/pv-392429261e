@@ -80,7 +80,7 @@ html body.dsk #dsk #dsb #dlo{color:var(--ink)!important}
 html body.dsk #dsk #dsb #dlo svg{stroke:var(--ink)!important}
 /* رؤوس الجداول ورق مش أسود */
 html body.dsk #dsk th,html body.dsk #dsk table th,th{background:var(--tape)!important;color:var(--ink)!important;border-bottom:3px solid var(--ink)!important;border-top:3px solid var(--ink)!important;font-weight:900!important;font-size:13px!important;letter-spacing:0!important}
-html body.dsk #dsk .pn table{border:3px solid var(--ink)!important;border-radius:6px;overflow:hidden}
+html body.dsk #dsk .pn table{border:0!important;border-radius:0!important;overflow:visible}
 html body.dsk #dsk .pn table td{border-bottom:2px dashed #17120D33!important}
 html body.dsk #dsk tr.lt td,html body.dsk #dsk tr:first-child+tr td{background:#FFF6DC!important}
 /* شريط البطاقات الصغيرة (dskg) ورق */
@@ -92,7 +92,7 @@ html body.dsk #dsk .gbar .gb2.on b{color:#FFF7E6!important}
 html body.dsk #dsk .gbar .gb2.bad{border-color:var(--ink)!important}
 html body.dsk #dsk .gbar .gb2.bad b{color:var(--red)!important}
 /* بطاقات صغيرة ورق */
-html body.dsk #dsk .mc,.mc{background:#FFFFFF!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:drop-shadow(4px 6px 0 rgba(23,18,13,.30))}
+html body.dsk #dsk .mc,.mc{background:#FFFFFF!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:drop-shadow(3px 4px 0 rgba(23,18,13,.32)) drop-shadow(0 0 1px rgba(23,18,13,.45))}
 html body.dsk #dsk .mc .ml,html body.dsk #dsk .mc .mv,html body.dsk #dsk .mc .ms{color:var(--ink)!important}
 html body.dsk #dsk .mc .mv{color:var(--red)!important}
 /* زر «سجل دفعة» الذهبي -> ستيكر ورقي */
