@@ -57,7 +57,13 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.da
 (async()=>{const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');return}
  me=data.session.user.id;cid=new URLSearchParams(location.search).get('client')||me;own=cid===me;$('app').classList.remove('hide');
  const p=(await sb.from('diet_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
- if(!p.length){$('app').innerHTML='<div class="c">مفيش خطة تغذية متسجّلة على الحساب ده لسه.</div>';return}
+ if(!p.length){let est='';try{
+   const wl=(await sb.from('weight_logs').select('weight').eq('user_id',cid).order('log_date',{ascending:false}).limit(1)).data||[];
+   const ckf=(await sb.from('checkins').select('body_fat').eq('user_id',cid).not('body_fat','is',null).order('week_date',{ascending:false}).limit(5)).data||[];
+   const bf=ckf.find(r=>r.body_fat!=null&&r.body_fat!=='');
+   if(wl.length&&bf){const w=+wl[0].weight,lean=w*(1-+bf.body_fat/100),kcal=Math.round((370+21.6*lean)*1.4/10)*10;
+    est='<div style="margin-top:10px;font-size:15px">احتياجك اليومي التقريبي: <bdi dir="ltr">~'+String(kcal).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'</bdi> كالوري <small>(تقديري من وزنك ونسبة دهونك)</small></div>'}}catch(e){}
+  $('app').innerHTML='<div class="c">مفيش خطة تغذية متسجّلة على الحساب ده لسه.'+est+'</div>';return}
  plan=p[0];$('ttl').textContent=plan.title;if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
  meals=((await sb.from('diet_meals').select('*').eq('plan_id',plan.id).order('position')).data||[]).map(m=>({...m,items:Array.isArray(m.items)?m.items:[]}));
  logs=(await sb.from('diet_logs').select('*').eq('client_id',cid).limit(5000)).data||[];
