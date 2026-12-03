@@ -550,3 +550,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .psb{z-index:-2;inset:-7px -11px -14px -6px;background:#F3E7C8;border:3px solid #17120D;border-radius:19px 13px 25px 15px/15px 23px 13px 21px}
 .pshed{background:none!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
 .pl #app>.c:only-child{grid-column:1/-1}
+
+/* tape strips on plan-page cards + OPT card; tilted bottom-nav stickers */
+.pl .c::after{content:"";position:absolute;top:-9px;left:26px;width:52px;height:15px;background:#D8C9A0e8;border:1.5px solid #17120D33;transform:rotate(-4deg);z-index:4;pointer-events:none}
+.mn .c-opt::after{content:"";position:absolute;top:-10px;left:38%;width:70px;height:17px;background:#D8C9A0e8;border:1.5px solid #17120D33;transform:rotate(2.5deg);z-index:4;pointer-events:none}
+.bn a:nth-child(odd){transform:rotate(-1.3deg)}
+.bn a:nth-child(even){transform:rotate(1.2deg)}
+.bn a.on{transform:translateY(-2px)}
