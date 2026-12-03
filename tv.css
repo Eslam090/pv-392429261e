@@ -498,14 +498,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 /* quick access: organic stone buttons */
 .mn .hg .c-qa .qb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--ik)!important;padding:4px 2px!important;gap:10px!important;font:400 19px/1.2 var(--fd)!important;transition:transform .1s}
 .mn .hg .c-qa .qb:active{transform:translateY(5px)!important}
-.qb .st{width:92%;max-width:190px;height:104px;display:grid;place-items:center;align-content:center;gap:4px;position:relative;overflow:hidden;border-radius:22px;border:5px solid #fff;background:linear-gradient(180deg,#ffffff80,#ffffff14 38%,transparent 55%),var(--sc);box-shadow:0 7px 0 #17120D26,0 14px 16px #17120D33;transition:box-shadow .1s}
+.qb .st{width:92%;max-width:190px;height:104px;box-sizing:border-box;padding:12px 4px 6px;display:grid;place-items:center;align-content:center;gap:4px;position:relative;overflow:hidden;border-radius:22px;border:5px solid #fff;background:linear-gradient(180deg,#ffffff80,#ffffff14 38%,transparent 55%),var(--sc);box-shadow:0 7px 0 #17120D26,0 14px 16px #17120D33;transition:box-shadow .1s}
 .mn .qb:active .st{box-shadow:0 2px 0 #17120D26,0 6px 8px #17120D33}
 .qb .st::after{content:"";position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(45deg,#fff,#EAE4D6);clip-path:polygon(0 0,100% 0,100% 100%);filter:drop-shadow(-2px 2px 2px #17120D33)}
 .qb .st .lb{background:#FFFCF0d9;color:#17120D;border-radius:999px;padding:3px 13px;font:400 15px/1.35 var(--fd);box-shadow:0 1px 2px #17120D22}
 .qb:nth-child(1){--sc:#D3341F}.qb:nth-child(2){--sc:#C8FF2E}.qb:nth-child(3){--sc:#7CC8F5}.qb:nth-child(4){--sc:#FF5A1F}
-.mn .qb .st svg{width:46px!important;height:46px!important;filter:drop-shadow(2px 3px 0 #0005)}
+.mn .qb .st svg{width:42px!important;height:42px!important;filter:drop-shadow(1px 2px 0 #0005)}
 @media(min-width:1366px){.mn.hm .qa{gap:6px 10px}.mn.hm .qb .st{height:96px}}
-@media(min-width:1366px){.mn.hm .qb .st{height:88px}.mn.hm .hg .c-qa .qb{gap:8px!important;font-size:17px!important}.mn.hm .qb .st svg{width:44px!important;height:44px!important}}
+@media(min-width:1366px){.mn.hm .qb .st{height:88px}.mn.hm .hg .c-qa .qb{gap:8px!important;font-size:17px!important}.mn.hm .qb .st svg{width:40px!important;height:40px!important}}
 
 /* OPT card, no phase yet: friendly note + one line per phase */
 .c-opt.e0 .nm{display:block!important;text-align:right;margin-top:6px}.c-opt.e0 .note{display:block!important;font-size:14px;color:var(--ik);margin:8px 0 6px}
