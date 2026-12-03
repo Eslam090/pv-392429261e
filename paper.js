@@ -1,8 +1,9 @@
 (function(){
 const SEL=window.PAPER_SEL||'.mn .bx:not(.pp):not(.c-wk), .mn .wc, .pl .c';
-let n=0;
+let n=0,obs=null;
+const pend=new Set();let raf=0;
 function paper(c){
- if(c.nodeType!==1||c.classList.contains('pshed'))return;
+ if(!c||c.nodeType!==1||c.classList.contains('pshed'))return;
  const cs=getComputedStyle(c);
  if(cs.clipPath&&cs.clipPath!=='none')return;
  if(cs.position==='static')c.style.position='relative';
@@ -20,7 +21,24 @@ function paper(c){
  c.prepend(b);c.prepend(f);
  c.classList.add('pshed');
 }
-function scan(r){if(!r||r.nodeType!==1)return;if(r.matches&&r.matches(SEL))paper(r);if(r.querySelectorAll)r.querySelectorAll(SEL).forEach(paper)}
-function boot(){scan(document.documentElement);new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes)scan(a)}).observe(document.body,{childList:true,subtree:true})}
+function queue(r){
+ if(!r||r.nodeType!==1)return;
+ if(r.matches&&r.matches(SEL))pend.add(r);
+ if(r.querySelectorAll)r.querySelectorAll(SEL).forEach(x=>pend.add(x));
+ if(!raf)raf=requestAnimationFrame(flush);
+}
+function flush(){
+ raf=0;if(!pend.size)return;
+ const list=[...pend];pend.clear();
+ if(obs)obs.disconnect();
+ try{for(const c of list){if(c.isConnected)paper(c)}}finally{
+  if(obs)obs.observe(document.body,{childList:true,subtree:true});
+ }
+}
+function boot(){
+ queue(document.documentElement);
+ obs=new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes)queue(a)});
+ obs.observe(document.body,{childList:true,subtree:true});
+}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

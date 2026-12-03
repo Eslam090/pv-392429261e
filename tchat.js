@@ -50,7 +50,7 @@ ready(async()=>{
   $('tchs2').addEventListener('click',send);
   $('tchi').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
   await badge();
-  setInterval(()=>{if(open){load();markRead()}else badge()},15000);
+  setInterval(()=>{if(document.hidden)return;if(open){load();markRead()}else badge()},15000);
  }catch(e){}
 });
 })();
