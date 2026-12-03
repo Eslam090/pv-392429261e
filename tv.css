@@ -488,3 +488,9 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .pl .c:nth-child(odd){transform:rotate(-.5deg)}.pl .c:nth-child(even){transform:rotate(.5deg)}
 .pl button,.pl .tabs button{border-radius:14px;box-shadow:0 6px 0 var(--ik),0 10px 12px #17120D33}
 .pl button:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ik)}
+
+/* more-sheet and every sheet button: 3D with icon */
+.sh .li{display:flex;align-items:center;gap:14px;border-radius:14px;box-shadow:0 7px 0 var(--ik),0 12px 14px #17120D33;margin:14px 0}
+.sh .li svg{width:38px;height:38px;flex:0 0 auto}
+.sh .li:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ik)}
+.sh .x{justify-content:center;box-shadow:0 7px 0 #7d150a,0 12px 14px #17120D33}
