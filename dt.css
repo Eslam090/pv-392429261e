@@ -1,7 +1,7 @@
 /* diet page rules, scoped */
 .pl .mac{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px;margin-top:8px}
 .pl .ic{margin-inline-end:4px}
-.pl .mac div{text-align:center;border:2px solid currentColor;padding:6px 2px}
+.pl .mac>div{text-align:center;border:2px solid currentColor;padding:6px 2px}
 .pl .mac b{display:block;font-size:20px;font-weight:900;line-height:1.2}
 .pl .mac span{font-size:12px}
 .pl .bar{height:10px;background:#ffffff33;margin-top:4px;border:1px solid currentColor}
@@ -25,7 +25,7 @@
 .pl ul.sl li{margin:4px 0}
 .pl .k .bar{background:#17120d19}
 .pl .k .bar i{background:#346354}
-.pl .mac div{min-width:0}
+.pl .mac>div{min-width:0}
 .pl .mac b{font-size:18px}
 .pl .it>div:first-child{min-width:0;flex:1}
 .pl .it .m2{flex-shrink:0}
@@ -45,3 +45,29 @@
 .pl .c.k{background-color:#C8FF2E}.pl .bar{border:2px solid var(--ik)}
 .pl #meals{display:grid;gap:22px}
 @media(min-width:900px){.pl #meals{grid-template-columns:1fr 1fr;gap:30px}}
+/* diet top card: colored macro mini cards */
+.pl .mac .mc{background:var(--mb);border:2.5px solid #17120D;border-radius:14px;box-shadow:3px 3px 0 #17120D;padding:8px 6px;color:#17120D}
+.pl .mac .mc .mi{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #17120D;margin-bottom:3px}
+.pl .mac .mc .mi .si{width:19px;height:19px}
+.pl .mac .mc b{font-size:22px}
+.pl .mac .mc .mcn{font-size:11px;opacity:.8;margin-top:2px}
+.pl .mac .mc .bar{border:1.5px solid #17120D;background:#ffffff88}
+.pl .mac .mc .bar i{background:var(--mc)}
+/* notes sections */
+.nts{display:grid;gap:8px;margin-top:10px}
+.nts .nt{background:#fff;border:2px solid #17120D;border-radius:12px;box-shadow:2px 2px 0 #17120D;padding:8px 12px;text-align:right}
+.nts .nt b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:2px}
+.nts .nt div{font-size:13px;line-height:1.9}
+/* compact date bar */
+.dtbar{padding:8px 14px}
+.dtbar .row{justify-content:flex-start;gap:12px;align-items:center;margin:0}
+/* water glass */
+.wwrap{display:flex;align-items:center;gap:16px;margin-top:8px}
+.wglass{position:relative;width:92px;height:128px;border:3px solid #17120D;border-radius:10px 10px 28px 28px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 #17120D;flex:none}
+.wfill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#8FD4F7,#3E93D8);transition:height .8s ease}
+.wv{position:absolute;bottom:100%;left:0;width:200%;height:12px;display:block;animation:wvx 2.8s linear infinite}
+@keyframes wvx{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.wv{animation:none}.wfill{transition:none}}
+.wgp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#17120D;text-shadow:0 0 6px #fff,0 0 3px #fff,0 1px 0 #fff}
+.winfo b{display:block;font-size:22px;font-weight:900}
+.winfo span{font-size:13px;opacity:.8}

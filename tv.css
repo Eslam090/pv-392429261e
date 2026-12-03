@@ -517,3 +517,9 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .mn.hm .c-opt.e0 .oi{gap:2px}
 }
 .wc svg{overflow:visible}
+/* plan: cardio cards side by side, palette colors */
+.crg{display:grid;gap:14px}
+@media(min-width:861px){.crg{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}}
+.pl .c.kx{background-color:#FF5A1F;color:#fff}.pl .c.kx li{margin:6px 0;font-weight:800}
+.pl .c.ky{background-color:#2F7BFF;color:#fff}.pl .c.ky li{margin:6px 0;font-weight:800}
+.pl .c.kz{background-color:var(--cream);color:var(--ik)}.pl .c.kz li{margin:6px 0;font-weight:800}

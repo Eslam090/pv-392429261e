@@ -42,7 +42,8 @@ function prog(){const d=$('dt').value;
 function render(){
  const d=$('dt').value,secs=[...new Set(exs.map(e=>e.section))];
  let days=secs.map(s=>({s,l:exs.find(e=>e.section===s).section_label||s}));
- if(secs.length===8)days=[...days.slice(0,4),{r:1},{r:1},...days.slice(4),{r:1},{r:1}];
+ if(secs.length===8)days=[...days.slice(0,4),{r:1},...days.slice(4),{r:1}];
+ days=days.filter((x,i)=>!(x.r&&i&&days[i-1].r));
  $('tabs').innerHTML=days.map((x,i)=>x.r?`<button data-r="REST${i}" class="${sec==='REST'+i?'on':''}">راحة</button>`:`<button data-s="${esc(x.s)}" class="${x.s===sec?'on':''}">${esc(x.l)}</button>`).join('');
  if(String(sec).startsWith('REST')){$('ex').innerHTML='<div class="c"><h2>يوم راحة</h2><div class="tg">مفيش تمارين في اليوم ده حسب الجدول.</div></div>';prog();
   const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
@@ -55,7 +56,7 @@ function render(){
    const wl=s.weight!=null?`كجم (الهدف ${esc(s.weight)})`:'كجم',rl=s.reps!=null?`عدّات (الهدف ${esc(s.reps)})`:'عدّات';
    return `<div class="sr ${dn?'d':''}"><b>${i+1}</b><div><div class="tg">${wl}</div><input type="text" dir="ltr" autocomplete="off" inputmode="decimal" data-e="${e.id}" data-n="${i+1}" data-f="w" value="${num(w)?ar(w):''}" ${own?'':'disabled'}></div><div><div class="tg">${rl}</div><input type="text" dir="ltr" autocomplete="off" inputmode="numeric" data-e="${e.id}" data-n="${i+1}" data-f="r" value="${num(r)?ar(r):''}" ${own?'':'disabled'}></div><div class="stc"><input type="checkbox" data-e="${e.id}" data-n="${i+1}" data-f="d" ${dn?'checked':''} ${own?'':'disabled'}></div></div>`}).join('');
   const rowsAll=head+rows;
-  return `<div class="c ex-card"><h3 style="text-align:center;direction:rtl;font-size:19px">${esc(e.name)}${/negative/i.test(e.note||'')?'<span class="neg" title="نزّل الوزن ببطء 3-4 ثواني في آخر مجموعة" data-neg="1">نيجاتيف ؟</span><div class="tg hide" data-hint="1">Negative: في آخر مجموعة نزّل الوزن ببطء 3-4 ثواني.</div>':''}</h3>${exImgs(e)}${exSum(e)}${rowsAll}${e.note&&e.note.replace(/negative\s*\|?\s*/i,'')?`<div class="warn"><b>ملاحظة الكوتش</b><br>${esc(e.note.replace(/negative\s*\|?\s*/i,''))}</div>`:'<div class="warn" style="opacity:.75"><b>ملاحظة الكوتش</b><br>مفيش ملاحظة</div>'}${rt}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button data-ch="${e.id}" style="background:#F4E8CF;color:#17120D">رسم التقدّم</button></div><div id="ch${e.id}"></div></div>`}).join('');
+  return `<div class="c ex-card"><h3 style="text-align:center;direction:rtl;font-size:19px">${esc(e.name)}${/negative/i.test(e.note||'')?'<span class="neg" title="نزّل الوزن ببطء 3-4 ثواني في آخر مجموعة" data-neg="1">نيجاتيف ؟</span><div class="tg hide" data-hint="1">Negative: في آخر مجموعة نزّل الوزن ببطء 3-4 ثواني.</div>':''}</h3>${exImgs(e)}${exSum(e)}${rowsAll}${e.note&&e.note.replace(/negative\s*\|?\s*/i,'')?`<div class="warn"><b>ملاحظة الكوتش</b><br>${esc(e.note.replace(/negative\s*\|?\s*/i,''))}</div>`:'<div class="warn" style="opacity:.75"><b>ملاحظة الكوتش</b><br>لسه مفيش ملاحظة من الكوتش للتمرين ده.</div>'}${rt}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button data-ch="${e.id}" style="background:#F4E8CF;color:#17120D">رسم التقدّم</button></div><div id="ch${e.id}"></div></div>`}).join('');
  prog();
  const by={};logs.filter(l=>l.done).forEach(l=>by[l.log_date]=(by[l.log_date]||0)+(+l.weight||0)*(+l.reps||0));
  $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
@@ -77,7 +78,8 @@ document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){const h
  $('app').classList.remove('hide');
  if(!p.length){$('app').innerHTML='<div class="c">مفيش خطة تمرين متسجّلة على الحساب ده لسه.</div>';return}
  plan=p[0];$('ttl').textContent=String(plan.title||'').replace(/\s*[—-]\s*مرحلة OPT.*$/,'');if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
- const cr=(plan.cardio||[]).map(c=>`<div class="c k"><h2>${esc(c.title)}</h2><ol>${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');$('cardio').innerHTML=cr;
+ const KC=['k','kx','ky','kz'];
+ const cr=(plan.cardio||[]).map((c,i)=>`<div class="c ${KC[i%KC.length]}"><h2>${esc(c.title)}</h2><ol>${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');$('cardio').innerHTML=cr?`<div class="crg">${cr}</div>`:'';
  exs=(await sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')).data||[];
  logs=(await sb.from('set_logs').select('*').eq('client_id',cid).order('log_date').limit(5000)).data||[];
  $('dt').value=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);$('dt').onchange=render;
