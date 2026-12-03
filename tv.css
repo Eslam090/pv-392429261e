@@ -508,6 +508,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 @media(min-width:1366px){.mn.hm .qa{gap:6px 10px}.mn.hm .qb .st{height:96px}}
 @media(min-width:1366px){.mn.hm .qb .st{height:88px}.mn.hm .hg .c-qa .qb{gap:8px!important;font-size:17px!important}.mn.hm .qb .st svg{width:40px!important;height:40px!important}}
 
+
+/* paper cutout pass: hand-cut corners, white cut-edge halo, torn notebook edge */
+.mn .bx{border-radius:9px 15px 7px 17px/15px 7px 17px 9px;box-shadow:0 0 0 5px #FFFDF6,0 14px 20px -4px #17120D38,0 2px 0 #17120D22}
+.mn .wc{border-radius:12px 18px 10px 20px/18px 10px 20px 12px;box-shadow:0 0 0 8px #FFFBEF,0 18px 26px -4px #17120D40}
+.mn .bx.pp{border-radius:6px 10px 5px 12px/10px 5px 12px 6px;clip-path:polygon(0 0,100% 0,100% 100%,96% 98.6%,92% 100%,88% 98.6%,84% 100%,80% 98.6%,76% 100%,72% 98.6%,68% 100%,64% 98.6%,60% 100%,56% 98.6%,52% 100%,48% 98.6%,44% 100%,40% 98.6%,36% 100%,32% 98.6%,28% 100%,24% 98.6%,20% 100%,16% 98.6%,12% 100%,8% 98.6%,4% 100%,0 98.6%)}
+.mn .sn{background:#FFFDF6}
+
 /* OPT card, no phase yet: friendly note + one line per phase */
 .c-opt.e0 .nm{display:block!important;text-align:right;margin-top:6px}.c-opt.e0 .note{display:block!important;font-size:14px;color:var(--ik);margin:8px 0 6px}
 .oi{display:grid;gap:4px}.or{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;line-height:1.35}.or b{flex:0 0 22px;height:22px;display:grid;place-items:center;background:#fff;border:2px solid var(--ik);border-radius:6px;box-shadow:0 2px 0 var(--ik);font-size:13px}
