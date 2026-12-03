@@ -90,7 +90,7 @@ const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000)),p=n=>String(n).padStart(2
 const nowhm=t=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).format(t).replace(/^24/,'00');
 const ST={completed:['مكتمل','done'],running:['جاري العمل','work'],paused:['متوقف مؤقتًا','pz'],waiting:['مستني إسلام','todo']};const OW={me:'أنا',chat2:'شات ٢'};
 let J=null;
-function render(){const j=J;if(!j)return;const T=j.tasks||[];let h='',sd=0,sn=0;
+function render(){const j=J;if(!j)return;const T0=j.tasks||[],T=T0.map((t,i)=>[t,i]).sort((x,y)=>{const R={running:0,waiting:1,paused:2,completed:3},a=x[0],b=y[0],d=(R[a.status]??1)-(R[b.status]??1);if(d)return d;if(a.status==='completed'){const c=String(b.last_update||'').localeCompare(String(a.last_update||''));if(c)return c;return y[1]-x[1]}return x[1]-y[1]}).map(x=>x[0]);let h='',sd=0,sn=0;
  T.forEach(t=>{const s=ST[t.status]||ST.waiting,d=+t.finished_steps||0,n=+t.total_steps||0,r=(t.recent_sub_actions||[])[0];sd+=d;sn+=n;
   h+='<div class="cd '+s[1]+'"><div class="ck">'+(t.status==='completed'?'✓':'')+'</div><b>'+esc(t.title)+'</b><div class="tm">'+hm(t.last_update)+'</div><span class="bd '+s[1]+'">'+s[0]+'</span><div class="sm">المالك: '+(OW[t.owner]||'أنا')+' · الخطوات: <bdi dir="ltr">'+ar(d)+'/'+ar(n)+'</bdi>'+(r&&t.status!=='completed'?'<br>آخر خطوة: '+esc(r):'')+(t.status==='running'&&t.start_time?'<br><span class="eta" id="e'+t.id+'"></span>':'')+'</div></div>'});
  if(h!==window.__h){window.__h=h;$('tk').innerHTML=h}
