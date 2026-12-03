@@ -37,7 +37,7 @@ h1{margin:0;font-size:34px;font-weight:900}h2{margin:0 0 10px;font-size:20px;fon
 const $=id=>document.getElementById(id),ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SN={done:'خلصت',working:'شغال',todo:'لسه'};
-const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(s<60)return 'من ثواني';const m=Math.floor(s/60);if(m<60)return 'من '+ar(m)+(m<11?' دقايق':' دقيقة');const h=Math.floor(m/60);if(h<24)return 'من '+ar(h)+(h<11?' ساعات':' ساعة');const d=Math.floor(h/24);return 'من '+ar(d)+(d<11?' أيام':' يوم')};
+const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(s<60)return 'من ثواني';const m=Math.floor(s/60);if(m<60)return 'من '+(m===1?'دقيقة':m===2?'دقيقتين':ar(m)+(m<11?' دقايق':' دقيقة'));const h=Math.floor(m/60);if(h<24)return 'من '+(h===1?'ساعة':h===2?'ساعتين':ar(h)+(h<11?' ساعات':' ساعة'));const d=Math.floor(h/24);return 'من '+ar(d)+(d<11?' أيام':' يوم')};
 let framed={};
 function scaleF(){document.querySelectorAll('.fr').forEach(f=>{const k=f.clientWidth/1366,i=f.firstElementChild;if(i)i.style.transform='scale('+k+')';f.style.height=Math.round(768*k)+'px'})}
 async function load(){
