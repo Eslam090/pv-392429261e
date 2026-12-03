@@ -114,3 +114,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 
 #tchb{position:fixed!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden;right:0!important;bottom:0!important}
 .qa{grid-auto-rows:1fr}
+.rw .t:empty,.wt .tag:empty{display:none}
