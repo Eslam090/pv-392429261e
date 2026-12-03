@@ -53,7 +53,7 @@ function kpis(){const all=P.map(stat),late=all.filter(s=>s.late&&!s.fresh),ads=a
 function today(){return new Date().toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
 function side(){const ci=me?ini(me.full_name):'DR';
  return `<aside id="dsb"><div class="lg"><b class="lgn lt">Dr Eslam</b><small class="wtg">Online Coaching</small></div>
- <nav>${NAV.map(n=>`<a href="#${n[1]}" data-n="${n[1]}">${svg(n[0],20)}<span>${n[2]}</span></a>`).join('')}<a href="posts.html">${svg('chk',20)}<span>بوستات الشهر</span></a></nav>
+ <nav>${NAV.map(n=>`<a href="#${n[1]}" data-n="${n[1]}">${svg(n[0],20)}<span>${n[2]}</span></a>`).join('')}<a href="posts.html">${svg('chk',20)}<span>بوستات الشهر</span></a><a href="live.html">${svg('chk',20)}<span>المتابعة المباشرة</span></a></nav>
  <div class="uc"><button id="dlo" aria-label="تسجيل خروج" title="تسجيل خروج">${svg('out',20)}</button><div><b>${esc(me?me.full_name:'')}</b><small>كوتش</small></div><span class="uav">${esc(ci)}</span></div></aside>`}
 function seenKey(){return 'pv_seen_'+(uid||'x')}
 function seenAll(){try{return JSON.parse(localStorage.getItem(seenKey())||'{}')}catch(e){return {}}}
