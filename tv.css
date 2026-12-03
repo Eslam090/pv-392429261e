@@ -151,3 +151,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .wkc:empty,.cg:empty{display:none}
 .sd .on svg{stroke:var(--ik)}
 @media(min-width:900px){.hg{margin-top:34px}}
+.stp.cur{font-size:13px;line-height:1.25;padding:0 3px;flex:1.5;word-break:keep-all}.stp.cur b{font-size:26px}
