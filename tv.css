@@ -494,3 +494,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .sh .li svg{width:38px;height:38px;flex:0 0 auto}
 .sh .li:active{transform:translateY(5px);box-shadow:0 2px 0 var(--ik)}
 .sh .x{justify-content:center;box-shadow:0 7px 0 #7d150a,0 12px 14px #17120D33}
+
+/* quick access: organic stone buttons */
+.mn .hg .c-qa .qb{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:var(--ik)!important;padding:4px 2px!important;gap:10px!important;font:400 19px/1.2 var(--fd)!important;transition:transform .1s}
+.mn .hg .c-qa .qb:active{transform:translateY(5px)!important}
+.qb .st{width:92%;max-width:190px;height:104px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#fff6,transparent 40%),radial-gradient(#0002 1.2px,transparent 1.6px) 0 0/9px 9px,var(--sc);border:4px solid #17120D;box-shadow:0 10px 0 #17120D,inset -8px -9px 0 #0002,0 18px 16px #17120D44;transition:box-shadow .1s}
+.mn .qb:active .st{box-shadow:0 3px 0 #17120D,inset -8px -9px 0 #0002}
+.qb:nth-child(1){--sc:#D3341F}.qb:nth-child(2){--sc:#C8FF2E}.qb:nth-child(3){--sc:#7CC8F5}.qb:nth-child(4){--sc:#FF5A1F}
+.qb:nth-child(1) .st{border-radius:58% 42% 55% 45%/52% 60% 40% 48%}.qb:nth-child(2) .st{border-radius:42% 58% 46% 54%/60% 44% 56% 40%}.qb:nth-child(3) .st{border-radius:50% 50% 38% 62%/46% 58% 42% 54%}.qb:nth-child(4) .st{border-radius:60% 40% 52% 48%/44% 52% 48% 56%}
+.mn .qb .st svg{width:58px!important;height:58px!important;filter:drop-shadow(2px 3px 0 #0006)}
+@media(min-width:1366px){.mn.hm .qa{gap:6px 10px}.mn.hm .qb .st{height:96px}}
