@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .caps .cp{background:var(--cream);border:2px solid var(--ik);border-radius:4px;padding:2px 2px 3px;text-align:center;box-shadow:1.5px 1.5px 0 var(--ik)}
 .caps .cp small{display:block;font-size:10.5px;font-weight:900;color:var(--mut)}
 .caps .cp bdi{font:400 15px var(--fd);color:var(--ik)}
-.newb{position:absolute;top:-16px;left:auto;right:-12px;z-index:3;width:58px;height:58px;display:grid;place-items:center;background:var(--rd);color:#fff;font:400 15px var(--fd);padding:0 0 2px;transform:rotate(9deg);border:0;box-shadow:2px 3px 4px #17120D44;border-radius:0;clip-path:polygon(50.0% 0.0%,59.9% 9.7%,73.2% 5.7%,77.5% 18.9%,91.1% 21.6%,88.8% 35.3%,99.6% 44.0%,91.2% 55.0%,96.8% 67.7%,84.2% 73.6%,83.2% 87.4%,69.3% 86.7%,62.0% 98.5%,50.0% 91.5%,38.0% 98.5%,30.7% 86.7%,16.8% 87.4%,15.8% 73.6%,3.2% 67.7%,8.8% 55.0%,0.4% 44.0%,11.2% 35.3%,8.9% 21.6%,22.5% 18.9%,26.8% 5.7%,40.1% 9.7%);text-shadow:1px 1.5px 0 #17120D66}
+.newb{position:absolute;top:-24px;left:auto;right:-16px;z-index:3;width:58px;height:58px;display:grid;place-items:center;background:var(--rd);color:#fff;font:400 15px var(--fd);padding:0 0 2px;transform:rotate(9deg);border:0;box-shadow:2px 3px 4px #17120D44;border-radius:0;clip-path:polygon(50.0% 0.0%,59.9% 9.7%,73.2% 5.7%,77.5% 18.9%,91.1% 21.6%,88.8% 35.3%,99.6% 44.0%,91.2% 55.0%,96.8% 67.7%,84.2% 73.6%,83.2% 87.4%,69.3% 86.7%,62.0% 98.5%,50.0% 91.5%,38.0% 98.5%,30.7% 86.7%,16.8% 87.4%,15.8% 73.6%,3.2% 67.7%,8.8% 55.0%,0.4% 44.0%,11.2% 35.3%,8.9% 21.6%,22.5% 18.9%,26.8% 5.7%,40.1% 9.7%);text-shadow:1px 1.5px 0 #17120D66}
 .wkc.no{background:#FFD7CC}
 .cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cc{background:var(--cream);border:2.5px solid var(--ik);padding:5px 8px;min-width:0}
@@ -313,7 +313,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .mn.hm .wc .row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:0}
  .mn.hm .wc .row>div{text-align:right}.mn.hm .wc .chip{font-size:11px;padding:0 8px}
  .mn.hm .wc .row>svg{width:42%;height:44px;margin:0}
- .mn.hm .c-pr{left:950px;top:400px;width:235px;height:330px;padding:12px 14px}
+ .mn.hm .c-pr{left:950px;top:416px;width:235px;height:314px;padding:12px 14px}
  .mn.hm .c-pr h2{position:absolute;top:-30px;right:20px;margin:0;font-size:20px}
  .mn.hm .c-pr .ch{gap:8px}.mn.hm .sn{padding:6px 8px}.mn.hm .sn h3{font-size:14px}
  .mn.hm .c-wk{left:78px;top:405px;width:392px;height:325px;overflow:hidden}
