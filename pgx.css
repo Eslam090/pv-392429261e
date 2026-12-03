@@ -19,3 +19,13 @@
 .pl .up{display:block;margin:20px auto 0;width:min(100%,320px);text-align:center;background:#D3341F;color:#fff;font:400 22px var(--fd);border:3px solid var(--ik);border-radius:14px;box-shadow:0 8px 0 #7d150a,0 0 0 0 #000;padding:10px}
 .pl .up:active{transform:translateY(6px);box-shadow:0 2px 0 #7d150a}
 .pl .em{text-align:center;font-weight:800;padding:26px 10px;color:var(--mut)}
+/* forms (track page) */
+.pl .c label{display:block;font-weight:900;margin:8px 0 4px}
+.pl .c input,.pl .c select{width:100%;min-height:46px;padding:6px 10px;border:3px solid var(--ik);background:#fff;font:inherit;font-size:16px;border-radius:8px;box-shadow:inset 0 3px 0 #17120D18}
+.pl .g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pl .k{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.pl .k span{background:#EADFC5;border:2px solid var(--ik);padding:2px 12px;font-weight:900;font-size:14px;transform:rotate(-1deg);box-shadow:0 3px 0 #17120D55}
+.pl .c form>button,.pl button.sv{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#C8FF2E;font-size:17px}
+.pl .m{border:2px dashed #17120D55;background:#F2E6CB;padding:6px 10px;margin-top:10px}.pl .m:empty{display:none}
+.pl table{width:100%;border-collapse:collapse;margin-top:10px;font-weight:800;font-size:14px}.pl th,.pl td{padding:8px 4px;border-bottom:2px solid #17120D44;text-align:right}
+.pl .del{min-width:44px;min-height:44px;background:#D3341F;color:#fff;border-radius:50%;padding:0}
+@media(min-width:900px){.pl #app:not(.hide){grid-template-columns:1fr 1fr;align-items:start}.pl #app>.c:last-child{grid-column:1/-1}}
