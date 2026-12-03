@@ -29,3 +29,18 @@ th{color:var(--rd)!important;background:var(--cream)!important}td{color:var(--ik
 footer,[data-theme="dark"] footer{background:var(--rd)!important;color:#FFFDF6!important}
 footer *,[data-theme="dark"] footer *{color:#FFFDF6!important}
 .err{color:#c4200a!important}
+
+/* pages.css family (store/blog/dashboard): remap pop palette to paper collage */
+:root{--l:#B7D44E;--o:#D3341F}
+.prod,.post,.mini,.water,.cheat,.week,[data-theme="dark"] .prod,[data-theme="dark"] .post,[data-theme="dark"] .mini,[data-theme="dark"] .water,[data-theme="dark"] .cheat,[data-theme="dark"] .week{background:#FFFDF6!important;color:var(--ik)!important;border:3px solid var(--ik)!important;border-radius:13px 21px 9px 23px/21px 9px 23px 13px;box-shadow:0 0 0 5px #FFFDF6,0 14px 20px -4px #17120D38!important}
+.prod{filter:none}.post{filter:drop-shadow(5px 5px 0 #17120D33)}
+.prod .ntape,.mini .tape,.sticky .tape{background:#D8C9A0e8!important;border:1.5px solid #17120D33!important;box-shadow:none!important}
+.nav ul a{box-shadow:3px 3px 0 var(--rd)!important}
+.nav ul a:hover{background:#F2E27A!important;color:var(--ik)!important}
+.nav ul a.on,.nav ul a.on:hover{background:var(--rd)!important;color:#FFFDF6!important}
+.thbtn.cta{background:#F2E27A!important;color:var(--ik)!important}
+.sticky{border:3px solid var(--ik)!important;box-shadow:6px 8px 0 #17120D33!important}
+.week th{background:var(--cream)!important;color:var(--rd)!important}
+.wabig{background:var(--rd)!important;color:#FFFDF6!important;border-block:5px solid var(--ik)!important}
+.wabig:hover{background:#B02710!important}
+.btn.dk{background:var(--ik)!important;color:#F2E27A!important;box-shadow:0 0 0 4px var(--cream),5px 5px 0 4px var(--ik)!important}
