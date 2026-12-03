@@ -9,10 +9,10 @@ function chart(pts,unit){ // pts: [{d:'YYYY-MM-DD',v:number}] ascending
  const vs=pts.map(a=>a.v),mn=Math.min(...vs)-1,mx=Math.max(...vs)+1;
  const X=d=>p+(W-2*p)*((t(d)-x0)/((x1-x0)||1)),Y=v=>H-p-(H-2*p)*((v-mn)/((mx-mn)||1));
  const line=pts.map((a,i)=>(i?'L':'M')+X(a.d).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ');
- const dots=pts.map(a=>`<circle cx="${X(a.d).toFixed(1)}" cy="${Y(a.v).toFixed(1)}" r="5" fill="#C8FF2E" stroke="#000" stroke-width="2"/>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" direction="ltr"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff" stroke="#000" stroke-width="2"/>
+ const lp=pts[pts.length-1],dots=`<circle cx="${X(lp.d).toFixed(1)}" cy="${Y(lp.v).toFixed(1)}" r="9" fill="#C8FF2E" stroke="#17120D" stroke-width="4"/>`;
+ return `<svg viewBox="0 0 ${W} ${H}" direction="ltr"><rect x="0" y="0" width="${W}" height="${H}" fill="#FFF8E6" stroke="#17120D" stroke-width="3"/>
  <text x="6" y="${Y(mx).toFixed(0)}" font-size="12">${mx.toFixed(1)}</text><text x="6" y="${Y(mn).toFixed(0)}" font-size="12">${mn.toFixed(1)}</text>
- <path d="${line}" fill="none" stroke="#FF5A1F" stroke-width="4"/>${dots}
+ <path d="${line}" fill="none" stroke="#17120D" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="${line}" fill="none" stroke="#FF5A1F" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}
  <text x="${p}" y="${H-8}" font-size="12">${esc(pts[0].d)}</text><text x="${W-p}" y="${H-8}" font-size="12" text-anchor="end">${esc(pts[pts.length-1].d)}</text></svg>`}
 async function load(){
  const w=(await sb.from('weight_logs').select('*').order('log_date').limit(365)).data||[];
