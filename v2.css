@@ -259,3 +259,9 @@ html body #plans#plans .plan .btn svg,html body #plans#plans .plan .btn svg *{fi
 /* QA: calc results popup must sit above section decorations */
 html body #calc-res.box.pop{z-index:900!important;-webkit-mask-image:none!important;mask-image:none!important}
 html body #calc-res .cpk{position:relative;z-index:2}
+
+/* QA: coach dashboard header greeting must not spill under avatar/icons */
+@media(max-width:899px){
+ html body .mn .tb .bub{min-width:0!important;max-width:none!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:15px!important;line-height:1.2!important;padding:6px 12px!important}
+ html body .mn .tb .av{flex:0 0 52px!important;width:52px!important;height:52px!important;font-size:19px!important}
+}
