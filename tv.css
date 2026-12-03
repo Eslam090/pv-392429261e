@@ -319,3 +319,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 }
 
 @media(min-width:900px){.sd{order:0!important}html{overflow-x:hidden}}
+@media(min-width:1366px) and (min-height:760px){html,body{overflow-y:hidden}}
