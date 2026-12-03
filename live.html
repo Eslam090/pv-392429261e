@@ -48,8 +48,8 @@ let framed={};
 function scaleF(){document.querySelectorAll('.fr').forEach(f=>{const k=f.clientWidth/1366,i=f.firstElementChild;if(i)i.style.transform='scale('+k+')';f.style.height=Math.round(768*k)+'px'})}
 async function load(hard){
  let j;try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});j=await r.json()}catch(e){$('up').textContent='مش قادر أقرا الحالة دلوقتي';return}
- const T=j.tasks||[];const tot=T.length?Math.round(T.reduce((a,t)=>a+(+t.pct||0),0)/T.length):null;
- if(tot==null){$('dn').textContent='مفيش مهام لسه'}else{$('bar').style.width=tot+'%';$('dn').textContent=ar(tot)+'٪ خلص';$('lf').textContent=ar(100-tot)+'٪ فاضل'}
+ const T=j.tasks||[];const tot=T.length?Math.round(T.reduce((a,t)=>a+(+t.pct||0),0)/T.length*10)/10:null;
+ if(tot==null){$('dn').textContent='مفيش مهام لسه'}else{$('bar').style.width=tot+'%';const ip=Math.floor(tot),dp=Math.round((tot-ip)*10),rm=Math.round((100-tot)*10)/10,ri=Math.floor(rm),rd=Math.round((rm-ri)*10);$('dn').innerHTML='<bdi dir="ltr">'+ar(ip)+'</bdi><small style="font-size:.6em">٫'+ar(dp)+'</small>٪ خلص';$('lf').innerHTML='<bdi dir="ltr">'+ar(ri)+'</bdi><small style="font-size:.6em">٫'+ar(rd)+'</small>٪ فاضل'}
  $('up').textContent='آخر تحديث '+ago(j.updated);
  const rev=String(j.rev||j.updated),chg=rev!==window.__rev;window.__rev=rev;window.__T=T;window.__oe=j.overall_eta||'';
  if(chg||hard){const sv={};document.querySelectorAll('.fr iframe').forEach(f=>{try{sv[f.getAttribute('src')]=[f.contentWindow.scrollX,f.contentWindow.scrollY]}catch(x){}});window.__sv=Object.assign(window.__sv||{},sv);
