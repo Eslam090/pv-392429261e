@@ -341,3 +341,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .pl .ib{width:52px;height:52px;flex:0 0 52px}.pl .tb .bub{font-size:22px}
  .pl .tabs{display:flex;flex-wrap:nowrap}.pl .tabs button{flex:1 1 0;min-width:0}
 }
+.pl .dtw{flex-wrap:wrap}
+.pl .phs{margin:0}
+.pl .tabs button{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center}
+@media(max-width:899px){.pl .tabs button{min-height:52px}}
