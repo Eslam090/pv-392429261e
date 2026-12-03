@@ -19,7 +19,7 @@
 <div class="c"><h2>إجمالي الحجم لكل يوم (كجم)</h2><div id="tot"></div></div>
 </div></div></main></div>
 <nav class="bn" id="nv"><a href="account.html">الرئيسية</a><a href="plan.html" class="on">التمارين</a><a href="diet.html">التغذية</a><a href="progress.html">التقدم</a><button type="button" id="bMore">المزيد</button></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="exidx.js?v=11"></script><script src="plan.js?v=1796303803"></script><script src="tvn.js?v=1796304913"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="exidx.js?v=11"></script><script src="plan.js?v=1796308204"></script><script src="tvn.js?v=1796304913"></script>
 <script>(function(){const sb=window.__sb||supabase.createClient(SB.url,SB.key);tvWire(sb);tvTop(sb);tvDate('dt');tvTabs('tabs');tvArabic();
 const NM=['تحمل التثبيت','تحمل القوة','التضخيم العضلي','القوة القصوى','القدرة (الباور)'];
 sb.auth.getSession().then(async r=>{const u=r.data&&r.data.session&&r.data.session.user;if(!u)return;const cid=new URLSearchParams(location.search).get('client')||u.id;const p=(await sb.from('client_phases').select('phase').eq('client_id',cid).maybeSingle()).data;if(p&&p.phase){const n=Math.min(5,Math.max(1,+p.phase));const w=document.getElementById('phs');if(w){w.textContent='مرحلتك الحالية: '+String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+' ('+NM[n-1]+')';const d=document.querySelector('.dtw');if(d&&d.parentNode)d.parentNode.appendChild(w)}}})})()</script>
