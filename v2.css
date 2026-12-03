@@ -255,3 +255,7 @@ html body #plans#plans .plan .badge,html body #plans#plans .plan .badge *{backgr
 html body #plans#plans .plan .btn,html body #plans#plans .plan a.btn{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;background-image:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important;border:3px solid #17120D!important;box-shadow:0 5px 0 #17120D!important;border-radius:12px!important;clip-path:none!important;transform:none!important;font-weight:900!important;padding:12px 18px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;opacity:1!important}
 html body #plans#plans .plan .btn *,html body #plans#plans .plan a.btn *{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important;fill:#FFF7E6!important}
 html body #plans#plans .plan .btn svg,html body #plans#plans .plan .btn svg *{fill:#FFF7E6!important;stroke:#FFF7E6!important}
+
+/* QA: calc results popup must sit above section decorations */
+html body #calc-res.box.pop{position:fixed!important;z-index:900!important}
+html body #calc-res .cpk{position:relative;z-index:2}

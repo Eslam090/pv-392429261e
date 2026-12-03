@@ -15,6 +15,7 @@ nv.querySelector('.pvs').appendChild(sig);nv.querySelector('.pvt').appendChild(t
 if(N==4){var top=document.createElement('div');top.className='pvtop';top.innerHTML='<span>خصم 20% على الباقات</span><a href="#book">تواصل معي الآن</a><span>أكتر من 10 سنين خبرة</span>';nv.insertBefore(top,nv.firstChild)}
 var dr=document.createElement('div');dr.className='pvd pvd'+N;
 dr.innerHTML='<div class="pvdi">'+L.map(function(x,i){return A(x,'pvdl')}).join('').replace(/<a class="pvdl"/g,function(){return '<a class="pvdl"'})+'<a class="pvdc" href="#book" data-ar="احجز جلسة" data-en="Book a session">احجز جلسة</a></div>';
+try{var HAVE={};dr.querySelectorAll('.pvdl').forEach(function(a){HAVE[a.getAttribute('href')]=1});[['store.html','المتجر','Store'],['blog.html','المدونة','Blog'],['dashboard.html','لوحتي','My board']].forEach(function(p){if(!HAVE[p[0]])dr.querySelector('.pvdi').insertAdjacentHTML('beforeend','<a class="pvdl" href="'+p[0]+'" data-ar="'+p[1]+'" data-en="'+p[2]+'">'+p[1]+'</a>')})}catch(e){}
 if(N==5){dr.querySelectorAll('.pvdl').forEach(function(a,i){a.insertAdjacentHTML('afterbegin','<b>'+('0'+(i+1))+'</b>')})}
 document.body.insertBefore(nv,document.body.firstChild);document.body.appendChild(dr);
 if(N==3){var bb=document.createElement('nav');bb.className='pvbar';var q=[L[0]].concat(L.filter(function(x){return x.h=='#calc'||x.h=='#plans'||x.h=='#book'}));
