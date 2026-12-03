@@ -587,3 +587,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .mn .bx.pp h2{margin:0 6px 10px}
 .dar{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
 @media(min-width:900px){.hg .c-wc{background-color:var(--rd)!important}}
+
+/* OPT card crop fidelity: states + tilted scrap */
+.stp.next{background:#fff;border-style:solid;opacity:1;color:#8a7d62}
+.stp.done{background:#E3D9BF;border-style:solid;opacity:.8}
+.stp.nx{background:#F2A596;border-style:solid;color:var(--ik);opacity:1}
+.wkc{transform:rotate(-4deg)}
+@media(min-width:900px){.mn.hm .wkc{transform:rotate(-4deg)}}
