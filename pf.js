@@ -112,7 +112,7 @@ if(hot&&!hot.querySelector('.pfb')){var b=document.createElement('div');b.classN
 /* sanitize FAQ draft wording (no bracket text public) */
 var ans=[
 ['المتابعة الأسبوعية فيها متابعة أسبوعية مع د. إسلام، وباقة VIP فيها متابعة يومية مباشرة. الجداول الجاهزة من غير متابعة.','The weekly plan has a weekly check-in with Dr. Eslam, and VIP has direct daily follow-up. Ready plans come without follow-up.'],
-['هتلاقي جدولك في لوحة المتدرب بعد الاشتراك.','You will find your plan in the client dashboard after subscribing.'],
+['بعد تأكيد الدفع واستلام الاستبيان، بنجهزلك جدولك ونضيفه في حسابك على الموقع، والمتابعة بتكمل على واتساب.','After your payment is confirmed and we receive your questionnaire, we prepare your plan and add it to your account on the site, and follow-up continues on WhatsApp.'],
 ['بيتظبط حسب مستواك وإصاباتك.','It is adjusted to your level and injuries.'],
 ['دلوقتي الاشتراك بيتم عبر واتساب.','For now, subscribing is done through WhatsApp.']];
 var box=fq.querySelector('.faq'),base=box.querySelectorAll('.qa');
