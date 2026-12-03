@@ -63,7 +63,7 @@
 .dtbar .row{justify-content:flex-start;gap:12px;align-items:center;margin:0}
 /* water glass */
 .wwrap{display:flex;align-items:center;gap:16px;margin-top:8px}
-.wglass{position:relative;width:92px;height:128px;border:3px solid #17120D;border-radius:10px 10px 28px 28px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 #17120D;flex:none}
+.wglass{position:relative;width:128px;height:190px;border:3px solid #17120D;border-radius:10px 10px 28px 28px;background:#fff;overflow:hidden;box-shadow:3px 3px 0 #17120D;flex:none}
 .wfill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,#8FD4F7,#3E93D8);transition:height .8s ease}
 .wv{position:absolute;bottom:100%;left:0;width:200%;height:12px;display:block;animation:wvx 2.8s linear infinite}
 @keyframes wvx{to{transform:translateX(-50%)}}
@@ -71,3 +71,8 @@
 .wgp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#17120D;text-shadow:0 0 6px #fff,0 0 3px #fff,0 1px 0 #fff}
 .winfo b{display:block;font-size:22px;font-weight:900}
 .winfo span{font-size:13px;opacity:.8}
+
+.wwrap{justify-content:center;gap:26px;flex-wrap:wrap}
+.winfo{text-align:center}.winfo b{font-size:30px}
+.wgp{font-size:28px}
+#wat .row{justify-content:center;gap:10px;flex-wrap:wrap}
