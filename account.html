@@ -74,7 +74,7 @@ async function opt(PH){
  st.start=st.start||st.phase_started; const i=Math.min(5,Math.max(1,+st.phase||1)),ph=PH.find(x=>x.phase_id===i);
  const days=st.start?Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)):null,wk=days==null?null:Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
  $('steps').innerHTML=[1,2,3,4,5].map(n=>{const c=n===i,cl=c?'cur':n<i?'done':n===i+1?'next nx':'next';return `<button type="button" class="stp ${cl}" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${c?esc(SHORT[n-1]):esc(WORDS[n-1])}</button>`}).join('');
- $('wkc').textContent=wk==null?'':'أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks);caps();
+ $('wkc').textContent=(wk==null?'':'أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks))+(/تقديري/.test(st.note||'')?(wk==null?'':' · ')+'~تقديري':'');caps();
  const f1=(x,re)=>{const m=re.exec(String(x));return m?m[0]:null},num=x=>x==null?'—':ar(x).replace(/-/g,'\u200E–\u200E'),
  rep=f1(ph.reps,/\d+(?:-\d+)?/),tmp=f1(ph.tempo,/\d\/\d\/\d/),
  v=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
