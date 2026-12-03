@@ -26,6 +26,8 @@
  #tchb{right:12px;bottom:80px;width:54px;height:54px}
 }
 
-/* keep page content clear of the chat FAB */
-body{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
-body.cm{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
+/* keep page content clear of the chat FAB (mobile only: desktop has no bottom nav) */
+@media (max-width:899px){
+ body{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
+ body.cm{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
+}
