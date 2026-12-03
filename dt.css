@@ -33,8 +33,7 @@
 .pl .sl label{display:flex;gap:8px;align-items:start}
 .pl .sl input{width:22px;height:22px;flex-shrink:0;accent-color:#346354}
 .pl .sl input:checked+span{text-decoration:line-through;opacity:.55}
-.pl .mac{grid-template-columns:repeat(2,minmax(0,1fr))}
-.pl .mac>div:first-child{grid-column:1/-1}
+.pl .mac{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .pl .it .m2{font-size:11px}
 .pl input,.pl textarea,.pl select{max-width:100%;min-width:0}
 .pl .g>div,.pl .g2>div{min-width:0}
@@ -42,7 +41,7 @@
 .pl .ic .si{width:1.2em;height:1.2em}
 .pl .mac b .si{width:18px;height:18px}
 .pl .bd{position:static;min-width:0;height:auto;border-radius:0;background:transparent;color:inherit;border:0;font-size:inherit;display:inline;transform:none;padding:0}
-.pl .c.k{background-color:#C8FF2E}.pl .bar{border:2px solid var(--ik)}
+.pl .c.k{background-color:#FFFDF6}.pl .bar{border:2px solid var(--ik)}
 .pl #meals{display:grid;gap:22px}
 @media(min-width:900px){.pl #meals{grid-template-columns:1fr 1fr;gap:30px}}
 /* diet top card: colored macro mini cards */
@@ -54,7 +53,7 @@
 .pl .mac .mc .bar{border:1.5px solid #17120D;background:#ffffff88}
 .pl .mac .mc .bar i{background:var(--mc)}
 /* notes sections */
-.nts{display:grid;gap:8px;margin-top:10px}
+.nts{display:grid;gap:10px;margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .nts .nt{background:#fff;border:2px solid #17120D;border-radius:12px;box-shadow:2px 2px 0 #17120D;padding:8px 12px;text-align:right}
 .nts .nt b{display:flex;align-items:center;gap:6px;font-size:14px;margin-bottom:2px}
 .nts .nt div{font-size:13px;line-height:1.9}
@@ -76,3 +75,15 @@
 .winfo{text-align:center}.winfo b{font-size:30px}
 .wgp{font-size:28px}
 #wat .row{justify-content:center;gap:10px;flex-wrap:wrap}
+
+/* wide-screen cap + water card vertical beside meals */
+.pl #app{max-width:1060px}
+@media(min-width:900px){
+ .pl #app{display:grid;grid-template-columns:320px 1fr;gap:26px;align-items:start}
+ .pl #app>.dtbar,.pl #app>#top,.pl #app>#shop{grid-column:1/-1}
+ .pl #app>#wat{grid-column:1}
+ .pl #app>#meals{grid-column:2;grid-template-columns:1fr 1fr;gap:22px}
+ .pl .wglass{height:250px;width:150px}
+ .pl #wat .wwrap{flex-direction:column;gap:14px}
+ .pl #wat{height:100%}
+}
