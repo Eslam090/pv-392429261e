@@ -176,3 +176,6 @@ body.cm h1,body.cm h2,body.cm h3,body.cm .hd b,body.cm .today b,body.cm .tg b{co
 body.cm .topnav{flex-wrap:wrap!important;row-gap:6px!important}
 
 html[data-pft] body.cm h1,html[data-pft] body.cm .today b,html[data-pft] body.cm .hd h1{color:#17120D!important;-webkit-text-fill-color:#17120D!important;background:none!important;text-shadow:none!important}
+/* نصوص pf.js الصفراء الباهتة -> حبر */
+html[data-pft] [data-pfl],html[data-pft] body [data-pfl],html[data-pft] body.cm [data-pfl],html[data-pft] body.cm h1,html[data-pft] body.cm .today b,html[data-pft] body.cm .tg b,html[data-pft] body.cm .hd b{color:#17120D!important;-webkit-text-fill-color:#17120D!important;text-shadow:none!important;background-image:none!important}
+html[data-pft] body.cm .go,html[data-pft] body.cm .strip,html[data-pft] body.cm .strip b,html[data-pft] body.cm .strip span{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important}
