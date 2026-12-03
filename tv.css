@@ -428,3 +428,6 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .mn.kcp .c-cl .all{position:absolute;left:30px;bottom:12px}
 }
 @media(min-width:900px){.sd.cs a,.sd.cs button{flex-direction:row!important;justify-content:flex-start!important;text-align:right;width:100%}.sd.cs .addb{justify-content:center!important;background:#E9DFC6!important}}
+.kc span{display:block;width:100%}
+@media(min-width:1366px){.mn.kcp .kc.k4 b{margin-right:58px;padding:0}.mn.kcp .kc .bst{right:12px;top:52px;transform:none;width:60px;height:60px}.mn.kcp .kc.k4 span{margin-top:2px}}
+@media(min-width:900px){.sd.cs .addb{font-size:22px!important;padding:12px 6px!important}}
