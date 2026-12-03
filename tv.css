@@ -211,3 +211,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .rw .l{overflow-wrap:anywhere}
  .ch{grid-template-columns:1fr}
 }
+@media(min-width:900px){.wc .v{font-size:56px;white-space:nowrap}}
