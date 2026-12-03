@@ -510,9 +510,9 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .c-opt.e0 .nm{display:block!important;text-align:right;margin-top:6px}.c-opt.e0 .note{display:block!important;font-size:14px;color:var(--ik);margin:8px 0 6px}
 .oi{display:grid;gap:4px}.or{display:flex;gap:8px;align-items:center;font-weight:700;font-size:13px;line-height:1.35}.or b{flex:0 0 22px;height:22px;display:grid;place-items:center;background:#fff;border:2px solid var(--ik);border-radius:6px;box-shadow:0 2px 0 var(--ik);font-size:13px}
 @media(min-width:1366px){
- .mn.hm .c-opt.e0 .steps{top:50px;height:62px}.mn.hm .c-opt.e0 .stp{height:50px;font-size:24px;box-shadow:0 4px 0 var(--ik)}
- .mn.hm .c-opt.e0 .note{position:absolute;left:24px;right:24px;top:116px;bottom:auto;margin:0;font-size:13px}
- .mn.hm .c-opt.e0 .nm{position:absolute;left:24px;right:24px;top:140px;bottom:auto;margin:0;font-size:12px}
+ .mn.hm .c-opt.e0 .steps{top:44px;height:56px}.mn.hm .c-opt.e0 .stp{height:46px;font-size:22px;box-shadow:0 4px 0 var(--ik)}
+ .mn.hm .c-opt.e0 .note{position:absolute;left:24px;right:24px;top:106px;bottom:auto;margin:0;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mn.hm .c-opt.e0 .nm{position:absolute;left:24px;right:24px;top:130px;bottom:auto;margin:0;font-size:12px}
  .mn.hm .c-opt.e0 .or{font-size:12px;gap:6px}.mn.hm .c-opt.e0 .or span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mn.hm .c-opt.e0 .or b{flex-basis:18px;height:18px;font-size:11px}
  .mn.hm .c-opt.e0 .oi{gap:2px}
 }
