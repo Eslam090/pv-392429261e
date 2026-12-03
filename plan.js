@@ -76,7 +76,7 @@ document.addEventListener('click',e=>{const t=e.target;if(t.dataset.neg){const h
  const p=(await sb.from('workout_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
  $('app').classList.remove('hide');
  if(!p.length){$('app').innerHTML='<div class="c">مفيش خطة تمرين متسجّلة على الحساب ده لسه.</div>';return}
- plan=p[0];$('ttl').textContent=String(plan.title||'').replace(/\s*[—-]\s*مرحلة OPT[^()]*/,'');if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
+ plan=p[0];$('ttl').textContent=String(plan.title||'').replace(/\s*[—-]\s*مرحلة OPT[^()]*/,' ');if(!own)$('who').textContent='عرض المدرّب (قراءة فقط)';
  const cr=(plan.cardio||[]).map(c=>`<div class="c k"><h2>${esc(c.title)}</h2><ol>${(c.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`).join('');$('cardio').innerHTML=cr;
  exs=(await sb.from('plan_exercises').select('*').eq('plan_id',plan.id).order('position')).data||[];
  logs=(await sb.from('set_logs').select('*').eq('client_id',cid).order('log_date').limit(5000)).data||[];
