@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>صفحتي (معاينة) | د. إسلام راشد</title><meta name="robots" content="noindex">
+<title>حسابي | د. إسلام راشد</title><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Rubik:wght@500;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tchat.css?v=1">
 <style>
@@ -94,7 +94,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  <button class="ib" id="bShr" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button>
 </div>
 <div class="wc"><i class="tp" style="top:-9px;right:30px;transform:rotate(4deg)"></i><h2>الوزن الحالي</h2><div class="v" id="wv">—</div>
- <div class="row"><span class="chip" id="wd">—</span><svg id="ws" viewBox="0 0 100 34" preserveAspectRatio="none"></svg></div></div>
+ <div class="row"><div><span class="chip" id="wd">—</span><div style="margin-top:6px"><span class="chip" id="wg">الهدف: مش متسجل</span></div></div><svg id="ws" viewBox="0 0 100 34" preserveAspectRatio="none"></svg></div></div>
 
 <div class="st">موقعك في OPT <small id="osrc"></small></div>
 <div class="card opt"><i class="tp" style="top:-9px;left:24px;transform:rotate(-5deg)"></i>
@@ -147,21 +147,26 @@ function chart(el,pts,unit,col){
  <text x="${W-4}" y="${Math.max(12,Y(last.v)-8)}" font-size="11" font-weight="900" text-anchor="end" fill="#17120D" direction="ltr">${+last.v.toFixed(1)}${unit}</text></svg>`}
 async function phaseState(){
  const r=await sb.from('client_phases').select('*').eq('client_id',me).maybeSingle();
- if(!r.error&&r.data)return {src:'db',phase:r.data.phase,start:r.data.started_on};
- try{const l=JSON.parse(localStorage.getItem('optph:'+me)||'null');if(l&&l.phase)return {src:'local',...l}}catch(e){}
- return {src:'sample',phase:2,start:iso(new Date(Date.now()-14*864e5))}}
+ if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.started_on};
+ return null}
 function wkRange(w){const m=/(\d+)(?:\D+(\d+))?/.exec(String(w));return m?{min:+m[1],max:+(m[2]||m[1])}:{min:4,max:4}}
 async function opt(PH){
- const st=await phaseState(),i=Math.min(5,Math.max(1,+st.phase||1)),ph=PH.find(x=>x.phase_id===i)||PH[i-1];
- const days=Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)),wk=Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
+ const st=await phaseState(),cc=(l,v)=>`<div class="cc"><small>${l}</small><b>${v}</b></div>`;
+ if(!st){
+  $('steps').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="stp next" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${ar(n)}</button>`).join('');
+  $('wkc').textContent='حدد المرحلة';$('wkc').style.background='#FFD7CC';
+  $('cg').innerHTML=cc('الشدة %1RM','مش متسجل')+cc('الحجم (مجموعات × عدّات)','مش متسجل')+cc('التمبو','مش متسجل')+cc('الراحة (ث)','مش متسجل');
+  $('onm').textContent='';$('onote').textContent='الكوتش لسه ما حدّدش مرحلتك في نموذج OPT.';$('osrc').textContent='';$('wtag').textContent='بدون مرحلة';$('wtag').style.background='#FFD7CC';
+ }else{
+ const i=Math.min(5,Math.max(1,+st.phase||1)),ph=PH.find(x=>x.phase_id===i);
+ const days=st.start?Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)):null,wk=days==null?null:Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
  $('steps').innerHTML=[1,2,3,4,5].map(n=>{const c=n===i,cl=c?'cur':n<i?'done':'next';return `<button type="button" class="stp ${cl}" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${c?`<span><b>${ar(n)}</b>${esc(SHORT[n-1])}</span>`:ar(n)}</button>`}).join('');
- $('wkc').textContent='أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks);
- const cc=(l,v)=>`<div class="cc"><small>${l}</small><b><bdi dir="ltr">${esc(v)}</bdi></b></div>`;
- $('cg').innerHTML=cc('الشدة %1RM',ph.intensity_pct+'%')+cc('الحجم (مجموعات × عدّات)',ph.sets+' × '+ph.reps)+cc('التمبو',ph.tempo)+cc('الراحة (ث)',ph.rest_sec);
+ $('wkc').textContent=wk==null?'تاريخ البداية مش متسجل':'أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks);
+ const v=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
+ $('cg').innerHTML=cc('الشدة %1RM',v(ph.intensity_pct+'%'))+cc('الحجم (مجموعات × عدّات)',v(ph.sets+' × '+ph.reps))+cc('التمبو',v(ph.tempo))+cc('الراحة (ث)',v(ph.rest_sec));
  $('onm').textContent=ph.name_ar+' · '+ph.name_en;
- $('onote').textContent=wk>rg.max?'عدّى المدة المعتادة للمرحلة، الكوتش هو اللي يحدد الانتقال.':wk>=rg.min?'قربت تخلّص المرحلة، الكوتش هيحدد الخطوة الجاية.':'';
- $('osrc').textContent=st.src==='sample'?'(معاينة بيانات تجريبية)':'';
- $('wtag').textContent=TAG[i-1];
+ $('onote').textContent=wk==null?'':wk>rg.max?'عدّى المدة المعتادة للمرحلة، الكوتش هو اللي يحدد الانتقال.':wk>=rg.min?'قربت تخلّص المرحلة، الكوتش هيحدد الخطوة الجاية.':'';
+ $('wtag').textContent=TAG[i-1]}
  $('steps').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const n=+b.dataset.p,p=PH.find(x=>x.phase_id===n);
   sheet('المرحلة '+ar(n)+': '+esc(p.name_ar),'<div class="cg"><div class="cc"><small>الهدف</small><b style="font-size:12.5px">'+esc(p.goal_ar)+'</b></div><div class="cc"><small>الطريقة</small><b style="font-size:12.5px">'+esc(p.modality_ar)+'</b></div></div><div class="note">تمارين مثال: '+esc(p.sample_exercises.join(' · '))+'</div>')}}
 async function weekTable(){
@@ -183,8 +188,8 @@ function bind(){
  $('qCoach').onclick=()=>{if(!openChat())window.open('https://wa.me/201094042817','_blank','noopener')};
  $('bShr').onclick=async()=>{const u='https://dr-eslam.de5.net/',t='د. إسلام راشد: تدريب أونلاين';try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(u);toast('اتنسخ لينك الموقع')}catch(e){sheet('مشاركة','<a class="li" href="https://wa.me/?text='+encodeURIComponent(t+' '+u)+'" target="_blank" rel="noopener">إرسال على واتساب</a>')}};
- $('bSet').onclick=()=>sheet('الإعدادات','<a class="li" href="account.html">حسابي وتغيير كلمة المرور</a><a class="li" href="terms.html">الشروط والسياسات</a><button class="li" data-out>تسجيل الخروج</button>').addEventListener('click',async e=>{if(e.target.dataset.out!==undefined){await sb.auth.signOut();location.href='account.html'}});
- $('bMore').onclick=()=>sheet('المزيد','<a class="li" href="account.html">حسابي</a><a class="li" href="track.html">تتبّعي (الوزن والمياه)</a><a class="li" href="terms.html">الشروط والسياسات</a><a class="li" href="https://wa.me/201094042817" target="_blank" rel="noopener">واتساب الكوتش</a><a class="li" href="index.html">الموقع الرئيسي</a>');
+ $('bSet').onclick=()=>sheet('الإعدادات','<a class="li" href="account-classic.html?classic=1">حسابي الكامل (المتابعة الأسبوعية، الاستبيان، كلمة المرور)</a><a class="li" href="terms.html">الشروط والسياسات</a><button class="li" data-out>تسجيل الخروج</button>').addEventListener('click',async e=>{if(e.target.dataset.out!==undefined){await sb.auth.signOut();location.href='account.html'}});
+ $('bMore').onclick=()=>sheet('المزيد','<a class="li" href="account-classic.html?classic=1">حسابي الكامل</a><a class="li" href="track.html">تتبّعي (الوزن والمياه)</a><a class="li" href="terms.html">الشروط والسياسات</a><a class="li" href="https://wa.me/201094042817" target="_blank" rel="noopener">واتساب الكوتش</a><a class="li" href="index.html">الموقع الرئيسي</a>');
  let cups=0,cur=null;const today=iso(new Date());
  async function loadW(){const r=(await sb.from('checkins').select('id,water').eq('user_id',me).eq('week_date',today).limit(1)).data||[];cur=r[0]||null;cups=cur&&cur.water||0;$('qWl').textContent=cups?'مياه '+ar(cups)+' كوباية':'شرب مياه'}
  loadW();
@@ -192,8 +197,9 @@ function bind(){
   if(cur)er=(await sb.from('checkins').update({water:n}).eq('id',cur.id)).error;else er=(await sb.from('checkins').insert({user_id:me,week_date:today,water:n})).error;
   $('qWater').disabled=false;if(er){toast('ما اتسجّلتش، جرّب من صفحة تتبّعي');return}toast('اتسجّلت كوباية: '+ar(n)+' النهاردة');await loadW()}}
 (async()=>{
- const {data}=await sb.auth.getSession();if(!data.session){$('need').classList.remove('hide');$('nv').style.display='none';return}
- me=data.session.user.id;$('app').classList.remove('hide');
+ const {data}=await sb.auth.getSession();if(!data.session){location.replace('account-classic.html'+location.search+location.hash);return}
+ me=data.session.user.id;const pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;if(!pr||pr.role!=='trainee'){location.replace('account-classic.html'+location.search+location.hash);return}
+$('app').classList.remove('hide');
  const prof=(await sb.from('profiles').select('full_name').eq('id',me).maybeSingle()).data||{},fn=(prof.full_name||'').trim().split(/\s+/)[0];
  if(fn){$('bub').textContent='يا هلا كابتن '+fn+'!';$('av').textContent=fn[0]}
  bind();
@@ -202,7 +208,9 @@ function bind(){
  const wp=Object.keys(m).sort().map(k=>({d:k,v:m[k]}));
  if(wp.length){const l=wp[wp.length-1].v,d=+(l-wp[0].v).toFixed(1);$('wv').textContent=ar(+l.toFixed(1))+' كجم';$('wd').textContent=wp.length>1?(d>0?'▲ ':d<0?'▼ ':'')+ar(Math.abs(d))+' منذ البداية':'أول قياس';
   $('ws').innerHTML=wp.length>1?`<path d="${spark(wp.slice(-10).map(a=>a.v),100,34)}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:''}
- else{$('wv').textContent='—';$('wd').textContent='لسه مفيش قياس'}
+ else{$('wv').textContent='مش متسجل';$('wd').textContent='لسه مفيش قياس'}
+ const tg=(await sb.from('coach_targets').select('target').eq('client_id',me).eq('metric','weight').limit(1)).data||[];
+ if(tg[0]&&tg[0].target!=null){const t=+tg[0].target;let tx='الهدف: '+ar(t)+' كجم';if(wp.length){const a=wp[0].v,b=wp[wp.length-1].v,den=a-t;if(den!==0)tx+=' · تقدّم '+ar(Math.round((a-b)/den*100))+'%'}$('wg').textContent=tx}
  chart($('c1'),wp,' كجم','#D3341F');
  chart($('c2'),(ck.data||[]).filter(r=>r.body_fat!=null&&r.body_fat!=='').map(r=>({d:r.week_date,v:+r.body_fat})),'٪','#2F5D8A');
  opt(PH);weekTable();unread();
