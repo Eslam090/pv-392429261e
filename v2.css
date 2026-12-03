@@ -200,3 +200,9 @@ html body header .lang,html body header .tools .lang{background:linear-gradient(
 #hchip a,#hchip button{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:#17120D!important;border:2.5px solid #17120D!important;box-shadow:0 3px 0 #17120D!important;border-radius:8px!important;font-weight:900!important}
 #hchip a.go{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important;border-color:#17120D!important}
 #hchip a.go,body a.go{color:#FFF7E6!important}
+/* زر «المزيد» في الهيدر: تاب ورقي */
+html body header .pvl .pvmb,html body header .pvmb{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:#17120D!important;-webkit-text-fill-color:#17120D!important;border:3px solid #17120D!important;border-radius:999px!important;box-shadow:0 4px 0 #17120D!important;font-weight:900!important;padding:5px 16px!important}
+html body header .pvmb:hover{background:#FFE9A8!important}
+html body header .pvmd{background:#FFFDF6!important;border:3px solid #17120D!important;border-radius:10px!important;box-shadow:5px 6px 0 #17120D!important}
+html body header .pvmd a{color:#17120D!important;border-bottom:2px dashed #17120D55!important;font-weight:800!important}
+html body header .pvmd a:hover{background:#FFE9A8!important}
