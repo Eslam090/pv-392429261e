@@ -16,7 +16,7 @@ function chart(pts,unit){
  <path d="${ln}" fill="none" stroke="#D9391F" stroke-width="4"/>${dots}
  <text x="${p}" y="${H-8}" font-size="12">${esc(pts[0].d)}</text><text x="${W-p}" y="${H-8}" font-size="12" text-anchor="end">${esc(pts[pts.length-1].d)}</text></svg>`}
 function exImgs(e){
- const na='<div class="tg" style="margin:8px 0 10px;border:2px dashed #17120D;padding:8px;border-radius:3px">لا توجد صورة توضيحية متاحة لهذا التمرين</div>';
+ const na='<div class="tg nai">لا توجد صورة توضيحية لهذا التمرين</div>';
  const ok=p=>typeof p==='string'&&/^assets\/exercises\/[a-z0-9][a-z0-9_-]*\.(png|webp|jpg)$/i.test(p);
  const src=p=>{if(!(ok(p)&&window.EXIMG))return null;const v=window.EXIMG[p];return Array.isArray(v)?v.join(''):v};
  const f=(p,l)=>src(p)?`<figure style="margin:0;flex:1 1 0;min-width:0;text-align:center"><img src="${src(p)}" alt="${l}" loading="lazy" decoding="async" style="width:auto;height:auto;max-width:100%;max-height:220px;object-fit:contain;background:#fff;border:2.5px solid #17120D;border-radius:3px;display:block;margin:0 auto"><figcaption class="tg" style="margin-top:4px">${l}</figcaption></figure>`:'';
@@ -38,7 +38,7 @@ function prog(){const d=$('dt').value;
  if(String(sec).startsWith('REST')){$('prg').innerHTML='<div style="font-weight:900;font-size:14px">اليوم ده راحة حسب الجدول</div>';return}
  const cur=exs.filter(e=>e.section===sec),tot=cur.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0),ids=new Set(cur.map(e=>e.id)),dn=logs.filter(l=>l.done&&l.log_date===d&&ids.has(l.exercise_id)).length;
  const pc=tot?Math.min(100,Math.round(dn/tot*100)):0;
- $('prg').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:900;font-size:14px"><span>المجموعات المكتملة</span><span>${ar(dn)} من ${ar(tot)}</span></div><div style="height:14px;border:2.5px solid #17120D;background:#fff;border-radius:3px;overflow:hidden;margin-top:4px"><div style="height:100%;width:${pc}%;background:#D9391F"></div></div>`}
+ $('prg').innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:900;font-size:14px"><span>المجموعات المكتملة</span><span>${ar(dn)} من ${ar(tot)}</span></div><div class="pbar"><i style="width:${pc}%"></i></div>`}
 function render(){
  const d=$('dt').value,secs=[...new Set(exs.map(e=>e.section))];
  let days=secs.map(s=>({s,l:exs.find(e=>e.section===s).section_label||s}));
@@ -53,7 +53,7 @@ function render(){
   const rows=e.sets.map((s,i)=>{const l=logOf(e.id,d,i+1),w=l?l.weight:s.weight,r=l?l.reps:s.reps,dn=l&&l.done;
    const num=v=>typeof v==='number'||/^\d+(\.\d+)?$/.test(String(v??''));
    const wl=s.weight!=null?`كجم (الهدف ${esc(s.weight)})`:'كجم',rl=s.reps!=null?`عدّات (الهدف ${esc(s.reps)})`:'عدّات';
-   return `<div class="sr ${dn?'d':''}"><b>${i+1}</b><div><div class="tg">${wl}</div><input type="number" step="0.5" min="0" inputmode="decimal" data-e="${e.id}" data-n="${i+1}" data-f="w" value="${num(w)?w:''}" ${own?'':'disabled'}></div><div><div class="tg">${rl}</div><input type="number" min="0" inputmode="numeric" data-e="${e.id}" data-n="${i+1}" data-f="r" value="${num(r)?r:''}" ${own?'':'disabled'}></div><div class="stc"><input type="checkbox" data-e="${e.id}" data-n="${i+1}" data-f="d" ${dn?'checked':''} ${own?'':'disabled'}></div></div>`}).join('');
+   return `<div class="sr ${dn?'d':''}"><b>${i+1}</b><div><div class="tg">${wl}</div><input type="text" dir="ltr" autocomplete="off" inputmode="decimal" data-e="${e.id}" data-n="${i+1}" data-f="w" value="${num(w)?ar(w):''}" ${own?'':'disabled'}></div><div><div class="tg">${rl}</div><input type="text" dir="ltr" autocomplete="off" inputmode="numeric" data-e="${e.id}" data-n="${i+1}" data-f="r" value="${num(r)?ar(r):''}" ${own?'':'disabled'}></div><div class="stc"><input type="checkbox" data-e="${e.id}" data-n="${i+1}" data-f="d" ${dn?'checked':''} ${own?'':'disabled'}></div></div>`}).join('');
   const rowsAll=head+rows;
   return `<div class="c ex-card"><h3 style="text-align:center;direction:rtl;font-size:19px">${esc(e.name)}${/negative/i.test(e.note||'')?'<span class="neg" title="نزّل الوزن ببطء 3-4 ثواني في آخر مجموعة" data-neg="1">نيجاتيف ؟</span><div class="tg hide" data-hint="1">Negative: في آخر مجموعة نزّل الوزن ببطء 3-4 ثواني.</div>':''}</h3>${exImgs(e)}${exSum(e)}${rowsAll}${e.note&&e.note.replace(/negative\s*\|?\s*/i,'')?`<div class="warn"><b>ملاحظة الكوتش</b><br>${esc(e.note.replace(/negative\s*\|?\s*/i,''))}</div>`:'<div class="warn" style="opacity:.75"><b>ملاحظة الكوتش</b><br>مفيش ملاحظة</div>'}${rt}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button data-ch="${e.id}" style="background:#F4E8CF;color:#17120D">رسم التقدّم</button></div><div id="ch${e.id}"></div></div>`}).join('');
  prog();
@@ -62,7 +62,7 @@ function render(){
 function exChart(id){const by={};logs.filter(l=>l.exercise_id===id&&l.done&&l.weight!=null).forEach(l=>by[l.log_date]=Math.max(by[l.log_date]||0,+l.weight));
  $('ch'+id).innerHTML='<div class="tg">أعلى وزن في اليوم (كجم)</div>'+chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})))}
 async function save(inp){const e=inp.dataset.e,n=+inp.dataset.n,d=$('dt').value,box=inp.closest('.sr');
- const g=f=>box.querySelector(`[data-f=${f}]`),w=g('w').value,r=g('r').value,dn=g('d').checked;
+ const nz=v=>String(v).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[٫,]/g,'.').replace(/[^0-9.]/g,''),g=f=>box.querySelector(`[data-f=${f}]`),w=nz(g('w').value),r=nz(g('r').value),dn=g('d').checked;
  const row={client_id:me,exercise_id:e,log_date:d,set_no:n,weight:w===''?null:+w,reps:r===''?null:+r,done:dn};
  const {data,error}=await sb.from('set_logs').upsert(row,{onConflict:'client_id,exercise_id,log_date,set_no'}).select().single();
  if(error)return say(error.message,0);

@@ -18,3 +18,28 @@ const M='٠١٢٣٤٥٦٧٨٩';let busy=false;
 function conv(root){if(busy)return;busy=true;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA'||!/\d/.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(n=>{n.nodeValue=n.nodeValue.replace(/\d/g,d=>M[d])})}finally{busy=false}}
 window.tvArabic=function(){const t=document.querySelector('main')||document.body;conv(t);let q;new MutationObserver(()=>{clearTimeout(q);q=setTimeout(()=>conv(t),30)}).observe(t,{childList:true,subtree:true,characterData:true})};
 })();
+(function(){
+const $=id=>document.getElementById(id),M='٠١٢٣٤٥٦٧٨٩';
+const toast=t=>{let e=document.querySelector('.ts');if(e)e.remove();e=document.createElement('div');e.className='ts';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2600)};
+window.tvTop=function(sb){
+ const sh=$('bShr');if(sh)sh.onclick=async()=>{const u='https://dr-eslam.de5.net/',t='د. إسلام راشد: تدريب أونلاين';try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);toast('اتنسخ لينك الموقع')}catch(e){tvSheet('مشاركة','<a class="li" href="https://wa.me/?text='+encodeURIComponent(t+' '+u)+'" target="_blank" rel="noopener">إرسال على واتساب</a>')}};
+ const st=$('bSet');if(st)st.onclick=()=>tvSheet('الإعدادات','<a class="li" href="account-classic.html?classic=1">حسابي الكامل (المتابعة الأسبوعية، الاستبيان، كلمة المرور)</a><a class="li" href="terms.html">الشروط والسياسات</a>');
+ const q=$('q'),box=$('sres');if(q&&box){let t;const PAGES=[['الرئيسية','account.html'],['التمارين','plan.html'],['التغذية','diet.html'],['التقدم','progress.html'],['تسجيل قياس','track.html']];
+  q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const k=q.value.trim();if(!k){box.classList.add('hide');return}
+   let h=PAGES.filter(a=>a[0].includes(k)).map(a=>'<a href="'+a[1]+'">'+a[0]+'<small>صفحة</small></a>').join('');
+   const e=(await sb.from('plan_exercises').select('name').ilike('name','%'+k.replace(/[%,]/g,'')+'%').limit(6)).data||[];const seen={};
+   h+=e.filter(x=>!seen[x.name]&&(seen[x.name]=1)).map(x=>'<a href="plan.html">'+String(x.name).replace(/[<>&"]/g,'')+'<small>تمرين</small></a>').join('');
+   box.innerHTML=h||'<a href="#" onclick="return false">مفيش نتيجة</a>';box.classList.remove('hide')},250)});
+  document.addEventListener('click',ev=>{if(!ev.target.closest('.srch'))box.classList.add('hide')})}
+ sb.auth.getSession().then(async r=>{const u=r.data&&r.data.session&&r.data.session.user;if(!u)return;const p=(await sb.from('profiles').select('full_name').eq('id',u.id).maybeSingle()).data,n=((p&&p.full_name)||'').trim();if($('av')&&n)$('av').textContent=n[0]})};
+ /* arabic digits while typing in set inputs */
+ document.addEventListener('input',e=>{const i=e.target;if(!(i&&i.tagName==='INPUT'&&i.dataset&&i.dataset.f&&i.dataset.f!=='d'))return;const p=i.selectionStart,v=i.value.replace(/\d/g,d=>M[d]).replace(/[^٠-٩.٫,]/g,'').replace(/,/g,'٫');if(v!==i.value){i.value=v;try{i.setSelectionRange(p,p)}catch(x){}}});
+ /* date label in arabic digits */
+ window.tvDate=function(id){const d=$(id);if(!d)return;const w=document.createElement('label');w.className='dtw';d.parentNode.insertBefore(w,d);const s=document.createElement('span');w.appendChild(s);w.appendChild(d);
+  const up=()=>{const v=d.value;s.textContent=v?new Date(v+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'اختار التاريخ'};
+  d.addEventListener('change',up);d.addEventListener('input',up);up();setTimeout(up,800);setTimeout(up,2500);d.addEventListener('click',()=>{try{d.showPicker()}catch(e){}})};
+ /* keep active tab visible */
+ window.tvTabs=function(id){const t=$(id);if(!t)return;new MutationObserver(()=>{const a=t.querySelector('.on');if(!a)return;const tr=t.getBoundingClientRect(),ar=a.getBoundingClientRect();if(ar.left<tr.left||ar.right>tr.right)t.scrollLeft+=(ar.left+ar.right)/2-(tr.left+tr.right)/2})
+  .observe(t,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})};
+})();
