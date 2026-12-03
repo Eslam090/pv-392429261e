@@ -248,3 +248,10 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .sd .addb{border:3.5px solid var(--ik)!important;box-shadow:4px 4px 0 var(--ik)!important;margin-top:8px;padding:12px 6px}
 }
 @media(max-width:899px){.dtc{display:none}.tb .srch{display:none}}
+@media(min-width:900px){
+ .sd.cs{padding:12px 10px;gap:2px}.sd.cs .lg{width:92px;height:92px;margin:18px 0 8px}
+ .sd.cs a,.sd.cs button{font-size:14px;padding:5px 6px}.sd.cs a svg,.sd.cs button svg{width:36px;height:36px}
+ .sd.cs .me{gap:2px}.sd.cs .me .av{width:54px;height:54px}.sd.cs .addb{font-size:14px!important;padding:9px 6px}
+ .nmx b{font-size:18px}.em1{font-size:14px}.chip.y{font-size:13px}
+}
+.qs .qb:first-child{color:var(--ik)}.qs .qb:nth-child(2) svg{stroke:#fff}
