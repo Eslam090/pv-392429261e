@@ -50,7 +50,7 @@ function scaleF(){document.querySelectorAll('.fr').forEach(f=>{const k=f.clientW
 async function load(hard){
  let j;try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});j=await r.json()}catch(e){$('up').textContent='مش قادر أقرا الحالة دلوقتي';return}
  const T=j.tasks||[];const stp=t=>Array.isArray(t.steps)?t.steps:[];const SD=T.reduce((a,t)=>a+stp(t).filter(s=>s.done).length,0),ST=T.reduce((a,t)=>a+stp(t).length,0);const tot=ST?Math.round(SD/ST*1000)/10:null;
- if(tot==null){$('dn').textContent='مفيش مهام لسه'}else{$('bar').style.width=tot+'%';const ip=Math.floor(tot),dp=Math.round((tot-ip)*10),rm=Math.round((100-tot)*10)/10,ri=Math.floor(rm),rd=Math.round((rm-ri)*10);$('dn').innerHTML='<bdi dir="ltr">'+ar(ip)+'</bdi><small style="font-size:.6em">٫'+ar(dp)+'</small>٪ خلص';$('lf').innerHTML='<bdi dir="ltr">'+ar(ri)+'</bdi><small style="font-size:.6em">٫'+ar(rd)+'</small>٪ فاضل'}
+ if(tot==null){$('dn').textContent='مفيش مهام لسه'}else{$('bar').style.width=tot+'%';const ip=Math.floor(tot),dp=Math.round((tot-ip)*10),rm=Math.round((100-tot)*10)/10,ri=Math.floor(rm),rd=Math.round((rm-ri)*10);$('dn').innerHTML='<bdi dir="ltr">'+ar(ip)+'<small style="font-size:.6em">٫'+ar(dp)+'</small></bdi>٪ خلص';$('lf').innerHTML='<bdi dir="ltr">'+ar(ri)+'<small style="font-size:.6em">٫'+ar(rd)+'</small></bdi>٪ فاضل'}
  $('up').textContent='آخر تحديث '+ago(j.updated);
  const rev=String(j.rev||j.updated),chg=rev!==window.__rev;window.__rev=rev;window.__T=T;window.__oe=j.overall_eta||'';
  if(chg||hard){const sv={};document.querySelectorAll('.fr iframe').forEach(f=>{try{sv[f.getAttribute('src')]=[f.contentWindow.scrollX,f.contentWindow.scrollY]}catch(x){}});window.__sv=Object.assign(window.__sv||{},sv);
