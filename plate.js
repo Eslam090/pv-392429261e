@@ -57,4 +57,4 @@ setTimeout(function(){window.dispatchEvent(new Event('resize'))},800)}
 })();
 
 (function(){var q=document.createElement("script");q.src="cp.js?v=20261129a";document.head.appendChild(q)})();
-(function(){if(!/[?&]nav=0/.test(location.search)){var q=document.createElement("script");q.src="nav.js?v=20261129a";document.head.appendChild(q)}})();
+(function(){if(!/[?&]nav=0/.test(location.search)){var q=document.createElement("script");q.src="nav.js?v=20261203a";document.head.appendChild(q)}})();
