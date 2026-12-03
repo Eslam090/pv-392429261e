@@ -134,12 +134,11 @@ body,body.cm,body.tv,[data-theme="dark"] body{
   background-size:auto,auto,24px 24px,24px 24px!important;
   color:var(--ik)!important;font-family:Cairo,system-ui,sans-serif}
 h1,h2,h3,.sec h2,.hd h1,.hd b,.cz-h,.tgoal b{font-family:Lalezar,Cairo,sans-serif!important;letter-spacing:0!important}
-h1,h2,.sec h2{position:relative;display:inline-block;padding:2px 12px 6px;background:linear-gradient(180deg,#FFFDF6,#F7EED6);border:3px solid var(--ik);box-shadow:4px 5px 0 rgba(23,18,13,.28);transform:rotate(-.7deg)}
-h1::after,h2::after,.sec h2::after{content:"";position:absolute;left:6%;right:6%;bottom:-7px;height:5px;background:var(--rd);border-radius:3px;transform:rotate(-.5deg);opacity:.9}
+h2,.sec h2{position:relative;padding-bottom:6px}
+h2::after,.sec h2::after{content:"";position:absolute;left:2%;right:2%;bottom:-2px;height:5px;background:var(--rd);border-radius:3px;transform:rotate(-.4deg);opacity:.85}
 .c,.card,.box,.bx,.cz-card,.tile,.today,.chd,.kpi,.list,.plate,.cc,.c-opt,.c-qa,.c-wc,.c-wk,.qb{
   -webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;
-  background:var(--cream)!important;border:0!important;border-radius:0!important;
-  filter:drop-shadow(3px 5px 0 rgba(23,18,13,.20));box-shadow:none!important}
+  filter:drop-shadow(3px 5px 0 rgba(23,18,13,.22))}
 .c:nth-of-type(odd),.cz-card:nth-of-type(odd),.tile:nth-of-type(odd){transform:rotate(-.35deg)}
 .c:nth-of-type(even),.cz-card:nth-of-type(even),.tile:nth-of-type(even){transform:rotate(.3deg)}
 .btn,.b,.bk,.bn a,.bn button,.cz-btn,.back,.thbtn,.tb,.tab,.sh .li,.tb a,button:not([aria-label]):not(.x){
