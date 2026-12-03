@@ -54,3 +54,11 @@ body.cm,body.cm button,body.cm input{font-family:var(--ft)!important}
 body.cm h1,body.cm h2,body.cm .go,body.cm .tl,body.cm .tv,body.cm .topnav a,body.cm #bar a b,body.cm .strip{font-family:var(--fd)!important;font-weight:400!important}
 body.cm .hd h1{background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important;color:#F4E8CF!important;text-shadow:3px 3px 0 var(--rd)}
 .w .c{background:#FFFDF6!important;border:3px solid var(--ik)!important;border-radius:13px 21px 9px 23px/21px 9px 23px 13px;box-shadow:0 0 0 5px #FFFDF6,0 14px 20px -4px #17120D38!important}
+
+/* index landing: paper pass 1 — palette + header */
+:root{--lime:#B7D44E;--org:#D3341F}
+header.pvn{background:#FFFDF6!important;border-bottom:3.5px solid var(--ik)!important;box-shadow:0 3px 0 #17120D22}
+header.pvn .logo,header.pvn .lg{color:var(--ik)!important;background:none!important;border-color:var(--ik)!important;box-shadow:none!important}
+header.pvn a{color:var(--ik)!important}
+header.pvn a.on,header.pvn a.cur,header.pvn a[aria-current]{background:var(--rd)!important;color:#FFFDF6!important}
+.topstrip{background:#17120D!important;color:#F2E27A!important}
