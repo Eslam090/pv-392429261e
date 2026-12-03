@@ -185,3 +185,18 @@ html.ct body h1,html.ct body h2,html.ct body h3,html.ct body h4,html.ct body .sb
 html.ct body.cm .strip,html.ct body.cm .strip b{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important}
 
 html.ct body.cm .go,html.ct body.cm .go b,html[data-pft] body.cm .go,body.cm .go{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important;text-shadow:none!important}
+/* ==== index: هيدر ورقي + شريط الحساب ورقي ==== */
+html body header,html[data-theme="dark"] header,html[data-theme="light"] header,html[data-pft] header{background:#FFFDF6!important;border-bottom:3.5px solid #17120D!important;box-shadow:0 3px 0 #17120D22!important;border-radius:0!important}
+html body header a,html[data-theme="dark"] header a,html[data-theme="dark"] header .nav ul a{color:#17120D!important}
+html body header .nav ul a{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:#17120D!important;border:3px solid #17120D!important;border-radius:999px!important;box-shadow:0 4px 0 #17120D!important;font-weight:900!important;padding:5px 16px!important}
+html body header .nav ul a:hover{background:#FFE9A8!important;transform:translateY(-2px)!important;box-shadow:0 6px 0 #17120D!important}
+html body header .nav ul a.on,html body header .nav ul a.cur{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important}
+html body header .nav .btn.wa,html body header .nav .tools .btn{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important;border:3px solid #17120D!important;border-radius:999px!important;box-shadow:0 5px 0 #17120D!important;font-weight:900!important}
+html body header .nav .btn.wa *,html body header .nav .tools .btn *{color:#FFF7E6!important;-webkit-text-fill-color:#FFF7E6!important}
+html body header .lang,html body header .tools .lang{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:#17120D!important;border:3px solid #17120D!important;border-radius:10px!important;box-shadow:0 4px 0 #17120D!important;font-weight:900!important}
+#hchip{background:#F3E9CF!important;color:#17120D!important;border-bottom:3.5px solid #17120D!important;box-shadow:none!important;font-weight:800!important}
+#hchip b{color:#B3261E!important}
+#hchip i{background:#B3261E!important;color:#FFFDF6!important;border:2px solid #17120D!important}
+#hchip a,#hchip button{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:#17120D!important;border:2.5px solid #17120D!important;box-shadow:0 3px 0 #17120D!important;border-radius:8px!important;font-weight:900!important}
+#hchip a.go{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important;border-color:#17120D!important}
+#hchip a.go,body a.go{color:#FFF7E6!important}

@@ -60,3 +60,46 @@ nav.mb-tabs{background:var(--cream)!important;border-top:3.5px solid var(--ink)!
 .crest{filter:brightness(0) saturate(100%)!important;width:42px!important;height:42px!important}
 #v-clients .box,section .box{background:#FFFDF6!important;color:var(--ink)!important}
 .box h3{color:var(--ink)!important;font-family:Lalezar,Cairo,sans-serif!important}
+/* ==== جولة 2: السايدبار والجداول والبطاقات الصغيرة ورق ==== */
+html body.dsk #dsk #dsb{background:var(--cream)!important;border-inline-start:3.5px solid var(--ink)!important;box-shadow:0 0 0 0 transparent!important}
+html body.dsk #dsk #dsb .lg{border-bottom:2px dashed #17120D40!important;padding-bottom:14px!important}
+html body.dsk #dsk #dsb .lgs{background:var(--cream)!important;border:3px solid var(--ink)!important;border-radius:14px!important;box-shadow:4px 4px 0 var(--ink)!important;filter:none!important;overflow:visible!important}
+html body.dsk #dsk #dsb .lgs img{filter:brightness(0) saturate(100%)!important}
+html body.dsk #dsk #dsb .lgn,html body.dsk #dsk #dsb .lgn.lt{color:var(--ink)!important;font-family:Lalezar,Cairo,sans-serif!important;font-size:26px!important;letter-spacing:0!important;font-weight:400!important}
+html body.dsk #dsk #dsb .lg small{color:#5b5347!important;letter-spacing:0!important;font-weight:800!important;text-transform:none!important}
+html body.dsk #dsk #dsb nav a{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;border:3px solid var(--ink)!important;border-radius:12px!important;color:var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important;font-weight:900!important;padding:10px 14px!important}
+html body.dsk #dsk #dsb nav a:hover{background:linear-gradient(180deg,#FFFDF6,#EFE0B4)!important;border-color:var(--ink)!important;transform:translateY(-1px)}
+html body.dsk #dsk #dsb nav a .ic,html body.dsk #dsk #dsb nav a svg{color:var(--ink)!important;stroke:var(--ink)!important}
+html body.dsk #dsk #dsb nav a.on{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important;border-color:var(--ink)!important;box-shadow:0 4px 0 var(--ink)!important}
+html body.dsk #dsk #dsb nav a.on .ic,html body.dsk #dsk #dsb nav a.on svg{color:#FFF7E6!important;stroke:#FFF7E6!important}
+html body.dsk #dsk #dsb .uc{background:var(--cream)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:3px 3px 0 #17120D33!important}
+html body.dsk #dsk #dsb .uc b{color:var(--ink)!important}
+html body.dsk #dsk #dsb .uc small{color:#5b5347!important}
+html body.dsk #dsk #dsb .uav{background:var(--or)!important;border:3px solid var(--ink)!important;color:#FFF7E6!important;box-shadow:none!important}
+html body.dsk #dsk #dsb #dlo{color:var(--ink)!important}
+html body.dsk #dsk #dsb #dlo svg{stroke:var(--ink)!important}
+/* رؤوس الجداول ورق مش أسود */
+html body.dsk #dsk th,html body.dsk #dsk table th,th{background:var(--tape)!important;color:var(--ink)!important;border-bottom:3px solid var(--ink)!important;border-top:3px solid var(--ink)!important;font-weight:900!important;font-size:13px!important;letter-spacing:0!important}
+html body.dsk #dsk .pn table{border:3px solid var(--ink)!important;border-radius:6px;overflow:hidden}
+html body.dsk #dsk .pn table td{border-bottom:2px dashed #17120D33!important}
+html body.dsk #dsk tr.lt td,html body.dsk #dsk tr:first-child+tr td{background:#FFF6DC!important}
+/* شريط البطاقات الصغيرة (dskg) ورق */
+html body.dsk #dsk .gbar .gb2{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:99px!important;box-shadow:0 4px 0 var(--ink)!important;font-weight:900!important;font-size:12.5px!important}
+html body.dsk #dsk .gbar .gb2 b{color:var(--red)!important}
+html body.dsk #dsk .gbar .gb2 .gi{background:var(--ink)!important;color:#FFE9A8!important;border:0!important}
+html body.dsk #dsk .gbar .gb2.on{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important;border-color:var(--ink)!important}
+html body.dsk #dsk .gbar .gb2.on b{color:#FFF7E6!important}
+html body.dsk #dsk .gbar .gb2.bad{border-color:var(--ink)!important}
+html body.dsk #dsk .gbar .gb2.bad b{color:var(--red)!important}
+/* بطاقات صغيرة ورق */
+html body.dsk #dsk .mc,.mc{background:var(--cream)!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-mask-image:var(--torn);mask-image:var(--torn);-webkit-mask-size:100% 100%;mask-size:100% 100%;filter:drop-shadow(3px 5px 0 rgba(23,18,13,.22))}
+html body.dsk #dsk .mc .ml,html body.dsk #dsk .mc .mv,html body.dsk #dsk .mc .ms{color:var(--ink)!important}
+html body.dsk #dsk .mc .mv{color:var(--red)!important}
+/* زر «سجل دفعة» الذهبي -> ستيكر ورقي */
+html body.dsk #dsk .gpb{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:var(--ink)!important;border:3.5px solid var(--ink)!important;border-radius:12px!important;box-shadow:0 5px 0 var(--ink),inset 0 2px 0 #ffffffcc!important;font-weight:900!important}
+html body.dsk #dsk .gpb:hover{background:linear-gradient(180deg,#FFFDF6,#EFE0B4)!important}
+/* الأزرار السودا المسطحة -> ستيكر ورقي */
+html body.dsk #dsk .gb,html body.dsk #dsk a.gb,html body.dsk #dsk #dsk button.gb{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:var(--ink)!important;border:3.5px solid var(--ink)!important;border-radius:12px!important;box-shadow:0 5px 0 var(--ink),inset 0 2px 0 #ffffffcc!important;font-weight:900!important}
+html body.dsk #dsk .gb.o{background:linear-gradient(180deg,#E8503A,#C42F1B)!important;color:#FFF7E6!important}
+html body.dsk #dsk .bl button,html body.dsk #dsk #dbl{background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:var(--ink)!important;border:3px solid var(--ink)!important;border-radius:12px!important;box-shadow:0 4px 0 var(--ink)!important}
+html body.dsk #dsk .bl i{background:var(--red)!important;color:#FFF7E6!important;border:2px solid var(--ink)!important}
