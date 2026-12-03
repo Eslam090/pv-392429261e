@@ -306,7 +306,7 @@ html,body{overflow-x:clip}
 <link rel="stylesheet" href="gold2.css?v=1">
 <link rel="stylesheet" href="motion.css?v=1">
 <link rel="stylesheet" href="pop.css?v=1"><link rel="icon" type="image/png" href="icon-pub-192.png">
-<link rel="stylesheet" href="hm.css?v=1"><link rel="stylesheet" href="v2.css?v=29">
+<link rel="stylesheet" href="hm.css?v=1"><link rel="stylesheet" href="v2.css?v=30">
 
 
 <style id="ba-css">#results .cz-pair{display:block}#results .cz-h{background:#fff}#results .cz-h img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:center}</style><style id="col-css">
@@ -755,7 +755,7 @@ var raw=localStorage.getItem(KEY);if(!raw)return;var s=JSON.parse(raw);if(s&&s.c
 if(!s||!s.access_token||!s.user)return;if(s.expires_at&&s.expires_at*1000<Date.now()-86400000*30)return;
 var u=s.user,md=u.user_metadata||{},nm=md.full_name||md.name||(u.email||'').split('@')[0];
 var st=document.createElement('style');st.textContent='#hchip{position:relative;z-index:99999;direction:rtl;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:7px 12px;background:#17120D;color:#F4E8CF;font:700 14px/1.3 Rubik,Tahoma,sans-serif;border-bottom:3px solid #D9391F}#hchip a,#hchip button{font:inherit;cursor:pointer;text-decoration:none;border:2px solid #F4E8CF;border-radius:3px;padding:4px 12px;color:#17120D;background:#F4E8CF;box-shadow:2px 2px 0 #D9391F}#hchip a.go{background:#D9391F;color:#F4E8CF;border-color:#F4E8CF}#hchip b{color:#FF8A5C}#hchip i{width:26px;height:26px;border-radius:50%;background:#D9391F;color:#F4E8CF;display:inline-flex;align-items:center;justify-content:center;font-style:normal;border:2px solid #F4E8CF}@media(max-width:480px){#hchip{font-size:13px;gap:7px;padding:6px 8px}}';document.head.appendChild(st);
-var d=document.createElement('div');d.id='hchip';d.innerHTML='<i></i><span>أنت في حسابك: <b></b></span><a class="go" href="account.html">افتح حسابي</a><button type="button">خروج</button>';
+var d=document.createElement('div');d.id='hchip';d.innerHTML='<i></i><span><span data-ar="أنت في حسابك:" data-en="Signed in as:">أنت في حسابك:</span> <b></b></span><a class="go" href="account.html" data-ar="افتح حسابي" data-en="Open my account">افتح حسابي</a><button type="button" data-ar="خروج" data-en="Sign out">خروج</button>';(function(){var L=document.documentElement.lang==='en'?'en':'ar';d.querySelectorAll('[data-ar]').forEach(function(e){var t=e.getAttribute('data-'+L);if(t!==null&&t!==undefined)e.innerHTML=t})})();
 d.querySelector('b').textContent=nm||'';d.querySelector('i').textContent=(nm||'؟').trim().charAt(0);
 function mount(){document.body.insertBefore(d,document.body.firstChild)}
 if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
