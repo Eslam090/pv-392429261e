@@ -1,0 +1,21 @@
+/* paper-collage skin for public pages (كل الموقع كدا) */
+:root{--ik:#17120D;--rd:#D3341F;--cream:#FFF4E0;--paper:#F3E9CF;--lm:#C8FF2E}
+body{background-color:var(--paper)!important;background-image:linear-gradient(#17120D12 1px,transparent 1px),linear-gradient(90deg,#17120D12 1px,transparent 1px)!important;background-size:22px 22px!important;color:var(--ik)!important}
+header{background:#FFFDF6!important;border-bottom:3.5px solid var(--ik)!important}
+.logo{color:var(--ik)!important}
+.back{color:var(--rd)!important}
+h1,h2,h3{color:var(--ik)!important}h1 em{color:var(--rd)!important}
+.sub{color:#5a4a36!important}
+.note{border:2.5px dashed var(--ik)!important;background:#F2E27A!important;color:var(--ik)!important;border-radius:12px!important}
+.box{background:#FFFDF6!important;border:3px solid var(--ik)!important;border-radius:13px 21px 9px 23px/21px 9px 23px 13px!important;box-shadow:0 0 0 5px #FFFDF6,0 14px 20px -4px #17120D38!important;color:var(--ik)!important}
+.btn{background:var(--rd)!important;color:#fff!important;border:3px solid var(--ik)!important;border-radius:14px!important;box-shadow:0 6px 0 var(--ik),0 10px 12px #17120D33!important;font-family:var(--fd)!important;font-weight:400!important;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:none}
+.btn:active{transform:translateY(4px)!important;box-shadow:0 2px 0 var(--ik)!important}
+.btn.ghost{background:var(--cream)!important;color:var(--ik)!important}
+input,select,textarea{background:#fff!important;color:var(--ik)!important;border:2.5px solid var(--ik)!important;border-radius:10px!important;color-scheme:light!important}
+label{color:var(--ik)!important}
+footer{color:#5a4a36!important}
+.tabs button{background:var(--cream)!important;color:var(--ik)!important;border:3px solid var(--ik)!important;border-radius:14px!important;box-shadow:0 5px 0 var(--ik)!important;font-family:var(--fd)!important;font-weight:400!important}
+.tabs button[aria-selected=true]{background:var(--rd)!important;color:#fff!important;border-color:var(--ik)!important}
+th{color:var(--rd)!important}td{color:var(--ik)}th,td{border-bottom:2px dashed #17120D33!important}
+.err{color:#c4200a!important}

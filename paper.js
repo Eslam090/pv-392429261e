@@ -1,5 +1,5 @@
 (function(){
-const SEL='.mn .bx:not(.pp):not(.c-wk), .mn .wc, .pl .c';
+const SEL=window.PAPER_SEL||'.mn .bx:not(.pp):not(.c-wk), .mn .wc, .pl .c';
 let n=0;
 function paper(c){
  if(c.nodeType!==1||c.classList.contains('pshed'))return;
