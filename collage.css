@@ -71,3 +71,8 @@ main>section .sh h2 em{color:var(--rd)!important;-webkit-text-fill-color:var(--r
 main>section p,main>section li,main>section .sub{color:#2b2318!important}
 #plans .plan .price,#plans .price{background:var(--rd)!important;color:#FFFDF6!important}
 #plans .plan .price *{color:#FFFDF6!important}
+main>section#how,main>section#results,main>section#plans,main>section#faq,main>section#book,main>section#nutrition,main>section#app{background-color:#F3E9CF!important;background-image:linear-gradient(#17120D10 1px,transparent 1px),linear-gradient(90deg,#17120D10 1px,transparent 1px)!important;background-size:22px 22px!important;border-block:4px solid var(--ik)!important}
+main>section#plans{background-color:#E9DFB8!important}
+main>section#results::before,main>section#plans::before,main>section#how::before,main>section#faq::before,main>section#book::before{background:none!important;display:none!important}
+main>section#results .rc .cap,main>section#results .rc p,main>section#results .rc b{color:var(--ik)!important}
+main>section .box,main>section details,main>section .qa{background:#FFFDF6!important;color:var(--ik)!important;border:3px solid var(--ik)!important}
