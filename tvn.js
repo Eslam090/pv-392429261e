@@ -13,3 +13,8 @@ function wire(sb){const m=()=>{more();$('tvlo').onclick=async()=>{try{localStora
   const s=document.createElement('script');s.src='tchat.js?v=1';document.body.appendChild(s)})}
 window.tvWire=wire;
 })();
+(function(){
+const M='٠١٢٣٤٥٦٧٨٩';let busy=false;
+function conv(root){if(busy)return;busy=true;try{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode&&n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA'||!/\d/.test(n.nodeValue)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});const a=[];while(w.nextNode())a.push(w.currentNode);a.forEach(n=>{n.nodeValue=n.nodeValue.replace(/\d/g,d=>M[d])})}finally{busy=false}}
+window.tvArabic=function(){const t=document.querySelector('main')||document.body;conv(t);let q;new MutationObserver(()=>{clearTimeout(q);q=setTimeout(()=>conv(t),30)}).observe(t,{childList:true,subtree:true,characterData:true})};
+})();
