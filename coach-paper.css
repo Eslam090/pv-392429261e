@@ -53,3 +53,5 @@ nav.mb-tabs{background:var(--cream)!important;border-top:3.5px solid var(--ink)!
 .pro{--lime:#8FBF4A!important;--or:#D9391F!important}
 .pro .hd{border-bottom-color:var(--ink)!important}
 .pro .nav{border-top-color:var(--ink)!important}
+.hd{background:transparent!important;color:var(--ink)!important;border-bottom:3.5px solid var(--ink)!important}
+.hd h1,.hd b,.hd small{color:var(--ink)!important}
