@@ -577,3 +577,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .mn.hm .c-opt .cg{display:none}
  .mn.hm .stp.cur:after{bottom:-26px;left:6px;width:44px;height:24px}
 }
+
+/* reference fidelity pass 2 */
+.mn.hm .c-opt .wkc{top:-18px}
+.wt .tag{right:auto;left:14px;transform:rotate(-4deg)}
+.mn .sn.b{background:#EAF3FC repeating-linear-gradient(180deg,transparent 0 21px,#7AA5D244 21px 22px)}
+.mn .bx.pp{background:none!important;border:0!important;box-shadow:none!important;clip-path:none;padding:0}
+.mn .bx.pp::before{display:none}
+.mn .bx.pp h2{margin:0 6px 10px}
+.dar{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+@media(min-width:900px){.hg .c-wc{background-color:var(--rd)!important}}
