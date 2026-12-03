@@ -1,24 +1,186 @@
 {
- "generated_at": "2026-12-04T00:07:00+02:00",
- "last_global_update": "00:07",
+ "generated_at": "2026-12-04T00:12:49+02:00",
+ "last_global_update": "00:12",
  "step_minutes": 6,
- "build": { "commit": "", "message": "" },
+ "build": {
+  "commit": "",
+  "message": ""
+ },
  "live_image_url": "",
  "tasks": [
-  { "id": 1, "title": "الشات التاني", "owner": "chat2", "status": "running", "finished_steps": 9, "total_steps": 27, "progress": 33, "eta_minutes": 240, "start_time": "16:52", "last_update": "23:40", "recent_sub_actions": ["مراجعة صفحة live", "تشييك أرقام الشات", "تحديث نص الباقات", "خطة محتوى ٣٠ يوم"] },
-  { "id": 2, "title": "الثيم الورقي (عام + متدربين)", "owner": "me", "status": "completed", "finished_steps": 8, "total_steps": 8, "progress": 100, "eta_minutes": 0, "start_time": "20:30", "last_update": "21:30", "recent_sub_actions": ["v2.css ورقي على كل الصفحات", "شيل الكولاج القديم", "حقول الفورمز ورق", "كروت بحواف ممزقة"] },
-  { "id": 3, "title": "لوحة الكوتش + كوتش-دايت", "owner": "me", "status": "completed", "finished_steps": 7, "total_steps": 7, "progress": 100, "eta_minutes": 0, "start_time": "21:30", "last_update": "23:20", "recent_sub_actions": ["سايدبار ورق", "رؤوس الجداول لاصق", "بطاقات صغيرة ورق", "مسح الثيم الذهبي"] },
-  { "id": 4, "title": "مسح الثيم القديم", "owner": "me", "status": "completed", "finished_steps": 5, "total_steps": 5, "progress": 100, "eta_minutes": 0, "start_time": "21:00", "last_update": "23:25", "recent_sub_actions": ["collage.css اتمسح", "coach-theme.css اتمسح", "تلوين ink3 الغامق اتشال", "فلاجز الكوتش القديمة اتشالت"] },
-  { "id": 5, "title": "هيدر index + زراير ورق", "owner": "me", "status": "completed", "finished_steps": 6, "total_steps": 6, "progress": 100, "eta_minutes": 0, "start_time": "23:30", "last_update": "23:55", "recent_sub_actions": ["نسخة nav ورقية", "شريط الحساب ورق", "47 زر بستيكر ورق", "تاب المزيد ورق"] },
-  { "id": 6, "title": "إعادة بناء home.html", "owner": "me", "status": "running", "finished_steps": 4, "total_steps": 9, "progress": 44, "eta_minutes": 40, "start_time": "00:00", "last_update": "00:05", "recent_sub_actions": ["شيل الشريط العلوي المكرر", "بنية account.html اتركبت", "وظائف home.js اتأكدت", "نشر أولي"] },
-  { "id": 7, "title": "سايدبار account.html", "owner": "me", "status": "waiting", "finished_steps": 0, "total_steps": 5, "progress": 0, "eta_minutes": 30, "start_time": "", "last_update": "", "recent_sub_actions": [] },
-  { "id": 8, "title": "مراجعة نهائية بلقطات", "owner": "me", "status": "waiting", "finished_steps": 0, "total_steps": 12, "progress": 0, "eta_minutes": 45, "start_time": "", "last_update": "", "recent_sub_actions": [] },
-  { "id": 9, "title": "دمج ملفات CSS", "owner": "me", "status": "waiting", "finished_steps": 0, "total_steps": 6, "progress": 0, "eta_minutes": 60, "start_time": "", "last_update": "", "recent_sub_actions": [] }
+  {
+   "id": 1,
+   "title": "الشات التاني",
+   "owner": "chat2",
+   "status": "running",
+   "finished_steps": 9,
+   "total_steps": 27,
+   "progress": 33,
+   "eta_minutes": 240,
+   "start_time": "16:52",
+   "last_update": "23:40",
+   "recent_sub_actions": [
+    "مراجعة صفحة live",
+    "تشييك أرقام الشات",
+    "تحديث نص الباقات",
+    "خطة محتوى ٣٠ يوم"
+   ]
+  },
+  {
+   "id": 2,
+   "title": "الثيم الورقي (عام + متدربين)",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 8,
+   "total_steps": 8,
+   "progress": 100,
+   "eta_minutes": 0,
+   "start_time": "20:30",
+   "last_update": "21:30",
+   "recent_sub_actions": [
+    "v2.css ورقي على كل الصفحات",
+    "شيل الكولاج القديم",
+    "حقول الفورمز ورق",
+    "كروت بحواف ممزقة"
+   ]
+  },
+  {
+   "id": 3,
+   "title": "لوحة الكوتش + كوتش-دايت",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 7,
+   "total_steps": 7,
+   "progress": 100,
+   "eta_minutes": 0,
+   "start_time": "21:30",
+   "last_update": "23:20",
+   "recent_sub_actions": [
+    "سايدبار ورق",
+    "رؤوس الجداول لاصق",
+    "بطاقات صغيرة ورق",
+    "مسح الثيم الذهبي"
+   ]
+  },
+  {
+   "id": 4,
+   "title": "مسح الثيم القديم",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 5,
+   "total_steps": 5,
+   "progress": 100,
+   "eta_minutes": 0,
+   "start_time": "21:00",
+   "last_update": "23:25",
+   "recent_sub_actions": [
+    "collage.css اتمسح",
+    "coach-theme.css اتمسح",
+    "تلوين ink3 الغامق اتشال",
+    "فلاجز الكوتش القديمة اتشالت"
+   ]
+  },
+  {
+   "id": 5,
+   "title": "هيدر index + زراير ورق",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 6,
+   "total_steps": 6,
+   "progress": 100,
+   "eta_minutes": 0,
+   "start_time": "23:30",
+   "last_update": "23:55",
+   "recent_sub_actions": [
+    "نسخة nav ورقية",
+    "شريط الحساب ورق",
+    "47 زر بستيكر ورق",
+    "تاب المزيد ورق"
+   ]
+  },
+  {
+   "id": 6,
+   "title": "إعادة بناء home.html",
+   "owner": "me",
+   "status": "running",
+   "finished_steps": 4,
+   "total_steps": 9,
+   "progress": 44,
+   "eta_minutes": 40,
+   "start_time": "00:00",
+   "last_update": "00:05",
+   "recent_sub_actions": [
+    "شيل الشريط العلوي المكرر",
+    "بنية account.html اتركبت",
+    "وظائف home.js اتأكدت",
+    "نشر أولي"
+   ]
+  },
+  {
+   "id": 7,
+   "title": "سايدبار account.html",
+   "owner": "me",
+   "status": "waiting",
+   "finished_steps": 0,
+   "total_steps": 5,
+   "progress": 0,
+   "eta_minutes": 30,
+   "start_time": "",
+   "last_update": "",
+   "recent_sub_actions": []
+  },
+  {
+   "id": 8,
+   "title": "مراجعة نهائية بلقطات",
+   "owner": "me",
+   "status": "waiting",
+   "finished_steps": 0,
+   "total_steps": 12,
+   "progress": 0,
+   "eta_minutes": 45,
+   "start_time": "",
+   "last_update": "",
+   "recent_sub_actions": []
+  },
+  {
+   "id": 9,
+   "title": "دمج ملفات CSS",
+   "owner": "me",
+   "status": "waiting",
+   "finished_steps": 0,
+   "total_steps": 6,
+   "progress": 0,
+   "eta_minutes": 60,
+   "start_time": "",
+   "last_update": "",
+   "recent_sub_actions": []
+  }
  ],
  "history": [
-  { "time": "00:05", "task": "الموقع", "action": "إعادة بناء home على بنية account" },
-  { "time": "23:55", "task": "الموقع", "action": "هيدر index وزراير ورق ونشر" },
-  { "time": "23:25", "task": "الموقع", "action": "مسح الثيم القديم (collage + coach-theme + تلوين ink3)" },
-  { "time": "23:20", "task": "الموقع", "action": "لوحة الكوتش ورق بالكامل" }
+  {
+   "time": "00:12",
+   "task": "الموقع",
+   "action": "نشر جديد"
+  },
+  {
+   "time": "00:05",
+   "task": "الموقع",
+   "action": "إعادة بناء home على بنية account"
+  },
+  {
+   "time": "23:55",
+   "task": "الموقع",
+   "action": "هيدر index وزراير ورق ونشر"
+  },
+  {
+   "time": "23:25",
+   "task": "الموقع",
+   "action": "مسح الثيم القديم (collage + coach-theme + تلوين ink3)"
+  },
+  {
+   "time": "23:20",
+   "task": "الموقع",
+   "action": "لوحة الكوتش ورق بالكامل"
+  }
  ]
 }
