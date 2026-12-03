@@ -85,3 +85,8 @@ html body.la main section#results,html body.la main section#book,html body.la ma
 html body.la main section#results .sh h2{color:var(--ik)!important;-webkit-text-fill-color:var(--ik)!important}
 html body.la main section#results .sh h2 em{color:var(--rd)!important;-webkit-text-fill-color:var(--rd)!important;background:none!important;text-shadow:none!important}
 html body.la main section#results .sh p{color:#2b2318!important}
+html[data-pft] body.la main section#results,html[data-pft] body.la main section#book,html[data-pft] body.la main section#faq,html[data-pft] body.la main section#plans,html[data-pft] body.la main section#how{background-color:#F3E9CF!important;background-image:linear-gradient(#17120D10 1px,transparent 1px),linear-gradient(90deg,#17120D10 1px,transparent 1px)!important;background-size:22px 22px!important}
+html[data-pft] body.la main section#results .sh h2,html[data-pft] body.la main section#results .sh h2 span{color:var(--ik)!important;-webkit-text-fill-color:var(--ik)!important}
+html[data-pft] body.la main section#results .sh h2 em{color:var(--rd)!important;-webkit-text-fill-color:var(--rd)!important;background:none!important;text-shadow:none!important}
+html[data-pft] body.la main section#results .sh p,html[data-pft] body.la main section#results .sh div>p,html[data-pft] body.la main section#results .sh [class*=sub]{color:#2b2318!important}
+html[data-pft] body.la main section#results::before{display:none!important;background:none!important}
