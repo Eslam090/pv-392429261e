@@ -20,6 +20,7 @@ h1{margin:0;font-size:34px;font-weight:900}h2{margin:0 0 10px;font-size:20px;fon
 .t b{font-size:19px}.st{padding:1px 12px;border:2.5px solid var(--ik);font-weight:900;font-size:14px}
 .st.done{background:var(--lm)}.st.working{background:#FFD23F}.st.todo{background:#E7DCC0}
 .pb{height:18px;border:2.5px solid var(--ik);margin-top:8px;background:var(--cr);overflow:hidden}.pb i{display:block;height:100%;background:var(--or)}.t.s-done .pb i{background:#3BB54A}
+.eta{font-size:14px;margin-top:6px;font-weight:900}.eta.late{color:var(--rd)}
 .t .n{font-size:13.5px;margin-top:6px;font-weight:700;opacity:.85}
 .t .r{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-weight:900}
 .op{display:inline-block;padding:4px 14px;border:3px solid var(--ik);background:var(--lm);box-shadow:3px 3px 0 var(--ik);font-weight:900;text-decoration:none;color:var(--ik)}
@@ -40,7 +41,7 @@ const $=id=>document.getElementById(id),ar=n=>String(n).replace(/\d/g,d=>'٠١٢
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SN={done:'خلصت',working:'شغال',todo:'لسه'};
 const un=(n,one,two,few,many)=>n===1?one:n===2?two:ar(n)+' '+(n<11?few:many);
-const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(s<60)return 'قبل ثواني';const m=Math.floor(s/60);if(m<60)return 'قبل '+un(m,'دقيقة','دقيقتين','دقايق','دقيقة');const h=Math.floor(m/60);if(h<24)return 'قبل '+un(h,'ساعة','ساعتين','ساعات','ساعة');const d=Math.floor(h/24);return 'قبل '+un(d,'يوم','يومين','أيام','يوم')};
+const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(s<60){const n=Math.floor(s);return n<1?'دلوقتي':'قبل '+un(n,'ثانية','ثانيتين','ثواني','ثانية')}const m=Math.floor(s/60);if(m<60)return 'قبل '+un(m,'دقيقة','دقيقتين','دقايق','دقيقة');const h=Math.floor(m/60);if(h<24)return 'قبل '+un(h,'ساعة','ساعتين','ساعات','ساعة');const d=Math.floor(h/24);return 'قبل '+un(d,'يوم','يومين','أيام','يوم')};
 const tm=t=>{const p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).formatToParts(new Date(t)),h=+p.find(x=>x.type==='hour').value%24,m=p.find(x=>x.type==='minute').value;
  const per=h<12?'ص':h<15?'ظهرًا':h<18?'عصرًا':'مساءً';return '<bdi dir="ltr">'+ar((h%12||12)+':'+m)+'</bdi> '+per};
 let framed={};
@@ -50,17 +51,26 @@ async function load(hard){
  const T=j.tasks||[];const tot=T.length?Math.round(T.reduce((a,t)=>a+(+t.pct||0),0)/T.length):null;
  if(tot==null){$('dn').textContent='مفيش مهام لسه'}else{$('bar').style.width=tot+'%';$('dn').textContent=ar(tot)+'٪ خلص';$('lf').textContent=ar(100-tot)+'٪ فاضل'}
  $('up').textContent='آخر تحديث '+ago(j.updated);
+ const rev=String(j.rev||j.updated),chg=rev!==window.__rev;window.__rev=rev;window.__T=T;
+ if(chg||hard){const sv={};document.querySelectorAll('.fr iframe').forEach(f=>{try{sv[f.getAttribute('src')]=[f.contentWindow.scrollX,f.contentWindow.scrollY]}catch(x){}});window.__sv=Object.assign(window.__sv||{},sv);
  $('tk').innerHTML=T.length?T.map((t,i)=>{const s=SN[t.status]?t.status:'todo',p=Math.max(0,Math.min(100,+t.pct||0));
   const op=t.path?`<a class="op" href="${esc(t.path)}" target="_blank" rel="noopener">افتح</a>`:'<span></span>';
   const fr=(s==='done'&&t.path)?`<div class="fr"><iframe loading="lazy" src="${esc(t.path)}" title="${esc(t.name)}" tabindex="-1"></iframe></div>`+`<button class="zm" type="button" data-z="${esc(t.path)}" data-n="${esc(t.name)}">تكبير</button>`:'';
-  return `<div class="t s-${s}"><div class="h"><b>${esc(t.name)}</b><span class="st ${s}">${SN[s]}</span></div><div class="pb"><i style="width:${p}%"></i></div><div class="r"><span><bdi dir="ltr">${ar(p)}</bdi>٪</span>${op}</div><div class="n">${esc(t.note||'')}</div>${fr}</div>`}).join(''):'<div class="em">مفيش مهام لسه</div>';
+  return `<div class="t s-${s}"><div class="h"><b>${esc(t.name)}</b><span class="st ${s}">${SN[s]}</span></div><div class="pb"><i style="width:${p}%"></i></div><div class="r"><span><bdi dir="ltr">${ar(p)}</bdi>٪</span>${op}</div><div class="eta" id="eta${i}"></div><div class="n">${esc(t.note||'')}</div>${fr}</div>`}).join(''):'<div class="em">مفيش مهام لسه</div>';
+ document.querySelectorAll('.fr iframe').forEach(f=>{f.addEventListener('load',()=>{const p=(window.__sv||{})[f.getAttribute('src')];if(p)try{f.contentWindow.scrollTo(p[0],p[1])}catch(x){}})});
+ if(chg&&window.__ov)ovReload()}
  const E=(j.events||[]).slice().sort((a,b)=>a.ts<b.ts?1:-1).slice(0,40);
- $('fd').innerHTML=E.length?E.map(e=>`<div class="ev"><time>${tm(e.ts)}</time><span>${esc(e.text)}</span></div>`).join(''):'<div class="em">لسه مفيش خطوات</div>';
- if(hard)document.querySelectorAll('.fr iframe').forEach(f=>{f.src=f.getAttribute('src')});scaleF()}
-let ovT=null;
-function closeOv(){const o=document.getElementById('ov');if(o)o.remove();clearInterval(ovT);ovT=null;document.body.style.overflow=''}
-$('tk').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;closeOv();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML='<div class="oh"><b class="tt">'+esc(b.dataset.n)+'</b><button class="cl" type="button" id="ocl">إغلاق</button></div><iframe src="'+esc(b.dataset.z)+'" title="'+esc(b.dataset.n)+'"></iframe>';document.body.appendChild(o);document.body.style.overflow='hidden';$('ocl').onclick=closeOv;ovT=setInterval(()=>{const f=o.querySelector('iframe');if(f){try{f.contentWindow.location.reload()}catch(x){f.src=f.getAttribute('src')}}},15000)});
+ const fh=E.length?E.map(e=>`<div class="ev"><time>${tm(e.ts)}</time><span>${esc(e.text)}</span></div>`).join(''):'<div class="em">لسه مفيش خطوات</div>';if(fh!==window.__fh){window.__fh=fh;$('fd').innerHTML=fh}
+ tick();scaleF()}
+window.__ov=0;function ovReload(){const f=document.querySelector('#ov iframe');if(!f)return;let p=[0,0];try{p=[f.contentWindow.scrollX,f.contentWindow.scrollY]}catch(x){}f.onload=()=>{try{f.contentWindow.scrollTo(p[0],p[1])}catch(x){}};try{f.contentWindow.location.reload()}catch(x){f.src=f.getAttribute('src')}}
+const cd=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date());
+const eIso=e=>/^\d{1,2}:\d\d$/.test(e||'')?cd()+'T'+e.padStart(5,'0')+':00+02:00':e;
+function dur(ms){const m=Math.max(1,Math.round(ms/60000));if(m<60)return un(m,'دقيقة','دقيقتين','دقايق','دقيقة');const h=Math.floor(m/60),r=m%60;return un(h,'ساعة','ساعتين','ساعات','ساعة')+(r?' و'+un(r,'دقيقة','دقيقتين','دقايق','دقيقة'):'')}
+function tick(){(window.__T||[]).forEach((t,i)=>{const el=document.getElementById('eta'+i);if(!el)return;const e=eIso(t.eta);let h='',late=false;if(t.status==='done'){const d=t.done_at||t.finished;h=d?'خلصت '+tm(d):'خلصت'}else if(e&&!isNaN(new Date(e))){const df=new Date(e)-Date.now();if(df>=0)h='الوقت المتوقع: '+tm(e)+' · باقي '+dur(df);else{late=true;h='متأخرة '+dur(-df)}}if(t.eta_note&&t.status!=='done')h+=(h?' · ':'')+t.eta_note;el.textContent=h;el.classList.toggle('late',late)})}
+setInterval(tick,1000);
+function closeOv(){const o=document.getElementById('ov');if(o)o.remove();window.__ov=0;document.body.style.overflow=''}
+$('tk').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;closeOv();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML='<div class="oh"><b class="tt">'+esc(b.dataset.n)+'</b><button class="cl" type="button" id="ocl">إغلاق</button></div><iframe src="'+esc(b.dataset.z)+'" title="'+esc(b.dataset.n)+'"></iframe>';document.body.appendChild(o);document.body.style.overflow='hidden';$('ocl').onclick=closeOv;window.__ov=1});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeOv()});
-$('up').onclick=async()=>{const b=$('up');if(b.disabled)return;b.disabled=true;b.textContent='بيحدّث...';await load(true);setTimeout(()=>{b.disabled=false},600)};load();setInterval(()=>load(false),15000);addEventListener('resize',scaleF);
+$('up').onclick=async()=>{const b=$('up');if(b.disabled)return;b.disabled=true;b.textContent='بيحدّث...';await load(true);setTimeout(()=>{b.disabled=false},600)};load();setInterval(()=>load(false),1000);addEventListener('resize',scaleF);
 })();
 </script></body></html>
