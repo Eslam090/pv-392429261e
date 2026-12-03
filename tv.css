@@ -261,7 +261,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .pl .w{padding:22px 0 20px;display:grid;gap:22px}.pl #app:not(.hide){display:grid;gap:22px}
 .pl .c,.pl .bx{background:var(--cream);background-image:radial-gradient(#17120D1f 1.2px,transparent 1.6px);background-size:7px 7px;border:3.5px solid var(--ik);box-shadow:6px 6px 0 var(--ik);padding:16px;margin:0;position:relative}
 .pl .c::before{content:"";position:absolute;top:-12px;right:22px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a73,#D3341F 55%,#8d1a0c);border:2.5px solid #17120D;box-shadow:2px 3px 0 #17120D;z-index:4}
-.pl .c.k{background-color:#C8FF2E;color:var(--ik)}.pl .c.k li{margin:6px 0;font-weight:800}
+.pl .c.k{background-color:#FFFDF6;color:var(--ik)}.pl .c.k li{margin:6px 0;font-weight:800}
 .pl h2{margin:0 0 8px;font-weight:900;font-size:20px}.pl h3{margin:0;font-weight:900}
 .pl button{border:3px solid var(--ik);background:var(--lm);font:inherit;font-weight:900;padding:8px 14px;min-height:44px;box-shadow:3px 3px 0 var(--ik)}
 .pl .tabs{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 10px}.pl .tabs button{flex:0 0 auto;background:var(--cream)}.pl .tabs button.on{background:var(--rd);color:#fff}
