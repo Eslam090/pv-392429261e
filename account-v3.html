@@ -1,0 +1,143 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>حسابي | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="tv.css?v=1796300346"><link rel="stylesheet" href="tchat.css?v=1796300346">
+</head><body>
+<div class="tv" id="pg"><i class="pin"></i>
+<aside class="sd" id="sd"><div class="lg" id="lg"></div><a href="account.html" class="on">الرئيسية</a><a href="plan.html">التمارين</a><a href="diet.html">التغذية</a><a href="progress.html">التقدم</a><button type="button" id="sMore">المزيد</button><div class="me"><div class="av" id="av2">؟</div><span id="nm2"></span><span class="chip" id="pkg">٣ شهور</span></div></aside>
+<main class="mn"><div id="need" class="bx hide">لازم تسجّل دخول الأول.<br><a href="account-classic.html?classic=1"><b>دخول</b></a></div>
+<div id="app" class="hide">
+<div class="tb"><div class="av" id="av">؟</div><div class="bub" id="bub">يا هلا كابتن!</div>
+<div class="srch"><input id="q" type="search" placeholder="ابحث في صفحاتك وتمارينك..." autocomplete="off"><div class="sres hide" id="sres"></div></div>
+<button class="ib" id="bBell" type="button" aria-label="رسائل الكوتش"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span class="bd hide" id="bdg">0</span></button>
+<button class="ib" id="bSet" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></button>
+<button class="ib" id="bShr" type="button" aria-label="مشاركة"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></button></div>
+<div class="hg">
+<div class="wc c-wc"><i class="tp" style="top:-9px;right:30px;transform:rotate(4deg)"></i><h2>الوزن الحالي</h2><div class="v" id="wv">—</div>
+ <div class="row"><div><span class="chip" id="wd">—</span><div style="margin-top:6px"><span class="chip" id="wg">الهدف: مش متسجل</span></div></div><svg id="ws" viewBox="0 0 100 34" preserveAspectRatio="none"></svg></div></div>
+<section class="bx c-opt"><i class="tp" style="top:-9px;left:24px;transform:rotate(-5deg)"></i><h2>موقعك في OPT <small id="osrc"></small></h2>
+ <div class="steps" id="steps"></div><div style="text-align:center"><span class="wkc" id="wkc">—</span></div>
+ <div class="cg" id="cg"></div><div class="nm" id="onm"></div><div class="note" id="onote"></div></section>
+<section class="bx c-qa"><h2>الوصول السريع</h2><div class="qa">
+ <a class="qb" href="plan.html"><svg viewBox="0 0 40 40"><path d="M4 15v10M9 11v18M31 11v18M36 15v10M9 20h22"/></svg>تمرين النهاردة</a>
+ <a class="qb" href="track.html"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="5"/><path d="M13 16a8 8 0 0 1 14 0M20 20l4-4"/></svg>تسجيل قياس</a>
+ <button class="qb" id="qWater" type="button"><svg viewBox="0 0 40 40"><path d="M9 6h22l-3 28H12z"/><path d="M11 17h18"/></svg><span id="qWl">شرب مياه</span></button>
+ <button class="qb" id="qCoach" type="button"><svg viewBox="0 0 40 40"><path d="M6 8h28v18H18l-8 7v-7H6z"/><path d="M13 15h14M13 20h9"/></svg>تواصل مع الكوتش</button></div></section>
+<section class="bx wt c-wk" id="wt"><span class="tag" id="wtag">—</span><div class="th">جدول الأسبوع</div><div id="rows"></div></section>
+<section class="bx pp c-pr"><h2>تقدّمك</h2><div class="ch"><div class="sn a"><i class="tp"></i><h3>وزن الجسم</h3><div id="c1"></div></div><div class="sn b"><i class="tp"></i><h3>نسبة الدهون</h3><div id="c2"></div></div></div></section>
+</div></div></main></div>
+<nav class="bn" id="nv"><a href="account.html" class="on">الرئيسية</a><a href="plan.html">التمارين</a><a href="diet.html">التغذية</a><a href="progress.html">التقدم</a><button type="button" id="bMore">المزيد</button></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js?v=1796300346"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),sb=(window.__sb=window.__sb||supabase.createClient(SB.url,SB.key));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const SHORT=['تحمل التثبيت','تحمل القوة','التضخيم العضلي','القوة القصوى','القدرة (الباور)'];
+const TAG=['تثبيت','قوة','تضخيم','قصوى','باور'];
+let me=null,toastT;
+function toast(t){let e=document.querySelector('.ts');if(e)e.remove();e=document.createElement('div');e.className='ts';e.textContent=t;document.body.appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2600)}
+function sheet(title,html){const s=document.createElement('div');s.className='sh';s.innerHTML='<div><h3>'+title+'</h3>'+html+'<button class="li x" data-x>إغلاق</button></div>';s.addEventListener('click',e=>{if(e.target===s||e.target.dataset.x!==undefined)s.remove()});document.body.appendChild(s);return s}
+function spark(pts,w,h,col){if(pts.length<2)return '';const mn=Math.min(...pts),mx=Math.max(...pts),r=(mx-mn)||1;return pts.map((v,i)=>(i?'L':'M')+(i/(pts.length-1)*w).toFixed(1)+' '+(h-3-(v-mn)/r*(h-6)).toFixed(1)).join(' ')}
+function chart(el,pts,unit,col){
+ if(pts.length<2){el.innerHTML='<div class="em">سجّل قياسين على الأقل عشان يظهر الرسم</div>';return}
+ pts=pts.slice(-12);const W=160,H=96,p=10,vs=pts.map(a=>a.v),mn=Math.min(...vs),mx=Math.max(...vs),r=(mx-mn)||1;
+ const X=i=>p+(W-2*p)*i/(pts.length-1),Y=v=>H-14-(H-30)*(v-mn)/r;
+ const d=pts.map((a,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(a.v).toFixed(1)).join(' ');const last=pts[pts.length-1];
+ const id='f'+Math.random().toString(36).slice(2,7);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><defs><filter id="${id}"><feTurbulence baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs>
+ <g filter="url(#${id})" fill="none" stroke="#17120D" stroke-linecap="round" stroke-linejoin="round"><path d="M${p} 8V${H-8}H${W-4}" stroke-width="2.2"/><path d="${d}" stroke="${col}" stroke-width="3.2"/></g>
+ <circle cx="${X(pts.length-1)}" cy="${Y(last.v)}" r="4" fill="${col}" stroke="#17120D" stroke-width="2"/>
+ <text x="${W-4}" y="${Math.max(12,Y(last.v)-8)}" font-size="11" font-weight="900" text-anchor="end" fill="#17120D" direction="ltr">${+last.v.toFixed(1)}${unit}</text></svg>`}
+async function phaseState(){
+ const r=await sb.from('client_phases').select('*').eq('client_id',me).maybeSingle();
+ if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.started_on};
+ return null}
+function wkRange(w){const m=/(\d+)(?:\D+(\d+))?/.exec(String(w));return m?{min:+m[1],max:+(m[2]||m[1])}:{min:4,max:4}}
+async function opt(PH){
+ const st=await phaseState(),cc=(l,v)=>`<div class="cc"><small>${l}</small><b>${v}</b></div>`;
+ if(!st){
+  $('steps').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="stp next" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${ar(n)}</button>`).join('');
+  $('wkc').textContent='حدد المرحلة';$('wkc').style.background='#FFD7CC';
+  $('cg').innerHTML=cc('الشدة %1RM','مش متسجل')+cc('الحجم (مجموعات × عدّات)','مش متسجل')+cc('التمبو','مش متسجل')+cc('الراحة (ث)','مش متسجل');
+  $('onm').textContent='';$('onote').textContent='الكوتش لسه ما حدّدش مرحلتك في نموذج OPT.';$('osrc').textContent='';$('wtag').textContent='بدون مرحلة';$('wtag').style.background='#FFD7CC';
+ }else{
+ const i=Math.min(5,Math.max(1,+st.phase||1)),ph=PH.find(x=>x.phase_id===i);
+ const days=st.start?Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)):null,wk=days==null?null:Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
+ $('steps').innerHTML=[1,2,3,4,5].map(n=>{const c=n===i,cl=c?'cur':n<i?'done':'next';return `<button type="button" class="stp ${cl}" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${c?`<span><b>${ar(n)}</b>${esc(SHORT[n-1])}</span>`:ar(n)}</button>`}).join('');
+ $('wkc').textContent=wk==null?'تاريخ البداية مش متسجل':'أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks);
+ const v=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
+ $('cg').innerHTML=cc('الشدة %1RM',v(ph.intensity_pct+'%'))+cc('الحجم (مجموعات × عدّات)',v(ph.sets+' × '+ph.reps))+cc('التمبو',v(ph.tempo))+cc('الراحة (ث)',v(ph.rest_sec));
+ $('onm').textContent=ph.name_ar+' · '+ph.name_en;
+ $('onote').textContent=wk==null?'':wk>rg.max?'عدّى المدة المعتادة للمرحلة، الكوتش هو اللي يحدد الانتقال.':wk>=rg.min?'قربت تخلّص المرحلة، الكوتش هيحدد الخطوة الجاية.':'';
+ $('wtag').textContent=TAG[i-1]}
+ $('steps').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const n=+b.dataset.p,p=PH.find(x=>x.phase_id===n);
+  sheet('المرحلة '+ar(n)+': '+esc(p.name_ar),'<div class="cg"><div class="cc"><small>الهدف</small><b style="font-size:12.5px">'+esc(p.goal_ar)+'</b></div><div class="cc"><small>الطريقة</small><b style="font-size:12.5px">'+esc(p.modality_ar)+'</b></div></div><div class="note">تمارين مثال: '+esc(p.sample_exercises.join(' · '))+'</div>')}}
+async function weekTable(){
+ const rows=$('rows'),p=(await sb.from('workout_plans').select('id').eq('client_id',me).order('created_at',{ascending:false}).limit(1)).data||[];
+ if(!p.length){rows.innerHTML='<div class="em">مفيش خطة تمرين متسجّلة لسه.</div>';return}
+ const exs=(await sb.from('plan_exercises').select('id,section,section_label,sets').eq('plan_id',p[0].id).order('position')).data||[];
+ const from=iso(new Date(Date.now()-6*864e5)),logs=(await sb.from('set_logs').select('exercise_id,log_date,done').eq('client_id',me).gte('log_date',from).limit(3000)).data||[];
+ const cnt={};logs.filter(l=>l.done).forEach(l=>cnt[l.exercise_id]=(cnt[l.exercise_id]||0)+1);
+ const secs=[...new Set(exs.map(e=>e.section))].slice(0,5);
+ const ck='<svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></svg>';
+ rows.innerHTML=secs.map(s=>{const l=exs.filter(e=>e.section===s),tot=l.reduce((a,e)=>a+(Array.isArray(e.sets)?e.sets.length:0),0),dn=l.reduce((a,e)=>a+Math.min(cnt[e.id]||0,Array.isArray(e.sets)?e.sets.length:0),0),full=tot>0&&dn>=tot;
+  return `<a class="rw${full?' dn':''}" href="plan.html"><span class="ck">${full?ck:''}</span><span class="l">${esc(l[0].section_label||s)}</span><span class="t">${esc($('wtag').textContent)}</span></a>`}).join('')||'<div class="em">مفيش تمارين في الخطة لسه.</div>'}
+async function unread(){const cr=(await sb.from('profiles').select('id').eq('role','coach').limit(1)).data;if(!cr||!cr[0])return;
+ const r=await sb.from('messages').select('id',{count:'exact',head:true}).eq('recipient_id',me).eq('sender_id',cr[0].id).is('read_at',null);
+ if(!r.error&&r.count){$('bdg').textContent=ar(r.count);$('bdg').classList.remove('hide')}}
+function openChat(){const b=document.getElementById('tchb');if(b){b.click();return true}return false}
+function bind(){
+ $('bBell').onclick=()=>{if(!openChat())toast('مفيش رسايل جديدة من الكوتش')};
+ $('qCoach').onclick=()=>{if(!openChat())window.open('https://wa.me/201094042817','_blank','noopener')};
+ $('bShr').onclick=async()=>{const u='https://dr-eslam.de5.net/',t='د. إسلام راشد: تدريب أونلاين';try{if(navigator.share){await navigator.share({title:t,url:u});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(u);toast('اتنسخ لينك الموقع')}catch(e){sheet('مشاركة','<a class="li" href="https://wa.me/?text='+encodeURIComponent(t+' '+u)+'" target="_blank" rel="noopener">إرسال على واتساب</a>')}};
+ $('bSet').onclick=()=>sheet('الإعدادات','<a class="li" href="account-classic.html?classic=1">حسابي الكامل (المتابعة الأسبوعية، الاستبيان، كلمة المرور)</a><a class="li" href="terms.html">الشروط والسياسات</a><button class="li" data-out>تسجيل الخروج</button>').addEventListener('click',async e=>{if(e.target.dataset.out!==undefined){await sb.auth.signOut();location.href='account.html'}});
+ $('bMore').onclick=()=>sheet('المزيد','<a class="li" href="account-classic.html?classic=1">حسابي الكامل</a><a class="li" href="track.html">تتبّعي (الوزن والمياه)</a><a class="li" href="terms.html">الشروط والسياسات</a><a class="li" href="https://wa.me/201094042817" target="_blank" rel="noopener">واتساب الكوتش</a><a class="li" href="index.html">الموقع الرئيسي</a>');
+ let cups=0,cur=null;const today=iso(new Date());
+ async function loadW(){const r=(await sb.from('checkins').select('id,water').eq('user_id',me).eq('week_date',today).limit(1)).data||[];cur=r[0]||null;cups=cur&&cur.water||0;$('qWl').textContent=cups?'مياه '+ar(cups)+' كوباية':'شرب مياه'}
+ loadW();
+ $('qWater').onclick=async()=>{$('qWater').disabled=true;const n=cups+1;let er;
+  if(cur)er=(await sb.from('checkins').update({water:n}).eq('id',cur.id)).error;else er=(await sb.from('checkins').insert({user_id:me,week_date:today,water:n})).error;
+  $('qWater').disabled=false;if(er){toast('ما اتسجّلتش، جرّب من صفحة تتبّعي');return}toast('اتسجّلت كوباية: '+ar(n)+' النهاردة');await loadW()}}
+(async()=>{
+ const {data}=await sb.auth.getSession();if(!data.session){location.replace('account-classic.html'+location.search+location.hash);return}
+ me=data.session.user.id;const pr=(await sb.from('profiles').select('role').eq('id',me).maybeSingle()).data;if(!pr||pr.role!=='trainee'){location.replace('account-classic.html'+location.search+location.hash);return}
+$('app').classList.remove('hide');
+ const prof=(await sb.from('profiles').select('full_name').eq('id',me).maybeSingle()).data||{},fn=(prof.full_name||'').trim().split(/\s+/)[0];
+ if(fn){$('bub').textContent='يا هلا كابتن '+fn+'!';$('av').textContent=fn[0]}
+ bind();
+ const [wl,ck,PH]=await Promise.all([sb.from('weight_logs').select('log_date,weight').eq('user_id',me).order('log_date').limit(365),sb.from('checkins').select('week_date,weight,body_fat').eq('user_id',me).order('week_date').limit(200),fetch('opt-phases.json').then(r=>r.json())]);
+ const m={};(ck.data||[]).forEach(r=>{if(r.weight!=null)m[r.week_date]=+r.weight});(wl.data||[]).forEach(r=>{if(r.weight!=null)m[r.log_date]=+r.weight});
+ const wp=Object.keys(m).sort().map(k=>({d:k,v:m[k]}));
+ if(wp.length){const l=wp[wp.length-1].v,d=+(l-wp[0].v).toFixed(1);$('wv').textContent=ar(+l.toFixed(1))+' كجم';$('wd').textContent=wp.length>1?(d>0?'▲ ':d<0?'▼ ':'')+ar(Math.abs(d))+' منذ البداية':'أول قياس';
+  $('ws').innerHTML=wp.length>1?`<path d="${spark(wp.slice(-10).map(a=>a.v),100,34)}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`:''}
+ else{$('wv').textContent='مش متسجل';$('wd').textContent='لسه مفيش قياس'}
+ const tg=(await sb.from('coach_targets').select('target').eq('client_id',me).eq('metric','weight').limit(1)).data||[];
+ if(tg[0]&&tg[0].target!=null){const t=+tg[0].target;let tx='الهدف: '+ar(t)+' كجم';if(wp.length){const a=wp[0].v,b=wp[wp.length-1].v,den=a-t;if(den!==0)tx+=' · تقدّم '+ar(Math.round((a-b)/den*100))+'%'}$('wg').textContent=tx}
+ chart($('c1'),wp,' كجم','#D3341F');
+ chart($('c2'),(ck.data||[]).filter(r=>r.body_fat!=null&&r.body_fat!=='').map(r=>({d:r.week_date,v:+r.body_fat})),'٪','#2F5D8A');
+ opt(PH);weekTable();unread();
+ const s=document.createElement('script');s.src='tchat.js?v=1';document.body.appendChild(s);
+})();
+})();
+</script><script>
+(function(){
+const $=id=>document.getElementById(id),sb=window.__sb;if(!sb)return;
+$('lg').style.backgroundImage="url(icon-brand-192.png)";
+sb.auth.getSession().then(async r=>{const u=r.data&&r.data.session&&r.data.session.user;if(!u)return;
+ const p=(await sb.from('profiles').select('full_name').eq('id',u.id).maybeSingle()).data;const n=(p&&p.full_name)||'';
+ $('nm2').textContent=n;$('av2').textContent=n?n.trim()[0]:'؟';
+ const PAGES=[['الرئيسية','account.html'],['التمارين','plan.html'],['التغذية','diet.html'],['التقدم','progress.html'],['تسجيل قياس','track.html']];
+ const q=$('q'),box=$('sres');let t;
+ q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(async()=>{const k=q.value.trim();if(!k){box.classList.add('hide');return}
+  let h=PAGES.filter(a=>a[0].includes(k)).map(a=>'<a href="'+a[1]+'">'+a[0]+'<small>صفحة</small></a>').join('');
+  const e=(await sb.from('plan_exercises').select('name').ilike('name','%'+k.replace(/[%,]/g,'')+'%').limit(6)).data||[];
+  const seen={};h+=e.filter(x=>!seen[x.name]&&(seen[x.name]=1)).map(x=>'<a href="plan.html">'+String(x.name).replace(/[<>&"]/g,'')+'<small>تمرين</small></a>').join('');
+  box.innerHTML=h||'<a href="#" onclick="return false">مفيش نتيجة</a>';box.classList.remove('hide')},250)});
+ document.addEventListener('click',ev=>{if(!ev.target.closest('.srch'))box.classList.add('hide')});
+ $('sMore').onclick=()=>$('bMore').click();
+});
+})();
+</script></body></html>
