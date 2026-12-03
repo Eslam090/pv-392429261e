@@ -52,7 +52,7 @@ function chart(el,pts,unit,col){
  <text x="${W-4}" y="${Math.max(12,Y(last.v)-8)}" font-size="11" font-weight="900" text-anchor="end" fill="#17120D" direction="ltr">${+last.v.toFixed(1)}${unit}</text></svg>`}
 async function phaseState(){
  const r=await sb.from('client_phases').select('*').eq('client_id',me).maybeSingle();
- if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.started_on};
+ if(!r.error&&r.data&&r.data.phase)return {phase:r.data.phase,start:r.data.phase_started};
  return null}
 function wkRange(w){const m=/(\d+)(?:\D+(\d+))?/.exec(String(w));return m?{min:+m[1],max:+(m[2]||m[1])}:{min:4,max:4}}
 async function opt(PH){
