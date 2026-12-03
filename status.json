@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T01:25:23+02:00",
- "last_global_update": "01:25",
+ "generated_at": "2026-12-04T01:26:37+02:00",
+ "last_global_update": "01:26",
  "step_minutes": 6,
  "build": {
-  "commit": "b2a269d",
-  "message": "QA: account-classic forgot button full width, nav top spacing"
+  "commit": "946bd5c",
+  "message": "Merge CSS: index (gold2+motion+pop+hm -> idx.css), coach (coach-gold+coach-desk -> coach.c"
  },
  "live_image_url": "",
  "tasks": [
@@ -157,6 +157,11 @@
   }
  ],
  "history": [
+  {
+   "time": "01:26",
+   "task": "الموقع",
+   "action": "Merge CSS: index (gold2+motion+pop+hm -> idx.css), coach (coach-gold+coach-desk -> coach.c"
+  },
   {
    "time": "01:25",
    "task": "الموقع",
