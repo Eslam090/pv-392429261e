@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>حسابي | د. إسلام راشد</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="tv.css?v=1796301678"><link rel="stylesheet" href="tchat.css?v=1796300346">
+<link rel="stylesheet" href="tv.css?v=1796301823"><link rel="stylesheet" href="tchat.css?v=1796300346">
 </head><body>
 <div class="tv" id="pg"><i class="pin"></i>
 <aside class="sd" id="sd"><div class="lg" id="lg"><svg viewBox="0 0 100 100" id="lgs"><circle cx="50" cy="50" r="46" fill="#FFF4E0" stroke="#17120D" stroke-width="5"/><clipPath id="lc"><circle cx="50" cy="50" r="43"/></clipPath><g clip-path="url(#lc)"><rect x="0" y="62" width="100" height="40" fill="#D3341F" stroke="#17120D" stroke-width="3"/><path d="M14 30h72" stroke="#17120D" stroke-width="5" stroke-linecap="round"/><rect x="10" y="22" width="7" height="16" fill="#17120D"/><rect x="83" y="22" width="7" height="16" fill="#17120D"/><circle cx="50" cy="26" r="8" fill="#F4C9A0" stroke="#17120D" stroke-width="3"/><path d="M36 60c0-14 6-20 14-20s14 6 14 20z" fill="#C6E34B" stroke="#17120D" stroke-width="3"/></g><text id="lgt" x="50" y="81" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="system-ui,Tahoma,sans-serif">٣ شهور</text></svg></div><a href="account.html" class="on"><svg viewBox="0 0 32 32"><path d="M4 15L16 5l12 10M7 13v14h18V13M13 27v-8h6v8"/></svg>الرئيسية</a><a href="plan.html"><svg viewBox="0 0 32 32"><path d="M3 13v6M7 10v12M25 10v12M29 13v6M7 16h18"/></svg>التمارين</a><a href="diet.html"><svg viewBox="0 0 32 32"><path d="M16 28c-7 0-11-5-11-10h22c0 5-4 10-11 10zM10 14c0-4 3-5 3-9M19 14c0-3 3-4 3-8"/></svg>التغذية</a><a href="progress.html"><svg viewBox="0 0 32 32"><path d="M4 27h24M7 22l6-7 5 4 8-11M20 8h6v6"/></svg>التقدم</a><button type="button" id="sMore"><svg viewBox="0 0 32 32"><path d="M6 10h20M6 16h20M6 22h20"/></svg>المزيد</button><div class="me"><div class="av" id="av2">؟</div><span id="nm2"></span><span class="chip" id="pkg">٣ شهور</span></div></aside>
@@ -67,10 +67,10 @@ async function opt(PH){
  const days=st.start?Math.max(0,Math.floor((new Date(iso(new Date())+'T12:00:00')-new Date(String(st.start).slice(0,10)+'T12:00:00'))/864e5)):null,wk=days==null?null:Math.floor(days/7)+1,rg=wkRange(ph.duration_weeks);
  $('steps').innerHTML=[1,2,3,4,5].map(n=>{const c=n===i,cl=c?'cur':n<i?'done':n===i+1?'next nx':'next';return `<button type="button" class="stp ${cl}" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${c?`<span><b>${ar(n)}</b>${esc(SHORT[n-1])}</span>`:ar(n)}</button>`}).join('');
  $('wkc').textContent=wk==null?'تاريخ البداية مش متسجل':'أسبوع '+ar(wk)+' من '+ar(ph.duration_weeks);
- const f1=(x,re)=>{const m=re.exec(String(x));return m?m[0]:null},num=x=>x==null?'—':ar(x).replace(/-/g,'–'),
+ const f1=(x,re)=>{const m=re.exec(String(x));return m?m[0]:null},num=x=>x==null?'—':ar(x).replace(/-/g,'\u200E–\u200E'),
  rep=f1(ph.reps,/\d+(?:-\d+)?/),tmp=f1(ph.tempo,/\d\/\d\/\d/),
  v=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
- $('cg').innerHTML=cc('الشدة',v(num(ph.intensity_pct)+'٪'))+cc('الحجم',v(num(ph.sets)+' × '+num(rep)))+cc('التمبو',v(tmp?ar(tmp):'—'))+cc('الراحة',v(num(ph.rest_sec)+'ث'));
+ $('cg').innerHTML=cc('الشدة',v(num(ph.intensity_pct)+'٪'))+cc('الحجم',v(num(ph.sets)+'\u200E × \u200E'+num(rep)))+cc('التمبو',v(tmp?ar(tmp):'—'))+cc('الراحة',v(num(ph.rest_sec)+'ث'));
  $('onm').textContent=ph.name_ar;
  $('onote').textContent=wk==null?'':wk>rg.max?'عدّى المدة المعتادة للمرحلة، الكوتش هو اللي يحدد الانتقال.':wk>=rg.min?'قربت تخلّص المرحلة، الكوتش هيحدد الخطوة الجاية.':'';
  $('wtag').textContent=TAG[i-1]}
