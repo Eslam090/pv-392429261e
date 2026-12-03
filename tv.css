@@ -320,7 +320,6 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 }
 
 @media(min-width:900px){.sd{order:0!important}html{overflow-x:hidden}}
-@media(min-width:1366px) and (min-height:760px){html,body{overflow-y:hidden}}
 .chip .ar{color:#D3341F}
 @media(min-width:1366px){.mn.hm .c-pr h2{top:-40px}}
 .pl .sr input[type=text]{width:100%;min-height:46px;padding:6px;border:3px solid var(--ik);font:inherit;font-size:16px;text-align:center;background:#fff;direction:ltr}
