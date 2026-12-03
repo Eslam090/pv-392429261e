@@ -281,3 +281,10 @@ html body #ch .cem{left:50%!important;transform:translateX(-50%)!important;text-
 /* QA: english mode — account chip + bidi punctuation */
 html[lang=en] #hchip{direction:ltr!important;font-family:Cairo,Tahoma,sans-serif!important}
 html[lang=en] [data-en]{unicode-bidi:plaintext}
+
+/* QA: account-classic sign-in row + mobile nav fit */
+body.cm .asw{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important}
+@media(max-width:560px){
+ html body.cm .topnav{gap:5px!important;padding:7px 5px!important}
+ html body.cm .topnav a{padding:6px 7px!important;font-size:12.5px!important;flex:1 1 0!important;min-width:0!important;text-align:center!important;white-space:nowrap!important}
+}

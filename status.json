@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T01:16:15+02:00",
- "last_global_update": "01:16",
+ "generated_at": "2026-12-04T01:20:39+02:00",
+ "last_global_update": "01:20",
  "step_minutes": 6,
  "build": {
-  "commit": "69d71a5",
-  "message": "QA: coach trainee card height computed inside render"
+  "commit": "f231dc0",
+  "message": "QA: EN account chip + bidi punctuation"
  },
  "live_image_url": "",
  "tasks": [
@@ -157,6 +157,11 @@
   }
  ],
  "history": [
+  {
+   "time": "01:20",
+   "task": "الموقع",
+   "action": "QA: EN account chip + bidi punctuation"
+  },
   {
    "time": "01:16",
    "task": "الموقع",
