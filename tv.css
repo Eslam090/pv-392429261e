@@ -504,3 +504,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .qb:nth-child(1) .st{border-radius:58% 42% 55% 45%/52% 60% 40% 48%}.qb:nth-child(2) .st{border-radius:42% 58% 46% 54%/60% 44% 56% 40%}.qb:nth-child(3) .st{border-radius:50% 50% 38% 62%/46% 58% 42% 54%}.qb:nth-child(4) .st{border-radius:60% 40% 52% 48%/44% 52% 48% 56%}
 .mn .qb .st svg{width:58px!important;height:58px!important;filter:drop-shadow(2px 3px 0 #0006)}
 @media(min-width:1366px){.mn.hm .qa{gap:6px 10px}.mn.hm .qb .st{height:96px}}
+@media(min-width:1366px){.mn.hm .qb .st{height:80px}.mn.hm .hg .c-qa .qb{gap:8px!important;font-size:17px!important}.mn.hm .qb .st svg{width:50px!important;height:50px!important}}
