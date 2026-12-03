@@ -623,7 +623,7 @@ main>section>*{position:relative;z-index:1}
 <div class="res" aria-live="polite">
 <div><b id="r-bmr">0</b><span data-ar="معدل الأيض الأساسي BMR" data-en="Basal metabolic rate (BMR)">معدل الأيض الأساسي BMR</span></div>
 <div><b id="r-tdee">0</b><span data-ar="السعرات اليومية للثبات TDEE" data-en="Maintenance calories (TDEE)">السعرات اليومية للثبات TDEE</span></div>
-<div><b id="r-pro">0 g</b><span data-ar="البروتين (1.6 - 2.0 جم/كجم)" data-en="Protein (1.6 - 2.0 g/kg)">البروتين (1.6 - 2.0 جم/كجم)</span></div>
+<div><b id="r-pro">0 g</b><span data-ar="البروتين (1.8 جم/كجم)" data-en="Protein (1.8 g/kg)">البروتين (1.8 جم/كجم)</span></div>
 <div><b id="r-bf">--</b><span data-ar="نسبة الدهون التقديرية" data-en="Estimated body fat">نسبة الدهون التقديرية</span></div>
 </div>
 <p class="bf-hint" id="bf-hint" hidden></p>
@@ -684,10 +684,10 @@ let last={};
 function calc(){const age=+$('age').value,h=+$('h').value,w=+$('w').value;$('o-age').textContent=age;$('o-h').textContent=h;$('o-w').textContent=w;
 const bmr=10*w+6.25*h-5*age+(sex==='m'?5:-161);const tdee=bmr*+$('act').value;
 const goal=$('goal').value;const target=Math.max(1200,goal==='cut'?tdee-500:goal==='bulk'?tdee+500:tdee);
-const p1=Math.round(1.6*w),p2=Math.round(2*w);
+const p1=Math.round(1.8*w);
 let bf=null;
 if(bf!==null&&(bf<2||bf>60))bf=null;
-$('r-bmr').textContent=Math.round(bmr);$('r-tdee').textContent=Math.round(tdee);$('r-pro').textContent=p1+'-'+p2+' g';$('r-bf').textContent=bf===null?'--':bf.toFixed(1)+'%';
+$('r-bmr').textContent=Math.round(bmr);$('r-tdee').textContent=Math.round(tdee);$('r-pro').textContent=p1+' g';$('r-bf').textContent=bf===null?'--':bf.toFixed(1)+'%';
 $('gt').textContent=Math.round(target);$('gl').textContent=(lang==='ar'?'سعرة/يوم · ':'kcal/day · ')+(goal==='cut'?(lang==='ar'?'تنشيف':'cut'):goal==='bulk'?(lang==='ar'?'زيادة':'bulk'):(lang==='ar'?'ثبات':'maintain'));
 $('garc').setAttribute('stroke-dasharray',Math.min(100,target/4500*100)+' 100');
 const pg=Math.round(1.8*w);let fg=Math.round(target*.25/9);let cg=Math.round((target-pg*4-fg*9)/4);if(cg<0)cg=0;
