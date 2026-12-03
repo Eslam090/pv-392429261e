@@ -58,7 +58,8 @@ document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.da
  me=data.session.user.id;cid=new URLSearchParams(location.search).get('client')||me;own=cid===me;$('app').classList.remove('hide');
  const p=(await sb.from('diet_plans').select('*').eq('client_id',cid).order('created_at',{ascending:false}).limit(1)).data||[];
  if(!p.length){let est='';try{
-   const wl=(await sb.from('weight_logs').select('weight').eq('user_id',cid).order('log_date',{ascending:false}).limit(1)).data||[];
+   let wl=(await sb.from('weight_logs').select('weight').eq('user_id',cid).order('log_date',{ascending:false}).limit(1)).data||[];
+   if(!wl.length)wl=(await sb.from('checkins').select('weight').eq('user_id',cid).not('weight','is',null).order('week_date',{ascending:false}).limit(1)).data||[];
    const ckf=(await sb.from('checkins').select('body_fat').eq('user_id',cid).not('body_fat','is',null).order('week_date',{ascending:false}).limit(5)).data||[];
    const bf=ckf.find(r=>r.body_fat!=null&&r.body_fat!=='');
    if(wl.length&&bf){const w=+wl[0].weight,lean=w*(1-+bf.body_fat/100),kcal=Math.round((370+21.6*lean)*1.4/10)*10;
