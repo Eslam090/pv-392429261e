@@ -58,12 +58,12 @@ async function phaseState(){
 function wkRange(w){const m=/(\d+)(?:\D+(\d+))?/.exec(String(w));return m?{min:+m[1],max:+(m[2]||m[1])}:{min:4,max:4}}
 async function opt(PH){
  const st=await phaseState(),cc=(l,v)=>`<div class="cc"><small>${l}</small><b>${v}</b></div>`;
- const caps=()=>{const LAB=['الشدة','الحجم','الحجم','التمبو','الراحة'],f1=(x,re)=>{const m=re.exec(String(x));return m?m[0]:null};
+ const caps=()=>{const LAB=['الشدة','الحجم','الحجم','التمبو','الراحة'],f1=(x,re)=>{const m=re.exec(String(x));return m?m[0]:null},nm=x=>ar(x).replace(/-/g,'\u200E–\u200E');
   $('caps').innerHTML=[1,2,3,4,5].map(n=>{const p=PH.find(x=>x.phase_id===n);let v='—';
-   if(p){if(n===1)v=ar(p.intensity_pct)+'٪';
-    else if(n===2||n===3)v=ar(p.sets)+'×'+ar(f1(p.reps,/\d+(?:-\d+)?/)||'—');
+   if(p){if(n===1)v=nm(p.intensity_pct)+'٪';
+    else if(n===2||n===3)v=nm(p.sets)+'×'+nm(f1(p.reps,/\d+(?:-\d+)?/)||'—');
     else if(n===4)v=f1(p.tempo,/\d\/\d\/\d/)?ar(f1(p.tempo,/\d\/\d\/\d/)):'انفجاري';
-    else v=ar(f1(p.rest_sec,/\d+(?:-\d+)?/)||'—')+' ث'}
+    else v=nm(f1(p.rest_sec,/\d+(?:-\d+)?/)||'—')+' ث'}
    return '<div class="cp"><small>'+LAB[n-1]+'</small><bdi dir="ltr">'+v+'</bdi></div>'}).join('')};
  if(!st){
   $('steps').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="stp next" data-p="${n}" aria-label="المرحلة ${ar(n)}: ${esc(SHORT[n-1])}">${esc(WORDS[n-1])}</button>`).join('');
