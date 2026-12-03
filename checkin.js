@@ -128,9 +128,9 @@ async function load(){const u=await curUser();if(u)prefetch(u);if(!u){try{await 
  let prev=null;
  const bodyRows=rows.map(r=>{
   let col='',arrow='';
-  if(r.w!=null&&ideal){col=r.w<=ideal?'#1f7a4d':'#b23b2e'}
-  if(r.w!=null&&prev!=null&&r.w!==prev){const up=r.w>prev;arrow='<span style="color:'+(up?'#b23b2e':'#1f7a4d')+';font-size:12px"> '+(up?'▲':'▼')+'</span>'}
-  const wh=r.w==null?'—':'<span style="'+(col?'color:'+col+';font-weight:700':'')+'">'+r.w+arrow+'</span>';
+  if(r.w!=null&&ideal){col=r.w<=ideal?'#12663A':'#A3281C'}
+  if(r.w!=null&&prev!=null&&r.w!==prev){const up=r.w>prev;const ac=up?'#A3281C':'#12663A';arrow='<span data-ink4="1" style="color:'+ac+'!important;-webkit-text-fill-color:'+ac+'!important;font-size:12px"> '+(up?'▲':'▼')+'</span>'}
+  const wh=r.w==null?'—':'<span'+(col?' data-ink4="1"':'')+' style="'+(col?'color:'+col+'!important;-webkit-text-fill-color:'+col+'!important;font-weight:700':'')+'">'+r.w+arrow+'</span>';
   if(r.w!=null)prev=r.w;
   return '<tr><td>'+r.d+'</td><td>'+wh+'</td><td>'+(r.waist!=null?r.waist:'—')+'</td><td>'+(r.adh!=null?r.adh+'٪':'—')+'</td></tr>';
  }).join('');
