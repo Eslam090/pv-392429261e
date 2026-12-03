@@ -345,3 +345,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .pl .phs{margin:0}
 .pl .tabs button{min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center}
 @media(max-width:899px){.pl .tabs button{min-height:52px}}
+.dfl{margin:10px 0}.dfr{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.dfr .chip{white-space:nowrap}.dfr .chip small{font-weight:700}
