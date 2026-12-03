@@ -539,3 +539,13 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 
 /* OPT squares: one word per phase, no numbers */
 .stp{font-size:clamp(13px,1.5vw,18px)!important;line-height:1.15!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* paper-stack layers + stronger hand-cut edges (ورق كتير، حواف مقصوصة) */
+.mn .bx{z-index:0;border-radius:13px 21px 9px 23px/21px 9px 23px 13px}
+.mn .bx::after{content:"";position:absolute;inset:-4px -8px -10px -4px;z-index:-1;background:#F3E7C8;border:3px solid #17120D;border-radius:19px 13px 25px 15px/15px 23px 13px 21px;transform:rotate(1.1deg);box-shadow:0 0 0 4px #FFFDF6}
+.mn .bx.pp::after,.mn .bx.c-wk::after{content:none}
+.mn .wc{z-index:0}
+.mn .wc::after{content:"";position:absolute;inset:-4px -8px -10px -4px;z-index:-1;background:#FFFDF6;border:3px solid #17120D;border-radius:17px 23px 13px 21px;transform:rotate(-1deg)}
+.pl .c{position:relative;z-index:0;border-radius:12px 20px 10px 22px/20px 10px 22px 12px}
+.pl .c::after{content:"";position:absolute;inset:-4px -8px -10px -4px;z-index:-1;background:#F3E7C8;border:3px solid #17120D;border-radius:18px 12px 24px 14px/14px 22px 12px 20px;transform:rotate(1deg);box-shadow:0 0 0 4px #FFFDF6}
+.pl .c.k::after{background:#EFE3C2;transform:rotate(-1deg)}
