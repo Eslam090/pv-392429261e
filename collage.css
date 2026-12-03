@@ -65,14 +65,15 @@ header.pvn a.on,header.pvn a.cur,header.pvn a[aria-current]{background:var(--rd)
 
 /* index pass 2: paper ground under all sections */
 html{background:#F3E9CF!important}
-main>section{color:var(--ik)!important}
-main>section .sh h2,main>section h2,main>section h3{color:var(--ik)!important;-webkit-text-fill-color:var(--ik)!important}
-main>section .sh h2 em{color:var(--rd)!important;-webkit-text-fill-color:var(--rd)!important;-webkit-text-stroke:0!important}
-main>section p,main>section li,main>section .sub{color:#2b2318!important}
+section{color:var(--ik)!important}
+section .sh h2,section h2,section h3{color:var(--ik)!important;-webkit-text-fill-color:var(--ik)!important}
+section .sh h2 em{color:var(--rd)!important;-webkit-text-fill-color:var(--rd)!important;-webkit-text-stroke:0!important}
+section p,section li,section .sub{color:#2b2318!important}
 #plans .plan .price,#plans .price{background:var(--rd)!important;color:#FFFDF6!important}
 #plans .plan .price *{color:#FFFDF6!important}
-main>section#how,main>section#results,main>section#plans,main>section#faq,main>section#book,main>section#nutrition,main>section#app{background-color:#F3E9CF!important;background-image:linear-gradient(#17120D10 1px,transparent 1px),linear-gradient(90deg,#17120D10 1px,transparent 1px)!important;background-size:22px 22px!important;border-block:4px solid var(--ik)!important}
-main>section#plans{background-color:#E9DFB8!important}
-main>section#results::before,main>section#plans::before,main>section#how::before,main>section#faq::before,main>section#book::before{background:none!important;display:none!important}
-main>section#results .rc .cap,main>section#results .rc p,main>section#results .rc b{color:var(--ik)!important}
-main>section .box,main>section details,main>section .qa{background:#FFFDF6!important;color:var(--ik)!important;border:3px solid var(--ik)!important}
+section#how,section#results,section#plans,section#faq,section#book,section#nutrition,section#app{background-color:#F3E9CF!important;background-image:linear-gradient(#17120D10 1px,transparent 1px),linear-gradient(90deg,#17120D10 1px,transparent 1px)!important;background-size:22px 22px!important;border-block:4px solid var(--ik)!important}
+section#plans{background-color:#E9DFB8!important}
+section#results::before,section#plans::before,section#how::before,section#faq::before,section#book::before{background:none!important;display:none!important}
+section#results .rc .cap,section#results .rc p,section#results .rc b{color:var(--ik)!important}
+section .box,section details,section .qa{background:#FFFDF6!important;color:var(--ik)!important;border:3px solid var(--ik)!important}
+#pfpage{background:transparent!important}
