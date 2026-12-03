@@ -301,12 +301,12 @@ html,body{overflow-x:clip}
 .plan:has(.badge) h3{margin-bottom:-4px}
 .offend{align-self:flex-start;font-size:.8rem;margin-top:-6px}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><noscript><link rel="stylesheet" href="type.css"></noscript><style>:root{--ht:none}</style><script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"</script><link rel="stylesheet" href="gold.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><noscript><link rel="stylesheet" href="type.css?v=1"></noscript><style>:root{--ht:none}</style><script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"</script><link rel="stylesheet" href="gold.css?v=1">
 
-<link rel="stylesheet" href="gold2.css">
-<link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="pop.css"><link rel="icon" type="image/png" href="icon-pub-192.png">
-<link rel="stylesheet" href="hm.css"><link rel="stylesheet" href="collage.css?v=15">
+<link rel="stylesheet" href="gold2.css?v=1">
+<link rel="stylesheet" href="motion.css?v=1">
+<link rel="stylesheet" href="pop.css?v=1"><link rel="icon" type="image/png" href="icon-pub-192.png">
+<link rel="stylesheet" href="hm.css?v=1"><link rel="stylesheet" href="collage.css?v=15">
 
 
 <style id="ba-css">#results .cz-pair{display:block}#results .cz-h{background:#fff}#results .cz-h img{aspect-ratio:auto;height:auto;object-fit:contain;object-position:center}</style><style id="col-css">
@@ -731,8 +731,8 @@ els.forEach(e=>io.observe(e));
 document.querySelector('.rail')&&document.querySelector('.rail').addEventListener('click',()=>setTimeout(()=>document.querySelectorAll('main>section.act .pop').forEach(e=>e.classList.add('in')),30));
 })();
 </script>
-<script src="motion.js" defer></script>
-<script src="foods.js" defer></script><script src="pop.js?v=20261203d" defer></script>
+<script src="motion.js?v=1" defer></script>
+<script src="foods.js?v=1" defer></script><script src="pop.js?v=20261203d" defer></script>
 <script>
 (function(){
 function fill(){var P=window.__P||{};var ALL=(P.i||[]).concat((window.__P2||{}).i||[]);document.querySelectorAll('#results img[data-ba]').forEach(function(im){if(ALL[+im.dataset.ba])im.src=ALL[+im.dataset.ba]})}
@@ -763,7 +763,7 @@ d.querySelector('button').onclick=function(){try{fetch(U+'/auth/v1/logout',{meth
 try{localStorage.removeItem(KEY);localStorage.removeItem('pvrole')}catch(e){}d.remove()};
 fetch(U+'/rest/v1/profiles?select=full_name&id=eq.'+u.id,{headers:{apikey:K,Authorization:'Bearer '+s.access_token}}).then(function(r){return r.json()}).then(function(j){var n=j&&j[0]&&j[0].full_name;if(n){d.querySelector('b').textContent=n;d.querySelector('i').textContent=n.trim().charAt(0)}}).catch(function(){});
 }catch(e){}})();
-});</script><script src="navlogo.js"></script><script>var sl=document.querySelector("img[data-sigl]"),sd=document.querySelector("img[data-sigd]");if(sl)sl.src=window.__SIGL;if(sd)sd.src=window.__SIGD</script><script id="col-js">addEventListener('load',function(){setTimeout(function(){var st=document.querySelector('.hm2-stage');if(!st)return;
+});</script><script src="navlogo.js?v=1"></script><script>var sl=document.querySelector("img[data-sigl]"),sd=document.querySelector("img[data-sigd]");if(sl)sl.src=window.__SIGL;if(sd)sd.src=window.__SIGD</script><script id="col-js">addEventListener('load',function(){setTimeout(function(){var st=document.querySelector('.hm2-stage');if(!st)return;
 function add(cls,x){var e=document.createElement('i');e.className='hm2-c '+cls;e.style.cssText=x;st.appendChild(e);return e}
 add('hm2-st','top:31%;left:3%;transform:rotate(-12deg)');add('hm2-st','top:62%;right:6%;width:22px;height:22px;transform:rotate(14deg)');add('hm2-st','bottom:9%;left:43%;width:24px;height:24px');add('hm2-sc','bottom:15%;left:2%;transform:rotate(-8deg)');
 [['.fl-avocado','top:3%;left:3%;width:64px'],['.fl-banana','bottom:6%;left:-6px;width:84px'],['.fl-broccoli','bottom:30%;right:-4px;width:70px'],['.fl-eggs','bottom:2%;right:4px;width:80px']].forEach(function(a){var src=document.querySelector(a[0]);if(!src)return;var c=src.cloneNode(true);c.className='hm2-c hm2-fl';c.removeAttribute('style');c.style.cssText=a[1]+';position:absolute;transform:rotate(-8deg);--sp:0';st.appendChild(c)})},1500)});</script><script id="col2-js">(function(){function go(A,B,C){var A2=B;document.querySelectorAll('h1 em').forEach(function(e){var t=(e.getAttribute('data-ar')||'')+(e.getAttribute('data-en')||'');if(/تفهمه|gets it/.test(t)){e.setAttribute('data-ar','خطة تفهمه !');e.setAttribute('data-en','a plan that gets it!');e.textContent=document.documentElement.lang==='en'?'a plan that gets it!':'خطة تفهمه !'}});
