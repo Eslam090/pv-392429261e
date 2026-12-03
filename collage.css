@@ -44,3 +44,7 @@ footer *,[data-theme="dark"] footer *{color:#FFFDF6!important}
 .wabig{background:var(--rd)!important;color:#FFFDF6!important;border-block:5px solid var(--ik)!important}
 .wabig:hover{background:#B02710!important}
 .btn.dk{background:var(--ik)!important;color:#F2E27A!important;box-shadow:0 0 0 4px var(--cream),5px 5px 0 4px var(--ik)!important}
+
+/* blog band: paper instead of black pop */
+.bgn{background:var(--paper)!important;background-image:linear-gradient(#17120D12 1px,transparent 1px),linear-gradient(90deg,#17120D12 1px,transparent 1px)!important;background-size:22px 22px!important;color:var(--ik)!important}
+.nbg{background:#17120Dcc!important}
