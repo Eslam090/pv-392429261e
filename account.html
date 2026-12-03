@@ -15,7 +15,7 @@
 <div class="hg">
 <div class="wc c-wc"><i class="tp" style="top:-9px;right:30px;transform:rotate(4deg)"></i><h2>الوزن الحالي</h2><div class="v" id="wv">—</div>
  <div class="row"><div><span class="chip" id="wd">—</span><div style="margin-top:6px"><span class="chip" id="wg">الهدف: مش متسجل</span></div></div><svg id="ws" viewBox="0 0 100 34" preserveAspectRatio="none"></svg></div></div>
-<section class="bx c-opt"><i class="tp" style="top:-9px;left:24px;transform:rotate(-5deg)"></i><h2>موقعك في OPT <small id="osrc"></small></h2>
+<section class="bx c-opt" id="optx" hidden><i class="tp" style="top:-9px;left:24px;transform:rotate(-5deg)"></i><h2>موقعك في OPT <small id="osrc"></small></h2>
  <div class="steps" id="steps"></div><div style="text-align:center"><span class="wkc" id="wkc">—</span></div>
  <div class="cg" id="cg"></div><div class="nm" id="onm"></div><div class="note" id="onote"></div></section>
 <section class="bx c-qa"><h2>الوصول السريع</h2><div class="qa">
@@ -120,7 +120,7 @@ $('app').classList.remove('hide');
  if(tg[0]&&tg[0].target!=null){const t=+tg[0].target;let tx='الهدف: <bdi dir="ltr">'+ar(t)+'</bdi> كجم';if(wp.length){const a=wp[0].v,b=wp[wp.length-1].v,den=a-t;if(den!==0)tx+=' · تقدّم <bdi dir="ltr">'+ar(Math.round((a-b)/den*100))+'٪</bdi>'}$('wg').innerHTML=tx}
  chart($('c1'),wp,' كجم','#D3341F');
  chart($('c2'),(ck.data||[]).filter(r=>r.body_fat!=null&&r.body_fat!=='').map(r=>({d:r.week_date,v:+r.body_fat})),'٪','#2F5D8A');
- opt(PH);weekTable();unread();
+ opt(PH).then(()=>{$('optx').hidden=false},()=>{$('optx').hidden=false});weekTable();unread();
  const s=document.createElement('script');s.src='tchat.js?v=1';document.body.appendChild(s);
 })();
 })();
