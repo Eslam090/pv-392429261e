@@ -120,6 +120,7 @@ $('app').classList.remove('hide');
  else{$('wv').textContent='مش متسجل';$('wd').textContent='لسه مفيش قياس'}
  const tg=(await sb.from('coach_targets').select('target').eq('client_id',me).eq('metric','weight').limit(1)).data||[];
  if(tg[0]&&tg[0].target!=null){const t=+tg[0].target;let tx='الهدف: <bdi dir="ltr">'+ar(t)+'</bdi> كجم';if(wp.length){const a=wp[0].v,b=wp[wp.length-1].v,den=a-t;if(den!==0)tx+=' · تقدّم <bdi dir="ltr">'+ar(Math.round((a-b)/den*100))+'٪</bdi>'}$('wg').innerHTML=tx}
+ else{const fr=(ck.data||[]).filter(r=>r.body_fat!=null&&r.body_fat!=='');if(wp.length&&fr.length){const lw=wp[wp.length-1].v,bf=+fr[fr.length-1].body_fat/100,lean=lw*(1-bf),est=+(lean/0.78).toFixed(1);if(est>0&&est<lw)$('wg').innerHTML='الهدف: <bdi dir="ltr">~'+ar(est)+'</bdi> كجم · تقديري'}}
  const last1=(el,pts,u)=>{const a=pts[pts.length-1];el.innerHTML='<div class="fv"><b><bdi dir="ltr">'+ar(a.v)+'</bdi>'+u+'</b><small>آخر قياس مسجّل · <bdi>'+fdt(a.d)+'</bdi></small></div>'};
  if(wp.length>1)chart($('c1'),wp,' كجم','#D3341F');else if(wp.length===1)last1($('c1'),wp,' كجم');else $('c1').innerHTML='<div class="em">لسه مفيش قياس وزن مسجّل.</div>';
  const fp=(ck.data||[]).filter(r=>r.body_fat!=null&&r.body_fat!=='').map(r=>({d:r.week_date,v:+r.body_fat}));
