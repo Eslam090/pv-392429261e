@@ -8,7 +8,9 @@ function paper(c){
  if(cs.position==='static')c.style.position='relative';
  const f=document.createElement('i'),b=document.createElement('i');
  f.className='psf';b.className='psb';
- f.style.background=cs.background;
+ f.style.backgroundColor=cs.backgroundColor;
+ f.style.backgroundImage=cs.backgroundImage;
+ f.style.backgroundSize=cs.backgroundSize;
  f.style.border=cs.border||('3px solid '+cs.color);
  f.style.borderRadius=cs.borderRadius;
  f.style.boxShadow=cs.boxShadow;

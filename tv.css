@@ -549,3 +549,4 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .psf{z-index:-1}
 .psb{z-index:-2;inset:-7px -11px -14px -6px;background:#F3E7C8;border:3px solid #17120D;border-radius:19px 13px 25px 15px/15px 23px 13px 21px}
 .pshed{background:none!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+.pl #app>.c:only-child{grid-column:1/-1}
