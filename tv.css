@@ -319,14 +319,14 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .mn.hm .c-wk{left:78px;top:405px;width:392px;height:325px;overflow:hidden}
  .mn.hm .wt .th{font-size:20px;padding:12px 18px 6px 14px}.mn.hm .rw{padding:7px 12px;font-size:15px}
  .mn.hm .c-qa{left:500px;top:405px;width:440px;height:325px;padding:14px}
- .mn.hm .c-qa h2{font-size:20px;margin:0 0 8px}
+ .mn.hm .c-qa h2{font-size:20px;margin:0 0 8px;padding-right:50px}
  .mn.hm .qa{height:calc(100% - 40px);gap:10px}.mn.hm .qb{padding:6px;font-size:16px;gap:4px}.mn.hm .qb svg{width:44px;height:44px}
  .mn.hm .bx{padding:14px}.mn.hm .c-opt{padding:0}
 }
 
 @media(min-width:900px){.sd{order:0!important}html{overflow-x:hidden}}
 .chip .ar{color:#D3341F}
-@media(min-width:1366px){.mn.hm .c-pr h2{top:-40px}}
+@media(min-width:1366px){.mn.hm .c-pr h2{top:-24px}}
 .pl .sr input[type=text]{width:100%;min-height:46px;padding:6px;border:3px solid var(--ik);font:inherit;font-size:16px;text-align:center;background:#fff;direction:ltr}
 .pl .sr.d input[type=text]{background:#E4F37A}
 .pl .pbar{height:20px;border:3px solid var(--ik);background:repeating-linear-gradient(45deg,#fff 0 6px,#E4F37A 6px 12px);margin-top:6px;overflow:hidden}.pl .pbar i{display:block;height:100%;background:var(--rd)}
@@ -606,3 +606,5 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .mn .hg .c-qa .qb:nth-child(4){--qc:#B7D44E}
 .mn .hg .c-qa .qb svg{width:52px!important;height:52px!important;filter:drop-shadow(1.5px 2.5px 0 #17120D44)}
 @media(min-width:1366px){.mn.hm .hg .c-qa .qb .st{height:auto!important}.mn.hm .hg .c-qa .qb svg{width:50px!important;height:50px!important}}
+
+.c-qa h2{padding-right:48px}
