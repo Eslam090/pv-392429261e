@@ -212,3 +212,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
  .ch{grid-template-columns:1fr}
 }
 @media(min-width:900px){.wc .v{font-size:56px;white-space:nowrap}}
+@media(min-width:900px){
+ .cg{grid-template-columns:repeat(5,1fr);gap:6px}.cc{padding:6px 2px;text-align:center}.cc small{font-size:11px}.cc b{font-size:13px}
+ .sd .lg{margin-top:18px}
+}
