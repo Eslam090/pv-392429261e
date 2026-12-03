@@ -29,7 +29,7 @@ window.FEATURES={store:false,blog:false,dashboard:false,visitors:true};
  /* 3) coach gold theme: trainee pages render in the coach black/gold theme only for the coach's own session */
  function applyCT(){
   var de=document.documentElement;if(de.classList.contains('ct'))return;de.classList.add('ct');
-  var l=document.createElement('link');l.rel='stylesheet';l.href='coach-theme.css?v=2';document.head.appendChild(l);
+  /* coach-theme.css (الثيم الذهبي القديم) اتشال - بقى ورق المرجع */
   var bs=document.querySelectorAll('[style*="--btn-color"]');for(var i=0;i<bs.length;i++)bs[i].style.removeProperty('--btn-color');
   var xs=document.querySelectorAll('.po,.c,.mg,.qk,.wk,.pot,.tbp,.ac,.mb,.ckc,.mcd,.mc,.np,.box,.card,.plan,.cz-card,.kpi>div');
   for(var j=0;j<xs.length;j++){xs[j].style.removeProperty('background');xs[j].style.removeProperty('color');xs[j].style.removeProperty('border-bottom-color')}
