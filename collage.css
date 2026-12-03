@@ -62,3 +62,12 @@ header.pvn .logo,header.pvn .lg{color:var(--ik)!important;background:none!import
 header.pvn a{color:var(--ik)!important}
 header.pvn a.on,header.pvn a.cur,header.pvn a[aria-current]{background:var(--rd)!important;color:#FFFDF6!important}
 .topstrip{background:#17120D!important;color:#F2E27A!important}
+
+/* index pass 2: paper ground under all sections */
+html{background:#F3E9CF!important}
+main>section{color:var(--ik)!important}
+main>section .sh h2,main>section h2,main>section h3{color:var(--ik)!important;-webkit-text-fill-color:var(--ik)!important}
+main>section .sh h2 em{color:var(--rd)!important;-webkit-text-fill-color:var(--rd)!important;-webkit-text-stroke:0!important}
+main>section p,main>section li,main>section .sub{color:#2b2318!important}
+#plans .plan .price,#plans .price{background:var(--rd)!important;color:#FFFDF6!important}
+#plans .plan .price *{color:#FFFDF6!important}
