@@ -49,7 +49,7 @@ function render(){
   $('tot').innerHTML=chart(Object.keys(by).sort().map(k=>({d:k,v:by[k]})));return}
  $('ex').innerHTML=exs.filter(e=>e.section===sec).map(e=>{
   const rs=restSec(e),rt=rs?`<div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><button type="button" data-rt="${rs}" style="background:#D9391F;color:#fff">مؤقت الراحة</button><b data-rd style="font-size:20px;min-width:52px;direction:ltr;display:inline-block;text-align:center"></b></div>`:'<div class="tg" style="margin-top:8px">مؤقت الراحة: قريبًا</div>';
-  const head='<div class="sr sh"><b>المجموعة</b><div>الوزن</div><div>العدّات</div><div>الحالة</div></div>';
+  const head='<div class="sr shd"><b>المجموعة</b><div>الوزن</div><div>العدّات</div><div>الحالة</div></div>';
   const rows=e.sets.map((s,i)=>{const l=logOf(e.id,d,i+1),w=l?l.weight:s.weight,r=l?l.reps:s.reps,dn=l&&l.done;
    const num=v=>typeof v==='number'||/^\d+(\.\d+)?$/.test(String(v??''));
    const wl=s.weight!=null?`كجم (الهدف ${esc(s.weight)})`:'كجم',rl=s.reps!=null?`عدّات (الهدف ${esc(s.reps)})`:'عدّات';
