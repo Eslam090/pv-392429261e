@@ -502,7 +502,7 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .mn .qb:active .st{box-shadow:0 2px 0 #17120D26,0 6px 8px #17120D33}
 .qb .st::after{content:"";position:absolute;top:0;right:0;width:26px;height:26px;background:linear-gradient(45deg,#fff,#EAE4D6);clip-path:polygon(0 0,100% 0,100% 100%);filter:drop-shadow(-2px 2px 2px #17120D33)}
 .qb .st .lb{background:#FFFCF0d9;color:#17120D;border-radius:999px;padding:3px 13px;font:400 15px/1.35 var(--fd);box-shadow:0 1px 2px #17120D22}
-.qb:nth-child(1){--sc:#D3341F}.qb:nth-child(2){--sc:#C8FF2E}.qb:nth-child(3){--sc:#7CC8F5}.qb:nth-child(4){--sc:#FF5A1F}
+.qb:nth-child(1){--sc:#D3341F}.qb:nth-child(2){--sc:#C8FF2E}.qb:nth-child(3){--sc:#C8FF2E}.qb:nth-child(4){--sc:#D3341F}
 .mn .qb .st svg{width:42px!important;height:42px!important;filter:drop-shadow(1px 2px 0 #0005)}
 @media(min-width:1366px){.mn.hm .qa{gap:6px 10px}.mn.hm .qb .st{height:96px}}
 @media(min-width:1366px){.mn.hm .qb .st{height:88px}.mn.hm .hg .c-qa .qb{gap:8px!important;font-size:17px!important}.mn.hm .qb .st svg{width:40px!important;height:40px!important}}
@@ -557,3 +557,6 @@ button{font:inherit;color:inherit;cursor:pointer}a{color:inherit;text-decoration
 .bn a:nth-child(odd){transform:rotate(-1.3deg)}
 .bn a:nth-child(even){transform:rotate(1.2deg)}
 .bn a.on{transform:translateY(-2px)}
+
+/* peeled sticker corner on the current OPT phase square */
+.stp.cur::before{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(45deg,#fff,#EAE4D6);clip-path:polygon(0 0,100% 0,100% 100%);border-radius:0 12px 0 0;filter:drop-shadow(-2px 2px 2px #17120D33);z-index:3}
