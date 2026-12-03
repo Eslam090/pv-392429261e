@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04T00:53:43+02:00",
+ "generated_at": "2026-12-04T00:53:55+02:00",
  "last_global_update": "00:53",
  "step_minutes": 6,
  "build": {
-  "commit": "77cae9b",
-  "message": "QA: calc results torn-edge mask removed (digits were clipped)"
+  "commit": "9a189c1",
+  "message": "Revert: hide store + blog nav links pending owner decision"
  },
  "live_image_url": "",
  "tasks": [
@@ -157,6 +157,11 @@
   }
  ],
  "history": [
+  {
+   "time": "00:53",
+   "task": "الموقع",
+   "action": "Revert: hide store + blog nav links pending owner decision"
+  },
   {
    "time": "00:53",
    "task": "الموقع",

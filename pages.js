@@ -48,7 +48,7 @@ nb.style.cssText+=';top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px;height
 var to={top:'4vh',left:'4vw',width:'92vw',height:'92vh'};var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function close(){var a=nb.animate([{top:to.top,left:to.left,width:to.width,height:to.height},{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'}],{duration:rm?1:380,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'});bgd.style.opacity=0;a.onfinish=function(){nb.remove();bgd.remove()}}
 nb.animate([{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'},{top:to.top,left:to.left,width:to.width,height:to.height}],{duration:rm?1:420,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
-$('.x',nb).onclick=close;bgd.onclick=close})}
+$('.x',nb).onclick=close;bgd.onclick=close;document.addEventListener('keydown',function esc(e){if(e.key==='Escape'){document.removeEventListener('keydown',esc);close()}})})}
 /* DASHBOARD */
 var st=$('#stage');
 if(st){var W=[[T('اليوم 1: جزء علوي','Day 1: upper body'),[T('تمرين 1 (مثال)','Exercise 1 (demo)'),T('تمرين 2 (مثال)','Exercise 2 (demo)'),T('تمرين 3 (مثال)','Exercise 3 (demo)')]],[T('اليوم 2: جزء سفلي','Day 2: lower body'),[T('تمرين 1 (مثال)','Exercise 1 (demo)'),T('تمرين 2 (مثال)','Exercise 2 (demo)'),T('تمرين 3 (مثال)','Exercise 3 (demo)')]],[T('اليوم 3: راحة','Day 3: rest'),[T('مشي خفيف (مثال)','Light walk (demo)')]]];
