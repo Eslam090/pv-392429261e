@@ -1,91 +1,105 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-store"><title>المتابعة المباشرة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Cache-Control" content="no-store"><title>مراقبة العمليات</title>
 <style>
-:root{--ik:#17120D;--or:#FF5A1F;--lm:#C8FF2E;--yl:#FFD23F;--pa:#FFF8E8;--gr:#3FBF3F}
-*{box-sizing:border-box}html,body{margin:0}body{background:#FFF4E0;color:var(--ik);overflow-x:hidden;font-family:Cairo,sans-serif;min-height:100vh;position:relative}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(rgba(23,18,13,.16) 1.2px,transparent 1.6px) 0 0/9px 9px;pointer-events:none;z-index:0}
-.w{position:relative;z-index:1;max-width:1300px;margin:0 auto;padding:22px 18px 60px}
-.rd{font-family:Cairo,sans-serif;font-weight:900}
-/* header */
-.hd{position:relative;text-align:center;margin:0 auto 26px;max-width:860px}
-.ban{position:relative;background:var(--pa);border:5px solid var(--ik);outline:6px solid var(--or);outline-offset:-14px;box-shadow:0 0 0 5px var(--yl),8px 8px 0 5px var(--ik);padding:20px 26px;transform:rotate(-.6deg)}
-.ban h1{margin:0;font:400 clamp(26px,4.2vw,48px)/1.25 Lalezar,Cairo,sans-serif;color:var(--ik)}
-.sub{display:inline-block;margin-top:-4px;background:var(--yl);border:4px solid var(--ik);padding:2px 26px;font:400 clamp(17px,2.4vw,26px)/1.4 Lalezar,Cairo,sans-serif;transform:rotate(.8deg);box-shadow:4px 4px 0 var(--ik);position:relative;top:-2px}
-.bk{display:inline-block;margin-top:10px;background:var(--ik);color:#fff;padding:3px 20px;font-weight:900;font-size:clamp(14px,1.8vw,18px);transform:rotate(-.4deg)}
-.bk bdi{color:var(--lm)}
-.stk{position:absolute;font:400 20px Lalezar,Cairo;border:3px solid var(--ik);padding:2px 14px;z-index:3}
-.stk.l{left:-70px;top:84px;background:var(--or);color:#fff;transform:rotate(-12deg);clip-path:polygon(0 8%,12% 0,26% 10%,42% 0,58% 10%,74% 0,88% 10%,100% 4%,96% 40%,100% 62%,92% 100%,70% 92%,50% 100%,30% 92%,10% 100%,0 70%,4% 40%);padding:12px 22px}
-.stk.r{right:-80px;top:64px;background:var(--lm);transform:rotate(10deg);clip-path:polygon(0 8%,12% 0,26% 10%,42% 0,58% 10%,74% 0,88% 10%,100% 4%,96% 40%,100% 62%,92% 100%,70% 92%,50% 100%,30% 92%,10% 100%,0 70%,4% 40%);padding:12px 22px}
-.dec{position:absolute;pointer-events:none;z-index:2}
-.bar{position:absolute;background:repeating-linear-gradient(90deg,#222 0 2px,#fff 2px 4px,#222 4px 5px,#fff 5px 8px,#222 8px 11px,#fff 11px 12px);border:2px solid var(--ik);width:92px;height:44px}
-/* grid */
-.g{display:grid;grid-template-columns:1fr 340px;gap:26px;direction:ltr;align-items:start}.g>*{direction:rtl}
-h2.t{font:400 clamp(30px,4vw,46px)/1.2 Lalezar,Cairo,sans-serif;margin:0 6px 14px}
-.row{position:relative;display:flex;align-items:center;gap:14px;background:var(--pa);border:4px solid var(--ik);box-shadow:7px 7px 0 var(--sc,var(--lm));padding:12px 14px;margin-bottom:16px}
-.row.done{--sc:var(--gr)}.row.todo{--sc:var(--yl)}.row.work{--sc:var(--lm)}
-.no{flex:none;width:52px;height:52px;display:grid;place-items:center;border:4px solid var(--ik);background:#fff;font:400 30px/1 Lalezar,Cairo}
-.in{flex:1;min-width:0}.in b{display:block;font-weight:900;font-size:clamp(17px,1.9vw,23px);line-height:1.35}
-.in small{display:block;font-weight:800;font-size:14px;line-height:1.5}.in small.st{opacity:.85}
-.bd{flex:none;min-width:118px;text-align:center;font-weight:900;font-size:17px;padding:6px 12px;border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);transform:rotate(-1deg)}
-.bd.work{background:var(--lm)}.bd.done{background:var(--gr);color:#fff}.bd.todo{background:var(--yl)}.bd.pz{background:var(--or);color:#fff}.row.pz{--sc:var(--or)}
-.rg{flex:none;width:92px;text-align:center}.rg svg{display:block;margin:0 auto;width:68px;height:68px}.rg small{display:block;font-weight:800;font-size:12px;margin-top:2px}
-.rg text{font-family:Cairo,sans-serif;font-weight:900;font-size:19px}
-.eta{font-weight:900;color:var(--or)}
-.lg{position:relative;background:#fff;border:3px solid var(--ik);box-shadow:7px 7px 0 var(--ik);padding:30px 20px 22px;transform:rotate(1deg);clip-path:polygon(0 0,100% 0,100% 97%,95% 100%,89% 97%,83% 100%,77% 97%,71% 100%,65% 97%,59% 100%,53% 97%,47% 100%,41% 97%,35% 100%,29% 97%,23% 100%,17% 97%,11% 100%,5% 97%,0 100%)}
-.lgw{position:relative;filter:drop-shadow(7px 7px 0 var(--ik))}.lgw .lg{box-shadow:none}
-.lg h3{margin:0 0 14px;font:400 32px/1.2 Lalezar,Cairo}.lg h3 span{display:inline-block;margin-inline-start:6px}
-.ev{display:flex;gap:10px;padding:9px 0;border-top:2px dashed #bbb;font-weight:800;font-size:15px;line-height:1.55}
-.ev time{flex:none;font-weight:900;min-width:76px;color:var(--or)}
-.em{padding:14px;font-weight:800;border:3px dashed var(--ik);background:#fff;margin-bottom:14px}
-.pin{position:absolute;top:-18px;inset-inline-start:50%;z-index:4}
-.tag{position:absolute;bottom:-26px;left:-14px;z-index:5;background:var(--yl);border:3px solid var(--ik);padding:2px 14px;font:400 22px Lalezar,Cairo;transform:rotate(-8deg);border-radius:50%}
-.nav{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-.nav a{background:var(--lm);border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);padding:3px 16px;font-weight:900;color:var(--ik);text-decoration:none}
-@media(max-width:900px){.g{grid-template-columns:1fr}.stk{display:none}.dec.hide{display:none}}
-@media(max-width:560px){.row{flex-wrap:wrap;gap:10px;padding:12px;box-shadow:5px 5px 0 var(--sc,var(--lm))}.in{flex:1 1 60%}.bd{order:3;min-width:0}.rg{order:4;margin-inline-start:auto}.ban{padding:16px 14px}.hd{margin-bottom:20px}}
-</style><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lalezar-ar.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="type.css?v=62"></head><body><div class="w">
-<div class="nav"><a href="coach-home.html">← لوحة الكوتش</a></div>
-<div class="hd">
-<svg class="dec hide" style="right:-150px;top:-6px;width:130px" viewBox="0 0 140 70"><rect x="2" y="18" width="16" height="34" rx="4" fill="#17120D"/><rect x="18" y="8" width="18" height="54" rx="5" fill="#2b241c" stroke="#17120D" stroke-width="3"/><rect x="36" y="28" width="68" height="14" fill="#9a9a9a" stroke="#17120D" stroke-width="3"/><rect x="104" y="8" width="18" height="54" rx="5" fill="#2b241c" stroke="#17120D" stroke-width="3"/><rect x="122" y="18" width="16" height="34" rx="4" fill="#17120D"/></svg>
-<i class="dec bar hide" style="right:-150px;top:84px;transform:rotate(-8deg)"></i><i class="dec bar hide" style="right:-120px;top:112px;transform:rotate(6deg);width:76px"></i>
-<svg class="dec hide" id="clk" style="left:-130px;top:-18px;width:110px" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FFF8E8" stroke="#17120D" stroke-width="6"/><circle cx="50" cy="50" r="40" fill="none" stroke="#FF5A1F" stroke-width="3"/><g stroke="#17120D" stroke-width="3"><path d="M50 12v8M50 80v8M12 50h8M80 50h8"/></g><line id="hh" x1="50" y1="50" x2="50" y2="28" stroke="#17120D" stroke-width="5" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="18" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#17120D"/></svg>
-<svg class="dec hide" style="left:-230px;top:70px;width:58px;transform:rotate(-10deg)" viewBox="0 0 60 150"><rect x="18" y="2" width="24" height="18" rx="3" fill="#FF5A1F" stroke="#17120D" stroke-width="4"/><path d="M14 20h32l6 20v94c0 6-4 10-10 10H18c-6 0-10-4-10-10V40z" fill="#9fe3ff" stroke="#17120D" stroke-width="4"/><path d="M8 70h44v40H8z" fill="#FF5A1F" opacity=".85"/><path d="M18 40v80" stroke="#fff" stroke-width="4" opacity=".7"/></svg>
-<div class="stk l">مباشر</div><div class="stk r">نشط</div>
-<div class="ban"><h1>منصة د. إسلام راشد للياقة البدنية</h1><div class="sub">لوحة المراقبة والعمليات الحية</div></div>
-<div class="bk rd">آخر تحديث عالمي: <bdi id="up">...</bdi></div></div>
+:root{--ik:#17120D;--or:#FF5A1F;--lm:#C8FF2E;--yl:#FFD23F;--cr:#FFF4E0;--gr:#3FBF3F;--tan:#E6CFA0;--mg:#FF2BD6}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--cr);color:var(--ik);font-family:Cairo,sans-serif;min-height:100vh;position:relative;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg .dots{position:absolute;inset:0;background:radial-gradient(rgba(23,18,13,.1) 1.2px,transparent 1.6px) 0 0/9px 9px}
+.ht{background:var(--or);background-image:radial-gradient(rgba(23,18,13,.38) 2.4px,transparent 3px);background-size:11px 11px}
+.bg .b1{position:absolute;left:-80px;top:-60px;width:380px;height:300px;clip-path:polygon(0 0,100% 0,80% 40%,92% 72%,58% 100%,0 100%)}
+.bg .b2{position:absolute;right:-90px;bottom:-50px;width:460px;height:340px;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,12% 50%)}
+.bg svg{position:absolute}
+.w{position:relative;z-index:1;max-width:1340px;margin:0 auto;padding:14px 18px 60px}
+.nav a{display:inline-block;background:var(--lm);border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);padding:2px 16px;font-weight:900;color:var(--ik);text-decoration:none}
+.hd{text-align:center;margin:2px 0 26px}
+.hd h1{margin:0;font:400 clamp(24px,4vw,54px)/1.3 Lalezar,Cairo,sans-serif;color:var(--or);-webkit-text-stroke:7px var(--ik);paint-order:stroke fill;text-shadow:4px 5px 0 var(--ik)}
+.hd small{display:inline-block;margin-top:4px;background:var(--ik);color:#fff;font-weight:900;font-size:15px;padding:1px 16px}.hd small bdi{color:var(--lm)}
+.g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 440px minmax(0,1fr);gap:30px;direction:ltr;align-items:start}.g>*{direction:rtl}
+/* cards panel */
+.pn{position:relative;padding:34px 24px 26px 130px;border:4px solid var(--ik);box-shadow:7px 7px 0 var(--ik)}
+.pn .gear{position:absolute;pointer-events:none}
+.cards{position:relative;display:flex;flex-direction:column;gap:22px}
+.cd{position:relative;background:#fff;border:3px solid var(--ik);box-shadow:4px 4px 0 rgba(23,18,13,.9);padding:14px 14px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;transform:rotate(-1deg)}
+.cd:nth-child(even){transform:rotate(1deg)}
+.cd::before,.cd::after{content:"";position:absolute;top:-13px;width:62px;height:22px;background:var(--tan);border:2px solid rgba(23,18,13,.3)}
+.cd::before{right:-12px;transform:rotate(26deg)}.cd::after{left:-12px;transform:rotate(-26deg)}
+.ck{grid-column:2;grid-row:1;width:26px;height:26px;border:3px solid var(--ik);background:#fff;display:grid;place-items:center;font:900 20px/1 Cairo}
+.done .ck{background:var(--lm)}
+.cd b{grid-column:1;grid-row:1;font-weight:900;font-size:19px;line-height:1.35;min-width:0}
+.tm{grid-column:2;grid-row:2;font-weight:900;font-size:14px;direction:ltr;white-space:nowrap;text-align:center}
+.bd{grid-column:1;grid-row:2;justify-self:start;font-weight:900;font-size:16px;padding:0 14px;border:3px solid var(--ik);border-radius:4px}
+.bd.work{background:var(--lm)}.bd.done{background:var(--gr);color:#fff}.bd.pz{background:var(--or);color:#fff}.bd.todo{background:var(--cr)}
+.sm{grid-column:1/3;font-weight:800;font-size:13px;line-height:1.45}.eta{color:var(--or);font-weight:900}
+/* gauge */
+.gz{position:relative;text-align:center}
+.gz h2{margin:0 0 10px;font:400 32px/1.2 Lalezar,Cairo,sans-serif}
+.gwrap{position:relative;width:100%;max-width:440px;margin:0 auto}
+.gwrap>svg:first-child{width:100%;height:auto;display:block;filter:drop-shadow(6px 6px 0 var(--ik))}
+.gin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22%}
+.gin .pc{font:400 clamp(60px,8vw,104px)/1 Lalezar,Cairo,sans-serif}
+.gin .cap{font-weight:900;font-size:clamp(15px,1.7vw,22px);line-height:1.35}
+.gin .gs{font-weight:800;font-size:13px;margin-top:4px}
+.st{position:absolute;border:4px solid #D7191C;color:#D7191C;font:400 24px/1.1 Lalezar,Cairo;padding:2px 12px;background:rgba(255,244,224,.9);z-index:3;box-shadow:inset 0 0 0 2px rgba(215,25,28,.4)}
+.st.a{top:52px;right:-6px;transform:rotate(12deg)}.st.b{bottom:30px;left:-6px;transform:rotate(-10deg)}
+.sb{position:absolute;z-index:3;width:110px;height:110px;right:-4px;bottom:-18px}
+.sb text{font:400 24px Lalezar,Cairo}
+/* terminal */
+.lgw{position:relative;padding-top:10px}
+.lgw h3{margin:0 0 8px;font:400 30px/1.2 Lalezar,Cairo,sans-serif;text-align:center}
+.paper{position:relative;background:#f3ead6;border:3px solid var(--ik);box-shadow:6px 6px 0 var(--ik);padding:14px 56px 14px 14px;transform:rotate(.6deg)}
+.tr{background:#0b0b0b;color:#e8ffe0;padding:12px 14px 40px;font-family:ui-monospace,Menlo,Consolas,monospace;position:relative}
+.tags{position:absolute;right:8px;top:60px;display:flex;flex-direction:column;gap:60px;z-index:4;font-family:Cairo,sans-serif}
+.tg{writing-mode:vertical-rl;font-weight:900;font-size:15px;padding:12px 2px;border:2px solid #000;color:#000;box-shadow:2px 2px 0 #000;white-space:nowrap}
+.tg.l{background:var(--lm)}.tg.o{background:var(--or)}
+.act{position:absolute;left:12px;bottom:-16px;z-index:4;background:var(--lm);border:3px solid var(--ik);border-radius:30px;padding:2px 24px;font:400 22px Lalezar,Cairo;transform:rotate(-3deg)}
+.ev{display:flex;gap:10px;padding:9px 0;border-bottom:2px dotted #4a6a4a;font-size:14px;line-height:1.6}
+.ev time{flex:none;color:var(--lm);font-weight:700;direction:ltr}
+.ev span{font-family:Cairo,sans-serif;font-weight:700}
+.em{padding:14px;font-weight:800;border:3px dashed var(--ik);background:#fff}.tr .em{background:#111;color:#fff;border-color:#4a6a4a}
+.ar{position:absolute;pointer-events:none;z-index:4;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{translate:0 0}50%{translate:4px 5px}}
+.hand{position:absolute;left:-26px;top:250px;width:210px;z-index:5;pointer-events:none}
+@media(max-width:1180px){.g{grid-template-columns:1fr;gap:34px}.gz{order:-1}.ar,.hand{display:none}.tags{right:8px}}
+@media(max-width:560px){.gz h2{display:inline-block;background:var(--cr);border:3px solid var(--ik);box-shadow:3px 3px 0 var(--ik);padding:2px 14px;font-size:24px}.cards{gap:34px}.w{padding:10px 12px 50px}.hd h1{font-size:19px;line-height:1.6;-webkit-text-stroke:3px var(--ik);text-shadow:2px 2px 0 var(--ik);background:var(--cr);border:3px solid var(--ik);box-shadow:4px 4px 0 var(--ik);padding:6px 8px}.gwrap{max-width:260px}.gin{padding:0 20%}.gin .pc{font-size:52px}.gin .cap{font-size:12px}.gin .gs{display:none}.st{font-size:16px;padding:1px 8px}.st.a{top:-16px;right:-24px}.st.b{bottom:-14px;left:-24px}.sb{width:80px;height:80px;right:-20px;bottom:-30px}.gz{padding-bottom:20px}.pn{padding:30px 16px 22px 16px;box-shadow:5px 5px 0 var(--ik)}.paper{transform:none}.tags{top:50px;gap:50px}}
+</style><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lalezar-ar.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="type.css?v=62"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lalezar-ar.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="type.css?v=62"></head><body>
+<div class="bg"><div class="dots"></div><div class="b1 ht"></div><div class="b2 ht"></div>
+<svg style="left:-60px;top:46%;width:260px;opacity:.5" viewBox="0 0 100 100"><path fill="#9a9a9a" stroke="#17120D" stroke-width="3" d="M44 4h12l3 10 8 3 9-6 9 9-6 9 3 8 10 3v12l-10 3-3 8 6 9-9 9-9-6-8 3-3 10H44l-3-10-8-3-9 6-9-9 6-9-3-8-10-3V44l10-3 3-8-6-9 9-9 9 6 8-3z"/><circle cx="50" cy="50" r="16" fill="#FFF4E0" stroke="#17120D" stroke-width="3"/></svg>
+<svg style="right:-50px;top:10%;width:210px;opacity:.55" viewBox="0 0 100 100"><path fill="#FF5A1F" stroke="#17120D" stroke-width="3" d="M44 4h12l3 10 8 3 9-6 9 9-6 9 3 8 10 3v12l-10 3-3 8 6 9-9 9-9-6-8 3-3 10H44l-3-10-8-3-9 6-9-9 6-9-3-8-10-3V44l10-3 3-8-6-9 9-9 9 6 8-3z"/><circle cx="50" cy="50" r="16" fill="#FFF4E0" stroke="#17120D" stroke-width="3"/></svg></div>
+<div class="w"><div class="nav"><a href="coach-home.html">← لوحة الكوتش</a></div>
+<div class="hd"><h1>منصة د. إسلام راشد للياقة البدنية - مراقبة العمليات</h1><small>آخر تحديث عالمي: <bdi id="up"></bdi></small></div>
 <div class="g">
-<div><h2 class="t">المهام الحية</h2><div id="tk"><div class="em">بحمّل البيانات...</div></div></div>
-<div class="lgw"><svg class="pin" width="40" height="46" viewBox="0 0 40 46"><circle cx="20" cy="16" r="13" fill="#FF5A1F" stroke="#17120D" stroke-width="4"/><circle cx="16" cy="12" r="4" fill="#fff" opacity=".6"/><path d="M20 28l-3 16 6 0z" fill="#17120D"/></svg>
-<div class="lg"><h3>سجل النشاط <span>والعمليات</span></h3><div id="fd"><div class="em">بحمّل البيانات...</div></div></div>
-<div class="tag">سجل</div><svg class="dec hide" style="right:-26px;bottom:-44px;width:96px" viewBox="0 0 100 100"><g fill="#3FBF3F" stroke="#17120D" stroke-width="4"><path d="M50 8l7 10 12-4 2 12 12 3-4 12 10 8-9 8 5 12-12 3-1 12-12-3-7 10-9-8-12 5-3-12-12-1 3-12-10-7 8-9-5-12 12-3 1-12 12 3z"/></g><circle cx="50" cy="52" r="14" fill="#FFF4E0" stroke="#17120D" stroke-width="4"/></svg>
-</div>
+<svg class="ar" style="left:calc(50% + 170px);top:10%;width:96px" viewBox="0 0 120 110"><path d="M8 12C50 -2 92 18 96 66" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/><path d="M8 12C50 -2 92 18 96 66" fill="none" stroke="#FF2BD6" stroke-width="13" stroke-linecap="round"/><path d="M72 58l24 34 22-38z" fill="#FF2BD6" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+<svg class="ar" style="left:calc(50% - 300px);top:60%;width:80px;transform:rotate(-70deg)" viewBox="0 0 120 110"><path d="M8 12C50 -2 92 18 96 66" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/><path d="M8 12C50 -2 92 18 96 66" fill="none" stroke="#C8FF2E" stroke-width="13" stroke-linecap="round"/><path d="M72 58l24 34 22-38z" fill="#C8FF2E" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+<svg class="ar" style="left:calc(50% - 300px);top:8%;width:70px;transform:rotate(90deg)" viewBox="0 0 120 110"><path d="M8 12C50 -2 92 18 96 66" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round"/><path d="M8 12C50 -2 92 18 96 66" fill="none" stroke="#FF5A1F" stroke-width="13" stroke-linecap="round"/><path d="M72 58l24 34 22-38z" fill="#FF5A1F" stroke="#000" stroke-width="6" stroke-linejoin="round"/></svg>
+<div class="pn ht"><svg class="gear" style="left:-34px;top:-30px;width:130px" viewBox="0 0 100 100"><path fill="#FF5A1F" stroke="#17120D" stroke-width="3" d="M44 4h12l3 10 8 3 9-6 9 9-6 9 3 8 10 3v12l-10 3-3 8 6 9-9 9-9-6-8 3-3 10H44l-3-10-8-3-9 6-9-9 6-9-3-8-10-3V44l10-3 3-8-6-9 9-9 9 6 8-3z"/><circle cx="50" cy="50" r="16" fill="#FFF4E0" stroke="#17120D" stroke-width="3"/></svg><svg class="gear" style="left:70px;top:-40px;width:90px" viewBox="0 0 100 100"><path fill="#C8FF2E" stroke="#17120D" stroke-width="3" d="M44 4h12l3 10 8 3 9-6 9 9-6 9 3 8 10 3v12l-10 3-3 8 6 9-9 9-9-6-8 3-3 10H44l-3-10-8-3-9 6-9-9 6-9-3-8-10-3V44l10-3 3-8-6-9 9-9 9 6 8-3z"/><circle cx="50" cy="50" r="16" fill="#FFF4E0" stroke="#17120D" stroke-width="3"/></svg><svg class="gear" style="right:-30px;bottom:-34px;width:120px" viewBox="0 0 100 100"><path fill="#9a9a9a" stroke="#17120D" stroke-width="3" d="M44 4h12l3 10 8 3 9-6 9 9-6 9 3 8 10 3v12l-10 3-3 8 6 9-9 9-9-6-8 3-3 10H44l-3-10-8-3-9 6-9-9 6-9-3-8-10-3V44l10-3 3-8-6-9 9-9 9 6 8-3z"/><circle cx="50" cy="50" r="16" fill="#FFF4E0" stroke="#17120D" stroke-width="3"/></svg><div class="cards" id="tk"></div>
+<svg class="hand" viewBox="0 0 220 120"><g stroke="#17120D" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M4 40h34v62H4z" fill="#2c4a7a"/><path d="M38 44h30c8-8 22-10 34-10h60c14 0 20 8 12 14-4 4-10 4-16 4h-8c10 0 12 12 2 14h-14c8 2 8 12 0 14h-12c6 2 6 10 0 12h-10c-10 4-24 8-40 8H38z" fill="#ffd9b0"/><path d="M92 40c-12-14-6-28 4-24 8 4 8 16 8 24z" fill="#ffd9b0"/><path d="M100 48h54M104 62h46M106 76h36" fill="none" stroke-width="4"/></g></svg></div>
+<div class="gz"><h2>حالة النظام المباشرة</h2><div class="st a">سري للغاية</div><div class="st b">سري للغاية</div>
+<div class="gwrap"><svg viewBox="0 0 440 440"><circle cx="220" cy="220" r="212" fill="#fff" stroke="#17120D" stroke-width="6"/><circle cx="220" cy="220" r="176" fill="none" stroke="#eadfc8" stroke-width="28"/><circle cx="220" cy="220" r="176" fill="none" stroke="#17120D" stroke-width="30" stroke-dasharray="2 20" opacity=".35"/><circle id="gr" cx="220" cy="220" r="176" fill="none" stroke="#FF5A1F" stroke-width="28" stroke-dasharray="1105.8" stroke-dashoffset="1105.8" transform="rotate(-90 220 220)"/><circle cx="220" cy="220" r="162" fill="none" stroke="#17120D" stroke-width="3"/><circle cx="220" cy="220" r="190" fill="none" stroke="#17120D" stroke-width="3"/><circle cx="220" cy="220" r="140" fill="none" stroke="#17120D" stroke-width="2" stroke-dasharray="2 6"/></svg>
+<div class="gin"><div class="pc" id="pc"></div><div class="cap">التقدم التراكمي للشبكة</div><div class="gs" id="gs"></div></div>
+<svg class="sb" viewBox="0 0 110 110"><path fill="#C8FF2E" stroke="#17120D" stroke-width="4" stroke-linejoin="round" d="M55 4l10 22 22-12-6 24 25 3-18 17 18 17-25 3 6 24-22-12-10 22-10-22-22 12 6-24-25-3 18-17-18-17 25-3-6-24 22 12z"/><text x="55" y="64" text-anchor="middle" fill="#17120D">نشط</text></svg></div></div>
+<div class="lgw"><h3>سجل النشاط</h3><div class="paper"><div class="tags"><span class="tg l">تحديث فوري</span><span class="tg o">تاريخ العمليات</span></div><div class="tr"><div id="fd"></div></div><div class="act">نشط</div></div></div>
 </div></div>
 <noscript><div class="em">الصفحة دي محتاجة جافاسكريبت عشان تعرض المتابعة.</div></noscript>
 <script>
 (function(){
 const $=id=>document.getElementById(id),D='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>D[d]).replace(/\./g,'٫');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const tm=t=>{const p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).formatToParts(new Date(t)),h=+p.find(x=>x.type==='hour').value%24,m=p.find(x=>x.type==='minute').value;const per=h<12?'ص':'م';return '<bdi dir="ltr">'+ar((h%12||12)+':'+m)+'</bdi> '+per};
+const hm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');if(!m)return '';return '<bdi dir="ltr">'+ar(m[1].padStart(2,'0')+':'+m[2])+'</bdi>'};
+const ms0=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||'');if(!m)return NaN;const c=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date());return Date.parse(c+'T'+m[1].padStart(2,'0')+':'+m[2]+':00+02:00')};
 const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000)),p=n=>String(n).padStart(2,'0');return '<bdi dir="ltr">'+ar(p(Math.floor(s/3600))+':'+p(Math.floor(s%3600/60))+':'+p(s%60))+'</bdi>'};
-const ring=p=>{const c=2*Math.PI*26,o=c*(1-Math.max(0,Math.min(100,p))/100);return '<svg viewBox="0 0 68 68"><circle cx="34" cy="34" r="26" fill="none" stroke="#ddd" stroke-width="9"/><circle cx="34" cy="34" r="26" fill="none" stroke="'+(p>=100?'#3FBF3F':'#FF5A1F')+'" stroke-width="9" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'" transform="rotate(-90 34 34)"/><text x="34" y="40" text-anchor="middle">'+ar(Math.round(p))+'٪</text></svg>'};
-const ST={done:['مكتمل','done'],working:['جاري العمل','work'],todo:['لسه ما بدأتش','todo'],paused:['متوقف مؤقتًا','pz'],waiting:['مستني إسلام','todo']};
-function row(i,title,owner,cls,label,step,d,n,extra,id){const p=n?d/n*100:0;return '<div class="row '+cls+'"'+(id?' id="'+id+'"':'')+'><div class="no">'+ar(i)+'</div><div class="in"><b>'+esc(title)+'</b><small>المالك: '+esc(owner)+'</small><small class="st">'+esc(step)+'</small>'+(extra||'')+'</div><div class="bd '+cls+'">'+label+'</div><div class="rg">'+(n?ring(p):'<small>مفيش خطوات</small>')+(n?'<small>الخطوات: <bdi dir="ltr">'+ar(d)+'/'+ar(n)+'</bdi></small>':'')+'</div></div>'}
-const cur=s=>{const x=(s||[]).find(z=>!z.done);return x?'الخطوة الحالية: '+x.name:'كل الخطوات خلصت'};
-let J=null,last='';
-function render(){const j=J;if(!j)return;const T=j.tasks||[],P=j.peer||null,PS=P&&Array.isArray(P.steps)?P.steps:[];
- const sd=T.reduce((a,t)=>a+(t.steps||[]).filter(s=>s.done).length,0),sn=T.reduce((a,t)=>a+(t.steps||[]).length,0),pd=PS.filter(s=>s.done).length;
- let h='',k=1;
- if(sn){const w=sd<sn;h+=row(k++,'الموقع كله','أنا',w?'work':'done',w?'جاري العمل':'مكتمل',(T.find(t=>t.status==='working')?'شغال على: '+T.find(t=>t.status==='working').name:(w?'':'كل الخطوات خلصت')),sd,sn,'<small class="eta" id="e1"></small>')}
- if(PS.length){const w=pd<PS.length;h+=row(k++,P.name||'الشات التاني',P.name||'الشات التاني',w?'work':'done',w?'جاري العمل':'مكتمل',P.working_on?'شغال على: '+P.working_on:cur(PS),pd,PS.length,'<small class="eta" id="e2"></small>')}
- else if(P){h+=row(k++,P.name||'الشات التاني',P.name||'الشات التاني','todo','مستني رد','لسه مفيش خطوات من الشات التاني',0,0,'')}
- T.forEach(t=>{const s=ST[t.status]||ST.todo,st=t.steps||[],d=st.filter(z=>z.done).length;h+=row(k++,t.name,t.owner||'أنا',s[1],s[0],t.status==='done'?'خلصت كل الخطوات':cur(st),d,st.length,t.updated?'<small>آخر تحديث: '+tm(t.updated)+'</small>':'')});
- if(h!==last){last=h;$('tk').innerHTML=h||'<div class="em">مفيش مهام لسه</div>'}
- const E=(j.events||[]).slice().sort((a,b)=>a.ts<b.ts?1:-1).slice(0,10),f=E.length?E.map(e=>'<div class="ev"><time>'+tm(e.ts)+'</time><span>'+esc(e.text)+'</span></div>').join(''):'<div class="em">لسه مفيش نشاط</div>';
+const nowhm=t=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).format(t).replace(/^24/,'00');
+const ST={completed:['مكتمل','done'],running:['جاري العمل','work'],paused:['متوقف مؤقتًا','pz'],waiting:['مستني إسلام','todo']};const OW={me:'أنا',chat2:'شات ٢'};
+let J=null;
+function render(){const j=J;if(!j)return;const T=j.tasks||[];let h='',sd=0,sn=0;
+ T.forEach(t=>{const s=ST[t.status]||ST.waiting,d=+t.finished_steps||0,n=+t.total_steps||0,r=(t.recent_sub_actions||[])[0];sd+=d;sn+=n;
+  h+='<div class="cd '+s[1]+'"><div class="ck">'+(t.status==='completed'?'✓':'')+'</div><b>'+esc(t.title)+'</b><div class="tm">'+hm(t.last_update)+'</div><span class="bd '+s[1]+'">'+s[0]+'</span><div class="sm">المالك: '+(OW[t.owner]||'أنا')+' · الخطوات: <bdi dir="ltr">'+ar(d)+'/'+ar(n)+'</bdi>'+(r&&t.status!=='completed'?'<br>آخر خطوة: '+esc(r):'')+(t.status==='running'&&t.start_time?'<br><span class="eta" id="e'+t.id+'"></span>':'')+'</div></div>'});
+ if(h!==window.__h){window.__h=h;$('tk').innerHTML=h}
+ const p=sn?Math.round(sd/sn*100):0;$('pc').innerHTML='<bdi dir="ltr">'+ar(p)+'٪</bdi>';const c=2*Math.PI*176;$('gr').setAttribute('stroke-dashoffset',(c*(1-p/100)).toFixed(1));$('gs').innerHTML='الخطوات: <bdi dir="ltr">'+ar(sd)+'/'+ar(sn)+'</bdi>';
+ const f=(j.history||[]).slice(0,10).map(e=>'<div class="ev"><time>'+hm(e.time)+'</time><span>'+esc(e.task)+': '+esc(e.action)+'</span></div>').join('');
  if(f!==window.__f){window.__f=f;$('fd').innerHTML=f}
- $('up').innerHTML=j.updated?tm(j.updated):'مفيش'}
-function tick(){const j=J;if(!j)return;const n=new Date(),p=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Africa/Cairo'}).formatToParts(n),h=+p.find(x=>x.type==='hour').value%12,m=+p.find(x=>x.type==='minute').value,a=$('hh'),b=$('mh');if(a){a.setAttribute('transform','rotate('+(h*30+m/2)+' 50 50)');b.setAttribute('transform','rotate('+(m*6)+' 50 50)')}
- const T=j.tasks||[],sd=T.reduce((x,t)=>x+(t.steps||[]).filter(s=>s.done).length,0),sn=T.reduce((x,t)=>x+(t.steps||[]).length,0),PS=(j.peer&&j.peer.steps)||[],pd=PS.filter(s=>s.done).length;
- const eta=(id,st,d,n)=>{const e=$(id);if(!e)return;if(!st||!d||d>=n||isNaN(new Date(st))){e.innerHTML='';return}const el=Date.now()-new Date(st),rem=el/d*(n-d);e.innerHTML='الوقت المتوقع للانتهاء: '+tm(Date.now()+rem)+' · باقي '+hms(rem)};
- eta('e1',j.start_time,sd,sn);eta('e2',j.peer&&j.peer.start_time,pd,PS.length)}
+ $('up').innerHTML=hm(j.last_global_update)}
+function tick(){const j=J;if(!j)return;
+ (j.tasks||[]).forEach(t=>{const e=$('e'+t.id);if(!e)return;const st=ms0(t.start_time),d=+t.finished_steps||0,n=+t.total_steps||0;if(isNaN(st)||!d||d>=n){e.innerHTML='';return}const el=Date.now()-st,rem=el/d*(n-d);e.innerHTML='الانتهاء المتوقع: '+hm(nowhm(Date.now()+rem))+' · باقي '+hms(rem)})}
 async function load(){let j;try{const r=await fetch('status.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;j=await r.json()}catch(e){if(!J){const m='<div class="em">ملف الحالة (status.json) مش بيتقرأ دلوقتي. هحاول تاني تلقائيًا.</div>';$('tk').innerHTML=m;$('fd').innerHTML=m}return}
  J=j;render();tick()}
 load();setInterval(load,2000);setInterval(tick,1000);
