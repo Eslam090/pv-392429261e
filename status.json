@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:49:38+02:00",
+ "generated_at": "2026-12-04T19:51:12+02:00",
  "build": {
-  "commit": "11398e0"
+  "commit": "967a3a7"
  },
  "live_image_url": "",
  "tasks": [
@@ -360,8 +360,8 @@
    "progress": 100,
    "eta_minutes": null,
    "start_time": "18:32",
-   "last_update": "18:36",
-   "updated_at": "2026-12-04T18:36:00+02:00",
+   "last_update": "18:34",
+   "updated_at": "2026-12-04T18:34:00+02:00",
    "recent_sub_actions": [
     "مانيفست وأيقونات وservice worker من غير كاش للصور"
    ],
@@ -887,11 +887,28 @@
      "done": false
     }
    ]
+  },
+  {
+   "id": 33,
+   "title": "ملف ١٠٠ جيم",
+   "owner": "chat2",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "18:47",
+   "last_update": "18:47",
+   "updated_at": "2026-12-04T18:47:00+02:00",
+   "recent_sub_actions": [
+    "اتسلم لإسلام"
+   ],
+   "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:47",
+   "time": "19:49",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -941,6 +958,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:49",
+ "last_deploy": "19:51",
  "tasks_updated": "19:47"
 }
