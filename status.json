@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:36:30+02:00",
+ "generated_at": "2026-12-04T20:38:44+02:00",
  "build": {
-  "commit": "73cf8fc"
+  "commit": "7140375"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:36",
-   "updated_at": "2026-12-04T20:36:00+02:00",
+   "last_update": "20:38",
+   "updated_at": "2026-12-04T20:38:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -1007,7 +1007,7 @@
     },
     {
      "name": "Fitness Factory",
-     "done": false
+     "done": true
     },
     {
      "name": "Strike Gym",
@@ -1103,7 +1103,7 @@
  ],
  "history": [
   {
-   "time": "20:34",
+   "time": "20:36",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1143,6 +1143,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "20:36",
- "tasks_updated": "20:36"
+ "last_deploy": "20:38",
+ "tasks_updated": "20:38"
 }
