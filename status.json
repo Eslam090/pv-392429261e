@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:22:37+02:00",
+ "generated_at": "2026-12-04T20:25:06+02:00",
  "build": {
-  "commit": "b58051b"
+  "commit": "7424f95"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:22",
-   "updated_at": "2026-12-04T20:22:00+02:00",
+   "last_update": "20:25",
+   "updated_at": "2026-12-04T20:25:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -992,6 +992,110 @@
     {
      "name": "Gold's Gym Beverly Hills",
      "done": true
+    },
+    {
+     "name": "KSC Petrosport Club",
+     "done": true
+    },
+    {
+     "name": "CORE Life Egypt",
+     "done": false
+    },
+    {
+     "name": "Stamina Sports & Fitness",
+     "done": false
+    },
+    {
+     "name": "Fitness Factory",
+     "done": false
+    },
+    {
+     "name": "Strike Gym",
+     "done": false
+    },
+    {
+     "name": "Muscles Factory",
+     "done": false
+    },
+    {
+     "name": "Khamayl Club",
+     "done": false
+    },
+    {
+     "name": "CrossFit Engine 38",
+     "done": false
+    },
+    {
+     "name": "TD Athletics",
+     "done": false
+    },
+    {
+     "name": "Fight Club Egypt",
+     "done": false
+    },
+    {
+     "name": "SK Martial Arts Academy",
+     "done": false
+    },
+    {
+     "name": "Silver Giant Fitness",
+     "done": false
+    },
+    {
+     "name": "Venom Fitness Academy",
+     "done": false
+    },
+    {
+     "name": "Carved Studios",
+     "done": false
+    },
+    {
+     "name": "Flexana",
+     "done": false
+    },
+    {
+     "name": "Nun Center",
+     "done": false
+    },
+    {
+     "name": "Osana Family Wellness",
+     "done": false
+    },
+    {
+     "name": "The Movement Lab",
+     "done": false
+    },
+    {
+     "name": "Alpha Fit",
+     "done": false
+    },
+    {
+     "name": "UN1T",
+     "done": false
+    },
+    {
+     "name": "Ride Egypt",
+     "done": false
+    },
+    {
+     "name": "Shakti Studio",
+     "done": false
+    },
+    {
+     "name": "F45 Training Egypt",
+     "done": false
+    },
+    {
+     "name": "Elevate Gym",
+     "done": false
+    },
+    {
+     "name": "Revolt Fitness",
+     "done": false
+    },
+    {
+     "name": "Zone Gym",
+     "done": false
     }
    ],
    "progress": 0
@@ -999,7 +1103,7 @@
  ],
  "history": [
   {
-   "time": "20:19",
+   "time": "20:22",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1042,13 +1146,8 @@
    "time": "16:56",
    "task": "الموقع",
    "action": "تحسين صفحة الحساب"
-  },
-  {
-   "time": "16:20",
-   "task": "الموقع",
-   "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:22",
- "tasks_updated": "20:22"
+ "last_deploy": "20:25",
+ "tasks_updated": "20:25"
 }
