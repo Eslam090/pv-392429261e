@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T16:01:20+02:00",
+ "generated_at": "2026-12-04T16:01:26+02:00",
  "build": {
-  "commit": "5f157c4"
+  "commit": "f892956"
  },
  "live_image_url": "",
  "tasks": [
@@ -179,8 +179,8 @@
    "progress": 100,
    "eta_minutes": null,
    "start_time": "15:41",
-   "last_update": "16:02",
-   "updated_at": "2026-12-04T16:02:00+02:00",
+   "last_update": "16:01",
+   "updated_at": "2026-12-04T16:01:20+02:00",
    "recent_sub_actions": [
     "هيرو وخلفيات داكنة",
     "الباقات والشارات اتظبطت",
@@ -198,8 +198,8 @@
    "progress": 100,
    "eta_minutes": null,
    "start_time": "16:00",
-   "last_update": "16:02",
-   "updated_at": "2026-12-04T16:02:00+02:00",
+   "last_update": "16:01",
+   "updated_at": "2026-12-04T16:01:20+02:00",
    "recent_sub_actions": [
     "ألوان الصفحة داكنة",
     "كروت وقوائم متقروءة"
@@ -208,6 +208,11 @@
   }
  ],
  "history": [
+  {
+   "time": "16:01",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "15:58",
    "task": "الموقع",
@@ -252,13 +257,8 @@
    "time": "00:53",
    "task": "الموقع",
    "action": "تحسين التنقل والقوائم"
-  },
-  {
-   "time": "00:53",
-   "task": "الموقع",
-   "action": "تراجع عن تعديل"
   }
  ],
  "last_deploy": "16:01",
- "tasks_updated": "16:02"
+ "tasks_updated": "16:01"
 }
