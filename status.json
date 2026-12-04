@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T21:13:06+02:00",
+ "generated_at": "2026-12-04T21:38:45+02:00",
  "build": {
-  "commit": "9afd026"
+  "commit": "15cebbf"
  },
  "live_image_url": "",
  "tasks": [
@@ -1107,8 +1107,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": null,
-   "last_update": "21:12",
-   "updated_at": "2026-12-04T21:12:00+02:00",
+   "last_update": "21:37",
+   "updated_at": "2026-12-04T21:37:00+02:00",
    "recent_sub_actions": [
     "مأكد من إسلام، مستني التنفيذ"
    ],
@@ -1124,7 +1124,7 @@
     },
     {
      "name": "RYZE",
-     "done": false
+     "done": true
     },
     {
      "name": "Town Gym",
@@ -1148,7 +1148,7 @@
  ],
  "history": [
   {
-   "time": "21:07",
+   "time": "21:13",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1176,13 +1176,8 @@
    "time": "17:15",
    "task": "الموقع",
    "action": "تحسين التنقل والقوائم"
-  },
-  {
-   "time": "17:14",
-   "task": "الموقع",
-   "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "21:13",
- "tasks_updated": "21:12"
+ "last_deploy": "21:38",
+ "tasks_updated": "21:37"
 }
