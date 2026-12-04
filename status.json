@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T01:13:38+02:00",
+ "generated_at": "2026-12-05T01:20:50+02:00",
  "build": {
-  "commit": "30e48e2"
+  "commit": "0a574a5"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,13 +1207,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "01:13",
-   "updated_at": "2026-12-05T01:13:00+02:00",
+   "last_update": "01:20",
+   "updated_at": "2026-12-05T01:20:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE",
+    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory",
     "CORE LIFE (الحساب الرسمي التاني) اتأكد وإسلام وافق عليه",
-    "الجاي: Stamina"
+    "الجاي: Stamina وStrike وTown Gym وGold's Gym Elite وMax Gym"
    ],
    "tracked": false,
    "items": [
@@ -1251,7 +1251,7 @@
     },
     {
      "name": "Fitness Factory",
-     "done": false
+     "done": true
     },
     {
      "name": "Strike Gym",
@@ -1283,7 +1283,7 @@
  ],
  "history": [
   {
-   "time": "00:38",
+   "time": "01:13",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1296,13 +1296,8 @@
    "time": "22:05",
    "task": "الموقع",
    "action": "تحديث على الموقع"
-  },
-  {
-   "time": "19:51",
-   "task": "الموقع",
-   "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "01:13",
- "tasks_updated": "01:13"
+ "last_deploy": "01:20",
+ "tasks_updated": "01:20"
 }
