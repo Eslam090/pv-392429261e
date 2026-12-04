@@ -44,3 +44,6 @@ html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .pfp.a{margin-
 html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .plan.hot .pfrib{right:4px!important;left:auto!important;font-size:.74rem!important;padding:4px 14px 6px!important}
 html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .plan.hot .pfb{right:-6px!important;top:-64px!important;width:60px!important;height:60px!important}
 }
+@media(max-width:760px){
+html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .plan.hot .pfrib{transform:rotate(-1.5deg)!important}
+}
