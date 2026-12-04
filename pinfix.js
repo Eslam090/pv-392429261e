@@ -19,6 +19,7 @@ function fix(){
       c.style.setProperty(pre+'mask-repeat',rp+', no-repeat');
     };
     apply('-webkit-');apply('');
+    c.style.setProperty('mask-clip','border-box, no-clip');c.style.setProperty('-webkit-mask-clip','border-box, no-clip');
   });
 }
 addEventListener('load',()=>{fix();setTimeout(fix,800);setTimeout(fix,2500)});
