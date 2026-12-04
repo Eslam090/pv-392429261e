@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>تسجيل الدخول | د. إسلام راشد</title><meta name="robots" content="noindex">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lalezar-ar.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/cairo-ar.woff2"><link rel="stylesheet" href="type.css?v=1796309638">
+<style>
+:root{--ik:#17120D;--cr:#FFF4E0;--lm:#C8FF2E;--or:#FF5A1F;--rd:#D3341F;--pa:#1A1510}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 16px;background:#0C0A08 radial-gradient(#FFF4E012 1px,transparent 1.4px) 0 0/8px 8px;color:var(--cr);font-family:Cairo,system-ui,sans-serif}
+.card{width:100%;max-width:430px;background:var(--pa);border:3.5px solid var(--cr);box-shadow:8px 8px 0 #000;padding:24px 22px 22px;border-radius:6px}
+h1{margin:0 0 4px;font-family:Lalezar,Cairo,sans-serif;font-size:34px;line-height:1.25;color:var(--cr);font-weight:400}
+.sub{margin:0 0 18px;font-size:15px;font-weight:700;color:#C9BFAE}
+label{display:block;font-weight:900;font-size:15px;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;font:inherit;font-weight:700;color:#17120D;background:var(--cr);border:3px solid var(--cr);border-radius:4px}
+input:focus{outline:3px solid var(--lm);outline-offset:1px}
+.pwr{position:relative}
+.pwr input{padding-left:46px}
+.eye{position:absolute;left:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;cursor:pointer;padding:0;line-height:0}
+button.go{width:100%;margin-top:20px;padding:14px;font:inherit;font-weight:900;font-size:19px;color:#17120D;background:var(--lm);border:3px solid #17120D;box-shadow:4px 4px 0 #000;cursor:pointer}
+button.go:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.msg{min-height:22px;margin-top:12px;font-weight:800;font-size:15px;color:#FF9A7A}
+.links{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;font-weight:800}
+.links a{color:var(--cr);text-decoration:none;border-bottom:2px solid #6b6154;padding-bottom:1px;width:fit-content}
+.back{display:inline-block;margin-bottom:14px;font-size:14px;font-weight:800;color:#C9BFAE;text-decoration:none}
+</style></head><body>
+<form class="card" id="f" novalidate>
+<a class="back" href="index.html">← الموقع الرئيسي</a>
+<h1>أهلا بعودتك!</h1>
+<p class="sub">سجّل دخولك الإيميل وكلمة المرور.</p>
+<label for="em">الإيميل</label>
+<input id="em" type="email" autocomplete="email" dir="ltr" required>
+<label for="pw">كلمة المرور</label>
+<div class="pwr" dir="ltr"><input id="pw" type="password" autocomplete="current-password" dir="ltr" required>
+<button type="button" class="eye" id="eye" aria-label="إظهار كلمة المرور"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#17120D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<button class="go" id="go" type="submit">دخول</button>
+<div class="msg" id="am" role="status"></div>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js?v=1"></script>
+<script>
+const $=id=>document.getElementById(id);
+const sb=supabase.createClient(SB.url,SB.key);
+const msg=(t,ok)=>{$('am').textContent=t||'';$('am').style.color=ok?'#C8FF2E':'#FF9A7A'};
+$('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password'};
+async function land(session){
+  if(!session)return false;
+  let role='';
+  try{const r=await sb.from('profiles').select('role').eq('id',session.user.id).maybeSingle();role=(r.data&&r.data.role)||''}catch(e){}
+  if(role==='coach'){location.replace('coach-home.html');return true}
+  location.replace('account.html');return true;
+}
+(async()=>{const {data}=await sb.auth.getSession();if(data&&data.session){await land(data.session)}})();
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();msg('');
+  const em=$('em').value.trim(),pw=$('pw').value;
+  if(!em||!pw)return msg('اكتب الإيميل وكلمة المرور');
+  $('go').disabled=true;$('go').textContent='بيدخل...';
+  const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});
+  $('go').disabled=false;$('go').textContent='دخول';
+  if(error)return msg('بيانات الدخول غلط');
+  await land(data.session);
+});
+</script></body></html>
