@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:18:00+02:00",
+ "generated_at": "2026-12-04T20:19:50+02:00",
  "build": {
-  "commit": "a170e2c"
+  "commit": "f5e9d7b"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:18",
-   "updated_at": "2026-12-04T20:18:00+02:00",
+   "last_update": "20:19",
+   "updated_at": "2026-12-04T20:19:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -972,6 +972,26 @@
     {
      "name": "Ignite",
      "done": false
+    },
+    {
+     "name": "Gold's Gym Elite",
+     "done": true
+    },
+    {
+     "name": "Max Gym",
+     "done": true
+    },
+    {
+     "name": "RYZE",
+     "done": true
+    },
+    {
+     "name": "Town Gym",
+     "done": true
+    },
+    {
+     "name": "Gold's Gym Beverly Hills",
+     "done": true
     }
    ],
    "progress": 0
@@ -979,7 +999,7 @@
  ],
  "history": [
   {
-   "time": "20:17",
+   "time": "20:18",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1029,6 +1049,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:18",
- "tasks_updated": "20:18"
+ "last_deploy": "20:19",
+ "tasks_updated": "20:19"
 }
