@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:36:32+02:00",
+ "generated_at": "2026-12-04T19:38:29+02:00",
  "build": {
-  "commit": "de05d63"
+  "commit": "edde343"
  },
  "live_image_url": "",
  "tasks": [
@@ -547,13 +547,13 @@
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 31,
+   "finished_steps": 33,
    "total_steps": 45,
-   "progress": 69,
+   "progress": 73,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "19:36",
-   "updated_at": "2026-12-04T19:36:00+02:00",
+   "last_update": "19:38",
+   "updated_at": "2026-12-04T19:38:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -693,11 +693,11 @@
     },
     {
      "name": "Flexana",
-     "done": false
+     "done": true
     },
     {
      "name": "Nun Center",
-     "done": false
+     "done": true
     },
     {
      "name": "Osana Family Wellness",
@@ -891,7 +891,7 @@
  ],
  "history": [
   {
-   "time": "19:35",
+   "time": "19:36",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -941,6 +941,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:36",
- "tasks_updated": "19:36"
+ "last_deploy": "19:38",
+ "tasks_updated": "19:38"
 }
