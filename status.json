@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:59:57+02:00",
+ "generated_at": "2026-12-04T20:01:15+02:00",
  "build": {
-  "commit": "2ab7a5e"
+  "commit": "0f0ab0c"
  },
  "live_image_url": "",
  "tasks": [
@@ -676,10 +676,6 @@
      "done": true
     },
     {
-     "name": "CLAY Pilates",
-     "done": false
-    },
-    {
      "name": "Pulse Fitness",
      "done": true
     },
@@ -737,6 +733,30 @@
     },
     {
      "name": "Pilates with Fadia",
+     "done": false
+    },
+    {
+     "name": "Sally Salama",
+     "done": false
+    },
+    {
+     "name": "Studio 8",
+     "done": false
+    },
+    {
+     "name": "Evolve Fitness",
+     "done": false
+    },
+    {
+     "name": "Fitness Time",
+     "done": false
+    },
+    {
+     "name": "Fight Club Egypt",
+     "done": false
+    },
+    {
+     "name": "SK Martial Arts Academy",
      "done": false
     }
    ]
@@ -908,7 +928,7 @@
  ],
  "history": [
   {
-   "time": "19:58",
+   "time": "19:59",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -958,6 +978,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "19:59",
+ "last_deploy": "20:01",
  "tasks_updated": "19:47"
 }
