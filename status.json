@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:14:18+02:00",
+ "generated_at": "2026-12-04T20:15:54+02:00",
  "build": {
-  "commit": "4949cf3"
+  "commit": "c2e76fb"
  },
  "live_image_url": "",
  "tasks": [
@@ -549,8 +549,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:14",
-   "updated_at": "2026-12-04T20:14:00+02:00",
+   "last_update": "20:16",
+   "updated_at": "2026-12-04T20:16:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -746,11 +746,11 @@
     },
     {
      "name": "Fitness Time",
-     "done": false
+     "done": true
     },
     {
      "name": "Fight Club Egypt",
-     "done": false
+     "done": true
     },
     {
      "name": "SK Martial Arts",
@@ -960,7 +960,7 @@
  ],
  "history": [
   {
-   "time": "20:13",
+   "time": "20:14",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1010,6 +1010,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:14",
- "tasks_updated": "20:14"
+ "last_deploy": "20:15",
+ "tasks_updated": "20:16"
 }
