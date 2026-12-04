@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:23:12+02:00",
+ "generated_at": "2026-12-04T19:25:16+02:00",
  "build": {
-  "commit": "e1c9dad"
+  "commit": "3c28f6a"
  },
  "live_image_url": "",
  "tasks": [
@@ -529,23 +529,40 @@
    "id": 30,
    "title": "قرار إسلام على دفعة تانية",
    "owner": "chat2",
-   "status": "waiting",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "19:22",
+   "last_update": "19:25",
+   "updated_at": "2026-12-04T19:25:00+02:00",
+   "recent_sub_actions": [
+    "إسلام قرر"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 31,
+   "title": "إرسال باقي الإيميلات والدي إمات لباقي الجيمات بالترتيب",
+   "owner": "chat2",
+   "status": "running",
    "finished_steps": 0,
    "total_steps": 1,
    "progress": 0,
    "eta_minutes": null,
-   "start_time": "19:22",
-   "last_update": "19:23",
-   "updated_at": "2026-12-04T19:23:00+02:00",
+   "start_time": "19:25",
+   "last_update": "19:25",
+   "updated_at": "2026-12-04T19:25:00+02:00",
    "recent_sub_actions": [
-    "مستني قرار إسلام"
+    "بدأت ١٩:٢٥"
    ],
    "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:19",
+   "time": "19:23",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -595,6 +612,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:23",
- "tasks_updated": "19:23"
+ "last_deploy": "19:25",
+ "tasks_updated": "19:25"
 }
