@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T18:39:20+02:00",
+ "generated_at": "2026-12-04T18:40:56+02:00",
  "build": {
-  "commit": "33992b8"
+  "commit": "96444a9"
  },
  "live_image_url": "",
  "tasks": [
@@ -349,11 +349,46 @@
     "الموبايل متراجع"
    ],
    "tracked": true
+  },
+  {
+   "id": 20,
+   "title": "زرار تثبيت التطبيق في حساب المتدرب",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "18:32",
+   "last_update": "18:36",
+   "updated_at": "2026-12-04T18:36:00+02:00",
+   "recent_sub_actions": [
+    "مانيفست وأيقونات وservice worker من غير كاش للصور"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 21,
+   "title": "دبابيس وشكل 3D لكروت OPT والوصول السريع",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "18:33",
+   "last_update": "18:41",
+   "updated_at": "2026-12-04T18:41:00+02:00",
+   "recent_sub_actions": [
+    "الدبوس ظاهر كامل من غير قص",
+    "عمق وضغطة للخطوات والأزرار"
+   ],
+   "tracked": true
   }
  ],
  "history": [
   {
-   "time": "18:37",
+   "time": "18:39",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -403,6 +438,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "18:39",
- "tasks_updated": "17:21"
+ "last_deploy": "18:40",
+ "tasks_updated": "18:41"
 }
