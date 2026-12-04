@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:22:53+02:00",
+ "generated_at": "2026-12-04T22:24:07+02:00",
  "build": {
-  "commit": "6b984bc"
+  "commit": "0dcba3c"
  },
  "live_image_url": "",
  "tasks": [
@@ -1220,6 +1220,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:22",
+ "last_deploy": "22:24",
  "tasks_updated": "22:21"
 }
