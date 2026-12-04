@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:51:12+02:00",
+ "generated_at": "2026-12-04T19:51:23+02:00",
  "build": {
-  "commit": "967a3a7"
+  "commit": "585f363"
  },
  "live_image_url": "",
  "tasks": [
@@ -891,7 +891,7 @@
   {
    "id": 33,
    "title": "ملف ١٠٠ جيم",
-   "owner": "chat2",
+   "owner": "me",
    "status": "completed",
    "finished_steps": 1,
    "total_steps": 1,
@@ -908,7 +908,7 @@
  ],
  "history": [
   {
-   "time": "19:49",
+   "time": "19:51",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
