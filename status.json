@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T01:32:07+02:00",
+ "generated_at": "2026-12-05T01:43:53+02:00",
  "build": {
-  "commit": "0336233"
+  "commit": "9e75198"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,12 +1207,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "01:31",
-   "updated_at": "2026-12-05T01:31:00+02:00",
+   "last_update": "01:43",
+   "updated_at": "2026-12-05T01:43:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
     "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike",
-    "الجاي: Muscles Factory وTown Gym وGold's Gym Elite وMax Gym وF45"
+    "Zone Gym وRevolt Fitness وTown Gym: التنضيف لسه ناقص، مستنيين قرار إسلام",
+    "الباقي: Muscles Factory وGold's Gym Elite وMax Gym وF45"
    ],
    "tracked": false,
    "items": [
@@ -1275,6 +1276,14 @@
     {
      "name": "F45 Training Egypt",
      "done": false
+    },
+    {
+     "name": "Zone Gym",
+     "done": false
+    },
+    {
+     "name": "Revolt Fitness",
+     "done": false
     }
    ],
    "progress": 0
@@ -1300,7 +1309,7 @@
  ],
  "history": [
   {
-   "time": "01:30",
+   "time": "01:32",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1315,6 +1324,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "01:32",
- "tasks_updated": "01:31"
+ "last_deploy": "01:43",
+ "tasks_updated": "01:43"
 }
