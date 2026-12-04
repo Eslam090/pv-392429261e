@@ -1,10 +1,7 @@
 {
- "generated_at": "2026-12-04T01:29:05+02:00",
- "last_global_update": "01:29",
- "step_minutes": 6,
+ "generated_at": "2026-12-04T10:48:40+02:00",
  "build": {
-  "commit": "39b1b69",
-  "message": "idx.css: drop @import that browsers ignored mid-cascade (keeps old rendering)"
+  "commit": "7949f4a"
  },
  "live_image_url": "",
  "tasks": [
@@ -16,7 +13,7 @@
    "finished_steps": 9,
    "total_steps": 27,
    "progress": 33,
-   "eta_minutes": 240,
+   "eta_minutes": null,
    "start_time": "16:52",
    "last_update": "23:40",
    "recent_sub_actions": [
@@ -24,7 +21,8 @@
     "تشييك أرقام الشات",
     "تحديث نص الباقات",
     "خطة محتوى ٣٠ يوم"
-   ]
+   ],
+   "tracked": false
   },
   {
    "id": 2,
@@ -34,7 +32,7 @@
    "finished_steps": 8,
    "total_steps": 8,
    "progress": 100,
-   "eta_minutes": 0,
+   "eta_minutes": null,
    "start_time": "20:30",
    "last_update": "21:30",
    "recent_sub_actions": [
@@ -42,7 +40,8 @@
     "شيل الكولاج القديم",
     "حقول الفورمز ورق",
     "كروت بحواف ممزقة"
-   ]
+   ],
+   "tracked": true
   },
   {
    "id": 3,
@@ -52,7 +51,7 @@
    "finished_steps": 7,
    "total_steps": 7,
    "progress": 100,
-   "eta_minutes": 0,
+   "eta_minutes": null,
    "start_time": "21:30",
    "last_update": "23:20",
    "recent_sub_actions": [
@@ -60,7 +59,8 @@
     "رؤوس الجداول لاصق",
     "بطاقات صغيرة ورق",
     "مسح الثيم الذهبي"
-   ]
+   ],
+   "tracked": true
   },
   {
    "id": 4,
@@ -70,7 +70,7 @@
    "finished_steps": 5,
    "total_steps": 5,
    "progress": 100,
-   "eta_minutes": 0,
+   "eta_minutes": null,
    "start_time": "21:00",
    "last_update": "23:25",
    "recent_sub_actions": [
@@ -78,7 +78,8 @@
     "coach-theme.css اتمسح",
     "تلوين ink3 الغامق اتشال",
     "فلاجز الكوتش القديمة اتشالت"
-   ]
+   ],
+   "tracked": true
   },
   {
    "id": 5,
@@ -88,7 +89,7 @@
    "finished_steps": 6,
    "total_steps": 6,
    "progress": 100,
-   "eta_minutes": 0,
+   "eta_minutes": null,
    "start_time": "23:30",
    "last_update": "23:55",
    "recent_sub_actions": [
@@ -96,236 +97,133 @@
     "شريط الحساب ورق",
     "47 زر بستيكر ورق",
     "تاب المزيد ورق"
-   ]
+   ],
+   "tracked": true
   },
   {
    "id": 6,
    "title": "إعادة بناء home.html",
    "owner": "me",
-   "status": "running",
-   "finished_steps": 4,
+   "status": "completed",
+   "finished_steps": 9,
    "total_steps": 9,
-   "progress": 44,
-   "eta_minutes": 40,
+   "progress": 100,
+   "eta_minutes": null,
    "start_time": "00:00",
-   "last_update": "00:05",
+   "last_update": "00:17",
    "recent_sub_actions": [
-    "شيل الشريط العلوي المكرر",
     "بنية account.html اتركبت",
     "وظائف home.js اتأكدت",
-    "نشر أولي"
-   ]
+    "نشر وتأكيد على الموقع"
+   ],
+   "tracked": true
   },
   {
    "id": 7,
    "title": "سايدبار account.html",
    "owner": "me",
-   "status": "waiting",
-   "finished_steps": 0,
+   "status": "completed",
+   "finished_steps": 5,
    "total_steps": 5,
-   "progress": 0,
-   "eta_minutes": 30,
+   "progress": 100,
+   "eta_minutes": null,
    "start_time": "",
-   "last_update": "",
-   "recent_sub_actions": []
+   "last_update": "00:27",
+   "recent_sub_actions": [
+    "سايدبار ورقي على شاشة الكوتش والحساب",
+    "نشر وتأكيد على الموقع"
+   ],
+   "tracked": true
   },
   {
    "id": 8,
    "title": "مراجعة نهائية بلقطات",
    "owner": "me",
-   "status": "waiting",
-   "finished_steps": 0,
+   "status": "completed",
+   "finished_steps": 12,
    "total_steps": 12,
-   "progress": 0,
-   "eta_minutes": 45,
+   "progress": 100,
+   "eta_minutes": null,
    "start_time": "",
-   "last_update": "",
-   "recent_sub_actions": []
+   "last_update": "01:03",
+   "recent_sub_actions": [
+    "لقطات موبايل وديسكتوب لكل الصفحات",
+    "إصلاح الملاحظات اللي ظهرت",
+    "تأكيد على الموقع الحي"
+   ],
+   "tracked": true
   },
   {
    "id": 9,
    "title": "دمج ملفات CSS",
    "owner": "me",
-   "status": "waiting",
-   "finished_steps": 0,
+   "status": "completed",
+   "finished_steps": 6,
    "total_steps": 6,
-   "progress": 0,
-   "eta_minutes": 60,
+   "progress": 100,
+   "eta_minutes": null,
    "start_time": "",
-   "last_update": "",
-   "recent_sub_actions": []
+   "last_update": "01:29",
+   "recent_sub_actions": [
+    "ضم ملفات index و coach",
+    "باقي الملفات سيبناها عشان ترتيب التحميل",
+    "مقارنة قبل وبعد"
+   ],
+   "tracked": true
   }
  ],
  "history": [
   {
    "time": "01:29",
    "task": "الموقع",
-   "action": "idx.css: drop @import that browsers ignored mid-cascade (keeps old rendering)"
-  },
-  {
-   "time": "01:26",
-   "task": "الموقع",
-   "action": "Merge CSS: index (gold2+motion+pop+hm -> idx.css), coach (coach-gold+coach-desk -> coach.c"
-  },
-  {
-   "time": "01:25",
-   "task": "الموقع",
-   "action": "QA: account-classic forgot button full width, nav top spacing"
+   "action": "ترتيب ملفات التصميم"
   },
   {
    "time": "01:23",
    "task": "الموقع",
-   "action": "QA: account-classic sign-in row and nav fit (sepia.css)"
-  },
-  {
-   "time": "01:21",
-   "task": "الموقع",
-   "action": "QA: account-classic sign-in row and mobile nav fit"
-  },
-  {
-   "time": "01:20",
-   "task": "الموقع",
-   "action": "QA: EN account chip + bidi punctuation"
-  },
-  {
-   "time": "01:16",
-   "task": "الموقع",
-   "action": "QA: coach trainee card height computed inside render"
+   "action": "تحسين صفحة الحساب"
   },
   {
    "time": "01:11",
    "task": "الموقع",
-   "action": "QA: coach trainee card fits rows via observer"
-  },
-  {
-   "time": "01:09",
-   "task": "الموقع",
-   "action": "QA: coach trainee card height computed from rows"
-  },
-  {
-   "time": "01:09",
-   "task": "الموقع",
-   "action": "Revert: coach trainee card height override broke rows"
+   "action": "تحسين لوحة الكوتش"
   },
   {
    "time": "01:07",
    "task": "الموقع",
-   "action": "QA: coach trainee card fits content at desktop"
+   "action": "تراجع عن تعديل"
   },
   {
    "time": "01:06",
    "task": "الموقع",
-   "action": "QA: coach chart hides axis labels when empty"
-  },
-  {
-   "time": "01:05",
-   "task": "الموقع",
-   "action": "QA: trainee count sync, coach chart empty state, desktop header box"
-  },
-  {
-   "time": "01:03",
-   "task": "الموقع",
-   "action": "QA: coach revenue unit ink colour (text-fill override)"
-  },
-  {
-   "time": "01:00",
-   "task": "الموقع",
-   "action": "QA: coach revenue unit colour matches number"
-  },
-  {
-   "time": "00:58",
-   "task": "الموقع",
-   "action": "QA: coach header greeting fits at mobile"
-  },
-  {
-   "time": "00:55",
-   "task": "الموقع",
-   "action": "QA: blog article modal closes with Escape"
+   "action": "تحسين لوحة الكوتش"
   },
   {
    "time": "00:53",
    "task": "الموقع",
-   "action": "Revert: hide store + blog nav links pending owner decision"
+   "action": "تحسين التنقل والقوائم"
   },
   {
    "time": "00:53",
    "task": "الموقع",
-   "action": "QA: calc results torn-edge mask removed (digits were clipped)"
+   "action": "تراجع عن تعديل"
   },
   {
    "time": "00:51",
    "task": "الموقع",
-   "action": "QA: show store + blog links in nav and mobile menu"
+   "action": "تحسين حاسبة السعرات"
   },
   {
    "time": "00:50",
    "task": "الموقع",
-   "action": "QA: calc results z-index only (no position change)"
+   "action": "تحسين التنقل والقوائم"
   },
   {
    "time": "00:47",
    "task": "الموقع",
-   "action": "QA: mobile menu adds store/blog/dashboard; calc results above decorations"
-  },
-  {
-   "time": "00:46",
-   "task": "الموقع",
-   "action": "ورق: شاشة الدخول/الحساب الكلاسيكي بقت على الثيم الورقي"
-  },
-  {
-   "time": "00:38",
-   "task": "الموقع",
-   "action": "QA2: تغليب الورق على بطاقات الباقات (طبقة سودة كانت بتغلب)"
-  },
-  {
-   "time": "00:33",
-   "task": "الموقع",
-   "action": "QA: باقات ورق + فوتر ورق + شريط واتساب ستيكر + عناوين client/terms + home ديسكتوب + شيل زر"
-  },
-  {
-   "time": "00:27",
-   "task": "الموقع",
-   "action": "v2 v14: paper sidebar for sd.cs shell"
-  },
-  {
-   "time": "00:17",
-   "task": "الموقع",
-   "action": "home: tile sizing on paper shell"
-  },
-  {
-   "time": "00:15",
-   "task": "الموقع",
-   "action": "status: commit sha from git"
-  },
-  {
-   "time": "00:13",
-   "task": "الموقع",
-   "action": "status: auto bump via publish.sh"
-  },
-  {
-   "time": "00:12",
-   "task": "الموقع",
-   "action": "نشر جديد"
-  },
-  {
-   "time": "00:05",
-   "task": "الموقع",
-   "action": "إعادة بناء home على بنية account"
-  },
-  {
-   "time": "23:55",
-   "task": "الموقع",
-   "action": "هيدر index وزراير ورق ونشر"
-  },
-  {
-   "time": "23:25",
-   "task": "الموقع",
-   "action": "مسح الثيم القديم (collage + coach-theme + تلوين ink3)"
-  },
-  {
-   "time": "23:20",
-   "task": "الموقع",
-   "action": "لوحة الكوتش ورق بالكامل"
+   "action": "تحسين حاسبة السعرات"
   }
- ]
+ ],
+ "last_deploy": "10:48",
+ "tasks_updated": "01:29"
 }
