@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T23:10:17+02:00",
+ "generated_at": "2026-12-04T23:14:10+02:00",
  "build": {
-  "commit": "13f6682"
+  "commit": "a168af8"
  },
  "live_image_url": "",
  "tasks": [
@@ -954,11 +954,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "23:10",
-   "updated_at": "2026-12-04T23:10:00+02:00",
+   "last_update": "23:14",
+   "updated_at": "2026-12-04T23:14:00+02:00",
    "recent_sub_actions": [
     "اتبعتن F45 Training Egypt وElevate Gym",
-    "F45 محتاج مراجعة سلايد"
+    "F45 محتاج مراجعة سلايد",
+    "Shakti Studio اتبعت 10:38"
    ],
    "tracked": false,
    "items": [
@@ -1080,7 +1081,7 @@
     },
     {
      "name": "Shakti Studio",
-     "done": false
+     "done": true
     },
     {
      "name": "F45 Training Egypt",
@@ -1244,7 +1245,7 @@
  ],
  "history": [
   {
-   "time": "22:59",
+   "time": "23:10",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1264,6 +1265,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "23:10",
- "tasks_updated": "23:10"
+ "last_deploy": "23:14",
+ "tasks_updated": "23:14"
 }
