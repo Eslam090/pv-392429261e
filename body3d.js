@@ -63,6 +63,16 @@ async function run(){
     }
   }catch(e){const fg=$('bfig');if(fg)fg.innerHTML='<div class="bno">لسه مفيش صور جسم مرفوعة.</div>'}
 }
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bodytg');if(!b)return;const sx=$('bodysx'),c=sx.classList.toggle('bcl');b.setAttribute('aria-expanded',c?'false':'true')});
-addEventListener('load',()=>setTimeout(()=>run().catch(()=>{}),1500));
+let P=null;
+function go(){return P||(P=run().catch(()=>{}))}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest&&e.target.closest('#sBody,#bBody');if(!b)return;
+  e.preventDefault();
+  const sh=window.sheet;if(typeof sh!=='function')return;
+  const m=sh('الجسم','<div id="bsheet"><div class="bno">لحظة، بيتحمّل...</div></div>');
+  await go();
+  const src=$('bodyin'),dst=m.querySelector('#bsheet');
+  if(dst)dst.innerHTML=(src&&src.innerHTML)||'<div class="bno">لسه مفيش بيانات للجسم.</div>';
+});
+addEventListener('load',()=>setTimeout(()=>go(),1500));
 })();
