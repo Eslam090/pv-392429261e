@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:12:47+02:00",
+ "generated_at": "2026-12-04T19:13:51+02:00",
  "build": {
-  "commit": "4d43336"
+  "commit": "6b63dba"
  },
  "live_image_url": "",
  "tasks": [
@@ -473,11 +473,62 @@
     "الشريط حد أقصى ٩٩٪ ما دام فيه مهمة مش مخلصة"
    ],
    "tracked": true
+  },
+  {
+   "id": 27,
+   "title": "العرض التقديمي النهائي PDF",
+   "owner": "chat2",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "17:06",
+   "last_update": "17:06",
+   "updated_at": "2026-12-04T17:06:00+02:00",
+   "recent_sub_actions": [
+    "اتسلّم"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 28,
+   "title": "إرسال ٥ إيميلات للجيمات",
+   "owner": "chat2",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "19:00",
+   "last_update": "19:00",
+   "updated_at": "2026-12-04T19:00:00+02:00",
+   "recent_sub_actions": [
+    "اتبعتوا"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 29,
+   "title": "إرسال دي إم إنستجرام لـ٤ جيمات مع صور العرض",
+   "owner": "chat2",
+   "status": "running",
+   "finished_steps": 0,
+   "total_steps": 1,
+   "progress": 0,
+   "eta_minutes": null,
+   "start_time": "19:05",
+   "last_update": "19:13",
+   "updated_at": "2026-12-04T19:13:00+02:00",
+   "recent_sub_actions": [
+    "بيتبعت دلوقتي"
+   ],
+   "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:11",
+   "time": "19:12",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -527,6 +578,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:12",
+ "last_deploy": "19:13",
  "tasks_updated": "19:14"
 }
