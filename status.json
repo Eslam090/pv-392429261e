@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:06:44+02:00",
+ "generated_at": "2026-12-04T20:13:44+02:00",
  "build": {
-  "commit": "da8018e"
+  "commit": "5e91dd3"
  },
  "live_image_url": "",
  "tasks": [
@@ -547,13 +547,13 @@
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 45,
+   "finished_steps": 47,
    "total_steps": 51,
-   "progress": 88,
+   "progress": 92,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:05",
-   "updated_at": "2026-12-04T20:05:00+02:00",
+   "last_update": "20:13",
+   "updated_at": "2026-12-04T20:13:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -745,11 +745,11 @@
     },
     {
      "name": "Studio 8",
-     "done": false
+     "done": true
     },
     {
      "name": "Evolve Fitness",
-     "done": false
+     "done": true
     },
     {
      "name": "Fitness Time",
@@ -966,7 +966,7 @@
  ],
  "history": [
   {
-   "time": "20:05",
+   "time": "20:06",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1016,6 +1016,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:06",
- "tasks_updated": "20:05"
+ "last_deploy": "20:13",
+ "tasks_updated": "20:13"
 }
