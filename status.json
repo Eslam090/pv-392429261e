@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T15:58:32+02:00",
+ "generated_at": "2026-12-04T16:01:20+02:00",
  "build": {
-  "commit": "77e0ee9"
+  "commit": "5f157c4"
  },
  "live_image_url": "",
  "tasks": [
@@ -168,9 +168,51 @@
     "مقارنة قبل وبعد"
    ],
    "tracked": true
+  },
+  {
+   "id": 10,
+   "title": "index داكن دايمًا",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 6,
+   "total_steps": 6,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "15:41",
+   "last_update": "16:02",
+   "updated_at": "2026-12-04T16:02:00+02:00",
+   "recent_sub_actions": [
+    "هيرو وخلفيات داكنة",
+    "الباقات والشارات اتظبطت",
+    "ثابت مهما كان إعداد الجهاز"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 11,
+   "title": "صفحة /live داكنة دايمًا",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 4,
+   "total_steps": 4,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "16:00",
+   "last_update": "16:02",
+   "updated_at": "2026-12-04T16:02:00+02:00",
+   "recent_sub_actions": [
+    "ألوان الصفحة داكنة",
+    "كروت وقوائم متقروءة"
+   ],
+   "tracked": true
   }
  ],
  "history": [
+  {
+   "time": "15:58",
+   "task": "الموقع",
+   "action": "تحديث على الموقع"
+  },
   {
    "time": "12:29",
    "task": "الموقع",
@@ -215,13 +257,8 @@
    "time": "00:53",
    "task": "الموقع",
    "action": "تراجع عن تعديل"
-  },
-  {
-   "time": "00:51",
-   "task": "الموقع",
-   "action": "تحسين حاسبة السعرات"
   }
  ],
- "last_deploy": "15:58",
- "tasks_updated": "01:29"
+ "last_deploy": "16:01",
+ "tasks_updated": "16:02"
 }

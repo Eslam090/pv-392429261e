@@ -20,6 +20,7 @@ for(const t of j.tasks||[]){
 const key=x=>{const [h,m]=x.split(':').map(Number);return (h<12?h+24:h)*60+m};/* work runs across midnight: early hours count as later */
 const ups=(j.tasks||[]).map(t=>t.last_update).filter(Boolean).sort((a,b)=>key(a)-key(b));
 j.tasks_updated=ups.length?ups[ups.length-1]:'';
+const iu=(j.tasks||[]).map(t=>t.updated_at).filter(Boolean).sort();if(iu.length)j.tasks_updated=cairo(new Date(iu[iu.length-1]));
 /* public activity: fixed allowlist of generic labels. the commit text is only used to pick a label, never printed */
 const LABELS=[[/^merge|idx\.css/i,'ترتيب ملفات التصميم'],[/revert/i,'تراجع عن تعديل'],[/coach|كوتش/i,'تحسين لوحة الكوتش'],[/account|sign-?in|classic|حساب|دخول/i,'تحسين صفحة الحساب'],[/calc|حاسب/i,'تحسين حاسبة السعرات'],[/\bEN\b|english|bidi|lang/i,'تحسين النسخة الإنجليزية'],[/\bblog\b|\bstore\b|flags|\bnav\b|menu|منيو/i,'تحسين التنقل والقوائم'],[/css|دمج/i,'ترتيب ملفات التصميم'],[/status|live|publish/i,'تحديث صفحة المتابعة'],[/home|هوم/i,'تحسين صفحة المتدرب']];
 const label=s=>{for(const [re,l] of LABELS)if(re.test(s))return l;return 'تحديث على الموقع'};
