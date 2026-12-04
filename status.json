@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:03:03+02:00",
+ "generated_at": "2026-12-04T20:04:21+02:00",
  "build": {
-  "commit": "6400ead"
+  "commit": "75e9651"
  },
  "live_image_url": "",
  "tasks": [
@@ -928,11 +928,45 @@
     "اتسلم لإسلام"
    ],
    "tracked": true
+  },
+  {
+   "id": 34,
+   "title": "هيرو الموبايل: النص جنب الصورة",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "19:52",
+   "last_update": "20:00",
+   "updated_at": "2026-12-04T20:00:00+02:00",
+   "recent_sub_actions": [
+    "اتنشر"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 35,
+   "title": "كارت OPT في العرض المتوسط",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "19:53",
+   "last_update": "20:02",
+   "updated_at": "2026-12-04T20:02:00+02:00",
+   "recent_sub_actions": [
+    "اتنشر"
+   ],
+   "tracked": true
   }
  ],
  "history": [
   {
-   "time": "20:01",
+   "time": "20:03",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -982,6 +1016,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:03",
+ "last_deploy": "20:04",
  "tasks_updated": "20:03"
 }
