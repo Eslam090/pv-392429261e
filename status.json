@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T16:56:09+02:00",
+ "generated_at": "2026-12-04T17:07:43+02:00",
  "build": {
-  "commit": "a75a30b"
+  "commit": "6294ba2"
  },
  "live_image_url": "",
  "tasks": [
@@ -277,9 +277,32 @@
     "مفيش لينك ليها"
    ],
    "tracked": true
+  },
+  {
+   "id": 16,
+   "title": "تسجيل دفعة باسم سعيد ١٠٠٠ ج",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "17:05",
+   "last_update": "17:07",
+   "updated_at": "2026-12-04T17:07:00+02:00",
+   "recent_sub_actions": [
+    "اتسجلت من لوحة الكوتش",
+    "إيراد الشهر بقى ٢٬٠٠٠ ج"
+   ],
+   "tracked": true
   }
  ],
  "history": [
+  {
+   "time": "16:56",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "16:56",
    "task": "الموقع",
@@ -324,13 +347,8 @@
    "time": "01:11",
    "task": "الموقع",
    "action": "تحسين لوحة الكوتش"
-  },
-  {
-   "time": "01:07",
-   "task": "الموقع",
-   "action": "تراجع عن تعديل"
   }
  ],
- "last_deploy": "16:56",
- "tasks_updated": "16:56"
+ "last_deploy": "17:07",
+ "tasks_updated": "17:07"
 }
