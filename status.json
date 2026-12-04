@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T10:48:40+02:00",
+ "generated_at": "2026-12-04T10:50:16+02:00",
  "build": {
-  "commit": "7949f4a"
+  "commit": "d2d8910"
  },
  "live_image_url": "",
  "tasks": [
@@ -9,7 +9,7 @@
    "id": 1,
    "title": "الشات التاني",
    "owner": "chat2",
-   "status": "running",
+   "status": "completed",
    "finished_steps": 9,
    "total_steps": 27,
    "progress": 33,
@@ -17,10 +17,8 @@
    "start_time": "16:52",
    "last_update": "23:40",
    "recent_sub_actions": [
-    "مراجعة صفحة live",
-    "تشييك أرقام الشات",
-    "تحديث نص الباقات",
-    "خطة محتوى ٣٠ يوم"
+    "الفحص خلص",
+    "اتبعت قايمة الملاحظات"
    ],
    "tracked": false
   },
@@ -174,6 +172,11 @@
  ],
  "history": [
   {
+   "time": "10:48",
+   "task": "الموقع",
+   "action": "تحديث على الموقع"
+  },
+  {
    "time": "01:29",
    "task": "الموقع",
    "action": "ترتيب ملفات التصميم"
@@ -217,13 +220,8 @@
    "time": "00:50",
    "task": "الموقع",
    "action": "تحسين التنقل والقوائم"
-  },
-  {
-   "time": "00:47",
-   "task": "الموقع",
-   "action": "تحسين حاسبة السعرات"
   }
  ],
- "last_deploy": "10:48",
+ "last_deploy": "10:50",
  "tasks_updated": "01:29"
 }
