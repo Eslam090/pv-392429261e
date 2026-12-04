@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T16:53:49+02:00",
+ "generated_at": "2026-12-04T16:56:03+02:00",
  "build": {
-  "commit": "09b1563"
+  "commit": "ae09ca0"
  },
  "live_image_url": "",
  "tasks": [
@@ -205,9 +205,86 @@
     "كروت وقوائم متقروءة"
    ],
    "tracked": true
+  },
+  {
+   "id": 12,
+   "title": "حذف التصميم القديم (الورقي) وملفاته",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 5,
+   "total_steps": 5,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "16:51",
+   "last_update": "16:55",
+   "updated_at": "2026-12-04T16:55:00+02:00",
+   "recent_sub_actions": [
+    "الصفحة القديمة وCSS/JS بتاعها اتمسحوا بعد جرد",
+    "كل اللينكات بقت على صفحة الدخول الجديدة"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 13,
+   "title": "نقل الجسم والمجسم للداشبورد الجديدة",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 4,
+   "total_steps": 4,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "16:53",
+   "last_update": "16:55",
+   "updated_at": "2026-12-04T16:55:00+02:00",
+   "recent_sub_actions": [
+    "بلوك الجسم بالقياسات والشارتات والمجسم",
+    "من بيانات المتدرب الحقيقية"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 14,
+   "title": "تبسيط صفحة الدخول",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "16:51",
+   "last_update": "16:55",
+   "updated_at": "2026-12-04T16:55:00+02:00",
+   "recent_sub_actions": [
+    "إيميل وكلمة مرور بس",
+    "نشر وتأكيد على الموقع الحي"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 15,
+   "title": "حذف لوحة النهاردة القديمة",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "16:55",
+   "last_update": "16:57",
+   "updated_at": "2026-12-04T16:57:00+02:00",
+   "recent_sub_actions": [
+    "home.html وhome.js اتمسحوا بعد جرد",
+    "مفيش لينك ليها"
+   ],
+   "tracked": true
   }
  ],
  "history": [
+  {
+   "time": "16:53",
+   "task": "الموقع",
+   "action": "تحسين صفحة الحساب"
+  },
   {
    "time": "16:20",
    "task": "الموقع",
@@ -252,13 +329,8 @@
    "time": "01:07",
    "task": "الموقع",
    "action": "تراجع عن تعديل"
-  },
-  {
-   "time": "01:06",
-   "task": "الموقع",
-   "action": "تحسين لوحة الكوتش"
   }
  ],
- "last_deploy": "16:53",
- "tasks_updated": "16:01"
+ "last_deploy": "16:56",
+ "tasks_updated": "16:57"
 }
