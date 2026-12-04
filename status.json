@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T21:01:23+02:00",
+ "generated_at": "2026-12-04T21:07:12+02:00",
  "build": {
-  "commit": "6a4a35b"
+  "commit": "1fa1feb"
  },
  "live_image_url": "",
  "tasks": [
@@ -1107,8 +1107,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": null,
-   "last_update": "21:00",
-   "updated_at": "2026-12-04T21:00:00+02:00",
+   "last_update": "21:05",
+   "updated_at": "2026-12-04T21:05:00+02:00",
    "recent_sub_actions": [
     "مأكد من إسلام، مستني التنفيذ"
    ],
@@ -1116,7 +1116,7 @@
    "items": [
     {
      "name": "Gold's Gym Elite",
-     "done": false
+     "done": true
     },
     {
      "name": "Max Gym",
@@ -1148,7 +1148,7 @@
  ],
  "history": [
   {
-   "time": "20:43",
+   "time": "21:01",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1183,6 +1183,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "21:01",
- "tasks_updated": "21:00"
+ "last_deploy": "21:07",
+ "tasks_updated": "21:05"
 }
