@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T10:50:16+02:00",
+ "generated_at": "2026-12-04T11:57:42+02:00",
  "build": {
-  "commit": "d2d8910"
+  "commit": "6cfcb16"
  },
  "live_image_url": "",
  "tasks": [
@@ -172,7 +172,7 @@
  ],
  "history": [
   {
-   "time": "10:48",
+   "time": "10:50",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -222,6 +222,6 @@
    "action": "تحسين التنقل والقوائم"
   }
  ],
- "last_deploy": "10:50",
+ "last_deploy": "11:57",
  "tasks_updated": "01:29"
 }
