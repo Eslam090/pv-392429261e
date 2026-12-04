@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:31:03+02:00",
+ "generated_at": "2026-12-04T22:48:17+02:00",
  "build": {
-  "commit": "7067a54"
+  "commit": "39600ed"
  },
  "live_image_url": "",
  "tasks": [
@@ -954,11 +954,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "22:30",
+   "last_update": "22:48",
    "updated_at": "2026-12-04T22:30:00+02:00",
    "recent_sub_actions": [
     "٣ دي إمات اتبعتت 10:24–10:26",
-    "٣ دي إمات اتبعتت 10:27–10:30"
+    "٣ دي إمات اتبعتت 10:27–10:30",
+    "٦ دي إمات واقفين لحد ما التنضيف يخلص"
    ],
    "tracked": false,
    "items": [
@@ -1197,11 +1198,36 @@
     "اتضافت أسئلة الشروط واتعدل سطر الإصابة"
    ],
    "tracked": true
+  },
+  {
+   "id": 41,
+   "title": "تنضيف الصور المكررة",
+   "owner": "chat2",
+   "status": "running",
+   "eta_minutes": null,
+   "start_time": "22:48",
+   "last_update": "22:48",
+   "updated_at": "2026-12-04T22:48:00+02:00",
+   "recent_sub_actions": [
+    "باقي الثريدات في الطابور"
+   ],
+   "tracked": false,
+   "items": [
+    {
+     "name": "Ride Egypt",
+     "done": true
+    },
+    {
+     "name": "Gold's Gym Beverly Hills",
+     "done": false
+    }
+   ],
+   "progress": 0
   }
  ],
  "history": [
   {
-   "time": "22:30",
+   "time": "22:31",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1221,6 +1247,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:31",
- "tasks_updated": "22:30"
+ "last_deploy": "22:48",
+ "tasks_updated": "22:48"
 }
