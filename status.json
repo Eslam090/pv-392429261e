@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:09:36+02:00",
+ "generated_at": "2026-12-04T19:11:27+02:00",
  "build": {
-  "commit": "39728a4"
+  "commit": "b52fdd4"
  },
  "live_image_url": "",
  "tasks": [
@@ -456,11 +456,28 @@
     "اتسلّم"
    ],
    "tracked": true
+  },
+  {
+   "id": 26,
+   "title": "شريط التقدم ما يوصلش ١٠٠٪ وفيه شغل مفتوح",
+   "owner": "me",
+   "status": "running",
+   "finished_steps": 0,
+   "total_steps": 2,
+   "progress": 0,
+   "eta_minutes": null,
+   "start_time": "19:12",
+   "last_update": "19:12",
+   "updated_at": "2026-12-04T19:12:00+02:00",
+   "recent_sub_actions": [
+    "كتبت الحد الأقصى ٩٩٪، بتتجرب"
+   ],
+   "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:08",
+   "time": "19:09",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -510,6 +527,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:09",
- "tasks_updated": "19:11"
+ "last_deploy": "19:11",
+ "tasks_updated": "19:12"
 }
