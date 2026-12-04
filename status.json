@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T23:14:10+02:00",
+ "generated_at": "2026-12-04T23:25:36+02:00",
  "build": {
-  "commit": "a168af8"
+  "commit": "28708db"
  },
  "live_image_url": "",
  "tasks": [
@@ -951,15 +951,16 @@
    "id": 36,
    "title": "دي إمات إنستجرام للجيمات",
    "owner": "chat2",
-   "status": "running",
+   "status": "completed",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "23:14",
-   "updated_at": "2026-12-04T23:14:00+02:00",
+   "last_update": "23:25",
+   "updated_at": "2026-12-04T23:25:00+02:00",
    "recent_sub_actions": [
     "اتبعتن F45 Training Egypt وElevate Gym",
     "F45 محتاج مراجعة سلايد",
-    "Shakti Studio اتبعت 10:38"
+    "Shakti Studio اتبعت 10:38",
+    "آخر طابور الإنستجرام اتبعت 11:14–11:21"
    ],
    "tracked": false,
    "items": [
@@ -969,11 +970,11 @@
     },
     {
      "name": "Women Temple",
-     "done": false
+     "done": true
     },
     {
      "name": "Ignite",
-     "done": false
+     "done": true
     },
     {
      "name": "Gold's Gym Elite",
@@ -1093,11 +1094,11 @@
     },
     {
      "name": "Revolt Fitness",
-     "done": false
+     "done": true
     },
     {
      "name": "Zone Gym",
-     "done": false
+     "done": true
     }
    ],
    "progress": 0
@@ -1206,12 +1207,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "23:10",
-   "updated_at": "2026-12-04T23:10:00+02:00",
+   "last_update": "23:25",
+   "updated_at": "2026-12-04T23:25:00+02:00",
    "recent_sub_actions": [
     "خلصوا Ride Egypt وGold's Gym Beverly Hills وRYZE",
     "بيتنضف دلوقتي: Katameya Heights",
-    "الباقي في الطابور"
+    "وبعد كده فحص وتنضيف كل الثريدات"
    ],
    "tracked": false,
    "items": [
@@ -1245,7 +1246,7 @@
  ],
  "history": [
   {
-   "time": "23:10",
+   "time": "23:14",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1265,6 +1266,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "23:14",
- "tasks_updated": "23:14"
+ "last_deploy": "23:25",
+ "tasks_updated": "23:25"
 }
