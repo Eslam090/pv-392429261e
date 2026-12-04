@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:34:20+02:00",
+ "generated_at": "2026-12-04T20:36:30+02:00",
  "build": {
-  "commit": "6d77401"
+  "commit": "73cf8fc"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:34",
-   "updated_at": "2026-12-04T20:34:00+02:00",
+   "last_update": "20:36",
+   "updated_at": "2026-12-04T20:36:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -1003,7 +1003,7 @@
     },
     {
      "name": "Stamina Sports & Fitness",
-     "done": false
+     "done": true
     },
     {
      "name": "Fitness Factory",
@@ -1103,7 +1103,7 @@
  ],
  "history": [
   {
-   "time": "20:25",
+   "time": "20:34",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1141,13 +1141,8 @@
    "time": "17:07",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
-  },
-  {
-   "time": "16:56",
-   "task": "الموقع",
-   "action": "تحسين صفحة الحساب"
   }
  ],
- "last_deploy": "20:34",
- "tasks_updated": "20:34"
+ "last_deploy": "20:36",
+ "tasks_updated": "20:36"
 }
