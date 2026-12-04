@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:15:54+02:00",
+ "generated_at": "2026-12-04T20:17:44+02:00",
  "build": {
-  "commit": "c2e76fb"
+  "commit": "5b287b0"
  },
  "live_image_url": "",
  "tasks": [
@@ -549,8 +549,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:16",
-   "updated_at": "2026-12-04T20:16:00+02:00",
+   "last_update": "20:17",
+   "updated_at": "2026-12-04T20:17:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -956,11 +956,25 @@
     "اتنشر"
    ],
    "tracked": true
+  },
+  {
+   "id": 36,
+   "title": "دي إمات إنستجرام للجيمات",
+   "owner": "chat2",
+   "status": "running",
+   "eta_minutes": null,
+   "start_time": "20:17",
+   "last_update": "20:17",
+   "updated_at": "2026-12-04T20:17:00+02:00",
+   "recent_sub_actions": [],
+   "tracked": false,
+   "items": [],
+   "progress": 0
   }
  ],
  "history": [
   {
-   "time": "20:14",
+   "time": "20:15",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1010,6 +1024,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:15",
- "tasks_updated": "20:16"
+ "last_deploy": "20:17",
+ "tasks_updated": "20:17"
 }
