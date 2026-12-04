@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T16:56:03+02:00",
+ "generated_at": "2026-12-04T16:56:09+02:00",
  "build": {
-  "commit": "ae09ca0"
+  "commit": "a75a30b"
  },
  "live_image_url": "",
  "tasks": [
@@ -270,8 +270,8 @@
    "progress": 100,
    "eta_minutes": null,
    "start_time": "16:55",
-   "last_update": "16:57",
-   "updated_at": "2026-12-04T16:57:00+02:00",
+   "last_update": "16:56",
+   "updated_at": "2026-12-04T16:56:00+02:00",
    "recent_sub_actions": [
     "home.html وhome.js اتمسحوا بعد جرد",
     "مفيش لينك ليها"
@@ -281,7 +281,7 @@
  ],
  "history": [
   {
-   "time": "16:53",
+   "time": "16:56",
    "task": "الموقع",
    "action": "تحسين صفحة الحساب"
   },
@@ -332,5 +332,5 @@
   }
  ],
  "last_deploy": "16:56",
- "tasks_updated": "16:57"
+ "tasks_updated": "16:56"
 }
