@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:13:44+02:00",
+ "generated_at": "2026-12-04T20:14:18+02:00",
  "build": {
-  "commit": "5e91dd3"
+  "commit": "4949cf3"
  },
  "live_image_url": "",
  "tasks": [
@@ -547,17 +547,14 @@
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 47,
-   "total_steps": 51,
-   "progress": 92,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:13",
-   "updated_at": "2026-12-04T20:13:00+02:00",
+   "last_update": "20:14",
+   "updated_at": "2026-12-04T20:14:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
-   "tracked": true,
+   "tracked": false,
    "items": [
     {
      "name": "Gold's Gym Egypt",
@@ -589,7 +586,7 @@
     },
     {
      "name": "Katameya Heights Club",
-     "done": true
+     "done": false
     },
     {
      "name": "KSC Petrosport Club",
@@ -729,15 +726,11 @@
     },
     {
      "name": "Women Temple",
-     "done": true
+     "done": false
     },
     {
      "name": "Eve's Gym",
      "done": true
-    },
-    {
-     "name": "Pulse Fitness",
-     "done": false
     },
     {
      "name": "Sally Salama",
@@ -763,7 +756,8 @@
      "name": "SK Martial Arts",
      "done": false
     }
-   ]
+   ],
+   "progress": 0
   },
   {
    "id": 32,
@@ -966,7 +960,7 @@
  ],
  "history": [
   {
-   "time": "20:06",
+   "time": "20:13",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1016,6 +1010,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:13",
- "tasks_updated": "20:13"
+ "last_deploy": "20:14",
+ "tasks_updated": "20:14"
 }
