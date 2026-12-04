@@ -64,6 +64,7 @@ const TAG=['تثبيت','قوة','تضخيم','قصوى','باور'];
 let me=null,toastT;
 function toast(t){let e=document.querySelector('.ts');if(e)e.remove();e=document.createElement('div');e.className='ts';e.textContent=t;document.body.appendChild(e);clearTimeout(toastT);toastT=setTimeout(()=>e.remove(),2600)}
 function sheet(title,html){const s=document.createElement('div');s.className='sh';s.innerHTML='<div><h3>'+title+'</h3>'+html+'<button class="li x" data-x>إغلاق</button></div>';s.addEventListener('click',e=>{if(e.target===s||e.target.dataset.x!==undefined)s.remove()});document.body.appendChild(s);return s}
+window.sheet=sheet;
 function spark(pts,w,h,col){if(pts.length<2)return '';const mn=Math.min(...pts),mx=Math.max(...pts),r=(mx-mn)||1;return pts.map((v,i)=>(i?'L':'M')+(i/(pts.length-1)*w).toFixed(1)+' '+(h-3-(v-mn)/r*(h-6)).toFixed(1)).join(' ')}
 function chart(el,pts,unit,col){
  if(pts.length<2){el.innerHTML='<div class="em">سجّل قياسين على الأقل عشان يظهر الرسم</div>';return}
@@ -179,4 +180,4 @@ sb.auth.getSession().then(async r=>{const u=r.data&&r.data.session&&r.data.sessi
 });
 })();
 </script><!--lg0-->
-<script src="body3d.js?v=7" defer></script></body></html>
+<script src="body3d.js?v=8" defer></script></body></html>
