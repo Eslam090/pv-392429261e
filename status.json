@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:05:33+02:00",
+ "generated_at": "2026-12-04T20:06:44+02:00",
  "build": {
-  "commit": "46497c0"
+  "commit": "da8018e"
  },
  "live_image_url": "",
  "tasks": [
@@ -547,13 +547,13 @@
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 44,
+   "finished_steps": 45,
    "total_steps": 51,
-   "progress": 86,
+   "progress": 88,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:03",
-   "updated_at": "2026-12-04T20:03:00+02:00",
+   "last_update": "20:05",
+   "updated_at": "2026-12-04T20:05:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -741,7 +741,7 @@
     },
     {
      "name": "Sally Salama",
-     "done": false
+     "done": true
     },
     {
      "name": "Studio 8",
@@ -966,7 +966,7 @@
  ],
  "history": [
   {
-   "time": "20:04",
+   "time": "20:05",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1016,6 +1016,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:05",
- "tasks_updated": "20:03"
+ "last_deploy": "20:06",
+ "tasks_updated": "20:05"
 }
