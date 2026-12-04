@@ -1,7 +1,6 @@
 /* الجسم: قياسات + شارتات + المجسم 3D — بيانات حقيقية من جدول checkins */
 (function(){
 const $=id=>document.getElementById(id);
-const FIGF='img/fig0.jpg',FIGB='img/fig1.jpg';
 const MT=[['weight','الوزن','كجم'],['waist','الخصر','سم'],['abdomen_cm','البطن','سم'],['chest','الصدر','سم'],['shoulder_cm','عرض الكتف','سم'],['arm','الذراع','سم'],['forearm_cm','الساعد','سم'],['hips','الأرداف','سم'],['thigh','الفخذ','سم'],['calf_cm','السمانة','سم'],['body_fat','الدهون','٪'],['skeletal_muscle_kg','العضلات','كجم']];let dm='all';
 const ZF=[["arm", ["M102,184 C84,181 64,196 56,226 L58,262 C74,262 90,254 102,238 C98,222 98,202 102,184Z"]], ["chest", ["M104,200 C128,190 160,196 179,208 L179,282 C152,296 122,290 102,270 C98,245 100,220 104,200Z"]], ["arm", ["M62,266 C74,262 88,262 96,266 L93,322 C82,328 70,326 63,320 C58,300 58,282 62,266Z"]], ["arm", ["M50,338 C62,332 90,334 96,340 L88,420 C76,426 62,426 55,420 C50,392 48,364 50,338Z"]], ["waist", ["M164,300 H179 V322 H164Z", "M164,326 H179 V348 H164Z", "M164,352 H179 V376 H164Z"]], ["waist", ["M104,296 C124,308 148,318 161,330 L161,380 C132,384 112,376 101,360 C98,335 100,314 104,296Z"]], ["thigh", ["M108,442 C130,432 164,436 176,446 L173,542 C150,550 126,547 110,538 C104,505 104,470 108,442Z"]], [null, ["M108,592 C124,586 144,590 150,606 L143,692 C131,696 120,694 114,688 C106,660 104,620 108,592Z"]]],ZB=[[null, ["M181,144 C165,145 150,150 135,158 C120,165 108,172 104,178 C125,190 150,215 181,266Z"]], [null, ["M101,180 C86,178 66,195 58,225 L60,256 C75,253 92,246 102,232 C98,214 98,196 101,180Z"]], [null, ["M178,200 L152,208 C149,224 152,240 160,252 L178,240Z"]], [null, ["M104,238 C108,270 125,300 150,326 L180,326 L180,290 C166,272 156,258 152,250 C130,252 115,248 104,238Z"]], ["arm", ["M62,258 C76,255 92,253 100,257 L97,318 C85,324 71,322 63,314 C58,295 59,276 62,258Z"]], [null, ["M171,290 C177,302 180,330 180,354 L166,354 C160,326 160,306 163,290Z"]], ["hips", ["M114,428 C130,418 170,420 181,432 L181,484 C160,496 128,492 112,474 C108,460 108,442 114,428Z"]], ["thigh", ["M116,506 C140,500 172,504 177,512 L171,586 C150,594 128,592 118,584 C112,556 112,530 116,506Z"]], [null, ["M110,612 C126,604 158,606 168,622 L161,696 C149,701 129,699 121,691 C110,664 108,634 110,612Z"]]];
 function zsvg(Z,vw,ax,zc){return `<svg class="zs" viewBox="0 0 ${vw} 768">`+Z.map(([m,ps])=>{const c=m?zc(m):'#B9B9B9',d=ps.join(' ');return `<g fill="${c}" fill-opacity=".72" stroke="#111" stroke-width="1.5" stroke-linejoin="round" style="mix-blend-mode:multiply"><path d="${d}"/><path d="${d}" transform="translate(${2*ax} 0) scale(-1 1)"/></g>`}).join('')+'</svg>'}
@@ -20,10 +19,6 @@ function chart(ser,lbl,color){
   const lb=q.map((a,i)=>(i===0||i===q.length-1)?'<text x="'+X(a.d).toFixed(1)+'" y="'+(Y(+a.v)-11).toFixed(1)+'" font-size="14" font-weight="700" text-anchor="middle" fill="'+color+'" stroke="#F4E9D2" stroke-width="5" paint-order="stroke" dir="ltr">'+a.v+'</text>':'').join('');
   return '<div class="bch"><div class="bchl"><b>'+lbl+'</b><span dir="ltr">'+q[0].d+' → '+q[q.length-1].d+'</span></div>'+
     '<svg viewBox="0 0 '+Wd+' '+H+'" class="bsv" direction="ltr"><line x1="'+p+'" x2="'+(Wd-p)+'" y1="'+(H-p)+'" y2="'+(H-p)+'" stroke="#17120D" stroke-opacity=".35" stroke-width="2"/><path d="'+pa+'" fill="none" stroke="'+color+'" stroke-width="3.5" stroke-linejoin="round"/>'+dots+lb+'</svg></div>';
-}
-function figure(zc,back){
-  const Z=back?ZB:ZF;
-  return '<div class="bfw"><img src="'+(back?FIGB:FIGF)+'" alt="" loading="lazy">'+zsvg(Z,back?366:359,back?183:181,zc)+'</div>';
 }
 async function run(){
   const box=$('bodyin');if(!box)return;
@@ -47,9 +42,26 @@ async function run(){
   }).join('');
   box.innerHTML='<div class="bmg">'+cards+'</div>'+
     '<div class="bchs">'+chart(S.weight,'الوزن (كجم)','#D9391F')+chart(S.body_fat,'الدهون (٪)','#2457C5')+'</div>'+
-    '<div class="bfig">'+figure(zc,false)+figure(zc,true)+'</div>'+
-    '<div class="bnote">المجسم بيتلوّن حسب اتجاه كل قياس من أول قياس لآخره: أخضر = في اتجاه هدفك، أحمر = عكسه، رمادي = محتاج قياسين.</div>';
+    '<div class="bfig" id="bfig"></div>'+
+    '<div class="bnote" id="bfn"></div>';
   box.classList.remove('hide');
+  try{
+    const pr=ck.filter(r=>r.photos&&r.photos.length).pop();
+    const find=n=>pr&&pr.photos.find(x=>x.split('/').pop().indexOf(n)===0);
+    const pf=find('front'),pb=find('back'),fg=$('bfig'),fn=$('bfn');
+    const urls=[];
+    for(const [pa,lb] of [[pf,'قدام'],[pb,'ضهر']]){
+      if(!pa)continue;
+      const r=await sb.storage.from('checkin-photos').createSignedUrl(pa,600);
+      if(r.data&&r.data.signedUrl)urls.push([r.data.signedUrl,lb]);
+    }
+    if(urls.length){
+      fg.innerHTML=urls.map(u=>'<div class="bfw"><img src="'+u[0]+'" alt="'+u[1]+'" style="width:100%;height:auto;display:block"></div>').join('');
+      fn.textContent='الصور دي صورك إنت من آخر متابعة فيها صور، وبتظهرلك إنت بس.';
+    }else{
+      fg.innerHTML='<div class="bno">لسه مفيش صور جسم مرفوعة. لما ترفع صور قدام وضهر في المتابعة هتظهر هنا.</div>';
+    }
+  }catch(e){const fg=$('bfig');if(fg)fg.innerHTML='<div class="bno">لسه مفيش صور جسم مرفوعة.</div>'}
 }
 addEventListener('load',()=>setTimeout(()=>run().catch(()=>{}),1500));
 })();
