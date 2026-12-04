@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:12:47+02:00",
+ "generated_at": "2026-12-04T22:14:02+02:00",
  "build": {
-  "commit": "71a2e17"
+  "commit": "d1c2373"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:43",
-   "updated_at": "2026-12-04T20:43:00+02:00",
+   "last_update": "22:13",
+   "updated_at": "2026-12-04T22:13:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -1019,15 +1019,15 @@
     },
     {
      "name": "Khamayl Club",
-     "done": false
+     "done": true
     },
     {
      "name": "CrossFit Engine 38",
-     "done": false
+     "done": true
     },
     {
      "name": "TD Athletics",
-     "done": false
+     "done": true
     },
     {
      "name": "Fight Club Egypt",
@@ -1148,6 +1148,11 @@
  ],
  "history": [
   {
+   "time": "22:12",
+   "task": "الموقع",
+   "action": "تحديث على الموقع"
+  },
+  {
    "time": "22:09",
    "task": "الموقع",
    "action": "تحسين حاسبة السعرات"
@@ -1166,13 +1171,8 @@
    "time": "18:39",
    "task": "الموقع",
    "action": "تحديث على الموقع"
-  },
-  {
-   "time": "17:21",
-   "task": "الموقع",
-   "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:12",
- "tasks_updated": "22:03"
+ "last_deploy": "22:14",
+ "tasks_updated": "22:13"
 }
