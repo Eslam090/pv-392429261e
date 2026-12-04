@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:17:44+02:00",
+ "generated_at": "2026-12-04T20:17:48+02:00",
  "build": {
-  "commit": "5b287b0"
+  "commit": "d8d20b4"
  },
  "live_image_url": "",
  "tasks": [
@@ -754,7 +754,7 @@
     },
     {
      "name": "SK Martial Arts",
-     "done": false
+     "done": true
     }
    ],
    "progress": 0
@@ -974,7 +974,7 @@
  ],
  "history": [
   {
-   "time": "20:15",
+   "time": "20:17",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
