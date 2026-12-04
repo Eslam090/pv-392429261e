@@ -1,5 +1,5 @@
 (function(){const colors=['#D9391F','#8FBF4A','#17120D'];function paint(){
- if(document.documentElement.classList.contains('ct'))return;
+ if(document.documentElement.classList.contains('ct')||document.documentElement.dataset.pft==='dark')return;
  let st=document.getElementById('ink3css');if(!st){st=document.createElement('style');st.id='ink3css';document.head.appendChild(st)}st.textContent=`
  body .btn:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body .cta:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body .hm2-ctas a:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body .tb:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body .tb.on:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body .b:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body button:not(#mbl *):not(#tch *):not(#dsk *):not(header *),body a.b:not(#mbl *):not(#tch *):not(#dsk *):not(header *){background:linear-gradient(180deg,#FFFDF6,#F5EAD0)!important;color:#17120D!important;-webkit-text-fill-color:#17120D!important;border:3px solid #17120D!important;border-radius:12px!important;box-shadow:0 5px 0 #17120D,inset 0 2px 0 #ffffffcc!important;text-shadow:none!important}
  body .btn:active:not(#dsk *),body button:active:not(#dsk *){transform:translateY(4px)!important;box-shadow:0 1px 0 #17120D!important}
@@ -36,7 +36,7 @@
    return false;
  }
  function tokens(){
-   if(document.getElementById('rd4tokens'))return;
+   if(document.getElementById('rd4tokens')||document.documentElement.dataset.pft==='dark')return;
    const st=document.createElement('style');st.id='rd4tokens';
    st.textContent='';
    document.head.appendChild(st);
@@ -57,7 +57,7 @@
      if(_imgBehind(e,bg.stop))continue;
      const cur=_p(cs.color);if(!cur)continue;
      if(_ratio(cur,b)>=4.2)continue;
-     const want=_lum(b)>.42?INK:PAPER;
+     const want=_lum(b)>(document.documentElement.dataset.pft==='dark'?.2:.42)?INK:PAPER;
      e.style.setProperty('color',want,'important');
      e.style.setProperty('-webkit-text-fill-color',want,'important');
    }
