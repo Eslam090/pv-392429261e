@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T18:40:56+02:00",
+ "generated_at": "2026-12-04T19:06:41+02:00",
  "build": {
-  "commit": "96444a9"
+  "commit": "da136cd"
  },
  "live_image_url": "",
  "tasks": [
@@ -384,9 +384,33 @@
     "عمق وضغطة للخطوات والأزرار"
    ],
    "tracked": true
+  },
+  {
+   "id": 22,
+   "title": "فحص أمان صور الجسم",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 2,
+   "total_steps": 3,
+   "progress": 67,
+   "eta_minutes": null,
+   "start_time": "17:35",
+   "last_update": "18:36",
+   "updated_at": "2026-12-04T18:36:00+02:00",
+   "recent_sub_actions": [
+    "دخول من غير تسجيل للصور: مرفوض",
+    "مفيش ملفات أو روابط عامة في الريبو",
+    "اختبار متدرب تاني لسه مستني إذن حساب تجريبي"
+   ],
+   "tracked": true
   }
  ],
  "history": [
+  {
+   "time": "18:40",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "18:39",
    "task": "الموقع",
@@ -431,13 +455,8 @@
    "time": "16:01",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
-  },
-  {
-   "time": "15:58",
-   "task": "الموقع",
-   "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "18:40",
+ "last_deploy": "19:06",
  "tasks_updated": "18:41"
 }
