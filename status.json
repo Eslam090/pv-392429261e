@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:48:17+02:00",
+ "generated_at": "2026-12-04T22:51:36+02:00",
  "build": {
-  "commit": "39600ed"
+  "commit": "9cbd47d"
  },
  "live_image_url": "",
  "tasks": [
@@ -1206,10 +1206,11 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "22:48",
-   "updated_at": "2026-12-04T22:48:00+02:00",
+   "last_update": "22:51",
+   "updated_at": "2026-12-04T22:51:00+02:00",
    "recent_sub_actions": [
-    "باقي الثريدات في الطابور"
+    "خلصوا Ride Egypt وGold's Gym Beverly Hills",
+    "الدورة الجاية تقديرا 11:10: RYZE وKatameya Heights وKSC وCORE LIFE"
    ],
    "tracked": false,
    "items": [
@@ -1219,6 +1220,22 @@
     },
     {
      "name": "Gold's Gym Beverly Hills",
+     "done": true
+    },
+    {
+     "name": "RYZE",
+     "done": false
+    },
+    {
+     "name": "Katameya Heights Club",
+     "done": false
+    },
+    {
+     "name": "KSC Petrosport Club",
+     "done": false
+    },
+    {
+     "name": "CORE Life Egypt",
      "done": false
     }
    ],
@@ -1227,7 +1244,7 @@
  ],
  "history": [
   {
-   "time": "22:31",
+   "time": "22:48",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1247,6 +1264,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:48",
- "tasks_updated": "22:48"
+ "last_deploy": "22:51",
+ "tasks_updated": "22:51"
 }
