@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:59:45+02:00",
+ "generated_at": "2026-12-04T23:10:17+02:00",
  "build": {
-  "commit": "7ad74f9"
+  "commit": "13f6682"
  },
  "live_image_url": "",
  "tasks": [
@@ -954,12 +954,11 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "22:48",
-   "updated_at": "2026-12-04T22:30:00+02:00",
+   "last_update": "23:10",
+   "updated_at": "2026-12-04T23:10:00+02:00",
    "recent_sub_actions": [
-    "٣ دي إمات اتبعتت 10:24–10:26",
-    "٣ دي إمات اتبعتت 10:27–10:30",
-    "٦ دي إمات واقفين لحد ما التنضيف يخلص"
+    "اتبعتن F45 Training Egypt وElevate Gym",
+    "F45 محتاج مراجعة سلايد"
    ],
    "tracked": false,
    "items": [
@@ -1085,11 +1084,11 @@
     },
     {
      "name": "F45 Training Egypt",
-     "done": false
+     "done": true
     },
     {
      "name": "Elevate Gym",
-     "done": false
+     "done": true
     },
     {
      "name": "Revolt Fitness",
@@ -1206,11 +1205,11 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "22:59",
-   "updated_at": "2026-12-04T22:59:00+02:00",
+   "last_update": "23:10",
+   "updated_at": "2026-12-04T23:10:00+02:00",
    "recent_sub_actions": [
-    "خلصوا Ride Egypt وGold's Gym Beverly Hills",
-    "بيتنضف دلوقتي: Katameya Heights وRYZE",
+    "خلصوا Ride Egypt وGold's Gym Beverly Hills وRYZE",
+    "بيتنضف دلوقتي: Katameya Heights",
     "الباقي في الطابور"
    ],
    "tracked": false,
@@ -1225,7 +1224,7 @@
     },
     {
      "name": "RYZE",
-     "done": false
+     "done": true
     },
     {
      "name": "Katameya Heights Club",
@@ -1245,7 +1244,7 @@
  ],
  "history": [
   {
-   "time": "22:51",
+   "time": "22:59",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1265,6 +1264,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:59",
- "tasks_updated": "22:59"
+ "last_deploy": "23:10",
+ "tasks_updated": "23:10"
 }
