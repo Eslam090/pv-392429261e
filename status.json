@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:01:41+02:00",
+ "generated_at": "2026-12-04T20:03:03+02:00",
  "build": {
-  "commit": "35b0141"
+  "commit": "6400ead"
  },
  "live_image_url": "",
  "tasks": [
@@ -547,13 +547,13 @@
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 36,
-   "total_steps": 45,
-   "progress": 80,
+   "finished_steps": 44,
+   "total_steps": 51,
+   "progress": 86,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "19:47",
-   "updated_at": "2026-12-04T19:47:00+02:00",
+   "last_update": "20:03",
+   "updated_at": "2026-12-04T20:03:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -600,19 +600,19 @@
      "done": true
     },
     {
-     "name": "Stamina Sports & Fitness",
-     "done": true
-    },
-    {
      "name": "Fitness Factory",
      "done": true
     },
     {
-     "name": "Fibers Club",
+     "name": "Stamina Sports & Fitness",
      "done": true
     },
     {
      "name": "BeFit 360",
+     "done": true
+    },
+    {
+     "name": "Fibers Club",
      "done": true
     },
     {
@@ -624,10 +624,6 @@
      "done": true
     },
     {
-     "name": "HIT Egypt",
-     "done": true
-    },
-    {
      "name": "Khamayl Club",
      "done": true
     },
@@ -636,15 +632,7 @@
      "done": true
     },
     {
-     "name": "Revamp",
-     "done": true
-    },
-    {
-     "name": "Fitness Pro",
-     "done": true
-    },
-    {
-     "name": "Transformers Gym",
+     "name": "HIT Egypt / HIT HAUS",
      "done": true
     },
     {
@@ -652,11 +640,15 @@
      "done": true
     },
     {
-     "name": "Fitness Egypt Online",
+     "name": "Revamp",
      "done": true
     },
     {
-     "name": "CrossFit Engine 38",
+     "name": "Transformers Gym",
+     "done": true
+    },
+    {
+     "name": "Fitness Pro",
      "done": true
     },
     {
@@ -664,7 +656,11 @@
      "done": true
     },
     {
-     "name": "Spark Fitness & Performance",
+     "name": "CrossFit Engine 38",
+     "done": true
+    },
+    {
+     "name": "Fitness Egypt Online",
      "done": true
     },
     {
@@ -672,16 +668,12 @@
      "done": true
     },
     {
+     "name": "Spark Fitness & Performance",
+     "done": true
+    },
+    {
      "name": "Carved Studios",
      "done": true
-    },
-    {
-     "name": "Pulse Fitness",
-     "done": true
-    },
-    {
-     "name": "Ignite",
-     "done": false
     },
     {
      "name": "B-URN",
@@ -705,11 +697,11 @@
     },
     {
      "name": "The Movement Lab",
-     "done": false
+     "done": true
     },
     {
      "name": "Motion Studios",
-     "done": false
+     "done": true
     },
     {
      "name": "Alpha Fit",
@@ -717,22 +709,34 @@
     },
     {
      "name": "UN1T",
-     "done": false
+     "done": true
     },
     {
      "name": "Ride Egypt",
-     "done": false
+     "done": true
     },
     {
      "name": "Shakti Studio",
-     "done": false
+     "done": true
     },
     {
      "name": "Sync Pilates",
-     "done": false
+     "done": true
     },
     {
      "name": "Pilates with Fadia",
+     "done": true
+    },
+    {
+     "name": "Women Temple",
+     "done": true
+    },
+    {
+     "name": "Eve's Gym",
+     "done": true
+    },
+    {
+     "name": "Pulse Fitness",
      "done": false
     },
     {
@@ -756,7 +760,7 @@
      "done": false
     },
     {
-     "name": "SK Martial Arts Academy",
+     "name": "SK Martial Arts",
      "done": false
     }
    ]
@@ -978,6 +982,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:01",
- "tasks_updated": "19:47"
+ "last_deploy": "20:03",
+ "tasks_updated": "20:03"
 }
