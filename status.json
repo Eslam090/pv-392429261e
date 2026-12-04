@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T00:38:01+02:00",
+ "generated_at": "2026-12-05T01:13:38+02:00",
  "build": {
-  "commit": "c201197"
+  "commit": "30e48e2"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,12 +1207,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "00:37",
-   "updated_at": "2026-12-05T00:37:00+02:00",
+   "last_update": "01:13",
+   "updated_at": "2026-12-05T01:13:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
     "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE",
-    "الباقي في الطابور"
+    "CORE LIFE (الحساب الرسمي التاني) اتأكد وإسلام وافق عليه",
+    "الجاي: Stamina"
    ],
    "tracked": false,
    "items": [
@@ -1282,7 +1283,7 @@
  ],
  "history": [
   {
-   "time": "00:23",
+   "time": "00:38",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1302,6 +1303,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "00:38",
- "tasks_updated": "00:37"
+ "last_deploy": "01:13",
+ "tasks_updated": "01:13"
 }
