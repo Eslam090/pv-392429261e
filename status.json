@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:26:33+02:00",
+ "generated_at": "2026-12-04T22:27:57+02:00",
  "build": {
-  "commit": "c4641c4"
+  "commit": "3a30c71"
  },
  "live_image_url": "",
  "tasks": [
@@ -756,9 +756,6 @@
    "title": "دي إم إنستجرام لباقي الجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 4,
-   "total_steps": 32,
-   "progress": 13,
    "eta_minutes": null,
    "start_time": "19:25",
    "last_update": "19:35",
@@ -766,7 +763,7 @@
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
-   "tracked": true,
+   "tracked": false,
    "items": [
     {
      "name": "Gold's Gym Elite",
@@ -896,7 +893,8 @@
      "name": "Zone Gym",
      "done": false
     }
-   ]
+   ],
+   "progress": 0
   },
   {
    "id": 33,
@@ -1202,7 +1200,7 @@
  ],
  "history": [
   {
-   "time": "22:24",
+   "time": "22:26",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1222,6 +1220,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:26",
+ "last_deploy": "22:27",
  "tasks_updated": "22:26"
 }
