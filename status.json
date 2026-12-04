@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:18:28+02:00",
+ "generated_at": "2026-12-04T22:18:52+02:00",
  "build": {
-  "commit": "2c769c5"
+  "commit": "76a5b43"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "22:13",
-   "updated_at": "2026-12-04T22:13:00+02:00",
+   "last_update": "22:17",
+   "updated_at": "2026-12-04T22:17:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -1035,11 +1035,11 @@
     },
     {
      "name": "SK Martial Arts Academy",
-     "done": false
+     "done": true
     },
     {
      "name": "Silver Giant Fitness",
-     "done": false
+     "done": true
     },
     {
      "name": "Venom Fitness Academy",
@@ -1148,7 +1148,7 @@
  ],
  "history": [
   {
-   "time": "22:15",
+   "time": "22:18",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1166,13 +1166,8 @@
    "time": "19:51",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
-  },
-  {
-   "time": "18:39",
-   "task": "الموقع",
-   "action": "تحديث على الموقع"
   }
  ],
  "last_deploy": "22:18",
- "tasks_updated": "22:13"
+ "tasks_updated": "22:17"
 }
