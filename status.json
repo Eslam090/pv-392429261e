@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:19:07+02:00",
+ "generated_at": "2026-12-04T19:23:12+02:00",
  "build": {
-  "commit": "566bb12"
+  "commit": "e1c9dad"
  },
  "live_image_url": "",
  "tasks": [
@@ -512,24 +512,40 @@
    "id": 29,
    "title": "دي إم إنستجرام للجيمات مع صور العرض",
    "owner": "chat2",
-   "status": "running",
-   "finished_steps": 1,
+   "status": "completed",
+   "finished_steps": 4,
    "total_steps": 4,
-   "progress": 25,
+   "progress": 100,
    "eta_minutes": null,
    "start_time": "19:05",
-   "last_update": "19:14",
-   "updated_at": "2026-12-04T19:14:00+02:00",
+   "last_update": "19:22",
+   "updated_at": "2026-12-04T19:22:00+02:00",
    "recent_sub_actions": [
-    "خلص: Gold's Gym Elite (19:13)",
-    "شغال: Max Gym ثم RYZE ثم Town Gym"
+    "خلصت الأربعة: Gold's Gym Elite، Max Gym، RYZE، Town Gym (19:22)"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 30,
+   "title": "قرار إسلام على دفعة تانية",
+   "owner": "chat2",
+   "status": "waiting",
+   "finished_steps": 0,
+   "total_steps": 1,
+   "progress": 0,
+   "eta_minutes": null,
+   "start_time": "19:22",
+   "last_update": "19:23",
+   "updated_at": "2026-12-04T19:23:00+02:00",
+   "recent_sub_actions": [
+    "مستني قرار إسلام"
    ],
    "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:16",
+   "time": "19:19",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -579,6 +595,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:19",
- "tasks_updated": "19:14"
+ "last_deploy": "19:23",
+ "tasks_updated": "19:23"
 }
