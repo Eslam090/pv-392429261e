@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T17:20:23+02:00",
+ "generated_at": "2026-12-04T17:21:58+02:00",
  "build": {
-  "commit": "d452839"
+  "commit": "8ec9227"
  },
  "live_image_url": "",
  "tasks": [
@@ -295,6 +295,60 @@
     "إيراد الشهر بقى ٢٬٠٠٠ ج"
    ],
    "tracked": true
+  },
+  {
+   "id": 17,
+   "title": "الجسم: صور المتدرب نفسه وزرار في المنيو",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "17:08",
+   "last_update": "17:21",
+   "updated_at": "2026-12-04T17:21:00+02:00",
+   "recent_sub_actions": [
+    "صور قدام/ضهر من صور المتابعة بتاعته",
+    "اتشال المجسم الثابت",
+    "عنصر «الجسم» في المنيو"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 18,
+   "title": "قايمة المشتريات لـ١٥ يوم",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "17:08",
+   "last_update": "17:21",
+   "updated_at": "2026-12-04T17:21:00+02:00",
+   "recent_sub_actions": [
+    "الكميات ×١٥ من الخطة الفعلية"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 19,
+   "title": "ترتيب هيدر لوحة المتدرب",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 3,
+   "total_steps": 3,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "17:08",
+   "last_update": "17:21",
+   "updated_at": "2026-12-04T17:21:00+02:00",
+   "recent_sub_actions": [
+    "من غير تداخل على الديسكتوب",
+    "الموبايل متراجع"
+   ],
+   "tracked": true
   }
  ],
  "history": [
@@ -349,6 +403,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "17:20",
- "tasks_updated": "17:07"
+ "last_deploy": "17:21",
+ "tasks_updated": "17:21"
 }
