@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:43:17+02:00",
+ "generated_at": "2026-12-04T21:01:23+02:00",
  "build": {
-  "commit": "d43a8fc"
+  "commit": "6a4a35b"
  },
  "live_image_url": "",
  "tasks": [
@@ -1107,8 +1107,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": null,
-   "last_update": "20:43",
-   "updated_at": "2026-12-04T20:43:00+02:00",
+   "last_update": "21:00",
+   "updated_at": "2026-12-04T21:00:00+02:00",
    "recent_sub_actions": [
     "مأكد من إسلام، مستني التنفيذ"
    ],
@@ -1128,7 +1128,7 @@
     },
     {
      "name": "Town Gym",
-     "done": false
+     "done": true
     },
     {
      "name": "Gold's Gym Beverly Hills",
@@ -1183,6 +1183,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:43",
- "tasks_updated": "20:43"
+ "last_deploy": "21:01",
+ "tasks_updated": "21:00"
 }
