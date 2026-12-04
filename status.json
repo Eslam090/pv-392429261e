@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T23:26:48+02:00",
+ "generated_at": "2026-12-04T23:41:09+02:00",
  "build": {
-  "commit": "faaf9cd"
+  "commit": "8a9e0bd"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,12 +1207,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "23:25",
-   "updated_at": "2026-12-04T23:25:00+02:00",
+   "last_update": "23:40",
+   "updated_at": "2026-12-04T23:40:00+02:00",
    "recent_sub_actions": [
-    "خلصوا Ride Egypt وGold's Gym Beverly Hills وRYZE",
-    "بيتنضف دلوقتي: Katameya Heights",
-    "وبعد كده فحص وتنضيف كل الثريدات"
+    "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
+    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE",
+    "Women Temple: النص اتنضف والألبوم لسه"
    ],
    "tracked": false,
    "items": [
@@ -1238,6 +1238,42 @@
     },
     {
      "name": "CORE Life Egypt",
+     "done": false
+    },
+    {
+     "name": "Women Temple",
+     "done": false
+    },
+    {
+     "name": "Stamina Sports & Fitness",
+     "done": false
+    },
+    {
+     "name": "Fitness Factory",
+     "done": false
+    },
+    {
+     "name": "Strike Gym",
+     "done": false
+    },
+    {
+     "name": "Muscles Factory",
+     "done": false
+    },
+    {
+     "name": "Town Gym",
+     "done": false
+    },
+    {
+     "name": "Gold's Gym Elite",
+     "done": false
+    },
+    {
+     "name": "Max Gym",
+     "done": false
+    },
+    {
+     "name": "F45 Training Egypt",
      "done": false
     }
    ],
@@ -1266,6 +1302,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "23:26",
- "tasks_updated": "23:25"
+ "last_deploy": "23:41",
+ "tasks_updated": "23:40"
 }
