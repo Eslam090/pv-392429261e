@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:13:51+02:00",
+ "generated_at": "2026-12-04T19:15:13+02:00",
  "build": {
-  "commit": "6b63dba"
+  "commit": "7ce60a8"
  },
  "live_image_url": "",
  "tasks": [
@@ -493,7 +493,7 @@
   },
   {
    "id": 28,
-   "title": "إرسال ٥ إيميلات للجيمات",
+   "title": "إرسال ٥ إيميلات: Gold's Gym Egypt، UFC Gym Egypt، LA7 Gym، Move Gym & Fitness، B38 Gym",
    "owner": "chat2",
    "status": "completed",
    "finished_steps": 1,
@@ -510,25 +510,26 @@
   },
   {
    "id": 29,
-   "title": "إرسال دي إم إنستجرام لـ٤ جيمات مع صور العرض",
+   "title": "دي إم إنستجرام للجيمات مع صور العرض",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 0,
-   "total_steps": 1,
-   "progress": 0,
+   "finished_steps": 1,
+   "total_steps": 4,
+   "progress": 25,
    "eta_minutes": null,
    "start_time": "19:05",
-   "last_update": "19:13",
-   "updated_at": "2026-12-04T19:13:00+02:00",
+   "last_update": "19:14",
+   "updated_at": "2026-12-04T19:14:00+02:00",
    "recent_sub_actions": [
-    "بيتبعت دلوقتي"
+    "خلص: Gold's Gym Elite (19:13)",
+    "شغال: Max Gym ثم RYZE ثم Town Gym"
    ],
    "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:12",
+   "time": "19:13",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -578,6 +579,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:13",
+ "last_deploy": "19:15",
  "tasks_updated": "19:14"
 }
