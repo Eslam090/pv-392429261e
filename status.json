@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T17:09:41+02:00",
+ "generated_at": "2026-12-04T17:11:21+02:00",
  "build": {
-  "commit": "dfd0a79"
+  "commit": "767d13c"
  },
  "live_image_url": "",
  "tasks": [
@@ -349,6 +349,6 @@
    "action": "تحسين صفحة الحساب"
   }
  ],
- "last_deploy": "17:09",
+ "last_deploy": "17:11",
  "tasks_updated": "17:07"
 }
