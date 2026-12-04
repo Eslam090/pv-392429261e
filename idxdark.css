@@ -47,3 +47,6 @@ html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .plan.hot .pfb
 @media(max-width:760px){
 html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .plan.hot .pfrib{transform:rotate(-1.5deg)!important}
 }
+html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .pfp.c{font-size:46px!important;font-weight:800!important;letter-spacing:.02em!important;padding:10px 26px 16px!important;line-height:1.25!important;box-sizing:content-box!important;white-space:nowrap!important}
+html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .pfp.c{background-image:none!important;background-color:#FF3EA5!important;box-shadow:0 6px 0 #F2E2B8!important;border-radius:4px!important}
+html[data-pft][data-theme] body:not(#_a):not(#_b):not(#_c) #plans .pfp{ -webkit-mask-image:none!important; mask-image:none!important; }
