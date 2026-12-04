@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:42:01+02:00",
+ "generated_at": "2026-12-04T19:47:43+02:00",
  "build": {
-  "commit": "33f19ba"
+  "commit": "2cb2383"
  },
  "live_image_url": "",
  "tasks": [
@@ -547,13 +547,13 @@
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
    "status": "running",
-   "finished_steps": 35,
+   "finished_steps": 36,
    "total_steps": 45,
-   "progress": 78,
+   "progress": 80,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "19:41",
-   "updated_at": "2026-12-04T19:41:00+02:00",
+   "last_update": "19:47",
+   "updated_at": "2026-12-04T19:47:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -677,11 +677,11 @@
     },
     {
      "name": "CLAY Pilates",
-     "done": true
+     "done": false
     },
     {
      "name": "Pulse Fitness",
-     "done": false
+     "done": true
     },
     {
      "name": "Ignite",
@@ -717,7 +717,7 @@
     },
     {
      "name": "Alpha Fit",
-     "done": false
+     "done": true
     },
     {
      "name": "UN1T",
@@ -891,7 +891,7 @@
  ],
  "history": [
   {
-   "time": "19:38",
+   "time": "19:42",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -941,6 +941,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:42",
- "tasks_updated": "19:41"
+ "last_deploy": "19:47",
+ "tasks_updated": "19:47"
 }
