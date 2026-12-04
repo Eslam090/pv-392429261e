@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:18:52+02:00",
+ "generated_at": "2026-12-04T22:20:33+02:00",
  "build": {
-  "commit": "76a5b43"
+  "commit": "9f38b9f"
  },
  "live_image_url": "",
  "tasks": [
@@ -1144,6 +1144,58 @@
     }
    ],
    "progress": 0
+  },
+  {
+   "id": 38,
+   "title": "لوحة المدرب: تقسيم الكروت والمشابك وتارجت الدخل",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "22:11",
+   "last_update": "22:20",
+   "updated_at": "2026-12-04T22:20:00+02:00",
+   "recent_sub_actions": [
+    "اتصلح التقسيم واتضافت المشابك",
+    "كارت تارجت الدخل اتنشر"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 39,
+   "title": "الحاسبة: الشرائح والقوايم والنتيجة",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "20:08",
+   "last_update": "20:12",
+   "updated_at": "2026-12-04T20:12:00+02:00",
+   "recent_sub_actions": [
+    "اتصلحت الشرائح والقوايم"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 40,
+   "title": "نصوص الموقع: أونلاين والعرض والإصابة",
+   "owner": "me",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "22:19",
+   "last_update": "22:21",
+   "updated_at": "2026-12-04T22:21:00+02:00",
+   "recent_sub_actions": [
+    "اتضافت أسئلة الشروط واتعدل سطر الإصابة"
+   ],
+   "tracked": true
   }
  ],
  "history": [
@@ -1168,6 +1220,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:18",
- "tasks_updated": "22:17"
+ "last_deploy": "22:20",
+ "tasks_updated": "22:21"
 }
