@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:25:16+02:00",
+ "generated_at": "2026-12-04T19:30:48+02:00",
  "build": {
-  "commit": "3c28f6a"
+  "commit": "4a3ea2a"
  },
  "live_image_url": "",
  "tasks": [
@@ -544,25 +544,25 @@
   },
   {
    "id": 31,
-   "title": "إرسال باقي الإيميلات والدي إمات لباقي الجيمات بالترتيب",
+   "title": "إرسال الإيميلات ثم الدي إمات على إنستجرام لباقي الجيمات",
    "owner": "chat2",
    "status": "running",
    "finished_steps": 0,
-   "total_steps": 1,
+   "total_steps": 0,
    "progress": 0,
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "19:25",
-   "updated_at": "2026-12-04T19:25:00+02:00",
+   "last_update": "19:30",
+   "updated_at": "2026-12-04T19:30:00+02:00",
    "recent_sub_actions": [
-    "بدأت ١٩:٢٥"
+    "العدد الفعلي غير متحقق منه"
    ],
-   "tracked": true
+   "tracked": false
   }
  ],
  "history": [
   {
-   "time": "19:23",
+   "time": "19:25",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -612,6 +612,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:25",
- "tasks_updated": "19:25"
+ "last_deploy": "19:30",
+ "tasks_updated": "19:30"
 }
