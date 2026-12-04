@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:40:56+02:00",
+ "generated_at": "2026-12-04T20:43:09+02:00",
  "build": {
-  "commit": "0132cec"
+  "commit": "d494cc7"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:40",
-   "updated_at": "2026-12-04T20:40:00+02:00",
+   "last_update": "20:43",
+   "updated_at": "2026-12-04T20:43:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -1015,7 +1015,7 @@
     },
     {
      "name": "Muscles Factory",
-     "done": false
+     "done": true
     },
     {
      "name": "Khamayl Club",
@@ -1119,7 +1119,7 @@
  ],
  "history": [
   {
-   "time": "20:38",
+   "time": "20:40",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1154,6 +1154,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:40",
- "tasks_updated": "20:40"
+ "last_deploy": "20:43",
+ "tasks_updated": "20:43"
 }
