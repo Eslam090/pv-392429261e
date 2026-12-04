@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:19:50+02:00",
+ "generated_at": "2026-12-04T20:22:37+02:00",
  "build": {
-  "commit": "f5e9d7b"
+  "commit": "b58051b"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,14 +956,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:19",
-   "updated_at": "2026-12-04T20:19:00+02:00",
+   "last_update": "20:22",
+   "updated_at": "2026-12-04T20:22:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
     {
      "name": "Katameya Heights Club",
-     "done": false
+     "done": true
     },
     {
      "name": "Women Temple",
@@ -999,7 +999,7 @@
  ],
  "history": [
   {
-   "time": "20:18",
+   "time": "20:19",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1049,6 +1049,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:19",
- "tasks_updated": "20:19"
+ "last_deploy": "20:22",
+ "tasks_updated": "20:22"
 }
