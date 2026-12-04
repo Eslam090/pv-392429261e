@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:24:07+02:00",
+ "generated_at": "2026-12-04T22:26:33+02:00",
  "build": {
-  "commit": "0dcba3c"
+  "commit": "c4641c4"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,9 +956,11 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "22:17",
-   "updated_at": "2026-12-04T22:17:00+02:00",
-   "recent_sub_actions": [],
+   "last_update": "22:26",
+   "updated_at": "2026-12-04T22:26:00+02:00",
+   "recent_sub_actions": [
+    "٣ دي إمات اتبعتت 10:24–10:26"
+   ],
    "tracked": false,
    "items": [
     {
@@ -1055,15 +1057,15 @@
     },
     {
      "name": "Nun Center",
-     "done": false
+     "done": true
     },
     {
      "name": "Osana Family Wellness",
-     "done": false
+     "done": true
     },
     {
      "name": "The Movement Lab",
-     "done": false
+     "done": true
     },
     {
      "name": "Alpha Fit",
@@ -1200,7 +1202,7 @@
  ],
  "history": [
   {
-   "time": "22:22",
+   "time": "22:24",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1220,6 +1222,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:24",
- "tasks_updated": "22:21"
+ "last_deploy": "22:26",
+ "tasks_updated": "22:26"
 }
