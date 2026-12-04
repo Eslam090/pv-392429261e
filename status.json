@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:38:44+02:00",
+ "generated_at": "2026-12-04T20:40:56+02:00",
  "build": {
-  "commit": "7140375"
+  "commit": "0132cec"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:38",
-   "updated_at": "2026-12-04T20:38:00+02:00",
+   "last_update": "20:40",
+   "updated_at": "2026-12-04T20:40:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -1011,7 +1011,7 @@
     },
     {
      "name": "Strike Gym",
-     "done": false
+     "done": true
     },
     {
      "name": "Muscles Factory",
@@ -1099,11 +1099,27 @@
     }
    ],
    "progress": 0
+  },
+  {
+   "id": 37,
+   "title": "إعادة إرسال ٧ رسايل مصلحة",
+   "owner": "chat2",
+   "status": "running",
+   "eta_minutes": null,
+   "start_time": null,
+   "last_update": "20:40",
+   "updated_at": "2026-12-04T20:40:00+02:00",
+   "recent_sub_actions": [
+    "مستني التأكيد"
+   ],
+   "tracked": false,
+   "items": [],
+   "progress": 0
   }
  ],
  "history": [
   {
-   "time": "20:36",
+   "time": "20:38",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1136,13 +1152,8 @@
    "time": "17:14",
    "task": "الموقع",
    "action": "تحديث على الموقع"
-  },
-  {
-   "time": "17:07",
-   "task": "الموقع",
-   "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "20:38",
- "tasks_updated": "20:38"
+ "last_deploy": "20:40",
+ "tasks_updated": "20:40"
 }
