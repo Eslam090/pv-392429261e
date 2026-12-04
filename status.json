@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T21:51:47+02:00",
+ "generated_at": "2026-12-04T22:05:06+02:00",
  "build": {
-  "commit": "a6f8f49"
+  "commit": "d1adbf4"
  },
  "live_image_url": "",
  "tasks": [
@@ -1104,13 +1104,13 @@
    "id": 37,
    "title": "إعادة إرسال ٧ رسايل مصلحة",
    "owner": "chat2",
-   "status": "running",
+   "status": "completed",
    "eta_minutes": null,
    "start_time": null,
-   "last_update": "21:50",
-   "updated_at": "2026-12-04T21:50:00+02:00",
+   "last_update": "22:03",
+   "updated_at": "2026-12-04T22:03:00+02:00",
    "recent_sub_actions": [
-    "مأكد من إسلام، مستني التنفيذ"
+    "اتصلحوا واتبعتوا تاني"
    ],
    "tracked": false,
    "items": [
@@ -1140,7 +1140,7 @@
     },
     {
      "name": "KSC Petrosport Club",
-     "done": false
+     "done": true
     }
    ],
    "progress": 0
@@ -1148,7 +1148,7 @@
  ],
  "history": [
   {
-   "time": "21:49",
+   "time": "21:51",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1173,6 +1173,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "21:51",
- "tasks_updated": "21:50"
+ "last_deploy": "22:05",
+ "tasks_updated": "22:03"
 }
