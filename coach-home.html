@@ -160,7 +160,7 @@ function bind(){
  bind();
  const f8=iso(new Date(Date.now()-56*DAY));
  const [p,c,n,ph,b]=await Promise.all([sb.from('profiles').select('id,full_name,role').eq('role','trainee'),sb.from('checkins').select('user_id,week_date,adherence').gte('week_date',f8).limit(2000),sb.from('coach_notes').select('client_id,note').like('note','PAY|%').limit(2000),sb.from('client_phases').select('*'),sb.from('booking_requests').select('id,status').eq('status','pending')]);
- P=(p.data||[]).filter(x=>!/تجريب/.test(String(x.full_name||'')));C=c.data||[];
+ P=(p.data||[]);C=c.data||[];
  PAY=(n.data||[]).map(r=>{const m=/^PAY\|([0-9.]+)\|(\d{4}-\d{2}-\d{2})\|(\d+)\|?(.*)$/.exec(String(r.note||''));return m?{amt:+m[1],date:m[2],months:+m[3],name:m[4]||'',cid:r.client_id}:null}).filter(Boolean);
  (ph.data||[]).forEach(r=>PH[r.client_id]=r);bk=(b.data||[]).length;
  render()})();

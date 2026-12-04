@@ -201,7 +201,7 @@ async function boot(){
   sb.from('workout_plans').select('id,client_id,title,created_at').limit(500),
   sb.from('plan_exercises').select('*').order('position').limit(5000),
   sb.from('messages').select('*').order('created_at',{ascending:false}).limit(2000)]);
- P=(p.data||[]).filter(x=>!/تجريب/.test(String(x.full_name||'')));
+ P=(p.data||[]);
  C=c.data||[];W=w.data||[];K=k.data||[];N=n.data||[];A=as.data||[];DP=dp.data||[];WP=wp.data||[];PX=px.data||[];MSG=ms.error?[]:(ms.data||[]);
  document.body.classList.add('mob');
  const root=document.createElement('div');root.id='mbl';document.body.appendChild(root);
