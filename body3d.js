@@ -63,5 +63,6 @@ async function run(){
     }
   }catch(e){const fg=$('bfig');if(fg)fg.innerHTML='<div class="bno">لسه مفيش صور جسم مرفوعة.</div>'}
 }
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#bodytg');if(!b)return;const sx=$('bodysx'),c=sx.classList.toggle('cl');b.setAttribute('aria-expanded',c?'false':'true')});
 addEventListener('load',()=>setTimeout(()=>run().catch(()=>{}),1500));
 })();
