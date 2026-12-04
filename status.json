@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:17:48+02:00",
+ "generated_at": "2026-12-04T20:18:00+02:00",
  "build": {
-  "commit": "d8d20b4"
+  "commit": "a170e2c"
  },
  "live_image_url": "",
  "tasks": [
@@ -546,11 +546,11 @@
    "id": 31,
    "title": "إرسال الإيميلات للجيمات",
    "owner": "chat2",
-   "status": "running",
+   "status": "completed",
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:17",
-   "updated_at": "2026-12-04T20:17:00+02:00",
+   "last_update": "20:18",
+   "updated_at": "2026-12-04T20:18:00+02:00",
    "recent_sub_actions": [
     "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
    ],
@@ -583,10 +583,6 @@
     {
      "name": "Gold's Gym Beverly Hills",
      "done": true
-    },
-    {
-     "name": "Katameya Heights Club",
-     "done": false
     },
     {
      "name": "KSC Petrosport Club",
@@ -723,10 +719,6 @@
     {
      "name": "Pilates with Fadia",
      "done": true
-    },
-    {
-     "name": "Women Temple",
-     "done": false
     },
     {
      "name": "Eve's Gym",
@@ -964,11 +956,24 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:17",
-   "updated_at": "2026-12-04T20:17:00+02:00",
+   "last_update": "20:18",
+   "updated_at": "2026-12-04T20:18:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
-   "items": [],
+   "items": [
+    {
+     "name": "Katameya Heights Club",
+     "done": false
+    },
+    {
+     "name": "Women Temple",
+     "done": false
+    },
+    {
+     "name": "Ignite",
+     "done": false
+    }
+   ],
    "progress": 0
   }
  ],
@@ -1024,6 +1029,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:17",
- "tasks_updated": "20:17"
+ "last_deploy": "20:18",
+ "tasks_updated": "20:18"
 }
