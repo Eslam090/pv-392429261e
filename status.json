@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T20:25:06+02:00",
+ "generated_at": "2026-12-04T20:34:20+02:00",
  "build": {
-  "commit": "7424f95"
+  "commit": "6d77401"
  },
  "live_image_url": "",
  "tasks": [
@@ -956,8 +956,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "20:25",
-   "updated_at": "2026-12-04T20:25:00+02:00",
+   "last_update": "20:34",
+   "updated_at": "2026-12-04T20:34:00+02:00",
    "recent_sub_actions": [],
    "tracked": false,
    "items": [
@@ -999,7 +999,7 @@
     },
     {
      "name": "CORE Life Egypt",
-     "done": false
+     "done": true
     },
     {
      "name": "Stamina Sports & Fitness",
@@ -1103,7 +1103,7 @@
  ],
  "history": [
   {
-   "time": "20:22",
+   "time": "20:25",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1148,6 +1148,6 @@
    "action": "تحسين صفحة الحساب"
   }
  ],
- "last_deploy": "20:25",
- "tasks_updated": "20:25"
+ "last_deploy": "20:34",
+ "tasks_updated": "20:34"
 }
