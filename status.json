@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T22:51:36+02:00",
+ "generated_at": "2026-12-04T22:59:45+02:00",
  "build": {
-  "commit": "9cbd47d"
+  "commit": "7ad74f9"
  },
  "live_image_url": "",
  "tasks": [
@@ -1201,16 +1201,17 @@
   },
   {
    "id": 41,
-   "title": "تنضيف الصور المكررة",
+   "title": "تنضيف المكرر (صور ونصوص)",
    "owner": "chat2",
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "22:51",
-   "updated_at": "2026-12-04T22:51:00+02:00",
+   "last_update": "22:59",
+   "updated_at": "2026-12-04T22:59:00+02:00",
    "recent_sub_actions": [
     "خلصوا Ride Egypt وGold's Gym Beverly Hills",
-    "الدورة الجاية تقديرا 11:10: RYZE وKatameya Heights وKSC وCORE LIFE"
+    "بيتنضف دلوقتي: Katameya Heights وRYZE",
+    "الباقي في الطابور"
    ],
    "tracked": false,
    "items": [
@@ -1244,7 +1245,7 @@
  ],
  "history": [
   {
-   "time": "22:48",
+   "time": "22:51",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1264,6 +1265,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "22:51",
- "tasks_updated": "22:51"
+ "last_deploy": "22:59",
+ "tasks_updated": "22:59"
 }
