@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T21:38:45+02:00",
+ "generated_at": "2026-12-04T21:49:38+02:00",
  "build": {
-  "commit": "15cebbf"
+  "commit": "7849e53"
  },
  "live_image_url": "",
  "tasks": [
@@ -1107,8 +1107,8 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": null,
-   "last_update": "21:37",
-   "updated_at": "2026-12-04T21:37:00+02:00",
+   "last_update": "21:46",
+   "updated_at": "2026-12-04T21:46:00+02:00",
    "recent_sub_actions": [
     "مأكد من إسلام، مستني التنفيذ"
    ],
@@ -1132,7 +1132,7 @@
     },
     {
      "name": "Gold's Gym Beverly Hills",
-     "done": false
+     "done": true
     },
     {
      "name": "Katameya Heights Club",
@@ -1148,7 +1148,7 @@
  ],
  "history": [
   {
-   "time": "21:13",
+   "time": "21:38",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1171,13 +1171,8 @@
    "time": "17:20",
    "task": "الموقع",
    "action": "تحديث على الموقع"
-  },
-  {
-   "time": "17:15",
-   "task": "الموقع",
-   "action": "تحسين التنقل والقوائم"
   }
  ],
- "last_deploy": "21:38",
- "tasks_updated": "21:37"
+ "last_deploy": "21:49",
+ "tasks_updated": "21:46"
 }
