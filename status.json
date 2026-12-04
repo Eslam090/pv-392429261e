@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-04T19:08:19+02:00",
+ "generated_at": "2026-12-04T19:09:36+02:00",
  "build": {
-  "commit": "4335636"
+  "commit": "39728a4"
  },
  "live_image_url": "",
  "tasks": [
@@ -408,23 +408,59 @@
    "id": 23,
    "title": "تاج الأسبوع على الموبايل + علامة التحميل في /live",
    "owner": "me",
-   "status": "running",
-   "finished_steps": 1,
+   "status": "completed",
+   "finished_steps": 3,
    "total_steps": 3,
-   "progress": 33,
+   "progress": 100,
    "eta_minutes": null,
    "start_time": "19:07",
-   "last_update": "19:09",
-   "updated_at": "2026-12-04T19:09:00+02:00",
+   "last_update": "19:11",
+   "updated_at": "2026-12-04T19:11:00+02:00",
    "recent_sub_actions": [
-    "كتبت CSS التاج وعلامة التحميل، لسه بتتجرب"
+    "تاج الأسبوع بقى من غير شريط يغطيه على الموبايل",
+    "سبينر حقيقي للمهام الشغالة",
+    "قسم الشات التاني بحالة لا شغل جاري"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 24,
+   "title": "فحص جودة الموقع",
+   "owner": "chat2",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "00:06",
+   "last_update": "00:15",
+   "updated_at": "2026-12-04T00:15:00+02:00",
+   "recent_sub_actions": [
+    "التقرير اتسلم"
+   ],
+   "tracked": true
+  },
+  {
+   "id": 25,
+   "title": "تسليم التقرير واللقطات",
+   "owner": "chat2",
+   "status": "completed",
+   "finished_steps": 1,
+   "total_steps": 1,
+   "progress": 100,
+   "eta_minutes": null,
+   "start_time": "00:17",
+   "last_update": "00:17",
+   "updated_at": "2026-12-04T00:17:00+02:00",
+   "recent_sub_actions": [
+    "اتسلّم"
    ],
    "tracked": true
   }
  ],
  "history": [
   {
-   "time": "19:06",
+   "time": "19:08",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -474,6 +510,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "19:08",
- "tasks_updated": "19:09"
+ "last_deploy": "19:09",
+ "tasks_updated": "19:11"
 }
