@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T00:23:09+02:00",
+ "generated_at": "2026-12-05T00:38:01+02:00",
  "build": {
-  "commit": "d50505d"
+  "commit": "c201197"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,12 +1207,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "00:22",
-   "updated_at": "2026-12-05T00:22:00+02:00",
+   "last_update": "00:37",
+   "updated_at": "2026-12-05T00:37:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights",
-    "الجاي: CORE LIFE"
+    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE",
+    "الباقي في الطابور"
    ],
    "tracked": false,
    "items": [
@@ -1234,11 +1234,11 @@
     },
     {
      "name": "KSC Petrosport Club",
-     "done": false
+     "done": true
     },
     {
      "name": "CORE Life Egypt",
-     "done": false
+     "done": true
     },
     {
      "name": "Women Temple",
@@ -1282,7 +1282,7 @@
  ],
  "history": [
   {
-   "time": "00:09",
+   "time": "00:23",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1302,6 +1302,6 @@
    "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "00:23",
- "tasks_updated": "00:22"
+ "last_deploy": "00:38",
+ "tasks_updated": "00:37"
 }
