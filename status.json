@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T03:12:58+02:00",
+ "generated_at": "2026-12-05T03:23:10+02:00",
  "build": {
-  "commit": "74f7ed3"
+  "commit": "f6a0d48"
  },
  "live_image_url": "",
  "tasks": [
@@ -1214,13 +1214,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "03:11",
-   "updated_at": "2026-12-05T03:11:00+02:00",
+   "last_update": "03:22",
+   "updated_at": "2026-12-05T03:22:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
     "الشات التاني أكد التنضيف للجيمات اللي متعلّمة",
     "Gold's Gym Elite اتكمل ألبومه 3:11",
-    "Max Gym لسه مش متأكد"
+    "Max Gym: المكرر اتمسح 3:22 والألبوم لسه بيتكمل"
    ],
    "tracked": false,
    "items": [
@@ -1358,12 +1358,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "03:05",
-   "updated_at": "2026-12-05T03:05:00+02:00",
+   "last_update": "03:22",
+   "updated_at": "2026-12-05T03:22:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "الدي إمات الجديدة بدأت 3:05"
+    "الدي إمات الجديدة بدأت 3:05",
+    "بعد اكتمال ألبوم Max Gym تبدأ الجيمات اللي ملهاش ثريد"
    ],
    "tracked": false,
    "items": [],
@@ -1372,7 +1373,7 @@
  ],
  "history": [
   {
-   "time": "03:08",
+   "time": "03:12",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1387,6 +1388,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "03:12",
- "tasks_updated": "03:11"
+ "last_deploy": "03:23",
+ "tasks_updated": "03:22"
 }
