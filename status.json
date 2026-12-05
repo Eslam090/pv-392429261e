@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T03:06:37+02:00",
+ "generated_at": "2026-12-05T03:08:41+02:00",
  "build": {
-  "commit": "fdb04ea"
+  "commit": "0117dd6"
  },
  "live_image_url": "",
  "tasks": [
@@ -549,10 +549,11 @@
    "status": "completed",
    "eta_minutes": null,
    "start_time": "19:25",
-   "last_update": "20:18",
-   "updated_at": "2026-12-04T20:18:00+02:00",
+   "last_update": "03:08",
+   "updated_at": "2026-12-05T03:08:00+02:00",
    "recent_sub_actions": [
-    "من حالة الشات التاني ١٩:٣٤، غير متحقق منها"
+    "من حالة الشات التاني ١٩:٣٤، غير متحقق منها",
+    "إيميلات اتأكدت: CrossFit Engine 38 7:30 م، TD Athletics 7:30 م، Carved Studios 7:32 م، SK Martial Arts Academy 8:17 م"
    ],
    "tracked": false,
    "items": [
@@ -646,11 +647,11 @@
     },
     {
      "name": "TD Athletics",
-     "done": false
+     "done": true
     },
     {
      "name": "CrossFit Engine 38",
-     "done": false
+     "done": true
     },
     {
      "name": "Fitness Egypt Online",
@@ -666,7 +667,7 @@
     },
     {
      "name": "Carved Studios",
-     "done": false
+     "done": true
     },
     {
      "name": "B-URN",
@@ -746,6 +747,10 @@
     },
     {
      "name": "SK Martial Arts",
+     "done": true
+    },
+    {
+     "name": "SK Martial Arts Academy",
      "done": true
     }
    ],
@@ -954,14 +959,15 @@
    "status": "completed",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "03:06",
-   "updated_at": "2026-12-05T03:06:00+02:00",
+   "last_update": "03:08",
+   "updated_at": "2026-12-05T03:08:00+02:00",
    "recent_sub_actions": [
     "اتبعتن F45 Training Egypt وElevate Gym",
     "F45 محتاج مراجعة سلايد",
     "Shakti Studio اتبعت 10:38",
     "آخر طابور الإنستجرام اتبعت 11:14–11:21",
-    "CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وCarved Studios: قيد التأكد"
+    "CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وCarved Studios: قيد التأكد",
+    "الأربعة: إيميل بس، مفيش دي إم إنستجرام"
    ],
    "tracked": false,
    "items": [
@@ -1366,7 +1372,7 @@
  ],
  "history": [
   {
-   "time": "03:05",
+   "time": "03:06",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1381,6 +1387,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "03:06",
- "tasks_updated": "03:06"
+ "last_deploy": "03:08",
+ "tasks_updated": "03:08"
 }
