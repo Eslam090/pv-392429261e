@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T06:06:39+02:00",
+ "generated_at": "2026-12-05T06:09:52+02:00",
  "build": {
-  "commit": "b8338ec"
+  "commit": "87d320f"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,14 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "06:05",
-   "updated_at": "2026-12-05T06:05:00+02:00",
+   "last_update": "06:09",
+   "updated_at": "2026-12-05T06:09:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt وHustle Egypt وRebel Fitness وTWC وTapout Egypt وRX Fitness وFitnation وAqua Fit وHers.",
+    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt — اتبعت لحساب اتطابق بالاسم وHustle Egypt وRebel Fitness وTWC وTapout Egypt وRX Fitness وFitnation وAqua Fit وAje Pilates Club وHers.",
     "Hammer Gym وFitSquad اتخطوا: اليوزر مش واضح في الشيت",
-    "الطابور: Aje Pilates Club وSamia Allouba و3Sixty Pilates وAxis Pilates وSculpt Pilates وRamla Studios وMudra Yoga وProject Pole وCentral Studio وHeal Yoga وAerial Grace وWorld Gym Egypt"
+    "الطابور: Samia Allouba و3Sixty Pilates وAxis Pilates وSculpt Pilates وRamla Studios وMudra Yoga وProject Pole وCentral Studio وHeal Yoga وAerial Grace وWorld Gym Egypt"
    ],
    "tracked": false,
    "items": [
@@ -1451,7 +1451,7 @@
     },
     {
      "name": "Aje Pilates Club",
-     "done": false
+     "done": true
     },
     {
      "name": "Samia Allouba",
@@ -1507,11 +1507,11 @@
  ],
  "history": [
   {
-   "time": "06:03",
+   "time": "06:06",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "06:06",
- "tasks_updated": "06:05"
+ "last_deploy": "06:09",
+ "tasks_updated": "06:09"
 }
