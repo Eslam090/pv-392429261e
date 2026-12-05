@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T07:14:50+02:00",
+ "generated_at": "2026-12-05T17:22:47+02:00",
  "build": {
-  "commit": "f51a8eb"
+  "commit": "0cde458"
  },
  "live_image_url": "",
  "tasks": [
@@ -20,7 +20,8 @@
     "الفحص خلص",
     "اتبعت قايمة الملاحظات"
    ],
-   "tracked": false
+   "tracked": false,
+   "hidden": true
   },
   {
    "id": 2,
@@ -506,7 +507,8 @@
    "recent_sub_actions": [
     "اتبعتوا"
    ],
-   "tracked": true
+   "tracked": true,
+   "hidden": true
   },
   {
    "id": 29,
@@ -523,7 +525,8 @@
    "recent_sub_actions": [
     "خلصت الأربعة: Gold's Gym Elite، Max Gym، RYZE، Town Gym (19:22)"
    ],
-   "tracked": true
+   "tracked": true,
+   "hidden": true
   },
   {
    "id": 30,
@@ -540,7 +543,8 @@
    "recent_sub_actions": [
     "إسلام قرر"
    ],
-   "tracked": true
+   "tracked": true,
+   "hidden": true
   },
   {
    "id": 31,
@@ -754,7 +758,8 @@
      "done": true
     }
    ],
-   "progress": 0
+   "progress": 0,
+   "hidden": true
   },
   {
    "id": 32,
@@ -899,7 +904,8 @@
      "done": false
     }
    ],
-   "progress": 0
+   "progress": 0,
+   "hidden": true
   },
   {
    "id": 33,
@@ -1109,7 +1115,8 @@
      "done": true
     }
    ],
-   "progress": 0
+   "progress": 0,
+   "hidden": true
   },
   {
    "id": 37,
@@ -1154,7 +1161,8 @@
      "done": true
     }
    ],
-   "progress": 0
+   "progress": 0,
+   "hidden": true
   },
   {
    "id": 38,
@@ -1359,7 +1367,8 @@
      "done": true
     }
    ],
-   "progress": 0
+   "progress": 0,
+   "hidden": true
   },
   {
    "id": 42,
@@ -1520,16 +1529,17 @@
      "done": false
     }
    ],
-   "progress": 0
+   "progress": 0,
+   "hidden": true
   }
  ],
  "history": [
   {
-   "time": "07:06",
+   "time": "07:14",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "07:14",
+ "last_deploy": "17:22",
  "tasks_updated": "07:13"
 }
