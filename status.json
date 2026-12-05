@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T22:33:11+02:00",
+ "generated_at": "2026-12-05T22:37:11+02:00",
  "build": {
-  "commit": "d5b6855"
+  "commit": "7463992"
  },
  "live_image_url": "",
  "tasks": [
@@ -1643,12 +1643,12 @@
    "id": 50,
    "owner": "me",
    "title": "نموذج OPT في داشبورد المتدربين",
-   "status": "waiting",
+   "status": "paused",
    "start_time": "22:20",
-   "last_update": "22:34",
+   "last_update": "22:37",
    "live": true,
    "liveonly": true,
-   "live_note": "المعاينة جاهزة — مستني موافقته قبل ما ينزل في داشبورد المتدربين",
+   "live_note": "المعاينة اترفضت — مش هننزلها، ومستني البديل اللي هو عايزه",
    "live_pct": null,
    "tracked": false,
    "items": [],
@@ -1658,7 +1658,7 @@
  ],
  "history": [
   {
-   "time": "21:57",
+   "time": "22:33",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1708,6 +1708,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "22:33",
+ "last_deploy": "22:37",
  "tasks_updated": "07:13"
 }
