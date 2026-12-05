@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T03:05:53+02:00",
+ "generated_at": "2026-12-05T03:06:37+02:00",
  "build": {
-  "commit": "456a1e3"
+  "commit": "fdb04ea"
  },
  "live_image_url": "",
  "tasks": [
@@ -646,11 +646,11 @@
     },
     {
      "name": "TD Athletics",
-     "done": true
+     "done": false
     },
     {
      "name": "CrossFit Engine 38",
-     "done": true
+     "done": false
     },
     {
      "name": "Fitness Egypt Online",
@@ -666,7 +666,7 @@
     },
     {
      "name": "Carved Studios",
-     "done": true
+     "done": false
     },
     {
      "name": "B-URN",
@@ -954,13 +954,14 @@
    "status": "completed",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "23:25",
-   "updated_at": "2026-12-04T23:25:00+02:00",
+   "last_update": "03:06",
+   "updated_at": "2026-12-05T03:06:00+02:00",
    "recent_sub_actions": [
     "اتبعتن F45 Training Egypt وElevate Gym",
     "F45 محتاج مراجعة سلايد",
     "Shakti Studio اتبعت 10:38",
-    "آخر طابور الإنستجرام اتبعت 11:14–11:21"
+    "آخر طابور الإنستجرام اتبعت 11:14–11:21",
+    "CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وCarved Studios: قيد التأكد"
    ],
    "tracked": false,
    "items": [
@@ -1026,11 +1027,11 @@
     },
     {
      "name": "CrossFit Engine 38",
-     "done": true
+     "done": false
     },
     {
      "name": "TD Athletics",
-     "done": true
+     "done": false
     },
     {
      "name": "Fight Club Egypt",
@@ -1038,7 +1039,7 @@
     },
     {
      "name": "SK Martial Arts Academy",
-     "done": true
+     "done": false
     },
     {
      "name": "Silver Giant Fitness",
@@ -1365,7 +1366,7 @@
  ],
  "history": [
   {
-   "time": "02:54",
+   "time": "03:05",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1380,6 +1381,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "03:05",
- "tasks_updated": "03:05"
+ "last_deploy": "03:06",
+ "tasks_updated": "03:06"
 }
