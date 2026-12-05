@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T05:05:31+02:00",
+ "generated_at": "2026-12-05T05:10:48+02:00",
  "build": {
-  "commit": "c4498e0"
+  "commit": "250a016"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,14 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "05:03",
-   "updated_at": "2026-12-05T05:03:00+02:00",
+   "last_update": "05:09",
+   "updated_at": "2026-12-05T05:09:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT اتبعتوا كامل واتأكدوا",
+    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club",
     "Hammer Gym اتخطى: اليوزر في الشيت مش موجود",
-    "الجاي: Eight Fitness Club"
+    "الجاي: The Base"
    ],
    "tracked": false,
    "items": [
@@ -1403,6 +1403,10 @@
     },
     {
      "name": "Eight Fitness Club",
+     "done": true
+    },
+    {
+     "name": "The Base",
      "done": false
     }
    ],
@@ -1411,7 +1415,7 @@
  ],
  "history": [
   {
-   "time": "04:59",
+   "time": "05:05",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1426,6 +1430,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "05:05",
- "tasks_updated": "05:03"
+ "last_deploy": "05:10",
+ "tasks_updated": "05:09"
 }
