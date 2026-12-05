@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T05:32:31+02:00",
+ "generated_at": "2026-12-05T05:47:08+02:00",
  "build": {
-  "commit": "3165daf"
+  "commit": "44568f0"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,14 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "05:30",
-   "updated_at": "2026-12-05T05:30:00+02:00",
+   "last_update": "05:47",
+   "updated_at": "2026-12-05T05:47:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt",
+    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt وHustle Egypt وRebel Fitness وTWC",
     "Hammer Gym اتخطى: اليوزر في الشيت مش موجود",
-    "الجاي: Hustle Egypt"
+    "الجاي: Tapout Egypt وRX Fitness وFitnation وFitSquad"
    ],
    "tracked": false,
    "items": [
@@ -1420,6 +1420,30 @@
     {
      "name": "Hustle Egypt",
      "done": false
+    },
+    {
+     "name": "Rebel Fitness",
+     "done": true
+    },
+    {
+     "name": "TWC",
+     "done": true
+    },
+    {
+     "name": "Tapout Egypt",
+     "done": false
+    },
+    {
+     "name": "RX Fitness",
+     "done": false
+    },
+    {
+     "name": "Fitnation",
+     "done": false
+    },
+    {
+     "name": "FitSquad",
+     "done": false
     }
    ],
    "progress": 0
@@ -1427,11 +1451,11 @@
  ],
  "history": [
   {
-   "time": "05:21",
+   "time": "05:32",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "05:32",
- "tasks_updated": "05:30"
+ "last_deploy": "05:47",
+ "tasks_updated": "05:47"
 }
