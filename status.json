@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T21:57:02+02:00",
+ "generated_at": "2026-12-05T22:33:11+02:00",
  "build": {
-  "commit": "dfb035b"
+  "commit": "d5b6855"
  },
  "live_image_url": "",
  "tasks": [
@@ -1638,9 +1638,30 @@
    "eta_minutes": null,
    "progress": 0,
    "live_note": "الطقم المحدّث اتنشر على posts.html — الكابشنز درافتس لحد موافقته، مفيش نشر على السوشيال"
+  },
+  {
+   "id": 50,
+   "owner": "me",
+   "title": "نموذج OPT في داشبورد المتدربين",
+   "status": "waiting",
+   "start_time": "22:20",
+   "last_update": "22:34",
+   "live": true,
+   "liveonly": true,
+   "live_note": "المعاينة جاهزة — مستني موافقته قبل ما ينزل في داشبورد المتدربين",
+   "live_pct": null,
+   "tracked": false,
+   "items": [],
+   "eta_minutes": null,
+   "progress": 0
   }
  ],
  "history": [
+  {
+   "time": "21:57",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "21:56",
    "task": "الموقع",
@@ -1685,13 +1706,8 @@
    "time": "19:40",
    "task": "الموقع",
    "action": "تحديث على الموقع"
-  },
-  {
-   "time": "19:18",
-   "task": "الموقع",
-   "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "21:57",
+ "last_deploy": "22:33",
  "tasks_updated": "07:13"
 }
