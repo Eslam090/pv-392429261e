@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T03:08:41+02:00",
+ "generated_at": "2026-12-05T03:08:46+02:00",
  "build": {
-  "commit": "0117dd6"
+  "commit": "b9964a8"
  },
  "live_image_url": "",
  "tasks": [
@@ -1214,13 +1214,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "03:05",
-   "updated_at": "2026-12-05T03:05:00+02:00",
+   "last_update": "03:08",
+   "updated_at": "2026-12-05T03:08:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab وOsana Family Wellness وNun Center وKhamayl Club وFight Club Egypt",
-    "بيتأكدوا دلوقتي: CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وCarved Studios",
-    "الباقي: Muscles Factory وGold's Gym Elite وMax Gym"
+    "الشات التاني أكد التنضيف للجيمات اللي متعلّمة",
+    "Gold's Gym Elite: ألبومه ناقص والسلايدات الناقصة بتتبعت دلوقتي",
+    "Max Gym لسه مش متأكد"
    ],
    "tracked": false,
    "items": [
@@ -1372,7 +1372,7 @@
  ],
  "history": [
   {
-   "time": "03:06",
+   "time": "03:08",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
