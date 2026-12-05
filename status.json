@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T20:19:12+02:00",
+ "generated_at": "2026-12-05T20:19:25+02:00",
  "build": {
-  "commit": "0940e17"
+  "commit": "4151be5"
  },
  "live_image_url": "",
  "tasks": [
@@ -1586,13 +1586,23 @@
    "status": "running",
    "start_time": "20:19",
    "last_update": "20:19",
-   "eta_minutes": null,
    "live": true,
    "liveonly": true,
    "live_pct": 0,
    "tracked": false,
    "items": [],
-   "progress": 0
+   "progress": 0,
+   "live_eta": [
+    {
+     "label": "معاينة",
+     "t": "20:23"
+    },
+    {
+     "label": "الطقم الكامل",
+     "t": "20:31"
+    }
+   ],
+   "eta_minutes": null
   },
   {
    "id": 47,
@@ -1609,6 +1619,11 @@
   }
  ],
  "history": [
+  {
+   "time": "20:19",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "19:44",
    "task": "الموقع",
