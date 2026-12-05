@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T17:36:23+02:00",
+ "generated_at": "2026-12-05T17:38:09+02:00",
  "build": {
-  "commit": "d2050d0"
+  "commit": "f305321"
  },
  "live_image_url": "",
  "tasks": [
@@ -1545,12 +1545,13 @@
    "items": [],
    "eta_minutes": null,
    "progress": 0,
-   "liveonly": true
+   "liveonly": true,
+   "live_pct": 16
   }
  ],
  "history": [
   {
-   "time": "17:34",
+   "time": "17:36",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1560,6 +1561,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "17:36",
+ "last_deploy": "17:38",
  "tasks_updated": "07:13"
 }
