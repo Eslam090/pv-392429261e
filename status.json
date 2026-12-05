@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T17:51:00+02:00",
+ "generated_at": "2026-12-05T18:00:05+02:00",
  "build": {
-  "commit": "f0f399e"
+  "commit": "ac448b0"
  },
  "live_image_url": "",
  "tasks": [
@@ -1549,11 +1549,26 @@
    "live_pct": 30,
    "live_note": "واقف مؤقتًا، جيميل حاضر الحد",
    "resume_at": "18:50"
+  },
+  {
+   "id": 44,
+   "owner": "me",
+   "title": "صور وتصميم البوستات في صفحة البوستات المجدولة",
+   "status": "running",
+   "start_time": "17:59",
+   "last_update": "17:59",
+   "live": true,
+   "liveonly": true,
+   "live_pct": 0,
+   "tracked": false,
+   "items": [],
+   "eta_minutes": null,
+   "progress": 0
   }
  ],
  "history": [
   {
-   "time": "17:42",
+   "time": "17:51",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1563,6 +1578,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "17:51",
+ "last_deploy": "18:00",
  "tasks_updated": "07:13"
 }
