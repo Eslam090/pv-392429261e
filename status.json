@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T20:21:22+02:00",
+ "generated_at": "2026-12-05T20:34:03+02:00",
  "build": {
-  "commit": "6d7aa5c"
+  "commit": "94495c8"
  },
  "live_image_url": "",
  "tasks": [
@@ -1583,25 +1583,15 @@
    "id": 46,
    "owner": "me",
    "title": "ستايل البوستات الجديد (editorial)",
-   "status": "running",
+   "status": "completed",
    "start_time": "20:19",
-   "last_update": "20:19",
+   "last_update": "20:33",
    "live": true,
    "liveonly": true,
-   "live_pct": 0,
+   "live_pct": 100,
    "tracked": false,
    "items": [],
    "progress": 0,
-   "live_eta": [
-    {
-     "label": "معاينة",
-     "t": "20:23"
-    },
-    {
-     "label": "الطقم الكامل",
-     "t": "20:31"
-    }
-   ],
    "eta_minutes": null
   },
   {
@@ -1620,7 +1610,7 @@
  ],
  "history": [
   {
-   "time": "20:19",
+   "time": "20:21",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1670,6 +1660,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:21",
+ "last_deploy": "20:34",
  "tasks_updated": "07:13"
 }
