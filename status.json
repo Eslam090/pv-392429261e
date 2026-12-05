@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T04:54:56+02:00",
+ "generated_at": "2026-12-05T04:59:59+02:00",
  "build": {
-  "commit": "0cafbc0"
+  "commit": "20282f6"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,13 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "04:54",
-   "updated_at": "2026-12-05T04:54:00+02:00",
+   "last_update": "04:59",
+   "updated_at": "2026-12-05T04:59:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
     "H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym اتبعتوا كامل واتأكدوا",
-    "الجاي: Hammer Gym"
+    "Hammer Gym اتخطى: اليوزر في الشيت مش موجود",
+    "الجاي: ICONFIT"
    ],
    "tracked": false,
    "items": [
@@ -1393,7 +1394,7 @@
      "done": true
     },
     {
-     "name": "Hammer Gym",
+     "name": "Hammer Gym — متخطى، محتاج يوزر صحيح",
      "done": false
     },
     {
@@ -1406,7 +1407,7 @@
  ],
  "history": [
   {
-   "time": "04:48",
+   "time": "04:54",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1421,6 +1422,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "04:54",
- "tasks_updated": "04:54"
+ "last_deploy": "04:59",
+ "tasks_updated": "04:59"
 }
