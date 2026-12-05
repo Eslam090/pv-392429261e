@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T20:40:34+02:00",
+ "generated_at": "2026-12-05T20:43:07+02:00",
  "build": {
-  "commit": "54494d5"
+  "commit": "9bdb55d"
  },
  "live_image_url": "",
  "tasks": [
@@ -1606,11 +1606,36 @@
    "eta_minutes": null,
    "progress": 0,
    "last_update": "20:38"
+  },
+  {
+   "id": 48,
+   "owner": "me",
+   "title": "بوستات: جسم بوضعية مختلفة في كل فريم",
+   "status": "running",
+   "start_time": "20:43",
+   "last_update": "20:43",
+   "live_eta": [
+    {
+     "label": "معاينة",
+     "t": "20:51"
+    },
+    {
+     "label": "الطقم الكامل",
+     "t": "21:13"
+    }
+   ],
+   "live": true,
+   "liveonly": true,
+   "live_pct": 0,
+   "tracked": false,
+   "items": [],
+   "eta_minutes": null,
+   "progress": 0
   }
  ],
  "history": [
   {
-   "time": "20:38",
+   "time": "20:40",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1660,6 +1685,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:40",
+ "last_deploy": "20:43",
  "tasks_updated": "07:13"
 }
