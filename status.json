@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T04:08:24+02:00",
+ "generated_at": "2026-12-05T04:14:01+02:00",
  "build": {
-  "commit": "4763fb1"
+  "commit": "bc2086a"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,18 +1366,23 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "04:08",
-   "updated_at": "2026-12-05T04:08:00+02:00",
+   "last_update": "04:13",
+   "updated_at": "2026-12-05T04:13:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "الدي إمات الجديدة بدأت 4:08: H2O Gym & Spa"
+    "H2O Gym & Spa اتبعت كامل واتأكد 4:13",
+    "الجاي: INZAN Athletics"
    ],
    "tracked": false,
    "items": [
     {
      "name": "H2O Gym & Spa",
      "done": true
+    },
+    {
+     "name": "INZAN Athletics",
+     "done": false
     }
    ],
    "progress": 0
@@ -1400,6 +1405,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "04:08",
- "tasks_updated": "04:08"
+ "last_deploy": "04:14",
+ "tasks_updated": "04:13"
 }
