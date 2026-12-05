@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T06:30:47+02:00",
+ "generated_at": "2026-12-05T06:35:49+02:00",
  "build": {
-  "commit": "eb87aee"
+  "commit": "c7ec8fb"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,14 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "06:30",
-   "updated_at": "2026-12-05T06:30:00+02:00",
+   "last_update": "06:34",
+   "updated_at": "2026-12-05T06:34:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt — اتبعت لحساب اتطابق بالاسم وHustle Egypt وRebel Fitness وTWC وTapout Egypt وRX Fitness وFitnation وAqua Fit وAje Pilates Club وSamia Allouba و3Sixty Pilates وAxis Pilates وSculpt Pilates وRamla Studios وHers.",
+    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt — اتبعت لحساب اتطابق بالاسم وHustle Egypt وRebel Fitness وTWC وTapout Egypt وRX Fitness وFitnation وAqua Fit وAje Pilates Club وSamia Allouba و3Sixty Pilates وAxis Pilates وSculpt Pilates وRamla Studios وProject Pole وHers.",
     "اتخطوا ليوزر ملتبس: Hammer Gym وFitSquad وMudra Yoga",
-    "الطابور: Project Pole وCentral Studio وHeal Yoga وAerial Grace وWorld Gym Egypt"
+    "الطابور: Central Studio وHeal Yoga وAerial Grace وWorld Gym Egypt"
    ],
    "tracked": false,
    "items": [
@@ -1479,7 +1479,7 @@
     },
     {
      "name": "Project Pole",
-     "done": false
+     "done": true
     },
     {
      "name": "Central Studio",
@@ -1507,11 +1507,11 @@
  ],
  "history": [
   {
-   "time": "06:29",
+   "time": "06:30",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "06:30",
- "tasks_updated": "06:30"
+ "last_deploy": "06:35",
+ "tasks_updated": "06:34"
 }
