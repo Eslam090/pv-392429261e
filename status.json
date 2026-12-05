@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T05:16:34+02:00",
+ "generated_at": "2026-12-05T05:21:40+02:00",
  "build": {
-  "commit": "e8eebd2"
+  "commit": "1b9ae48"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,14 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "05:14",
-   "updated_at": "2026-12-05T05:14:00+02:00",
+   "last_update": "05:19",
+   "updated_at": "2026-12-05T05:19:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base",
+    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind",
     "Hammer Gym اتخطى: اليوزر في الشيت مش موجود",
-    "الجاي: The Fitness Grind"
+    "الجاي: CrossFit Stars Egypt"
    ],
    "tracked": false,
    "items": [
@@ -1411,6 +1411,10 @@
     },
     {
      "name": "The Fitness Grind",
+     "done": true
+    },
+    {
+     "name": "CrossFit Stars Egypt",
      "done": false
     }
    ],
@@ -1419,7 +1423,7 @@
  ],
  "history": [
   {
-   "time": "05:10",
+   "time": "05:16",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1427,13 +1431,8 @@
    "time": "22:09",
    "task": "الموقع",
    "action": "تحسين حاسبة السعرات"
-  },
-  {
-   "time": "22:05",
-   "task": "الموقع",
-   "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "05:16",
- "tasks_updated": "05:14"
+ "last_deploy": "05:21",
+ "tasks_updated": "05:19"
 }
