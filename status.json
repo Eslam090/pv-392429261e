@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T07:06:02+02:00",
+ "generated_at": "2026-12-05T07:14:50+02:00",
  "build": {
-  "commit": "f8a16c8"
+  "commit": "f51a8eb"
  },
  "live_image_url": "",
  "tasks": [
@@ -1212,15 +1212,17 @@
    "id": 41,
    "title": "تنضيف المكرر (صور ونصوص)",
    "owner": "chat2",
-   "status": "completed",
+   "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "04:07",
-   "updated_at": "2026-12-05T04:07:00+02:00",
+   "last_update": "07:13",
+   "updated_at": "2026-12-05T07:13:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
     "خلص تنضيف كل الثريدات القديمة: Carved Studios وGold's Gym Beverly Hills وMuscles Factory وKSC وSilver Giant Fitness",
-    "دي إمات جديدة بدأت 4:08"
+    "دي إمات جديدة بدأت 4:08",
+    "F45 Training Egypt: الثريد اكتمل 7:13",
+    "فحص أخير لكل الثريدات شغال"
    ],
    "tracked": false,
    "items": [
@@ -1523,11 +1525,11 @@
  ],
  "history": [
   {
-   "time": "07:03",
+   "time": "07:06",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "07:06",
- "tasks_updated": "07:05"
+ "last_deploy": "07:14",
+ "tasks_updated": "07:13"
 }
