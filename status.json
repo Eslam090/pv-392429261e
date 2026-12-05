@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T06:59:31+02:00",
+ "generated_at": "2026-12-05T07:03:39+02:00",
  "build": {
-  "commit": "5870e9c"
+  "commit": "ff76a24"
  },
  "live_image_url": "",
  "tasks": [
@@ -1363,18 +1363,17 @@
    "id": 42,
    "title": "إرسال لكل صفوف الإنستجرام الباقية",
    "owner": "chat2",
-   "status": "running",
+   "status": "paused",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "06:58",
-   "updated_at": "2026-12-05T06:58:00+02:00",
+   "last_update": "07:01",
+   "updated_at": "2026-12-05T07:01:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt — اتبعت لحساب اتطابق بالاسم وHustle Egypt وRebel Fitness وTWC وTapout Egypt وRX Fitness وFitnation وAqua Fit وAje Pilates Club وSamia Allouba و3Sixty Pilates وAxis Pilates وSculpt Pilates وRamla Studios وProject Pole وCentral Studio وHeal Yoga وHers.",
-    "اتخطوا ليوزر ملتبس: Hammer Gym وFitSquad وMudra Yoga",
-    "شغال دلوقتي: Aerial Grace",
-    "الباقي: World Gym Egypt"
+    "اتبعوا كامل واتأكدوا: H2O Gym & Spa وINZAN Athletics وNexus Fitness وBalance Gym وICONFIT وEight Fitness Club وThe Base وThe Fitness Grind وCrossFit Stars Egypt — اتبعت لحساب اتطابق بالاسم وHustle Egypt وRebel Fitness وTWC وTapout Egypt وRX Fitness وFitnation وAqua Fit وAje Pilates Club وSamia Allouba و3Sixty Pilates وAxis Pilates وSculpt Pilates وRamla Studios وProject Pole وCentral Studio وHeal Yoga وAerial Grace وHers.",
+    "مستنيين قرار إسلام: World Gym Egypt وHammer Gym وFitSquad وMudra Yoga",
+    "بعدها ٤ أماكن فورم بس"
    ],
    "tracked": false,
    "items": [
@@ -1395,7 +1394,7 @@
      "done": true
     },
     {
-     "name": "Hammer Gym — متخطى، محتاج يوزر صحيح",
+     "name": "Hammer Gym — متخطى، محتاج يوزر صحيح، مستني قرار إسلام",
      "done": false
     },
     {
@@ -1443,7 +1442,7 @@
      "done": true
     },
     {
-     "name": "FitSquad — متخطى، محتاج يوزر صحيح",
+     "name": "FitSquad — متخطى، محتاج يوزر صحيح، مستني قرار إسلام",
      "done": false
     },
     {
@@ -1475,7 +1474,7 @@
      "done": true
     },
     {
-     "name": "Mudra Yoga — متخطى، محتاج يوزر صحيح",
+     "name": "Mudra Yoga — متخطى، محتاج يوزر صحيح، مستني قرار إسلام",
      "done": false
     },
     {
@@ -1492,10 +1491,10 @@
     },
     {
      "name": "Aerial Grace",
-     "done": false
+     "done": true
     },
     {
-     "name": "World Gym Egypt",
+     "name": "World Gym Egypt — مستني قرار إسلام",
      "done": false
     },
     {
@@ -1508,11 +1507,11 @@
  ],
  "history": [
   {
-   "time": "06:49",
+   "time": "06:59",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "06:59",
- "tasks_updated": "06:58"
+ "last_deploy": "07:03",
+ "tasks_updated": "07:01"
 }
