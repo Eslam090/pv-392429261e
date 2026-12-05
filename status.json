@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T21:14:48+02:00",
+ "generated_at": "2026-12-05T21:45:19+02:00",
  "build": {
-  "commit": "bb85ec1"
+  "commit": "a0e1a95"
  },
  "live_image_url": "",
  "tasks": [
@@ -1627,28 +1627,22 @@
    "id": 49,
    "owner": "me",
    "title": "بوستات: محتوى مفيد (تغذية/تمرين/تأهيل/مكملات)",
-   "status": "running",
+   "status": "completed",
    "start_time": "21:06",
-   "last_update": "21:14",
-   "live_eta": [
-    {
-     "label": "الطقم الكامل",
-     "t": "21:40"
-    }
-   ],
+   "last_update": "21:46",
    "live": true,
    "liveonly": true,
-   "live_pct": 0,
+   "live_pct": 100,
    "tracked": false,
    "items": [],
    "eta_minutes": null,
    "progress": 0,
-   "live_action": "بيضيف كروت معلومات مركزة على كل فريم"
+   "live_note": "الطقم اتنشر على posts.html — الكابشنز درافتس لحد موافقته، مفيش نشر على السوشيال"
   }
  ],
  "history": [
   {
-   "time": "21:06",
+   "time": "21:14",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1698,6 +1692,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "21:14",
+ "last_deploy": "21:45",
  "tasks_updated": "07:13"
 }
