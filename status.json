@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T19:18:23+02:00",
+ "generated_at": "2026-12-05T19:40:19+02:00",
  "build": {
-  "commit": "d8e076a"
+  "commit": "d4d49fb"
  },
  "live_image_url": "",
  "tasks": [
@@ -1569,12 +1569,12 @@
    "id": 45,
    "owner": "me",
    "title": "تحديث بوستات الشهر في صفحة البوستات",
-   "status": "completed",
-   "start_time": "19:14",
-   "last_update": "19:18",
+   "status": "running",
+   "start_time": "19:40",
+   "last_update": "19:40",
    "live": true,
    "liveonly": true,
-   "live_pct": 100,
+   "live_pct": 0,
    "tracked": false,
    "items": [],
    "eta_minutes": null,
@@ -1582,6 +1582,11 @@
   }
  ],
  "history": [
+  {
+   "time": "19:18",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "19:15",
    "task": "الموقع",
@@ -1608,6 +1613,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "19:18",
+ "last_deploy": "19:40",
  "tasks_updated": "07:13"
 }
