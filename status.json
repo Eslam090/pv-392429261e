@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T04:14:01+02:00",
+ "generated_at": "2026-12-05T04:33:30+02:00",
  "build": {
-  "commit": "bc2086a"
+  "commit": "cc41991"
  },
  "live_image_url": "",
  "tasks": [
@@ -1366,13 +1366,14 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "04:13",
-   "updated_at": "2026-12-05T04:13:00+02:00",
+   "last_update": "04:33",
+   "updated_at": "2026-12-05T04:33:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "H2O Gym & Spa اتبعت كامل واتأكد 4:13",
-    "الجاي: INZAN Athletics"
+    "H2O Gym & Spa وINZAN Athletics اتبعتوا كامل واتأكدوا",
+    "Nexus Fitness: السطور اتبعتت 4:21 والسلايدات بتتبعت",
+    "الجاي: Balance Gym وHammer Gym وICONFIT"
    ],
    "tracked": false,
    "items": [
@@ -1382,6 +1383,22 @@
     },
     {
      "name": "INZAN Athletics",
+     "done": true
+    },
+    {
+     "name": "Nexus Fitness",
+     "done": false
+    },
+    {
+     "name": "Balance Gym",
+     "done": false
+    },
+    {
+     "name": "Hammer Gym",
+     "done": false
+    },
+    {
+     "name": "ICONFIT",
      "done": false
     }
    ],
@@ -1390,7 +1407,7 @@
  ],
  "history": [
   {
-   "time": "04:08",
+   "time": "04:14",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1405,6 +1422,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "04:14",
- "tasks_updated": "04:13"
+ "last_deploy": "04:33",
+ "tasks_updated": "04:33"
 }
