@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T22:38:42+02:00",
+ "generated_at": "2026-12-05T22:58:01+02:00",
  "build": {
-  "commit": "79bbcde"
+  "commit": "80706e4"
  },
  "live_image_url": "",
  "tasks": [
@@ -1629,7 +1629,7 @@
    "title": "بوستات: محتوى مفيد (تغذية/تمرين/تأهيل/مكملات)",
    "status": "completed",
    "start_time": "21:06",
-   "last_update": "21:57",
+   "last_update": "22:58",
    "live": true,
    "liveonly": true,
    "live_pct": 100,
@@ -1637,12 +1637,12 @@
    "items": [],
    "eta_minutes": null,
    "progress": 0,
-   "live_note": "الطقم المحدّث اتنشر على posts.html — الكابشنز درافتس لحد موافقته، مفيش نشر على السوشيال"
+   "live_note": "الطقم الأخير اتنشر على posts.html — الكابشنز درافتس لحد موافقته، مفيش نشر على السوشيال"
   }
  ],
  "history": [
   {
-   "time": "22:37",
+   "time": "22:38",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1692,6 +1692,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "22:38",
+ "last_deploy": "22:58",
  "tasks_updated": "07:13"
 }
