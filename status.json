@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T03:33:13+02:00",
+ "generated_at": "2026-12-05T03:49:04+02:00",
  "build": {
-  "commit": "0f52fe6"
+  "commit": "6510027"
  },
  "live_image_url": "",
  "tasks": [
@@ -1214,14 +1214,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "03:32",
-   "updated_at": "2026-12-05T03:32:00+02:00",
+   "last_update": "03:48",
+   "updated_at": "2026-12-05T03:48:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "الشات التاني أكد التنضيف للجيمات اللي متعلّمة",
-    "Gold's Gym Elite اتكمل ألبومه 3:11",
-    "Max Gym: المكرر اتمسح 3:22 والألبوم لسه بيتكمل",
-    "Venom Fitness Academy: عنده ثريد ومحتاج مسح مكرر"
+    "اتنضف واتأكد: CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وVenom Fitness Academy وMax Gym",
+    "بيتفحصوا تاني: Silver Giant وCarved Studios وGold's Gym Beverly Hills وMuscles Factory وKSC"
    ],
    "tracked": false,
    "items": [
@@ -1231,7 +1229,7 @@
     },
     {
      "name": "Gold's Gym Beverly Hills",
-     "done": true
+     "done": false
     },
     {
      "name": "RYZE",
@@ -1243,7 +1241,7 @@
     },
     {
      "name": "KSC Petrosport Club",
-     "done": true
+     "done": false
     },
     {
      "name": "CORE Life Egypt",
@@ -1279,7 +1277,7 @@
     },
     {
      "name": "Max Gym",
-     "done": false
+     "done": true
     },
     {
      "name": "F45 Training Egypt",
@@ -1331,11 +1329,11 @@
     },
     {
      "name": "CrossFit Engine 38",
-     "done": false
+     "done": true
     },
     {
      "name": "TD Athletics",
-     "done": false
+     "done": true
     },
     {
      "name": "Fight Club Egypt",
@@ -1343,7 +1341,7 @@
     },
     {
      "name": "SK Martial Arts Academy",
-     "done": false
+     "done": true
     },
     {
      "name": "Carved Studios",
@@ -1351,7 +1349,7 @@
     },
     {
      "name": "Venom Fitness Academy",
-     "done": false
+     "done": true
     }
    ],
    "progress": 0
@@ -1363,13 +1361,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "03:22",
-   "updated_at": "2026-12-05T03:22:00+02:00",
+   "last_update": "03:48",
+   "updated_at": "2026-12-05T03:48:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "الدي إمات الجديدة بدأت 3:05",
-    "بعد اكتمال ألبوم Max Gym تبدأ الجيمات اللي ملهاش ثريد"
+    "أول دي إمات جديدة فعلا بعد الفحص"
    ],
    "tracked": false,
    "items": [],
@@ -1378,7 +1375,7 @@
  ],
  "history": [
   {
-   "time": "03:23",
+   "time": "03:33",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1393,6 +1390,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "03:33",
- "tasks_updated": "03:32"
+ "last_deploy": "03:49",
+ "tasks_updated": "03:48"
 }
