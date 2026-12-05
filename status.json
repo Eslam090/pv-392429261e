@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T18:17:15+02:00",
+ "generated_at": "2026-12-05T18:21:04+02:00",
  "build": {
-  "commit": "8707558"
+  "commit": "d9ec064"
  },
  "live_image_url": "",
  "tasks": [
@@ -1557,7 +1557,7 @@
    "last_update": "17:59",
    "live": true,
    "liveonly": true,
-   "live_pct": 90,
+   "live_pct": 100,
    "tracked": false,
    "items": [],
    "eta_minutes": null,
@@ -1565,6 +1565,11 @@
   }
  ],
  "history": [
+  {
+   "time": "18:17",
+   "task": "الموقع",
+   "action": "تحديث على الموقع"
+  },
   {
    "time": "18:11",
    "task": "الموقع",
@@ -1576,6 +1581,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "18:17",
+ "last_deploy": "18:21",
  "tasks_updated": "07:13"
 }
