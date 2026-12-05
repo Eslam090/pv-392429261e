@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T20:36:33+02:00",
+ "generated_at": "2026-12-05T20:38:31+02:00",
  "build": {
-  "commit": "a75ede0"
+  "commit": "d88104f"
  },
  "live_image_url": "",
  "tasks": [
@@ -1598,19 +1598,20 @@
    "id": 47,
    "owner": "me",
    "title": "إعادة عمل بوست ١٢-٠٣",
-   "status": "waiting",
-   "live_note": "مستني يبدأ",
+   "status": "completed",
+   "live_note": "الصور جاهزة — مفيش نشر، ودرافت بافر ما اتحدّثش",
    "live": true,
    "liveonly": true,
    "tracked": false,
    "items": [],
    "eta_minutes": null,
-   "progress": 0
+   "progress": 0,
+   "last_update": "20:38"
   }
  ],
  "history": [
   {
-   "time": "20:34",
+   "time": "20:36",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1660,6 +1661,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:36",
+ "last_deploy": "20:38",
  "tasks_updated": "07:13"
 }
