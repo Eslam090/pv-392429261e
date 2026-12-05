@@ -21,7 +21,13 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "إضافة 1 — إعلان الموقع"
+     "title": "إضافة 1 — إعلان الموقع",
+     "images": [
+      "img/posts/2026-12-03-p01-1.webp",
+      "img/posts/2026-12-03-p01-2.webp",
+      "img/posts/2026-12-03-p01-3.webp",
+      "img/posts/2026-12-03-p01-4.webp"
+     ]
     },
     {
      "id": "p02",
@@ -36,7 +42,14 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 1 — بتتمرن بضلمة"
+     "title": "بوست 1 — بتتمرن بضلمة",
+     "images": [
+      "img/posts/2026-12-05-p02-1.webp",
+      "img/posts/2026-12-05-p02-2.webp",
+      "img/posts/2026-12-05-p02-3.webp",
+      "img/posts/2026-12-05-p02-4.webp",
+      "img/posts/2026-12-05-p02-5.webp"
+     ]
     }
    ]
   },
@@ -59,7 +72,15 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 2 — السعرات بتتحسب إزاي"
+     "title": "بوست 2 — السعرات بتتحسب إزاي",
+     "images": [
+      "img/posts/2026-12-08-p01-1.webp",
+      "img/posts/2026-12-08-p01-2.webp",
+      "img/posts/2026-12-08-p01-3.webp",
+      "img/posts/2026-12-08-p01-4.webp",
+      "img/posts/2026-12-08-p01-5.webp",
+      "img/posts/2026-12-08-p01-6.webp"
+     ]
     },
     {
      "id": "p02",
@@ -74,7 +95,10 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 3 — ستوري: سعراتك اليومية"
+     "title": "بوست 3 — ستوري: سعراتك اليومية",
+     "images": [
+      "img/posts/2026-12-08-p02-1.webp"
+     ]
     },
     {
      "id": "p03",
@@ -89,7 +113,15 @@
      "cta": "https://dr-eslam.de5.net/#plans",
      "notes": "",
      "approved": false,
-     "title": "إضافة 2 — الأونلاين بيمشي إزاي"
+     "title": "إضافة 2 — الأونلاين بيمشي إزاي",
+     "images": [
+      "img/posts/2026-12-09-p03-1.webp",
+      "img/posts/2026-12-09-p03-2.webp",
+      "img/posts/2026-12-09-p03-3.webp",
+      "img/posts/2026-12-09-p03-4.webp",
+      "img/posts/2026-12-09-p03-5.webp",
+      "img/posts/2026-12-09-p03-6.webp"
+     ]
     },
     {
      "id": "p04",
@@ -104,7 +136,14 @@
      "cta": "https://dr-eslam.de5.net/#plans",
      "notes": "",
      "approved": false,
-     "title": "إضافة 3 — الفرق بين الباقات"
+     "title": "إضافة 3 — الفرق بين الباقات",
+     "images": [
+      "img/posts/2026-12-10-p04-1.webp",
+      "img/posts/2026-12-10-p04-2.webp",
+      "img/posts/2026-12-10-p04-3.webp",
+      "img/posts/2026-12-10-p04-4.webp",
+      "img/posts/2026-12-10-p04-5.webp"
+     ]
     },
     {
      "id": "p05",
@@ -119,7 +158,14 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 4 — بروتين قبل ولا بعد"
+     "title": "بوست 4 — بروتين قبل ولا بعد",
+     "images": [
+      "img/posts/2026-12-12-p05-1.webp",
+      "img/posts/2026-12-12-p05-2.webp",
+      "img/posts/2026-12-12-p05-3.webp",
+      "img/posts/2026-12-12-p05-4.webp",
+      "img/posts/2026-12-12-p05-5.webp"
+     ]
     }
    ]
   },
@@ -142,7 +188,15 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 5 — كام جرام بروتين"
+     "title": "بوست 5 — كام جرام بروتين",
+     "images": [
+      "img/posts/2026-12-15-p01-1.webp",
+      "img/posts/2026-12-15-p01-2.webp",
+      "img/posts/2026-12-15-p01-3.webp",
+      "img/posts/2026-12-15-p01-4.webp",
+      "img/posts/2026-12-15-p01-5.webp",
+      "img/posts/2026-12-15-p01-6.webp"
+     ]
     },
     {
      "id": "p02",
@@ -157,7 +211,10 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 6 — ستوري: 20 جرام بروتين"
+     "title": "بوست 6 — ستوري: 20 جرام بروتين",
+     "images": [
+      "img/posts/2026-12-15-p02-1.webp"
+     ]
     },
     {
      "id": "p03",
@@ -172,7 +229,14 @@
      "cta": "https://dr-eslam.de5.net/#plans",
      "notes": "",
      "approved": false,
-     "title": "بوست 7 — الراحة بين المجموعات"
+     "title": "بوست 7 — الراحة بين المجموعات",
+     "images": [
+      "img/posts/2026-12-19-p03-1.webp",
+      "img/posts/2026-12-19-p03-2.webp",
+      "img/posts/2026-12-19-p03-3.webp",
+      "img/posts/2026-12-19-p03-4.webp",
+      "img/posts/2026-12-19-p03-5.webp"
+     ]
     }
    ]
   },
@@ -195,7 +259,14 @@
      "cta": "https://dr-eslam.de5.net/#plans",
      "notes": "",
      "approved": false,
-     "title": "بوست 8 — 3 أخطاء في التمرين"
+     "title": "بوست 8 — 3 أخطاء في التمرين",
+     "images": [
+      "img/posts/2026-12-22-p01-1.webp",
+      "img/posts/2026-12-22-p01-2.webp",
+      "img/posts/2026-12-22-p01-3.webp",
+      "img/posts/2026-12-22-p01-4.webp",
+      "img/posts/2026-12-22-p01-5.webp"
+     ]
     },
     {
      "id": "p02",
@@ -210,7 +281,16 @@
      "cta": "https://dr-eslam.de5.net/#calc",
      "notes": "",
      "approved": false,
-     "title": "بوست 9 — تسخين في 4 دقايق"
+     "title": "بوست 9 — تسخين في 4 دقايق",
+     "images": [
+      "img/posts/2026-12-22-p02-1.webp",
+      "img/posts/2026-12-22-p02-2.webp",
+      "img/posts/2026-12-22-p02-3.webp",
+      "img/posts/2026-12-22-p02-4.webp",
+      "img/posts/2026-12-22-p02-5.webp",
+      "img/posts/2026-12-22-p02-6.webp",
+      "img/posts/2026-12-22-p02-7.webp"
+     ]
     },
     {
      "id": "p03",
@@ -225,7 +305,14 @@
      "cta": "https://wa.me/201094042817",
      "notes": "",
      "approved": false,
-     "title": "إضافة 4 — أونلاين من أي مكان"
+     "title": "إضافة 4 — أونلاين من أي مكان",
+     "images": [
+      "img/posts/2026-12-23-p03-1.webp",
+      "img/posts/2026-12-23-p03-2.webp",
+      "img/posts/2026-12-23-p03-3.webp",
+      "img/posts/2026-12-23-p03-4.webp",
+      "img/posts/2026-12-23-p03-5.webp"
+     ]
     },
     {
      "id": "p04",
@@ -240,7 +327,15 @@
      "cta": "https://wa.me/201094042817",
      "notes": "",
      "approved": false,
-     "title": "بوست 10 — وجع الركبة في القرفصاء"
+     "title": "بوست 10 — وجع الركبة في القرفصاء",
+     "images": [
+      "img/posts/2026-12-26-p04-1.webp",
+      "img/posts/2026-12-26-p04-2.webp",
+      "img/posts/2026-12-26-p04-3.webp",
+      "img/posts/2026-12-26-p04-4.webp",
+      "img/posts/2026-12-26-p04-5.webp",
+      "img/posts/2026-12-26-p04-6.webp"
+     ]
     }
    ]
   },
@@ -263,7 +358,14 @@
      "cta": "https://dr-eslam.de5.net/#plans",
      "notes": "",
      "approved": false,
-     "title": "بوست 11 — استطالة بعد التمرين"
+     "title": "بوست 11 — استطالة بعد التمرين",
+     "images": [
+      "img/posts/2026-12-29-p01-1.webp",
+      "img/posts/2026-12-29-p01-2.webp",
+      "img/posts/2026-12-29-p01-3.webp",
+      "img/posts/2026-12-29-p01-4.webp",
+      "img/posts/2026-12-29-p01-5.webp"
+     ]
     },
     {
      "id": "p02",
@@ -278,7 +380,13 @@
      "cta": "https://wa.me/201094042817",
      "notes": "",
      "approved": false,
-     "title": "بوست 12 — شد عضلي: ترجع امتى"
+     "title": "بوست 12 — شد عضلي: ترجع امتى",
+     "images": [
+      "img/posts/2026-12-29-p02-1.webp",
+      "img/posts/2026-12-29-p02-2.webp",
+      "img/posts/2026-12-29-p02-3.webp",
+      "img/posts/2026-12-29-p02-4.webp"
+     ]
     }
    ]
   }
