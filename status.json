@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T02:16:33+02:00",
+ "generated_at": "2026-12-05T02:25:36+02:00",
  "build": {
-  "commit": "ff1ad16"
+  "commit": "96708eb"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,12 +1207,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "02:16",
-   "updated_at": "2026-12-05T02:16:00+02:00",
+   "last_update": "02:25",
+   "updated_at": "2026-12-05T02:25:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
     "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45",
-    "الجاي: RYZE وShakti Studio وRide Egypt (فحص تاني)"
+    "Shakti: اكتمل بس الاسم لسه بيتأكد (Shakti Studio ولا Shakti Yoga & Wellness)",
+    "الجاي: UN1T وAlpha Fit وThe Movement Lab وRide Egypt"
    ],
    "tracked": false,
    "items": [
@@ -1316,7 +1317,7 @@
  ],
  "history": [
   {
-   "time": "02:03",
+   "time": "02:16",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1331,6 +1332,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "02:16",
- "tasks_updated": "02:16"
+ "last_deploy": "02:25",
+ "tasks_updated": "02:25"
 }
