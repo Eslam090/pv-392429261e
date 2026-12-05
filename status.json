@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T19:40:19+02:00",
+ "generated_at": "2026-12-05T19:42:41+02:00",
  "build": {
-  "commit": "d4d49fb"
+  "commit": "575bf13"
  },
  "live_image_url": "",
  "tasks": [
@@ -1547,8 +1547,7 @@
    "progress": 0,
    "liveonly": true,
    "live_pct": 70,
-   "live_note": "واقف مؤقتًا، جيميل حاضر الحد",
-   "resume_at": "19:35"
+   "live_note": "واقف مؤقتًا، جيميل حاضر الحد"
   },
   {
    "id": 44,
@@ -1569,12 +1568,12 @@
    "id": 45,
    "owner": "me",
    "title": "تحديث بوستات الشهر في صفحة البوستات",
-   "status": "running",
+   "status": "completed",
    "start_time": "19:40",
-   "last_update": "19:40",
+   "last_update": "19:42",
    "live": true,
    "liveonly": true,
-   "live_pct": 0,
+   "live_pct": 100,
    "tracked": false,
    "items": [],
    "eta_minutes": null,
@@ -1582,6 +1581,11 @@
   }
  ],
  "history": [
+  {
+   "time": "19:40",
+   "task": "الموقع",
+   "action": "تحديث على الموقع"
+  },
   {
    "time": "19:18",
    "task": "الموقع",
@@ -1613,6 +1617,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "19:40",
+ "last_deploy": "19:42",
  "tasks_updated": "07:13"
 }
