@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T02:26:27+02:00",
+ "generated_at": "2026-12-05T02:33:25+02:00",
  "build": {
-  "commit": "e04bfc8"
+  "commit": "22d672f"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,12 +1207,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "02:26",
-   "updated_at": "2026-12-05T02:26:00+02:00",
+   "last_update": "02:33",
+   "updated_at": "2026-12-05T02:33:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45",
-    "الجاي: UN1T وAlpha Fit وThe Movement Lab وRide Egypt"
+    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit",
+    "الجاي: The Movement Lab وRide Egypt"
    ],
    "tracked": false,
    "items": [
@@ -1295,6 +1295,14 @@
     {
      "name": "Shakti Studio",
      "done": true
+    },
+    {
+     "name": "UN1T",
+     "done": true
+    },
+    {
+     "name": "Alpha Fit",
+     "done": true
     }
    ],
    "progress": 0
@@ -1335,6 +1343,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "02:26",
- "tasks_updated": "02:26"
+ "last_deploy": "02:33",
+ "tasks_updated": "02:33"
 }
