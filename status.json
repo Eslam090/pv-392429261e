@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T21:06:27+02:00",
+ "generated_at": "2026-12-05T21:14:48+02:00",
  "build": {
-  "commit": "bc21bec"
+  "commit": "bb85ec1"
  },
  "live_image_url": "",
  "tasks": [
@@ -1629,11 +1629,11 @@
    "title": "بوستات: محتوى مفيد (تغذية/تمرين/تأهيل/مكملات)",
    "status": "running",
    "start_time": "21:06",
-   "last_update": "21:06",
+   "last_update": "21:14",
    "live_eta": [
     {
      "label": "الطقم الكامل",
-     "t": "21:31"
+     "t": "21:40"
     }
    ],
    "live": true,
@@ -1642,10 +1642,16 @@
    "tracked": false,
    "items": [],
    "eta_minutes": null,
-   "progress": 0
+   "progress": 0,
+   "live_action": "بيضيف كروت معلومات مركزة على كل فريم"
   }
  ],
  "history": [
+  {
+   "time": "21:06",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "21:01",
    "task": "الموقع",
@@ -1690,13 +1696,8 @@
    "time": "19:15",
    "task": "الموقع",
    "action": "تحديث على الموقع"
-  },
-  {
-   "time": "18:29",
-   "task": "الموقع",
-   "action": "تحديث صفحة المتابعة"
   }
  ],
- "last_deploy": "21:06",
+ "last_deploy": "21:14",
  "tasks_updated": "07:13"
 }
