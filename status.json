@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T01:43:53+02:00",
+ "generated_at": "2026-12-05T02:03:21+02:00",
  "build": {
-  "commit": "9e75198"
+  "commit": "2b9f746"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,13 +1207,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "01:43",
-   "updated_at": "2026-12-05T01:43:00+02:00",
+   "last_update": "02:02",
+   "updated_at": "2026-12-05T02:02:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike",
-    "Zone Gym وRevolt Fitness وTown Gym: التنضيف لسه ناقص، مستنيين قرار إسلام",
-    "الباقي: Muscles Factory وGold's Gym Elite وMax Gym وF45"
+    "اتنضف واتأكد: Ride Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness",
+    "الجاي: RYZE وF45 وElevate ثم الدي إمات الجديدة"
    ],
    "tracked": false,
    "items": [
@@ -1263,7 +1262,7 @@
     },
     {
      "name": "Town Gym",
-     "done": false
+     "done": true
     },
     {
      "name": "Gold's Gym Elite",
@@ -1279,11 +1278,15 @@
     },
     {
      "name": "Zone Gym",
-     "done": false
+     "done": true
     },
     {
      "name": "Revolt Fitness",
-     "done": false
+     "done": true
+    },
+    {
+     "name": "Ignite Egypt",
+     "done": true
     }
    ],
    "progress": 0
@@ -1309,7 +1312,7 @@
  ],
  "history": [
   {
-   "time": "01:32",
+   "time": "01:43",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1324,6 +1327,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "01:43",
- "tasks_updated": "01:43"
+ "last_deploy": "02:03",
+ "tasks_updated": "02:02"
 }
