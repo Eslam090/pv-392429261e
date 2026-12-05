@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T20:38:31+02:00",
+ "generated_at": "2026-12-05T20:40:34+02:00",
  "build": {
-  "commit": "d88104f"
+  "commit": "54494d5"
  },
  "live_image_url": "",
  "tasks": [
@@ -1546,8 +1546,7 @@
    "eta_minutes": null,
    "progress": 0,
    "liveonly": true,
-   "live_pct": 100,
-   "live_note": "واقف مؤقتًا، جيميل حاضر الحد"
+   "live_pct": 100
   },
   {
    "id": 44,
@@ -1611,7 +1610,7 @@
  ],
  "history": [
   {
-   "time": "20:36",
+   "time": "20:38",
    "task": "الموقع",
    "action": "تحديث صفحة المتابعة"
   },
@@ -1661,6 +1660,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "20:38",
+ "last_deploy": "20:40",
  "tasks_updated": "07:13"
 }
