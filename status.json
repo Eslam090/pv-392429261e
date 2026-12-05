@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T02:48:12+02:00",
+ "generated_at": "2026-12-05T02:54:23+02:00",
  "build": {
-  "commit": "532a7a3"
+  "commit": "a93595f"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,13 +1207,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "02:47",
-   "updated_at": "2026-12-05T02:47:00+02:00",
+   "last_update": "02:53",
+   "updated_at": "2026-12-05T02:53:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab وOsana Family Wellness",
-    "الجاي: Nun Center ثم الدي إمات الجديدة",
-    "الباقي: Muscles Factory وGold's Gym Elite وMax Gym"
+    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab وOsana Family Wellness وNun Center",
+    "الجاي: Khamayl Club وCrossFit Engine 38 وTD Athletics وFight Club Egypt وSK Martial Arts Academy وCarved Studios",
+    "Carved Studios: حالة إرسال الدي إم لسه مش متأكدة"
    ],
    "tracked": false,
    "items": [
@@ -1312,6 +1312,34 @@
     {
      "name": "Osana Family Wellness",
      "done": true
+    },
+    {
+     "name": "Nun Center",
+     "done": true
+    },
+    {
+     "name": "Khamayl Club",
+     "done": false
+    },
+    {
+     "name": "CrossFit Engine 38",
+     "done": false
+    },
+    {
+     "name": "TD Athletics",
+     "done": false
+    },
+    {
+     "name": "Fight Club Egypt",
+     "done": false
+    },
+    {
+     "name": "SK Martial Arts Academy",
+     "done": false
+    },
+    {
+     "name": "Carved Studios",
+     "done": false
     }
    ],
    "progress": 0
@@ -1337,7 +1365,7 @@
  ],
  "history": [
   {
-   "time": "02:42",
+   "time": "02:48",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1352,6 +1380,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "02:48",
- "tasks_updated": "02:47"
+ "last_deploy": "02:54",
+ "tasks_updated": "02:53"
 }
