@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T19:42:41+02:00",
+ "generated_at": "2026-12-05T19:44:29+02:00",
  "build": {
-  "commit": "575bf13"
+  "commit": "758b659"
  },
  "live_image_url": "",
  "tasks": [
@@ -1537,16 +1537,16 @@
    "id": 43,
    "owner": "me",
    "title": "تنظيف الجيميل (الجولة التانية)",
-   "status": "paused",
+   "status": "completed",
    "start_time": "17:29",
-   "last_update": "18:11",
+   "last_update": "19:42",
    "live": true,
    "tracked": false,
    "items": [],
    "eta_minutes": null,
    "progress": 0,
    "liveonly": true,
-   "live_pct": 70,
+   "live_pct": 100,
    "live_note": "واقف مؤقتًا، جيميل حاضر الحد"
   },
   {
@@ -1581,6 +1581,11 @@
   }
  ],
  "history": [
+  {
+   "time": "19:42",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "19:40",
    "task": "الموقع",
@@ -1617,6 +1622,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "19:42",
+ "last_deploy": "19:44",
  "tasks_updated": "07:13"
 }
