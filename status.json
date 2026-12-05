@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T03:49:04+02:00",
+ "generated_at": "2026-12-05T04:08:20+02:00",
  "build": {
-  "commit": "6510027"
+  "commit": "3bf8b3c"
  },
  "live_image_url": "",
  "tasks": [
@@ -959,15 +959,16 @@
    "status": "completed",
    "eta_minutes": null,
    "start_time": "20:17",
-   "last_update": "03:32",
-   "updated_at": "2026-12-05T03:32:00+02:00",
+   "last_update": "04:07",
+   "updated_at": "2026-12-05T04:07:00+02:00",
    "recent_sub_actions": [
     "اتبعتن F45 Training Egypt وElevate Gym",
     "F45 محتاج مراجعة سلايد",
     "Shakti Studio اتبعت 10:38",
     "آخر طابور الإنستجرام اتبعت 11:14–11:21",
     "CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وCarved Studios: قيد التأكد",
-    "دي إمات مؤكدة: CrossFit Engine 38 10:11 م، TD Athletics 10:13 م، SK Martial Arts Academy 10:16 م"
+    "دي إمات مؤكدة: CrossFit Engine 38 10:11 م، TD Athletics 10:13 م، SK Martial Arts Academy 10:16 م",
+    "Carved Studios: عنده ثريد، يعني اتبعتله دي إم"
    ],
    "tracked": false,
    "items": [
@@ -1057,7 +1058,7 @@
     },
     {
      "name": "Carved Studios",
-     "done": false
+     "done": true
     },
     {
      "name": "Flexana",
@@ -1214,12 +1215,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "03:48",
-   "updated_at": "2026-12-05T03:48:00+02:00",
+   "last_update": "04:07",
+   "updated_at": "2026-12-05T04:07:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وVenom Fitness Academy وMax Gym",
-    "بيتفحصوا تاني: Silver Giant وCarved Studios وGold's Gym Beverly Hills وMuscles Factory وKSC"
+    "خلص تنضيف كل الثريدات القديمة: Carved Studios وGold's Gym Beverly Hills وMuscles Factory وKSC وSilver Giant Fitness",
+    "دي إمات جديدة بدأت 4:08"
    ],
    "tracked": false,
    "items": [
@@ -1229,7 +1230,7 @@
     },
     {
      "name": "Gold's Gym Beverly Hills",
-     "done": false
+     "done": true
     },
     {
      "name": "RYZE",
@@ -1241,7 +1242,7 @@
     },
     {
      "name": "KSC Petrosport Club",
-     "done": false
+     "done": true
     },
     {
      "name": "CORE Life Egypt",
@@ -1265,7 +1266,7 @@
     },
     {
      "name": "Muscles Factory",
-     "done": false
+     "done": true
     },
     {
      "name": "Town Gym",
@@ -1345,10 +1346,14 @@
     },
     {
      "name": "Carved Studios",
-     "done": false
+     "done": true
     },
     {
      "name": "Venom Fitness Academy",
+     "done": true
+    },
+    {
+     "name": "Silver Giant Fitness",
      "done": true
     }
    ],
@@ -1361,21 +1366,26 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "03:48",
-   "updated_at": "2026-12-05T03:48:00+02:00",
+   "last_update": "04:08",
+   "updated_at": "2026-12-05T04:08:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "أول دي إمات جديدة فعلا بعد الفحص"
+    "الدي إمات الجديدة بدأت 4:08: H2O Gym & Spa"
    ],
    "tracked": false,
-   "items": [],
+   "items": [
+    {
+     "name": "H2O Gym & Spa",
+     "done": true
+    }
+   ],
    "progress": 0
   }
  ],
  "history": [
   {
-   "time": "03:33",
+   "time": "03:49",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1390,6 +1400,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "03:49",
- "tasks_updated": "03:48"
+ "last_deploy": "04:08",
+ "tasks_updated": "04:08"
 }
