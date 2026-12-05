@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T17:22:47+02:00",
+ "generated_at": "2026-12-05T17:22:51+02:00",
  "build": {
-  "commit": "0cde458"
+  "commit": "24ee85d"
  },
  "live_image_url": "",
  "tasks": [
@@ -922,7 +922,8 @@
    "recent_sub_actions": [
     "اتسلم لإسلام"
    ],
-   "tracked": true
+   "tracked": true,
+   "hidden": true
   },
   {
    "id": 34,
@@ -1534,6 +1535,11 @@
   }
  ],
  "history": [
+  {
+   "time": "17:22",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "07:14",
    "task": "الموقع",
