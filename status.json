@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T18:21:04+02:00",
+ "generated_at": "2026-12-05T18:23:09+02:00",
  "build": {
-  "commit": "d9ec064"
+  "commit": "73fa2d7"
  },
  "live_image_url": "",
  "tasks": [
@@ -1552,9 +1552,9 @@
    "id": 44,
    "owner": "me",
    "title": "صور وتصميم البوستات في صفحة البوستات المجدولة",
-   "status": "running",
+   "status": "completed",
    "start_time": "17:59",
-   "last_update": "17:59",
+   "last_update": "18:23",
    "live": true,
    "liveonly": true,
    "live_pct": 100,
@@ -1565,6 +1565,11 @@
   }
  ],
  "history": [
+  {
+   "time": "18:21",
+   "task": "الموقع",
+   "action": "تحديث صفحة المتابعة"
+  },
   {
    "time": "18:17",
    "task": "الموقع",
@@ -1581,6 +1586,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "18:21",
+ "last_deploy": "18:23",
  "tasks_updated": "07:13"
 }
