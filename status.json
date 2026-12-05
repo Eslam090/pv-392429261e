@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T02:54:23+02:00",
+ "generated_at": "2026-12-05T03:05:53+02:00",
  "build": {
-  "commit": "a93595f"
+  "commit": "456a1e3"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,13 +1207,13 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "02:53",
-   "updated_at": "2026-12-05T02:53:00+02:00",
+   "last_update": "03:05",
+   "updated_at": "2026-12-05T03:05:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab وOsana Family Wellness وNun Center",
-    "الجاي: Khamayl Club وCrossFit Engine 38 وTD Athletics وFight Club Egypt وSK Martial Arts Academy وCarved Studios",
-    "Carved Studios: حالة إرسال الدي إم لسه مش متأكدة"
+    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab وOsana Family Wellness وNun Center وKhamayl Club وFight Club Egypt",
+    "بيتأكدوا دلوقتي: CrossFit Engine 38 وTD Athletics وSK Martial Arts Academy وCarved Studios",
+    "الباقي: Muscles Factory وGold's Gym Elite وMax Gym"
    ],
    "tracked": false,
    "items": [
@@ -1319,7 +1319,7 @@
     },
     {
      "name": "Khamayl Club",
-     "done": false
+     "done": true
     },
     {
      "name": "CrossFit Engine 38",
@@ -1331,7 +1331,7 @@
     },
     {
      "name": "Fight Club Egypt",
-     "done": false
+     "done": true
     },
     {
      "name": "SK Martial Arts Academy",
@@ -1351,12 +1351,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "01:30",
-   "last_update": "01:30",
-   "updated_at": "2026-12-05T01:30:00+02:00",
+   "last_update": "03:05",
+   "updated_at": "2026-12-05T03:05:00+02:00",
    "recent_sub_actions": [
     "نفس النص لكل الجيمات الباقية",
     "Smart Gym مستثنى",
-    "الأسماء بتتضاف أول بأول"
+    "الدي إمات الجديدة بدأت 3:05"
    ],
    "tracked": false,
    "items": [],
@@ -1365,7 +1365,7 @@
  ],
  "history": [
   {
-   "time": "02:48",
+   "time": "02:54",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1380,6 +1380,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "02:54",
- "tasks_updated": "02:53"
+ "last_deploy": "03:05",
+ "tasks_updated": "03:05"
 }
