@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-05T02:42:12+02:00",
+ "generated_at": "2026-12-05T02:48:12+02:00",
  "build": {
-  "commit": "714da01"
+  "commit": "532a7a3"
  },
  "live_image_url": "",
  "tasks": [
@@ -1207,11 +1207,12 @@
    "status": "running",
    "eta_minutes": null,
    "start_time": "22:48",
-   "last_update": "02:42",
-   "updated_at": "2026-12-05T02:42:00+02:00",
+   "last_update": "02:47",
+   "updated_at": "2026-12-05T02:47:00+02:00",
    "recent_sub_actions": [
     "سبب التكرار: رفع إنستجرام كان بيرفق كل سلايد مرتين، ودلوقتي بيتبعت سلايد سلايد",
-    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab",
+    "اتنضف واتأكد: Shakti Studio وRide Egypt وGold's Gym Beverly Hills وRYZE وWomen Temple وKatameya Heights وKSC وCORE LIFE وFitness Factory وStamina وStrike وIgnite Egypt وTown Gym وZone Gym وRevolt Fitness وElevate وF45 وUN1T وAlpha Fit وThe Movement Lab وOsana Family Wellness",
+    "الجاي: Nun Center ثم الدي إمات الجديدة",
     "الباقي: Muscles Factory وGold's Gym Elite وMax Gym"
    ],
    "tracked": false,
@@ -1307,6 +1308,10 @@
     {
      "name": "The Movement Lab",
      "done": true
+    },
+    {
+     "name": "Osana Family Wellness",
+     "done": true
     }
    ],
    "progress": 0
@@ -1332,7 +1337,7 @@
  ],
  "history": [
   {
-   "time": "02:33",
+   "time": "02:42",
    "task": "الموقع",
    "action": "تحديث على الموقع"
   },
@@ -1347,6 +1352,6 @@
    "action": "تحديث على الموقع"
   }
  ],
- "last_deploy": "02:42",
- "tasks_updated": "02:42"
+ "last_deploy": "02:48",
+ "tasks_updated": "02:47"
 }
