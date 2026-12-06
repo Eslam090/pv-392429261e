@@ -97,7 +97,7 @@ var lb=document.createElement('div');lb.className='lb';lb.innerHTML='<img id="lb
 var cu=null,ci=0;function show(){var a=IM[cu];document.getElementById('lbi').src=a[ci];document.getElementById('lbc').textContent=ar(ci+1)+' / '+ar(a.length);document.getElementById('lbd').href=a[ci];lb.classList.add('on')}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-im]');if(b){cu=b.dataset.im;ci=+b.dataset.i;show();return}
  if(e.target.id==='lbx'||e.target===lb)lb.classList.remove('on');if(e.target.id==='lbn'){ci=(ci+1)%IM[cu].length;show()}if(e.target.id==='lbp'){ci=(ci-1+IM[cu].length)%IM[cu].length;show()}});
-fetch('posts-dec.json?v=17',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+fetch('posts-dec.json?v=18',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   var total=0,html='';
   document.getElementById('lbl').textContent=d.label||'';
   d.weeks.forEach(function(w){
